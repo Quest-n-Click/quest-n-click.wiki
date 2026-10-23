@@ -144,7 +144,9 @@ is refused, and leaves it as it was. Still, never put production's URI in that s
 > What a restore can lose is the operations confirmed but not yet shipped to the bucket when the database was lost:
 > that is the RPO. `/readyz` gives its current value as `rpoMs`; the target is one minute, watched, never promised. In
 > the measure above it was 0: both writes made after the backup were replayed, and `rpoMs` went back to 0 within 2 s
-> of each write. If the bucket is lost too, the backups and the journal go with it: copy backups elsewhere yourself.
+> of each write. If the bucket is lost too, the backups and the journal go with it. A copy elsewhere must hold the
+> bucket's `backups/`, `sha256/` and `journal/` together: a backup names its blobs by hash without holding them, so
+> `backups/` alone restores nothing ([Backups](EN-Clever-Backups#steps)).
 
 <a name="expected-result"></a>
 
@@ -208,7 +210,7 @@ the head you noted in step 1, or later. Step 5 shows the same files at the same 
   [`studio-server/src/ops/ship.ts`](../../studio-server/src/ops/ship.ts); the commands:
   [`studio-server/src/server/main.ts`](../../studio-server/src/server/main.ts).
 - The test behind the guarantee: [`tests/studio-backup.test.ts`](../../tests/studio-backup.test.ts).
-- The design: [ADR 0025](https://github.com/wanoo/quest-n-click/blob/b3b54cdf05e84b8012230036a40b236f79c407d3/docs/dev/adr/0025-studio-server.md).
+- The design: [ADR 0025](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0025-studio-server.md).
 
 ---
 

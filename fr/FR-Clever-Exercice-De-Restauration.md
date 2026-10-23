@@ -150,7 +150,9 @@ l’étape 4 est refusé, et la laisse telle qu’elle était. N’ayez quand m�
 > moment où la base a été perdue : c’est le RPO. `/readyz` en donne la valeur courante, `rpoMs` ; l’objectif est d’une
 > minute, surveillé, jamais promis. Dans la mesure ci-dessus il valait 0 : les deux écritures faites après la
 > sauvegarde ont été rejouées, et `rpoMs` est revenu à 0 moins de 2 s après chacune. Si le bucket est perdu aussi, les
-> sauvegardes et le journal partent avec lui : copiez vous-même des sauvegardes ailleurs.
+> sauvegardes et le journal partent avec lui. Une copie ailleurs doit contenir ensemble les `backups/`, `sha256/` et
+> `journal/` du bucket : une sauvegarde nomme ses blobs par leur empreinte sans les contenir, donc `backups/` seul ne
+> restaure rien ([Sauvegardes](FR-Clever-Sauvegardes#steps)).
 
 <a name="expected-result"></a>
 
@@ -216,7 +218,7 @@ tête notée à l’étape 1, ou une plus récente. L’étape 5 montre les mêm
   rejeu : [`studio-server/src/ops/ship.ts`](../../studio-server/src/ops/ship.ts) ; les commandes :
   [`studio-server/src/server/main.ts`](../../studio-server/src/server/main.ts).
 - Le test derrière la garantie : [`tests/studio-backup.test.ts`](../../tests/studio-backup.test.ts).
-- La conception : [ADR 0025](https://github.com/wanoo/quest-n-click/blob/b3b54cdf05e84b8012230036a40b236f79c407d3/docs/dev/adr/0025-studio-server.md).
+- La conception : [ADR 0025](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0025-studio-server.md).
 
 ---
 
