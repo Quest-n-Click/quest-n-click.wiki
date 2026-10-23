@@ -1,6 +1,6 @@
 # Quest'n'Click
 
-<p align="center"><img src="docs/img/logo.png" width="480" height="320" alt="The quest'n'click logo: a pixel-art editor window with a harbour scene, a dialogue graph and a pointer, among picture cards, a treasure map, an AI panel, a notebook of puzzle diagrams and a coffee mug, under the words quest'n'click, Open source point &amp; click engine"></p>
+<p align="center"><img src="../docs/img/logo.png" width="480" height="320" alt="The quest'n'click logo: a pixel-art editor window with a harbour scene, a dialogue graph and a pointer, among picture cards, a treasure map, an AI panel, a notebook of puzzle diagrams and a coffee mug, under the words quest'n'click, Open source point &amp; click engine"></p>
 
 **Des jeux d'aventure point-and-click qui tournent dans le navigateur, sur téléphone comme sur ordinateur.**<br>
 *Point-and-click adventure games that run in the browser, on phones and desktops alike.*
