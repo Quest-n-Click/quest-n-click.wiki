@@ -87,11 +87,11 @@ the connectors are **experimental** ([Stability and support](EN-Start-Stability)
 
 ## Decisions and ADRs
 
-- [ADR 0007](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0007-biscuit-and-signed-events.md): Biscuit authorises a connector; a signature attests
+- [ADR 0007](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0007-biscuit-and-signed-events.md): Biscuit authorises a connector; a signature attests
   an event.
-- [ADR 0008](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0008-connector-sdk.md): a connector is a process of its own, behind one small SDK.
-- [ADR 0009](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0009-reality-store.md): the Bridge keeps its state behind an asynchronous store.
-- [ADR 0010](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0010-signal-v2.md): a signed signal names the context it was signed for.
+- [ADR 0008](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0008-connector-sdk.md): a connector is a process of its own, behind one small SDK.
+- [ADR 0009](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0009-reality-store.md): the Bridge keeps its state behind an asynchronous store.
+- [ADR 0010](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0010-signal-v2.md): a signed signal names the context it was signed for.
 - The spike's measures behind D15 and D16: [`docs/dev/reality-spike.md`](../../docs/dev/reality-spike.md); the threat
   models: [`docs/dev/THREAT-MODEL.md`](../../docs/dev/THREAT-MODEL.md) and
   [`docs/dev/threat-models/`](../../docs/dev/threat-models/README.md).

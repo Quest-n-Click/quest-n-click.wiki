@@ -156,7 +156,7 @@ désactive un compte, ses sessions prennent fin à la vérification suivante, en
 back-channel du fournisseur met fin aux sessions qu'elle nomme aussitôt. Si le fournisseur reste injoignable plus de
 15 minutes, les sessions sont suspendues (503) jusqu'à ce qu'il réponde de nouveau. Retirer quelqu'un dans le Studio
 est immédiat ; le désactiver chez le fournisseur l'arrête sur tous les services à la fois. Voir
-[ADR 0027](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0027-studio-oidc-sessions-tokens.md).
+[ADR 0027](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0027-studio-oidc-sessions-tokens.md).
 
 <a name="audit-log"></a>
 
@@ -250,7 +250,7 @@ owners n'est pas possible par ces routes ; si le compte de l'owner est perdu che
 ## Références
 
 - [Rôles et actions](FR-Equipe-Roles), [Invitations](FR-Equipe-Invitations).
-- [ADR 0027](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0027-studio-oidc-sessions-tokens.md) : l'identité, la révocation en R = 15 min.
+- [ADR 0027](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0027-studio-oidc-sessions-tokens.md) : l'identité, la révocation en R = 15 min.
 
 ---
 

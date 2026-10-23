@@ -20,7 +20,7 @@ page: the gate, the role, the spans, the journal, a retry applied once.
 
 ## Context and versions
 
-A hosted Studio (the Studio Server) with OIDC, from 4.2.3 ([ADR 0029](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0029-remote-mcp.md)). For the
+A hosted Studio (the Studio Server) with OIDC, from 4.2.3 ([ADR 0029](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0029-remote-mcp.md)). For the
 local MCP on your own game folder, see [Local MCP: setting up each client](EN-Studio-MCP-Setup) and
 [MCP tools](EN-Studio-MCP-Tools).
 
@@ -170,7 +170,7 @@ issued before now, but a local stdio server gets a new one from its refresh toke
 
 ## References
 
-- [ADR 0029](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0029-remote-mcp.md), [`studio-server/src/server/mcp.ts`](../../studio-server/src/server/mcp.ts).
+- [ADR 0029](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0029-remote-mcp.md), [`studio-server/src/server/mcp.ts`](../../studio-server/src/server/mcp.ts).
 - [`tools/studio/http-backend.ts`](../../tools/studio/http-backend.ts), [`tools/mcp/tools-server.ts`](../../tools/mcp/tools-server.ts).
 - [The server's command line](EN-Team-Server-CLI#login).
 

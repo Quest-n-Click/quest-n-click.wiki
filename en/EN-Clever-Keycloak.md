@@ -167,7 +167,7 @@ one (a new `sub`): the Studio sees new users, who need new invitations
 
 - The test realm: [`ops/studio/keycloak/realm.json`](../../ops/studio/keycloak/realm.json); the provider's checks:
   [`studio-server/src/server/auth/oidc.ts`](../../studio-server/src/server/auth/oidc.ts).
-- [ADR 0027](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0027-studio-oidc-sessions-tokens.md);
+- [ADR 0027](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0027-studio-oidc-sessions-tokens.md);
   [`STUDIO_OIDC_CLIENT_SECRET`](reference.environment-variables.md#studio-oidc-client-secret).
 - Another provider: [Generic OIDC and GitLab](EN-Clever-Generic-OIDC).
 

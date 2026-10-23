@@ -7,7 +7,7 @@ personnage commence et quelle tournée il fait, un code et son indice, l'ordre d
 dite autrement. L'histoire ne devient jamais un contenu aléatoire. Chaque variation est déclarée par l'auteur, finie,
 déterministe à partir d'une seed, et comprise par le validateur, le solveur, les sauvegardes, le replay, le Studio et
 les outils de speedrun. La conception est
-l'[ADR 0018](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0018-variation-manifest-and-world-variant.md) ; les décisions sont D25 à D28
+l'[ADR 0018](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0018-variation-manifest-and-world-variant.md) ; les décisions sont D25 à D28
 ([`docs/dev/DECISIONS.md`](../../docs/dev/DECISIONS.md)). Remix est arrivé en 4.1.15.
 
 La première moitié de cette page est un tutoriel (déplacer une clé entre trois cachettes), la seconde une référence du

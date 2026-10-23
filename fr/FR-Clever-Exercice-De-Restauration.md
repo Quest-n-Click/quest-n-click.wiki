@@ -218,7 +218,7 @@ tête notée à l’étape 1, ou une plus récente. L’étape 5 montre les mêm
   rejeu : [`studio-server/src/ops/ship.ts`](../../studio-server/src/ops/ship.ts) ; les commandes :
   [`studio-server/src/server/main.ts`](../../studio-server/src/server/main.ts).
 - Le test derrière la garantie : [`tests/studio-backup.test.ts`](../../tests/studio-backup.test.ts).
-- La conception : [ADR 0025](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0025-studio-server.md).
+- La conception : [ADR 0025](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0025-studio-server.md).
 
 ---
 

@@ -46,7 +46,7 @@ An old room is a stage of one backdrop (`decor`) and one walk zone (`walk`, name
 
 ## In the room: `stage`
 
-The types are in [src/engine/core/types/stage.ts](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/src/engine/core/types/stage.ts).
+The types are in [src/engine/core/types/stage.ts](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/src/engine/core/types/stage.ts).
 
 ### `layers`
 

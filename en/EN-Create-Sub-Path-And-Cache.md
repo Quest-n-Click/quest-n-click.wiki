@@ -204,7 +204,7 @@ So: going back is safe when the newer version did not change `saveVersion`. When
 ## Decisions and ADRs
 
 - D5 (`docs/dev/DECISIONS.md`): the whole game offline after the first visit, `GameDef.offline`.
-- D50 and [ADR 0030](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0030-documentation-from-wiki-sources.md): the documentation published under
+- D50 and [ADR 0030](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0030-documentation-from-wiki-sources.md): the documentation published under
   `/docs/` beside the game on Pages.
 - Sources: [`vite.config.ts`](../../vite.config.ts), [`src/engine/dom/update.ts`](../../src/engine/dom/update.ts),
   [`src/engine/dom/offline.ts`](../../src/engine/dom/offline.ts), [`src/engine/boot.ts`](../../src/engine/boot.ts),

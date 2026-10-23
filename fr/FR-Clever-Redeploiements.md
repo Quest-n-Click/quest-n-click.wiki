@@ -128,7 +128,7 @@ l’ancienne instance jusqu’à la fin du déploiement garde 10 à 16 s de 503.
 ## Décisions et ADR
 
 - Le bail : [`studio-server/src/server/service-lease.ts`](../../studio-server/src/server/service-lease.ts) (plan
-  maître §4, P8) ; [ADR 0025](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0025-studio-server.md).
+  maître §4, P8) ; [ADR 0025](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0025-studio-server.md).
 - Les mesures : [`docs/dev/SPIKE-4.2.1-CLEVER.md`](../../docs/dev/SPIKE-4.2.1-CLEVER.md) §2,
   [`docs/dev/QUALIF-4.2.3-REFERENCE.md`](../../docs/dev/QUALIF-4.2.3-REFERENCE.md) §5 et §5 bis.
 - Un 503 vu par un membre : [Dépannage](FR-Clever-Depannage#deploy-503).

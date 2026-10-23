@@ -73,7 +73,7 @@ is refused (exit 2).
   (`checkpoint_mismatch` otherwise). A chapter starts from at most 1 000 distinct boundary states; past that, it is
   `truncated` and the proof stops there.
 - `--goal=100%` searches for a state where every objective that is not optional holds at once (4.1.12,
-  [ADR 0014](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0014-objectives.md)). Exit 2 for a game that declares none. An objective whose `done`
+  [ADR 0014](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0014-objectives.md)). Exit 2 for a game that declares none. An objective whose `done`
   the content can take back may make it unreachable; the validator warns about it.
 
 ```sh
@@ -231,7 +231,7 @@ took 0.17 s instead of 2.4 s cold when the cache arrived (3.3.0, [`CHANGELOG.md`
 - `--ownership=off`: no canonical owner (who holds an item no condition reads) in a proof.
 - `--symmetry`: two items the game treats alike are folded in a proof. Off by default.
 - `--representation=objects`: every state stored whole, as in 4.1.8: the reference the differential tests compare with.
-  The default is `compact` ([ADR 0015](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0015-compact-state.md)).
+  The default is `compact` ([ADR 0015](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0015-compact-state.md)).
 
 What each of these changes in a verdict is in [What the solver proves](EN-Create-What-The-Solver-Proves#abstractions).
 

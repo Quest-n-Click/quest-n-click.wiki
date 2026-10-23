@@ -164,7 +164,7 @@ pour l'ancien nom, chaque source TypeScript qui importait `web-scumm/…`.
 
 ## Références
 
-- [`docs/fr/UPGRADING.md`](../../docs/fr/UPGRADING.md), [Notes de mise à jour : 4.3](FR-Installer-Notes-Mise-A-Jour-4-3).
+- [Mettre à jour](FR-Installer-Mise-A-Jour), [Notes de mise à jour : 4.3](FR-Installer-Notes-Mise-A-Jour-4-3).
 - [`tests/studio-engine-upgrade.test.ts`](../../tests/studio-engine-upgrade.test.ts).
 
 ---

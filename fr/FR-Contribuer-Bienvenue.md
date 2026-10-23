@@ -68,8 +68,8 @@ et par qui, c'est dans [Gouvernance](FR-Contribuer-Gouvernance) et [Décisions e
 ## Décisions et ADR
 
 - La documentation publique de développement vit dans `docs/dev/`, en anglais ; le mainteneur tranche les désaccords
-  et l'échange y est committé ([D3](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/DECISIONS.md)).
-- [ADR 0030](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0030-documentation-from-wiki-sources.md) : la documentation est générée depuis
+  et l'échange y est committé ([D3](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/DECISIONS.md)).
+- [ADR 0030](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0030-documentation-from-wiki-sources.md) : la documentation est générée depuis
   `wiki/` ; cette page en est une des sources.
 
 ---

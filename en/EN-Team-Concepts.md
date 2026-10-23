@@ -14,7 +14,7 @@ exists, and where you meet it. The words are the same in French and English in t
 
 Several people edit one live copy of a game at the same time. The server must answer three questions for every
 change: did it land (and only once), which version is everyone looking at, and who may write what right now. Each
-concept below answers one of them ([ADR 0025](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0025-studio-server.md)).
+concept below answers one of them ([ADR 0025](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0025-studio-server.md)).
 
 <a name="transaction"></a>
 
@@ -136,8 +136,8 @@ matrix is [Roles and actions](EN-Team-Roles).
 
 ## Decisions and ADRs
 
-- [ADR 0025](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0025-studio-server.md): transactions, one owner per file, revisions.
-- [ADR 0026](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0026-saves-across-revisions.md): saves across revisions.
+- [ADR 0025](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0025-studio-server.md): transactions, one owner per file, revisions.
+- [ADR 0026](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0026-saves-across-revisions.md): saves across revisions.
 - [What runs where](EN-Team-What-Runs-Where): the parts that hold all this.
 
 ---

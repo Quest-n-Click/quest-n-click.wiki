@@ -100,9 +100,9 @@ onEnter: [{ if: 'bell_rang_once', then: [{ say: ['butler', 'You rang?'] }] }],
 
 ## Decisions and ADRs
 
-- [ADR 0002, content is data](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0002-declarative-content.md): listeners and flags are data the tools
+- [ADR 0002, content is data](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0002-declarative-content.md): listeners and flags are data the tools
   read.
-- [ADR 0003, the solver runs the real engine](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0003-solver-runs-the-engine.md): every flag is part
+- [ADR 0003, the solver runs the real engine](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0003-solver-runs-the-engine.md): every flag is part
   of the state it explores.
 - References: [commands, logic](EN-Create-Game-Commands#logic), [conditions](EN-Create-Conditions),
   [scripts and events](EN-Create-Scripts-Events), the generated [DSL reference](EN-Create-DSL-Reference).

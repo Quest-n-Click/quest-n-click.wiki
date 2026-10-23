@@ -68,7 +68,7 @@ export const rules = {
   },
   kinds: [
     { verb: 'pull', kind: 'cat', say: 'Non ! On ne tire jamais la queue d’un chat.' },
-    { verb: 'take', target: 'grandma', say: 'Mamie a déjà bien assez à porter.' },   // cible précise : passe en premier
+    { verb: 'take', target: 'grandma', say: 'Grand-mère a déjà bien assez à porter.' },   // cible précise : passe en premier
     { verb: 'take', kind: 'person', say: 'Je ne peux pas porter {name}. Mais {name} pourrait me porter.' },
     { verb: 'use', item: 'stinky_cheese', kind: 'person', say: 'Non. Même moi, je ne suis pas si méchant.' },
   ],
@@ -218,7 +218,7 @@ sans menu de réglages. Rien ne se passe non plus pendant le générique.
 - `on`, `rules.on`, `rules.kinds`, `rules.fallbacks`, `refuse`, `defaultVerb`, `onTap`, `input.exitOnTap`,
   `VerbDef.key`.
 - [Commandes](FR-Creer-Commandes-Du-Jeu), [conditions](FR-Creer-Conditions), [sorties](FR-Creer-Sorties),
-  [la référence du DSL](FR-Creer-Reference-DSL), [ADR 0006, le double tap](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0006-double-tap-default-verb.md).
+  [la référence du DSL](FR-Creer-Reference-DSL), [ADR 0006, le double tap](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0006-double-tap-default-verb.md).
 
 ---
 

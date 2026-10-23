@@ -109,7 +109,7 @@ Chaque release est construite depuis le commit que son candidat a testé. Le can
 packages, l’image du Bridge, les SBOM, les parties enregistrées et la baseline, et la release publie ces fichiers
 mêmes ; la release ne produit elle-même que le jeu construit, son manifeste d’assets, les catalogues Remix prouvés, le
 speedrun de référence et les sommes, depuis le même commit. Chaque fichier est publié avec sa somme SHA-256 et une
-attestation de provenance ([la liste](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/tools/release/artifacts.mjs), [Publier une release](FR-Contribuer-Publier-Une-Release)).
+attestation de provenance ([la liste](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/tools/release/artifacts.mjs), [Publier une release](FR-Contribuer-Publier-Une-Release)).
 
 <a name="references"></a>
 

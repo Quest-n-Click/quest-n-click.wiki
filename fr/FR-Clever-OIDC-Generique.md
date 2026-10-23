@@ -136,7 +136,7 @@ premier niveau de la configuration est refusée au démarrage ; dans `oidc`, un 
 
 - [`studio-server/src/server/auth/oidc.ts`](../../studio-server/src/server/auth/oidc.ts),
   [`studio-server/src/server/config.ts`](../../studio-server/src/server/config.ts).
-- [ADR 0027](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0027-studio-oidc-sessions-tokens.md) ; la mise en place de Keycloak :
+- [ADR 0027](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0027-studio-oidc-sessions-tokens.md) ; la mise en place de Keycloak :
   [Keycloak](FR-Clever-Keycloak) ; la révocation : [Sécurité](FR-Clever-Securite#revocation).
 
 ---

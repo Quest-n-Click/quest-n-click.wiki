@@ -115,7 +115,7 @@ Seule l’étape 3 est mesurée :
 ## Décisions et ADR
 
 - D42 (la cible de RPO d’une minute, une sauvegarde complète par jour) : [`docs/dev/DECISIONS.md`](../../docs/dev/DECISIONS.md).
-- [ADR 0025, le Studio Server](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0025-studio-server.md) ; les mesures :
+- [ADR 0025, le Studio Server](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0025-studio-server.md) ; les mesures :
   [`docs/dev/QUALIF-4.2.3-REFERENCE.md`](../../docs/dev/QUALIF-4.2.3-REFERENCE.md).
 - Les procédures : [Sauvegardes](FR-Clever-Sauvegardes), [Exercice de restauration](FR-Clever-Exercice-De-Restauration).
 

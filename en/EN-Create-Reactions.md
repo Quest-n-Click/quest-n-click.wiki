@@ -206,7 +206,7 @@ accident); `npm run validate` warns about keys without a settings menu. Nothing 
 - `on`, `rules.on`, `rules.kinds`, `rules.fallbacks`, `refuse`, `defaultVerb`, `onTap`, `input.exitOnTap`,
   `VerbDef.key`.
 - [Commands](EN-Create-Game-Commands), [conditions](EN-Create-Conditions), [exits](EN-Create-Exits),
-  [the DSL reference](EN-Create-DSL-Reference), [ADR 0006, the double tap](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0006-double-tap-default-verb.md).
+  [the DSL reference](EN-Create-DSL-Reference), [ADR 0006, the double tap](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0006-double-tap-default-verb.md).
 
 ---
 

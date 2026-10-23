@@ -47,7 +47,7 @@ Un ancien lieu est une scène d’un fond (`decor`) et d’une zone de marche (`
 
 ## Dans le lieu : `stage`
 
-Les types sont dans [src/engine/core/types/stage.ts](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/src/engine/core/types/stage.ts).
+Les types sont dans [src/engine/core/types/stage.ts](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/src/engine/core/types/stage.ts).
 
 ### `layers`
 

@@ -18,8 +18,8 @@ Les types complets, commentés, sont dans [`src/engine/core/types.ts`](../../src
 les fichiers de `src/engine/core/types/` (découpés par sujet en 4.1.0). Votre éditeur les propose en autocomplétion.
 La [référence du DSL](FR-Creer-Reference-DSL), générée, liste chaque commande et chaque condition.
 
-Ces pages remplacent l'ancien `docs/fr/CONTENT_GUIDE.md`, découpé par question. À partir de la bascule de la 4.5, cet
-ancien fichier devient une page de transition : il garde toutes ses anciennes ancres, chaque ancien titre renvoie à
+Ces pages remplacent l'ancien `docs/fr/CONTENT_GUIDE.md`, découpé par question. Depuis la bascule de la 4.5, cet
+ancien fichier est une page de transition : il garde toutes ses anciennes ancres, chaque ancien titre renvoie à
 ses nouvelles destinations ici, et un lien de secours vers `blob/v4.4.0/docs/fr/CONTENT_GUIDE.md` marche toujours.
 
 <a name="principles"></a>
@@ -113,9 +113,9 @@ l'essentiel.
 
 ## Décisions et ADR
 
-- [ADR 0002, le contenu est une donnée ; le code dont un jeu a besoin est de confiance et nommé](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0002-declarative-content.md)
-- [ADR 0003, le solveur fait tourner le vrai moteur](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0003-solver-runs-the-engine.md)
-- [ADR 0026, les sauvegardes d'une révision à l'autre](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0026-saves-across-revisions.md)
+- [ADR 0002, le contenu est une donnée ; le code dont un jeu a besoin est de confiance et nommé](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0002-declarative-content.md)
+- [ADR 0003, le solveur fait tourner le vrai moteur](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0003-solver-runs-the-engine.md)
+- [ADR 0026, les sauvegardes d'une révision à l'autre](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0026-saves-across-revisions.md)
 - Sources : [`src/engine/core/content-ids.ts`](../../src/engine/core/content-ids.ts) (les ids stables),
   [`src/engine/core/define.ts`](../../src/engine/core/define.ts) (`compileGame`).
 

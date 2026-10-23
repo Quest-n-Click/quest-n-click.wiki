@@ -363,12 +363,12 @@ la CI).
 
 ## Décisions et ADR
 
-- [ADR 0001, rendu DOM](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0001-dom-renderer.md)
-- [ADR 0002, contenu déclaratif](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0002-declarative-content.md)
-- [ADR 0011, trame de scène, intentions, journal](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0011-scene-frame-intents-journal.md) (D21)
-- [ADR 0012, peintre Canvas](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0012-canvas-backend.md)
-- [ADR 0014, objectifs](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0014-objectives.md)
-- [Décisions](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/DECISIONS.md) (D10 : un peintre Canvas à côté de la référence DOM, Phaser exclu)
+- [ADR 0001, rendu DOM](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0001-dom-renderer.md)
+- [ADR 0002, contenu déclaratif](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0002-declarative-content.md)
+- [ADR 0011, trame de scène, intentions, journal](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0011-scene-frame-intents-journal.md) (D21)
+- [ADR 0012, peintre Canvas](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0012-canvas-backend.md)
+- [ADR 0014, objectifs](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0014-objectives.md)
+- [Décisions](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/DECISIONS.md) (D10 : un peintre Canvas à côté de la référence DOM, Phaser exclu)
 - Pour écrire un jeu : [Votre premier jeu](FR-Creer-Premier-Jeu) ; les commandes : [Scripts npm](FR-Reference-Scripts-NPM) ;
   les prompts pour des images cohérentes : [Images](FR-Creer-Images).
 

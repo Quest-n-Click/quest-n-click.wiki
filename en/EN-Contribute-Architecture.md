@@ -187,12 +187,12 @@ between minor versions.
 
 ## Decisions and ADRs
 
-- [ADR 0002](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0002-declarative-content.md) declarative content;
-  [ADR 0003](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0003-solver-runs-the-engine.md) the solver runs the engine;
-  [ADR 0004](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0004-session-unit-of-reproduction.md) the session is the unit of reproduction;
-  [ADR 0005](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0005-indexeddb-read-back.md) IndexedDB read back;
-  [ADR 0007](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0007-biscuit-and-signed-events.md) Biscuit and signed events;
-  [ADR 0011](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0011-scene-frame-intents-journal.md) scene frame, intents, journal.
+- [ADR 0002](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0002-declarative-content.md) declarative content;
+  [ADR 0003](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0003-solver-runs-the-engine.md) the solver runs the engine;
+  [ADR 0004](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0004-session-unit-of-reproduction.md) the session is the unit of reproduction;
+  [ADR 0005](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0005-indexeddb-read-back.md) IndexedDB read back;
+  [ADR 0007](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0007-biscuit-and-signed-events.md) Biscuit and signed events;
+  [ADR 0011](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0011-scene-frame-intents-journal.md) scene frame, intents, journal.
 - The full index: [Decisions and ADRs](EN-Contribute-Decisions).
 
 ---

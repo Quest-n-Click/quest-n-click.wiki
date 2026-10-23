@@ -20,7 +20,7 @@ du Studio : le contrôle d'accès, le rôle, les pans, le journal, une nouvelle 
 
 ## Contexte et versions
 
-Un Studio hébergé (le Studio Server) avec OIDC, depuis la 4.2.3 ([ADR 0029](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0029-remote-mcp.md)).
+Un Studio hébergé (le Studio Server) avec OIDC, depuis la 4.2.3 ([ADR 0029](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0029-remote-mcp.md)).
 Pour le MCP local sur votre propre dossier de jeu, voir [MCP local : brancher chaque client](FR-Studio-Configurer-MCP) et
 [Les outils MCP](FR-Studio-Outils-MCP).
 
@@ -176,7 +176,7 @@ sur votre compte refuse tous les jetons émis avant maintenant, mais un serveur 
 
 ## Références
 
-- [ADR 0029](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0029-remote-mcp.md), [`studio-server/src/server/mcp.ts`](../../studio-server/src/server/mcp.ts).
+- [ADR 0029](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0029-remote-mcp.md), [`studio-server/src/server/mcp.ts`](../../studio-server/src/server/mcp.ts).
 - [`tools/studio/http-backend.ts`](../../tools/studio/http-backend.ts), [`tools/mcp/tools-server.ts`](../../tools/mcp/tools-server.ts).
 - [La ligne de commande du serveur](FR-Equipe-CLI-Du-Serveur#login).
 

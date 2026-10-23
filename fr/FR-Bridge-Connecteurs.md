@@ -168,11 +168,11 @@ même clé, le même journal qui masque, la même santé et le même arrêt.
 
 ## Décisions et ADR
 
-- [ADR 0008](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0008-connector-sdk.md) : un connecteur est un processus à part, derrière un petit SDK
+- [ADR 0008](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0008-connector-sdk.md) : un connecteur est un processus à part, derrière un petit SDK
   (D19).
-- [ADR 0007](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0007-biscuit-and-signed-events.md) : Biscuit autorise un connecteur.
-- Les modèles de menace : [e-mail](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/threat-models/email.md), [Telnet](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/threat-models/telnet.md),
-  [SSH](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/threat-models/ssh.md), [Open Badges](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/threat-models/open-badge.md).
+- [ADR 0007](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0007-biscuit-and-signed-events.md) : Biscuit autorise un connecteur.
+- Les modèles de menace : [e-mail](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/threat-models/email.md), [Telnet](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/threat-models/telnet.md),
+  [SSH](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/threat-models/ssh.md), [Open Badges](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/threat-models/open-badge.md).
 
 ---
 

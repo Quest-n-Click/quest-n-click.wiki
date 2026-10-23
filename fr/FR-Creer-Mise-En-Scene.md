@@ -89,7 +89,7 @@ props: {
 on: [{ verb: 'open', a: 'garde_manger', do: [{ play: ['garde_manger', 'secoue'] }, 'Fermé.'] }],
 ```
 
-Une animation (`PropAnim`, [src/engine/core/types/content.ts](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/src/engine/core/types/content.ts)) a :
+Une animation (`PropAnim`, [src/engine/core/types/content.ts](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/src/engine/core/types/content.ts)) a :
 
 | Champ | Sens |
 |---|---|

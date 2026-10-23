@@ -53,8 +53,8 @@ workers isolés ont trouvés valides.
 L'horloge du run observe le jeu et n'écrit jamais son état ; les tirages aléatoires du run viennent d'un générateur à
 graine ; les entrées sont enregistrées en chunks chaînés par SHA-256 et scellées dans le `.wsrun`. Un vérificateur les
 rejoue sur le vrai jeu et recalcule tout. La conception est dans
-l'[ADR 0016](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0016-run-clock-and-envelope.md) (l'horloge, le générateur à graine, la preuve chaînée)
-et l'[ADR 0017](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0017-speedrun-verdicts-and-trust.md) (verdicts et confiance) ; l'horloge et le
+l'[ADR 0016](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0016-run-clock-and-envelope.md) (l'horloge, le générateur à graine, la preuve chaînée)
+et l'[ADR 0017](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0017-speedrun-verdicts-and-trust.md) (verdicts et confiance) ; l'horloge et le
 générateur sont expliqués dans [Modèle d'exécution](FR-Moteur-Modele-D-Execution#time-and-randomness).
 
 > **Limite** · `not-anti-cheat`
@@ -207,7 +207,7 @@ Time, Remix Fixed (`WS-0000-02DZ`), Remix Random, Daily, Mystery et Any% (wheel 
 
 ## Mondes : Story, Fixed, Random, Daily, Mystery
 
-Depuis 4.1.16 (D29, [ADR 0019](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0019-run-world-binding.md)), le monde où un run se joue est `world` :
+Depuis 4.1.16 (D29, [ADR 0019](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0019-run-world-binding.md)), le monde où un run se joue est `world` :
 
 - `{ policy: 'story' }` (par défaut quand `world` est absent) ;
 - `'fixed'` avec sa `fixedSeed` publiée ;
@@ -308,7 +308,7 @@ s'affiche dans les records, le Studio et le classement.
 Ce que prouve `replay-valid` (4.1.17) : le run se rejoue sur le jeu, la catégorie et le monde qu'il nomme ; sa chaîne,
 ses tirages, son état final et son temps logique concordent ; chaque résultat de minijeu venu avec un **transcript**
 est celui que ses réponses donnent (les réponses de la roue, par leur place dans la liste de l'auteur, jugées à nouveau
-sur la roue que fait le monde ; [ADR 0020](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0020-minigame-transcripts.md)). Il ne prouve pas qu'une
+sur la roue que fait le monde ; [ADR 0020](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0020-minigame-transcripts.md)). Il ne prouve pas qu'une
 personne a donné ces réponses, que `inputsUsed`, les pauses ou le RTA sont complets, qu'une roue imprimée a servi, ni
 que l'enveloppe n'a pas été fabriquée hors du lecteur : c'est `server-witnessed` ou `moderator-verified`, jamais
 « anti-triche ».
@@ -473,8 +473,8 @@ un run sont déclarées par le client (sa parole, comme le RTA). Les options d'a
 
 ## Références
 
-- [ADR 0016](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0016-run-clock-and-envelope.md), [ADR 0017](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0017-speedrun-verdicts-and-trust.md),
-  [ADR 0019](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0019-run-world-binding.md), [ADR 0020](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0020-minigame-transcripts.md).
+- [ADR 0016](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0016-run-clock-and-envelope.md), [ADR 0017](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0017-speedrun-verdicts-and-trust.md),
+  [ADR 0019](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0019-run-world-binding.md), [ADR 0020](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0020-minigame-transcripts.md).
 - Les types : [`src/engine/core/types/speedrun.ts`](../../src/engine/core/types/speedrun.ts) ; le vérificateur :
   [`src/engine/tools/speedrun/verify.ts`](../../src/engine/tools/speedrun/verify.ts) et
   [`tools/speedrun/verify.ts`](../../tools/speedrun/verify.ts).

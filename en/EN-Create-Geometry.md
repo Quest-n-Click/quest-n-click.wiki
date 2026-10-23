@@ -185,7 +185,7 @@ moves every rectangle and no rule. Keeping it in its own file means a placement 
 can write it safely, and the solver ignores it: walking, the camera and the stage are presentation, and what the
 solver proves does not depend on them ([what the solver proves](EN-Create-What-The-Solver-Proves)). The reference painter is
 the DOM, for accessibility; Canvas is allowed for rooms that need its effects
-([ADR 0001](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0001-dom-renderer.md), [ADR 0011](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0011-scene-frame-intents-journal.md)).
+([ADR 0001](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0001-dom-renderer.md), [ADR 0011](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0011-scene-frame-intents-journal.md)).
 
 <a name="related"></a>
 

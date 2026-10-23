@@ -42,7 +42,7 @@ La matrice de preuve de la 4.1.13 a sa propre commande, lancée la nuit, jamais 
 npm run prove:matrix -- --only=c11,o21 --time=600 --max=10000000 --mem=4096 --json=matrix.json
 ```
 
-Elle prouve chacune des douze instances de [PROOF-MATRIX.md](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/PROOF-MATRIX.md) dans son propre processus,
+Elle prouve chacune des douze instances de [PROOF-MATRIX.md](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/PROOF-MATRIX.md) dans son propre processus,
 sous les budgets publiés, affiche une ligne par instance et ne sort en 1 que sur un verdict faux (`proved` là où un
 softlock est attendu, ou l'inverse, ou une erreur de recherche) ; une instance hors budget est `unknown` (tronquée),
 jamais `proved`. `--representation=objects|compact`, `--checkpoint-dir=<dir>` et `--workers=N` sont transmis au solveur.

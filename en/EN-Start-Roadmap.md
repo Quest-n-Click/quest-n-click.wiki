@@ -226,7 +226,7 @@ Today's list for a change: [Before a pull request](EN-Contribute-Before-A-Pull-R
   [Decisions and ADRs](EN-Contribute-Decisions).
 - The roadmap as written up to 4.4.0:
   [`blob/v4.4.0/docs/en/ROADMAP.md`](https://github.com/wanoo/quest-n-click/blob/v4.4.0/docs/en/ROADMAP.md).
-- [`docs/en/BENCH.md`](../../docs/en/BENCH.md) for the solver's measures,
+- [Benchmarks](EN-Contribute-Benchmarks) for the solver's measures,
   [`docs/dev/PROOF-MATRIX.md`](../../docs/dev/PROOF-MATRIX.md) for the matrix of three-character games.
 
 ---

@@ -178,8 +178,8 @@ link back when a `GAME=` experiment left it elsewhere.
 - [Architecture](EN-Contribute-Architecture), [Code tour](EN-Contribute-Code-Tour),
   [Import boundaries](EN-Contribute-Import-Boundaries).
 - [Which tests run when](EN-Contribute-Which-Tests-Run-When), [Before a pull request](EN-Contribute-Before-A-Pull-Request).
-- [ADR 0002](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0002-declarative-content.md), declarative content;
-  [ADR 0003](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0003-solver-runs-the-engine.md), the solver runs the engine.
+- [ADR 0002](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0002-declarative-content.md), declarative content;
+  [ADR 0003](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0003-solver-runs-the-engine.md), the solver runs the engine.
 
 ---
 

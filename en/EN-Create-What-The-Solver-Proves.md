@@ -112,7 +112,7 @@ one room.
 
 A state is what the content can still tell apart: the live flags, items, props, counters, scripts and positions (the
 *dimensions*, [`solve/abstractions.ts`](../../src/engine/tools/solve/abstractions.ts)). Since 4.1.13
-([ADR 0015](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0015-compact-state.md)) the search stores each state it has seen as an index into flat
+([ADR 0015](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0015-compact-state.md)) the search stores each state it has seen as an index into flat
 columns: its parent, its path length, its last step, its room and bag, each string interned once. Its key is its
 interned (dimension, value) pairs, sorted: two states share a key exactly when their dimensions are equal, so no hash
 collision can merge them. The engine state is kept only while the node waits to be expanded.
@@ -224,7 +224,7 @@ the matrix's gap report says which budget stopped it and which dimension grew.
 ## Why
 
 A model of the game written for the solver would drift from the engine, and a proof would then prove the model, not
-the game ([ADR 0003](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0003-solver-runs-the-engine.md)). Running the real engine means every path the
+the game ([ADR 0003](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0003-solver-runs-the-engine.md)). Running the real engine means every path the
 solver prints is a path a player can play, and replays as a session.
 
 <a name="alternatives"></a>
@@ -249,9 +249,9 @@ they do not answer an explosion of states.
 
 ## Decisions and ADRs
 
-- [ADR 0003, the solver runs the real engine](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0003-solver-runs-the-engine.md)
-- [ADR 0015, the compact state](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0015-compact-state.md)
-- [ADR 0014, objectives](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0014-objectives.md) (`--goal=100%`)
+- [ADR 0003, the solver runs the real engine](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0003-solver-runs-the-engine.md)
+- [ADR 0015, the compact state](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0015-compact-state.md)
+- [ADR 0014, objectives](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0014-objectives.md) (`--goal=100%`)
 - [Benchmarks](EN-Contribute-Benchmarks), [Architecture](EN-Contribute-Architecture#solver)
 
 ---

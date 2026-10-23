@@ -135,7 +135,7 @@ checks it; the guide is [Speedrun for authors](EN-Create-Speedrun).
   the advice to write `done` as a condition that stays true.
 
 Why objectives are their own primitive (a checkpoint is a place to start from, a flag says a fact, neither says that a
-player finished something) and when the engine completes them is [ADR 0014](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0014-objectives.md).
+player finished something) and when the engine completes them is [ADR 0014](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0014-objectives.md).
 
 <a name="related"></a>
 

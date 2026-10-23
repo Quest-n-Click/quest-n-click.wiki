@@ -35,7 +35,7 @@ says where it applies; the pages linked give the details.
 > Each revision's preview is kept, with no expiry: `gc` never collects a blob a preview names. The base
 > `/preview/<rev>/` is written into the page and its code, so few files are shared between revisions (under 1 MB of
 > code per revision for the demo game: a design figure, not a measure, from
-> [the 4.2.2 preview spike](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/SPIKE-4.2.2-PREVIEW.md), 18 Oct 2026).
+> [the 4.2.2 preview spike](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/SPIKE-4.2.2-PREVIEW.md), 18 Oct 2026).
 
 > **Limit** · `game-frame-idle`
 > A game frame left idle past its 15-minute game session shows nothing new: "Reload view" (or the Play tab) opens it

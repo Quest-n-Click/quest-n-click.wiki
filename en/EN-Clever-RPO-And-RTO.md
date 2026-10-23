@@ -109,7 +109,7 @@ Only step 3 is measured:
 ## Decisions and ADRs
 
 - D42 (the one-minute RPO target, a full backup daily): [`docs/dev/DECISIONS.md`](../../docs/dev/DECISIONS.md).
-- [ADR 0025, the Studio Server](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0025-studio-server.md); the measures:
+- [ADR 0025, the Studio Server](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0025-studio-server.md); the measures:
   [`docs/dev/QUALIF-4.2.3-REFERENCE.md`](../../docs/dev/QUALIF-4.2.3-REFERENCE.md).
 - The procedures: [Backups](EN-Clever-Backups), [Restore drill](EN-Clever-Restore-Drill).
 

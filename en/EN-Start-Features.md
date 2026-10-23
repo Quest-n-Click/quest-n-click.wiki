@@ -102,7 +102,7 @@ Each release is built from the commit its candidate tested. The candidate makes 
 image, the SBOMs, the runs and the baseline, and the release publishes those very files; the release itself makes only
 the built game, its assets manifest, the proved Remix catalogues, the reference speedrun and the sums, from the same
 commit. Every file is published with its SHA-256 sum and a provenance attestation
-([the list](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/tools/release/artifacts.mjs), [Releasing](EN-Contribute-Releasing)).
+([the list](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/tools/release/artifacts.mjs), [Releasing](EN-Contribute-Releasing)).
 
 <a name="references"></a>
 

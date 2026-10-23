@@ -185,8 +185,8 @@ classement sur un Bridge se supprime avec le jeton donné par le Bridge à l’e
 - [Speedrun pour les auteurs](FR-Creer-Speedrun) : catégories, chronométrage, vérification, classements, niveaux de
   confiance.
 - [Accessibilité](FR-Jouer-Accessibilite#fairness) : les options qui ne comptent jamais comme triche.
-- Conception : [ADR 0016](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0016-run-clock-and-envelope.md) (l’horloge, le générateur à graine, la
-  preuve chaînée), [ADR 0017](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0017-speedrun-verdicts-and-trust.md) (verdicts et confiance).
+- Conception : [ADR 0016](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0016-run-clock-and-envelope.md) (l’horloge, le générateur à graine, la
+  preuve chaînée), [ADR 0017](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0017-speedrun-verdicts-and-trust.md) (verdicts et confiance).
 - Le code : [`tools/speedrun/overlay.mjs`](../../tools/speedrun/overlay.mjs),
   [`tools/speedrun/livesplit.mjs`](../../tools/speedrun/livesplit.mjs),
   [`tools/speedrun/local.mjs`](../../tools/speedrun/local.mjs).

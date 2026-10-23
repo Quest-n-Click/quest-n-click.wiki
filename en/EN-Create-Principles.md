@@ -18,7 +18,7 @@ The full types, with their comments, are in [`src/engine/core/types.ts`](../../s
 re-exports the files of `src/engine/core/types/` (split by subject in 4.1.0). Your editor offers them as autocomplete.
 The generated [DSL reference](EN-Create-DSL-Reference) lists every command and condition.
 
-These pages replace the old `docs/en/CONTENT_GUIDE.md`, split by question. From the 4.5 switch-over, that old file is
+These pages replace the old `docs/en/CONTENT_GUIDE.md`, split by question. Since the 4.5 switch-over, that old file is
 a transition page: it keeps every old anchor, each old heading links to its new destinations here, and a fallback link
 to `blob/v4.4.0/docs/en/CONTENT_GUIDE.md` always works.
 
@@ -107,9 +107,9 @@ need. Writing ids is extra work; `npm run ids -- --write` does most of it.
 
 ## Decisions and ADRs
 
-- [ADR 0002, content is data; the code a game needs is trusted and named](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0002-declarative-content.md)
-- [ADR 0003, the solver runs the real engine](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0003-solver-runs-the-engine.md)
-- [ADR 0026, saves across revisions](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0026-saves-across-revisions.md)
+- [ADR 0002, content is data; the code a game needs is trusted and named](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0002-declarative-content.md)
+- [ADR 0003, the solver runs the real engine](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0003-solver-runs-the-engine.md)
+- [ADR 0026, saves across revisions](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0026-saves-across-revisions.md)
 - Source: [`src/engine/core/content-ids.ts`](../../src/engine/core/content-ids.ts) (the stable ids),
   [`src/engine/core/define.ts`](../../src/engine/core/define.ts) (`compileGame`).
 

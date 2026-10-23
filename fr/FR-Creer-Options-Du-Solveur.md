@@ -75,7 +75,7 @@ Une option inconnue est ignorée : la commande ne lit que les options qu'elle co
   frontière (`checkpoint_mismatch` sinon). Un chapitre part d'au plus 1 000 états frontière distincts ; au-delà, il est
   `truncated` et la preuve s'arrête là.
 - `--goal=100%` cherche un état où chaque objectif non facultatif tient à la fois (4.1.12,
-  [ADR 0014](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0014-objectives.md)). Code 2 pour un jeu qui n'en déclare aucun. Un objectif dont le
+  [ADR 0014](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0014-objectives.md)). Code 2 pour un jeu qui n'en déclare aucun. Un objectif dont le
   contenu peut reprendre le `done` peut le rendre inatteignable ; le validateur le signale.
 
 ```sh
@@ -239,7 +239,7 @@ questions ; sur la démo, une preuve à chaud prenait 0,17 s au lieu de 2,4 s à
 - `--ownership=off` : pas de propriétaire canonique (qui porte un objet qu'aucune condition ne lit) dans une preuve.
 - `--symmetry` : deux objets que le jeu traite pareil sont repliés dans une preuve. Désactivé par défaut.
 - `--representation=objects` : chaque état gardé en entier, comme en 4.1.8 : la référence à laquelle comparent les
-  tests différentiels. Le défaut est `compact` ([ADR 0015](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0015-compact-state.md)).
+  tests différentiels. Le défaut est `compact` ([ADR 0015](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0015-compact-state.md)).
 
 Ce que chacune change à un verdict est dans [Ce que prouve le solveur](FR-Creer-Ce-Que-Prouve-Le-Solveur#abstractions).
 

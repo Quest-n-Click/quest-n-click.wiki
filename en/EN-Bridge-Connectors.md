@@ -160,11 +160,11 @@ same limits, the same retry with the same key, the same redacting log, the same 
 
 ## Decisions and ADRs
 
-- [ADR 0008](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0008-connector-sdk.md): a connector is a process of its own, behind one small SDK
+- [ADR 0008](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0008-connector-sdk.md): a connector is a process of its own, behind one small SDK
   (D19).
-- [ADR 0007](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0007-biscuit-and-signed-events.md): Biscuit authorises a connector.
-- The threat models: [email](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/threat-models/email.md), [Telnet](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/threat-models/telnet.md),
-  [SSH](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/threat-models/ssh.md), [Open Badges](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/threat-models/open-badge.md).
+- [ADR 0007](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0007-biscuit-and-signed-events.md): Biscuit authorises a connector.
+- The threat models: [email](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/threat-models/email.md), [Telnet](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/threat-models/telnet.md),
+  [SSH](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/threat-models/ssh.md), [Open Badges](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/threat-models/open-badge.md).
 
 ---
 

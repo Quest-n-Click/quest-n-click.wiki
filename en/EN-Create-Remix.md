@@ -6,7 +6,7 @@ Remix lets one game produce several games that really differ: where an item is, 
 round he walks, a code and its hint, the order of two groups of puzzles, a line said another way. It never turns the
 story into random content. Every variation is declared by the author, finite, deterministic from a seed, and
 understood by the validator, the solver, the saves, the replay, the Studio and the speedrun tools. The design is
-[ADR 0018](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0018-variation-manifest-and-world-variant.md); the decisions are D25 to D28
+[ADR 0018](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0018-variation-manifest-and-world-variant.md); the decisions are D25 to D28
 ([`docs/dev/DECISIONS.md`](../../docs/dev/DECISIONS.md)). Remix arrived in 4.1.15.
 
 The first half of this page is a tutorial (move one key between three hiding places), the second a reference of the

@@ -5,7 +5,7 @@
 What quest'n'click promises, surface by surface, how far each promise is proven, how versions change it, and how long a
 version is supported. As of 4.4.0 (22 October 2026). The single sources are
 [`docs/dev/contracts.json`](../../docs/dev/contracts.json) (the registry of statuses),
-[`docs/en/SUPPORT.md`](../../docs/en/SUPPORT.md) (the policy, quoted by the registry and tested against it) and the
+this page (the policy: the registry quotes its surface table, and `tests/contracts.test.ts` checks the quotes) and the
 release's sheet of people's passes, [`docs/dev/passes/4.4.0.md`](../../docs/dev/passes/4.4.0.md).
 
 <a name="overview"></a>
@@ -63,7 +63,7 @@ Contract status and checks from `docs/dev/contracts.json` (as of 4.4.0, 23 Octob
 | The package archives and their install | stable | Limited until a person installs them | Installed outside the repository on Ubuntu (Node 22 and 24), macOS and Windows | external-consumer, fresh-install | `archive-human-install` (#75): not run |
 | The local Studio | stable | Partial on Windows | Chromium end to end (the Studio's checks); Windows: the unit suite only | e2e, windows | `studio-hero-matrix` (#238): not run |
 | The Studio Server (hosted team Studio) | experimental | Experimental as a whole | Postgres, S3 and Keycloak in CI; Chromium and Firefox (job `studio-hosted`); WebKit on macOS, by hand only | studio-hosted, studio-install-smoke | `studio-hosted` (#149), `studio-collab` (#150), `studio-preview` (#166), `studio-assets-hosted` (#167), `studio-mcp-remote` (#196), `studio-oidc-generic` (#197): not run |
-| The documentation (this wiki, its bundle, its search) | experimental | Not in SUPPORT yet (it gains its row at the switch-over) | — | check, external-consumer | `docs-beginner-reader`: asked from 4.5.0 |
+| The documentation (this wiki, its bundle, its search) | experimental | Experimental, from 4.5.0 | `npm run wiki -- check` and the acceptance questions; the bundle read through MCP from a project installed outside the repository | check, external-consumer | `docs-beginner-reader`: asked from 4.5.0 |
 
 The rows of the support matrix behind the "Verified by CI" column, with what people check on each:
 [Support matrix](EN-Reference-Support-Matrix). Each pass is an open issue labelled
@@ -208,7 +208,7 @@ its tools, the player on desktop Chromium and its PWA, and the Bridge's `local` 
 player on phones and screen readers, the Safari PWA, Firefox (the PWA only), speedrun and Remix, voices and music, the
 four package archives installed by a person. **Experimental**: the Canvas painter, the `distributed` profile, the four
 connectors. **Partial**: the Studio on Windows. Each changes only with its pass made on a candidate
-([GO / NO-GO 4.2](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/GO-NO-GO-4.2.md)). The public API's SemVer promise is not affected. 4.2.0 restored
+([GO / NO-GO 4.2](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/GO-NO-GO-4.2.md)). The public API's SemVer promise is not affected. 4.2.0 restored
 **strict SemVer**: from it on, a minor adds and a major removes.
 
 <a name="v41x"></a>

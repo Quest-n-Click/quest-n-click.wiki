@@ -174,8 +174,8 @@ deleted with the token the Bridge gave at submission ([Privacy](EN-Play-Privacy#
 
 - [Speedrun for authors](EN-Create-Speedrun): categories, timing, verification, leaderboards, trust levels.
 - [Accessibility](EN-Play-Accessibility#fairness): options that never count as cheats.
-- Design: [ADR 0016](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0016-run-clock-and-envelope.md) (the clock, the seeded generator, the chained
-  proof), [ADR 0017](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0017-speedrun-verdicts-and-trust.md) (verdicts and trust).
+- Design: [ADR 0016](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0016-run-clock-and-envelope.md) (the clock, the seeded generator, the chained
+  proof), [ADR 0017](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0017-speedrun-verdicts-and-trust.md) (verdicts and trust).
 - The code: [`tools/speedrun/overlay.mjs`](../../tools/speedrun/overlay.mjs),
   [`tools/speedrun/livesplit.mjs`](../../tools/speedrun/livesplit.mjs),
   [`tools/speedrun/local.mjs`](../../tools/speedrun/local.mjs).

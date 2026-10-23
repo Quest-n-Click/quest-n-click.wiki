@@ -123,8 +123,8 @@ code, ni données, ni images. Licences : le code sous MIT ; les images, bruitage
 ## Décisions et ADR
 
 - D47 (le nouveau nom), D8 (le jeu privé figé en 3.1.0) : [`docs/dev/DECISIONS.md`](../../docs/dev/DECISIONS.md).
-- [ADR 0002](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0002-declarative-content.md) (le contenu déclaratif),
-  [ADR 0003](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0003-solver-runs-the-engine.md) (le solveur fait tourner le moteur).
+- [ADR 0002](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0002-declarative-content.md) (le contenu déclaratif),
+  [ADR 0003](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0003-solver-runs-the-engine.md) (le solveur fait tourner le moteur).
 
 ---
 

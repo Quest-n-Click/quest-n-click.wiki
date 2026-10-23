@@ -182,8 +182,8 @@ Tout est dans Git : `git restore <fichier>` ou `git stash` annule un changement 
 - [Architecture](FR-Contribuer-Architecture), [Visite du code](FR-Contribuer-Visite-Du-Code),
   [Frontières d'import](FR-Contribuer-Frontieres-D-Import).
 - [Quels tests tournent quand](FR-Contribuer-Quels-Tests-Tournent-Quand), [Avant une pull request](FR-Contribuer-Avant-Une-Pull-Request).
-- [ADR 0002](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0002-declarative-content.md), le contenu déclaratif ;
-  [ADR 0003](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0003-solver-runs-the-engine.md), le solveur fait tourner le moteur.
+- [ADR 0002](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0002-declarative-content.md), le contenu déclaratif ;
+  [ADR 0003](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0003-solver-runs-the-engine.md), le solveur fait tourner le moteur.
 
 ---
 

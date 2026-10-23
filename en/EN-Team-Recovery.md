@@ -122,7 +122,7 @@ ends. If the instance restarts during a job, the job's state is lost; its lease 
    whose code imports a stylesheet or an image cannot be previewed.
 5. **A save made in another content** asks before resuming: **Resume here** (it may play oddly if this revision
    removed what the save refers to), **Restart**, or **Stay in revision N** (the save's own revision); Escape cancels
-   ([ADR 0026](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0026-saves-across-revisions.md)).
+   ([ADR 0026](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0026-saves-across-revisions.md)).
 6. **The Check tab** marks its results stale once the head has moved on: run the check again.
 
 > **Limit** · `no-offline-editing`

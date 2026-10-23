@@ -175,7 +175,7 @@ fichier, ou préparez de nouveau. Un retour du jeu entier passe par une restaura
 
 ## Références
 
-- [ADR 0028](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0028-studio-content-execution.md).
+- [ADR 0028](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0028-studio-content-execution.md).
 - [`tests/studio-assets-hosted.test.ts`](../../tests/studio-assets-hosted.test.ts), [`tests/studio-prepared.test.ts`](../../tests/studio-prepared.test.ts).
 
 ---

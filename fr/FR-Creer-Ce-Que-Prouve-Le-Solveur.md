@@ -117,7 +117,7 @@ travaille sur un seul lieu.
 
 Un état, c'est ce que le contenu peut encore distinguer : les flags, objets, props, compteurs, scripts et positions
 vivants (les *dimensions*, [`solve/abstractions.ts`](../../src/engine/tools/solve/abstractions.ts)). Depuis la 4.1.13
-([ADR 0015](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0015-compact-state.md)), la recherche garde chaque état vu comme un indice dans des
+([ADR 0015](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0015-compact-state.md)), la recherche garde chaque état vu comme un indice dans des
 colonnes plates : son parent, la longueur de son chemin, son dernier pas, son lieu et son sac, chaque chaîne internée
 une seule fois. Sa clé, ce sont ses paires (dimension, valeur) internées et triées : deux états ont la même clé
 exactement quand leurs dimensions sont égales, aucune collision de hachage ne peut donc les fusionner. L'état du
@@ -236,7 +236,7 @@ grossi. [`docs/dev/PROOF-PROFILE.md`](../../docs/dev/PROOF-PROFILE.md) donne le 
 ## Pourquoi
 
 Un modèle du jeu écrit pour le solveur dériverait du moteur, et une preuve prouverait alors le modèle, pas le jeu
-([ADR 0003](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0003-solver-runs-the-engine.md)). Faire tourner le vrai moteur garantit que chaque
+([ADR 0003](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0003-solver-runs-the-engine.md)). Faire tourner le vrai moteur garantit que chaque
 chemin affiché par le solveur est un chemin qu'un joueur peut jouer, et qu'il se rejoue comme une session.
 
 <a name="alternatives"></a>
@@ -263,9 +263,9 @@ pas à une explosion d'états.
 
 ## Décisions et ADR
 
-- [ADR 0003, le solveur fait tourner le vrai moteur](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0003-solver-runs-the-engine.md)
-- [ADR 0015, l'état compact](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0015-compact-state.md)
-- [ADR 0014, les objectifs](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0014-objectives.md) (`--goal=100%`)
+- [ADR 0003, le solveur fait tourner le vrai moteur](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0003-solver-runs-the-engine.md)
+- [ADR 0015, l'état compact](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0015-compact-state.md)
+- [ADR 0014, les objectifs](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0014-objectives.md) (`--goal=100%`)
 - [Benchmarks](FR-Contribuer-Mesures-De-Performance), [Architecture](FR-Contribuer-Architecture#solver)
 
 ---

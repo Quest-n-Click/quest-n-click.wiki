@@ -424,7 +424,7 @@ d’audit (`run.moderation-refused`, jamais le porteur), et `/healthz` compte le
 - [La ligne de commande du Bridge](FR-Bridge-CLI) · [Sauvegarde et restauration](FR-Bridge-Sauvegarde-Et-Restauration) ·
   [Plusieurs tenants](FR-Bridge-Multi-Tenant) · [Sécurité](FR-Bridge-Securite) ·
   [Dépannage](FR-Bridge-Depannage).
-- La conception : [ADR 0009](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0009-reality-store.md) ; le modèle de menace de plusieurs instances :
+- La conception : [ADR 0009](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0009-reality-store.md) ; le modèle de menace de plusieurs instances :
   [`docs/dev/threat-models/constellation.md`](../../docs/dev/threat-models/constellation.md).
 
 ---

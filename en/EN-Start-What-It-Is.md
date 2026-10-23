@@ -119,8 +119,8 @@ their code, data or art. Licences: code MIT; the sample game's art, sound effect
 ## Decisions and ADRs
 
 - D47 (the new name), D8 (the private game frozen on 3.1.0): [`docs/dev/DECISIONS.md`](../../docs/dev/DECISIONS.md).
-- [ADR 0002](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0002-declarative-content.md) (declarative content),
-  [ADR 0003](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0003-solver-runs-the-engine.md) (the solver runs the engine).
+- [ADR 0002](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0002-declarative-content.md) (declarative content),
+  [ADR 0003](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0003-solver-runs-the-engine.md) (the solver runs the engine).
 
 ---
 

@@ -90,7 +90,7 @@ them; the code keeps what only a browser can do, drawing.
 
 The code is trusted: it ships with the game and is hashed in its fingerprint (`trustedExtensions`, so a change to a
 custom command's code is seen as such). On a hosted Studio, the game's code, custom commands included, runs in a
-separate worker that holds no secret of the platform ([ADR 0028](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0028-studio-content-execution.md)).
+separate worker that holds no secret of the platform ([ADR 0028](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0028-studio-content-execution.md)).
 
 <a name="alternatives"></a>
 
@@ -112,9 +112,9 @@ take a custom command instead of three lines of code.
 
 ## Decisions and ADRs
 
-- [ADR 0002, content is data; the code a game needs is trusted and named](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0002-declarative-content.md)
-- [ADR 0003, the solver runs the real engine](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0003-solver-runs-the-engine.md)
-- [ADR 0028, where a hosted Studio runs the game's code](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0028-studio-content-execution.md)
+- [ADR 0002, content is data; the code a game needs is trusted and named](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0002-declarative-content.md)
+- [ADR 0003, the solver runs the real engine](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0003-solver-runs-the-engine.md)
+- [ADR 0028, where a hosted Studio runs the game's code](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0028-studio-content-execution.md)
 
 ---
 

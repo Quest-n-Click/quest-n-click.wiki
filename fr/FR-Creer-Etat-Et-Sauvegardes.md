@@ -11,8 +11,8 @@ suivante, et ce qui se passe quand un jeu installé se met à jour.
 ## Ce que contient une sauvegarde, et ce qu’elle ne contient pas
 
 Une sauvegarde est **l’état de la partie en cours** (`GameState`,
-[src/engine/core/types/state.ts](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/src/engine/core/types/state.ts)), dans une enveloppe qui nomme le jeu, son
-`saveVersion`, l’heure et le monde (`SaveEnvelopeV4`, [src/engine/core/save.ts](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/src/engine/core/save.ts)).
+[src/engine/core/types/state.ts](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/src/engine/core/types/state.ts)), dans une enveloppe qui nomme le jeu, son
+`saveVersion`, l’heure et le monde (`SaveEnvelopeV4`, [src/engine/core/save.ts](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/src/engine/core/save.ts)).
 
 **Persistant : dans la sauvegarde.**
 
@@ -61,10 +61,10 @@ choisir un drapeau, une variable ou un événement : [Drapeaux, variables et év
 ## Ce qui est garanti
 
 **Où vivent les sauvegardes.** L’autosauvegarde et les emplacements manuels vivent dans IndexedDB
-([src/engine/dom/save-store.ts](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/src/engine/dom/save-store.ts)). Les écritures passent une par une, et chaque
+([src/engine/dom/save-store.ts](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/src/engine/dom/save-store.ts)). Les écritures passent une par une, et chaque
 écriture validée est **relue et comparée** avant que la sauvegarde compte comme faite
-([ADR 0005](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0005-indexeddb-read-back.md)). Un navigateur sans IndexedDB (fenêtre privée, profil
-verrouillé) reçoit le stockage localStorage ([src/engine/dom/storage.ts](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/src/engine/dom/storage.ts)), annoncé une
+([ADR 0005](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0005-indexeddb-read-back.md)). Un navigateur sans IndexedDB (fenêtre privée, profil
+verrouillé) reçoit le stockage localStorage ([src/engine/dom/storage.ts](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/src/engine/dom/storage.ts)), annoncé une
 fois.
 
 > **Garantie** · `save-read-back` · référencée · portée vérifiée par son auteur (IA), pas relue
@@ -231,7 +231,7 @@ migrations: [
 ```
 
 Une étape va de `from` à `from + 1` ; les clés sont les anciens ids, les valeurs les nouveaux. Le type `Migration`
-complet ([src/engine/core/types/game.ts](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/src/engine/core/types/game.ts)) :
+complet ([src/engine/core/types/game.ts](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/src/engine/core/types/game.ts)) :
 
 | Champ | Ce qu’il convertit |
 |---|---|
@@ -251,7 +251,7 @@ complet ([src/engine/core/types/game.ts](https://github.com/wanoo/quest-n-click/
 renommé y devient inconnu, et le chargement l’élague avec l’avertissement ci-dessus.
 
 La chaîne s’applique dans l’ordre, sur une copie, jusqu’à ce que la sauvegarde atteigne `saveVersion`
-([src/engine/core/migrate.ts](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/src/engine/core/migrate.ts)). Le validateur refuse deux étapes depuis la même
+([src/engine/core/migrate.ts](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/src/engine/core/migrate.ts)). Le validateur refuse deux étapes depuis la même
 version, un `from` qui n’est pas inférieur à `saveVersion`, et une cible renommée qui n’existe pas ; il avertit quand une
 version n’a pas d’étape (`no migration from version <n>: those saves start a new game`).
 
@@ -275,14 +275,14 @@ rencontre votre nouveau contenu.
 1. **La mise à jour attend une sauvegarde vérifiée.** La page affiche `ui.updateAvailable` (« A new version is
    ready. ») avec un bouton `ui.updateNow` (« Save and update »). Au tap, une partie en cours est d’abord sauvegardée,
    et la nouvelle version n’est activée qu’une fois l’écriture confirmée par le stockage (`offerUpdate` dans
-   [src/engine/dom/update.ts](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/src/engine/dom/update.ts)). Si l’écriture est refusée, la mise à jour n’a pas lieu,
+   [src/engine/dom/update.ts](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/src/engine/dom/update.ts)). Si l’écriture est refusée, la mise à jour n’a pas lieu,
    `ui.saveFailed` s’affiche, et le bouton peut être touché de nouveau. Sur l’écran titre, il n’y a pas d’état vivant :
    l’autosauvegarde déjà enregistrée est la progression.
 2. **La nouvelle version lit l’ancienne sauvegarde** avec vos `migrations`, comme plus haut : migrée, ajustée avec un
    avertissement, ou refusée (et alors une nouvelle partie).
 3. **Tant que le joueur ne touche pas le bouton**, la page ouverte garde la version qu’elle a chargée, hors ligne
    compris. Le nouveau service worker attend (`registerType: 'prompt'`, `skipWaiting: false` dans
-   [vite.config.ts](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/vite.config.ts)) ; un navigateur ne passe de lui-même à la nouvelle version qu’une fois tous
+   [vite.config.ts](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/vite.config.ts)) ; un navigateur ne passe de lui-même à la nouvelle version qu’une fois tous
    les onglets du jeu fermés, et c’est alors l’autosauvegarde écrite après chaque action qui fait foi.
 
 > **Limite** · `update-needs-migrations`
@@ -293,14 +293,14 @@ rencontre votre nouveau contenu.
 Sur un Studio hébergé, les aperçus de toutes les révisions partagent la même origine : une sauvegarde faite dans une
 révision peut être reprise dans une autre. Une version d’aperçu demande d’abord quand le contenu diffère (Resume here,
 Restart, Stay in revision N) ; les versions destinées aux joueurs ne demandent jamais. C’est
-l’[ADR 0026](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0026-saves-across-revisions.md) ; voir
+l’[ADR 0026](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0026-saves-across-revisions.md) ; voir
 [Aperçu, application, annulation](FR-Studio-Apercu-Application-Annulation).
 
 <a name="why"></a>
 
 ## Pourquoi ça marche ainsi
 
-- **Relire avant de compter** ([ADR 0005](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0005-indexeddb-read-back.md)). Les navigateurs perdent
+- **Relire avant de compter** ([ADR 0005](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0005-indexeddb-read-back.md)). Les navigateurs perdent
   des écritures : quota plein, fenêtre privée, onglet tué pendant une écriture, stockage évincé. Une sauvegarde que le
   joueur croit présente et qui ne l’est pas est le pire bug d’un long jeu. Le prix : une lecture de plus par
   sauvegarde, et un stockage asynchrone partout.
@@ -319,10 +319,10 @@ l’[ADR 0026](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22
 
 ## Références
 
-- [src/engine/core/save.ts](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/src/engine/core/save.ts), [src/engine/core/migrate.ts](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/src/engine/core/migrate.ts),
-  [src/engine/dom/save-store.ts](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/src/engine/dom/save-store.ts), [src/engine/dom/update.ts](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/src/engine/dom/update.ts).
-- ADR : [0005](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0005-indexeddb-read-back.md) (relecture),
-  [0026](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0026-saves-across-revisions.md) (sauvegardes d’une révision du Studio à l’autre).
+- [src/engine/core/save.ts](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/src/engine/core/save.ts), [src/engine/core/migrate.ts](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/src/engine/core/migrate.ts),
+  [src/engine/dom/save-store.ts](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/src/engine/dom/save-store.ts), [src/engine/dom/update.ts](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/src/engine/dom/update.ts).
+- ADR : [0005](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0005-indexeddb-read-back.md) (relecture),
+  [0026](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0026-saves-across-revisions.md) (sauvegardes d’une révision du Studio à l’autre).
 - Le format du fichier de sauvegarde, champ par champ : [Formats de fichiers](FR-Moteur-Formats-De-Fichiers).
 - Ce que le projet promet d’une version à l’autre : [Stabilité et support](FR-Demarrer-Stabilite).
 

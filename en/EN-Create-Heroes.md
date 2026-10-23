@@ -262,7 +262,7 @@ a switch is filled only where a text is shown to the player (not in names, verbs
 > Nothing switches the hero mid-game in the player's interface: the choice is made in the intro. A command can set the
 > flag again later, and the variant then follows, but no screen offers it.
 
-The design record: [ADR 0022](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0022-hero-choice.md), decision D49 in
+The design record: [ADR 0022](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0022-hero-choice.md), decision D49 in
 [`docs/dev/DECISIONS.md`](../../docs/dev/DECISIONS.md).
 
 <a name="what-you-learned"></a>

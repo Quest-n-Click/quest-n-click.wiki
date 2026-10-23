@@ -125,7 +125,7 @@ ancienne (`passesFor`) : 13 de la 4.1.18 à la 4.2.0, 21 pour la 4.4.0, 22 à pa
 | `studio-oidc-generic` | Le Studio Server derrière un second fournisseur OpenID Connect (GitLab, D44) : connexion, rôles, un membre révoqué refusé, vérifié par une personne | 4.2.3 |
 | `heroes-two-languages` | L'exemple des héros (`games/heroes`) sur un vrai téléphone, en anglais et en français : la carte, le nom, les répliques et la voix de chaque héros, une sauvegarde reprise | 4.4.0 |
 | `studio-hero-matrix` | La matrice héros × langues du Studio lue par un auteur sur son propre jeu : ce qu'elle montre, ce qui manque, ce qu'elle devrait dire | 4.4.0 |
-| `docs-beginner-reader` | Une personne débutante cherche dans la documentation publiée la réponse à dix vraies questions ([BEGINNER-READER.md](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/acceptance/BEGINNER-READER.md)) : trouvée, absente ou mal comprise, dans sa langue | 4.5.0 |
+| `docs-beginner-reader` | Une personne débutante cherche dans la documentation publiée la réponse à dix vraies questions ([BEGINNER-READER.md](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/acceptance/BEGINNER-READER.md)) : trouvée, absente ou mal comprise, dans sa langue | 4.5.0 |
 
 <a name="playtesters"></a>
 
@@ -161,8 +161,8 @@ de fiche du tout :
 
 | # | Passe | Comment | À rapporter |
 |---|---|---|---|
-| 1 | Lecteur d'écran | [SCREEN-READER.md](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/SCREEN-READER.md) : VoiceOver sur iOS ou TalkBack sur Android, une partie de l'écran titre à la première énigme résolue | la ligne de la fiche : appareil, OS, ce qui n'a pas pu être atteint ou n'a pas été lu |
-| 2 | Safari hors ligne | [SAFARI-OFFLINE.md](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/SAFARI-OFFLINE.md) : première visite en ligne, mode avion, un lieu jamais visité, un rechargement | la ligne : versions d'iOS et de Safari, l'étape qui a échoué |
+| 1 | Lecteur d'écran | [SCREEN-READER.md](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/SCREEN-READER.md) : VoiceOver sur iOS ou TalkBack sur Android, une partie de l'écran titre à la première énigme résolue | la ligne de la fiche : appareil, OS, ce qui n'a pas pu être atteint ou n'a pas été lu |
+| 2 | Safari hors ligne | [SAFARI-OFFLINE.md](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/SAFARI-OFFLINE.md) : première visite en ligne, mode avion, un lieu jamais visité, un rechargement | la ligne : versions d'iOS et de Safari, l'étape qui a échoué |
 | 3 | Un vrai téléphone | la scène la plus lourde (le marché de référence, le jardin de la démo) sur un téléphone milieu de gamme, avec le compteur (`?fps`) | le FPS le plus bas vu (≥ 30 voulu), le téléphone |
 | 4 | Testeurs | cinq personnes qui ne connaissent pas les énigmes, chacune sur son téléphone, sans aide | leurs fichiers de session (plus haut), puis `npm run verify:field` |
 | 5 | Voix enregistrées | `npm run voices -- check --release` après l'enregistrement : répliques validées sur répliques avec un id | le compte, les répliques restantes |

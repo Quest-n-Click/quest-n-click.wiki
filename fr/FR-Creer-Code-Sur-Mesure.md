@@ -92,7 +92,7 @@ reproduire ; le code garde ce que seul un navigateur sait faire, dessiner.
 Le code est de confiance : il est livré avec le jeu et haché dans son empreinte (`trustedExtensions`, si bien qu'un
 changement du code d'une commande sur mesure est vu comme tel). Sur un Studio hébergé, le code du jeu, commandes sur
 mesure comprises, tourne dans un worker séparé qui ne détient aucun secret de la plateforme
-([ADR 0028](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0028-studio-content-execution.md)).
+([ADR 0028](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0028-studio-content-execution.md)).
 
 <a name="alternatives"></a>
 
@@ -114,9 +114,9 @@ explore. Certaines idées demandent une commande sur mesure là où trois lignes
 
 ## Décisions et ADR
 
-- [ADR 0002, le contenu est une donnée ; le code dont un jeu a besoin est de confiance et nommé](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0002-declarative-content.md)
-- [ADR 0003, le solveur fait tourner le vrai moteur](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0003-solver-runs-the-engine.md)
-- [ADR 0028, où un Studio hébergé exécute le code du jeu](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0028-studio-content-execution.md)
+- [ADR 0002, le contenu est une donnée ; le code dont un jeu a besoin est de confiance et nommé](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0002-declarative-content.md)
+- [ADR 0003, le solveur fait tourner le vrai moteur](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0003-solver-runs-the-engine.md)
+- [ADR 0028, où un Studio hébergé exécute le code du jeu](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0028-studio-content-execution.md)
 
 ---
 

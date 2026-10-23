@@ -95,7 +95,7 @@ and Codex, with the maintainer arbitrating. Its rules, in short:
 
 - D3 (arbitration, the exchange in English), D9 (cadence), D12 (passes reported), D18 and D38 (what "stable" needs),
   D30 and D37 (signatures), D50 (the documentation): [`docs/dev/DECISIONS.md`](../../docs/dev/DECISIONS.md).
-- [ADR 0024](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0024-pass-surfaces-and-carry-attestations.md): a pass is bound to its surface, and
+- [ADR 0024](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0024-pass-surfaces-and-carry-attestations.md): a pass is bound to its surface, and
   carried only by a signed attestation.
 
 ---

@@ -15,7 +15,7 @@ dire, pourquoi il existe, et où on le croise. Le code et l'interface sont en an
 Plusieurs personnes modifient une même copie vivante d'un jeu en même temps. Pour chaque changement, le serveur doit
 répondre à trois questions : est-il bien arrivé (et une seule fois), quelle version chacun regarde-t-il, et qui a le
 droit d'écrire quoi en ce moment. Chaque concept ci-dessous répond à l'une d'elles
-([ADR 0025](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0025-studio-server.md)).
+([ADR 0025](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0025-studio-server.md)).
 
 <a name="transaction"></a>
 
@@ -143,8 +143,8 @@ complète est dans [Rôles et actions](FR-Equipe-Roles).
 
 ## Décisions et ADR
 
-- [ADR 0025](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0025-studio-server.md) : transactions, un propriétaire par fichier, révisions.
-- [ADR 0026](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0026-saves-across-revisions.md) : les sauvegardes d'une révision à l'autre.
+- [ADR 0025](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0025-studio-server.md) : transactions, un propriétaire par fichier, révisions.
+- [ADR 0026](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0026-saves-across-revisions.md) : les sauvegardes d'une révision à l'autre.
 - [Ce qui tourne où](FR-Equipe-Ce-Qui-Tourne-Ou) : les morceaux qui portent tout cela.
 
 ---

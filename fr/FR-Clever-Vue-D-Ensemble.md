@@ -127,9 +127,9 @@ paie aussi ([Redéploiements](FR-Clever-Redeploiements)). Tout supprimer, c’es
 
 ## Décisions et ADR
 
-- [ADR 0025, le Studio Server](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0025-studio-server.md) ;
-  [ADR 0027, identité, sessions, jetons](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0027-studio-oidc-sessions-tokens.md) ;
-  [ADR 0028, où tourne le code du jeu](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0028-studio-content-execution.md).
+- [ADR 0025, le Studio Server](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0025-studio-server.md) ;
+  [ADR 0027, identité, sessions, jetons](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0027-studio-oidc-sessions-tokens.md) ;
+  [ADR 0028, où tourne le code du jeu](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0028-studio-content-execution.md).
 - Le spike S, le runtime mesuré : [`docs/dev/SPIKE-4.2.1-CLEVER.md`](../../docs/dev/SPIKE-4.2.1-CLEVER.md) ; le
   déploiement de référence : [`docs/dev/QUALIF-4.2.3-REFERENCE.md`](../../docs/dev/QUALIF-4.2.3-REFERENCE.md).
 - Ce qui tourne où, pour les membres : [Ce qui tourne où](FR-Equipe-Ce-Qui-Tourne-Ou).

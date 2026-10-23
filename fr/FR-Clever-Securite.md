@@ -128,9 +128,9 @@ ne survit que partitionné (CHIPS), ce que WebKit sous Linux ne garde pas :
 
 ## Décisions et ADR
 
-- [ADR 0027, identité, sessions, jetons](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0027-studio-oidc-sessions-tokens.md) ;
-  [ADR 0028, où tourne le code du jeu](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0028-studio-content-execution.md) ;
-  [le modèle de menaces](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/threat-models/studio-server.md).
+- [ADR 0027, identité, sessions, jetons](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0027-studio-oidc-sessions-tokens.md) ;
+  [ADR 0028, où tourne le code du jeu](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0028-studio-content-execution.md) ;
+  [le modèle de menaces](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/threat-models/studio-server.md).
 - Le code : [`studio-server/src/server/auth/gate.ts`](../../studio-server/src/server/auth/gate.ts),
   [`studio-server/src/server/auth/routes.ts`](../../studio-server/src/server/auth/routes.ts),
   [`studio-server/src/server/play.ts`](../../studio-server/src/server/play.ts),

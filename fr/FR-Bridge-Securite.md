@@ -167,9 +167,9 @@ se cacher à elle-même.
 
 ## Décisions et ADR
 
-- [ADR 0007](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0007-biscuit-and-signed-events.md) : Biscuit autorise un connecteur ; une signature
+- [ADR 0007](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0007-biscuit-and-signed-events.md) : Biscuit autorise un connecteur ; une signature
   atteste un événement (D15, D16 ; les mesures dans [`docs/dev/reality-spike.md`](../../docs/dev/reality-spike.md)).
-- [ADR 0010](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0010-signal-v2.md) : un signal signé nomme le contexte pour lequel il a été signé.
+- [ADR 0010](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0010-signal-v2.md) : un signal signé nomme le contexte pour lequel il a été signé.
 - Les modèles de menace : [`docs/dev/THREAT-MODEL.md`](../../docs/dev/THREAT-MODEL.md),
   [`docs/dev/threat-models/constellation.md`](../../docs/dev/threat-models/constellation.md).
 - Le code : [`bridge/src/biscuit.ts`](../../bridge/src/biscuit.ts), [`bridge/src/policy.ts`](../../bridge/src/policy.ts),

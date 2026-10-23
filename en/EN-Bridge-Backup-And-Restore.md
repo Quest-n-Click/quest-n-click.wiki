@@ -250,8 +250,8 @@ itself.
 
 - The code: [`bridge/src/backup/`](../../bridge/src/backup/index.ts), [`bridge/src/cli-store.ts`](../../bridge/src/cli-store.ts),
   [`bridge/src/maintenance.ts`](../../bridge/src/maintenance.ts).
-- The design: [ADR 0021](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0021-backup-snapshot-and-atomic-restore.md) (one snapshot, all or
-  nothing), [ADR 0023](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0023-backup-completeness-and-restore-modes.md) (completeness, the modes, the
+- The design: [ADR 0021](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0021-backup-snapshot-and-atomic-restore.md) (one snapshot, all or
+  nothing), [ADR 0023](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0023-backup-completeness-and-restore-modes.md) (completeness, the modes, the
   leases).
 - Rehearsed by [`tests/bridge-backup.test.ts`](../../tests/bridge-backup.test.ts),
   [`tests/bridge-backup-v4.test.ts`](../../tests/bridge-backup-v4.test.ts),

@@ -147,7 +147,7 @@ game, a second model of the content or a real-time loop is left out rather than 
 
 - D10 (no Phaser, no general physics engine), D18 (the 4.1.x programme), D38 (what 4.2.0 promises), D50 (Clever Cloud
   only for the hosted Studio's documentation): [`docs/dev/DECISIONS.md`](../../docs/dev/DECISIONS.md).
-- [ADR 0012](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0012-canvas-backend.md): Canvas 2D stays the complete backend.
+- [ADR 0012](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0012-canvas-backend.md): Canvas 2D stays the complete backend.
 - [Stability and support](EN-Start-Stability): what is promised, surface by surface.
 
 ---

@@ -39,7 +39,7 @@ The 4.1.13 proof matrix has its own command, run nightly, never on a pull reques
 npm run prove:matrix -- --only=c11,o21 --time=600 --max=10000000 --mem=4096 --json=matrix.json
 ```
 
-It proves each of the twelve instances of [PROOF-MATRIX.md](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/PROOF-MATRIX.md) in its own process under
+It proves each of the twelve instances of [PROOF-MATRIX.md](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/PROOF-MATRIX.md) in its own process under
 the published budgets, prints one row per instance and exits 1 only on a false verdict (`proved` where a softlock is
 expected, or the reverse, or a search error); an instance out of budget is `unknown` (truncated), never `proved`.
 `--representation=objects|compact`, `--checkpoint-dir=<dir>` and `--workers=N` are passed on to the solver.

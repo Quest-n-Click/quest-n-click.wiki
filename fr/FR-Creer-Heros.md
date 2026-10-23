@@ -277,7 +277,7 @@ couverte par `*=` ne demande aucune copie. Le prix : un aiguillage n’est rempl
 > Rien dans l’interface du joueur ne change le héros en cours de partie : le choix se fait dans l’intro. Une commande
 > peut reposer le drapeau plus tard, et la variante suit alors, mais aucun écran ne le propose.
 
-La trace de conception : [ADR 0022](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0022-hero-choice.md), décision D49 dans
+La trace de conception : [ADR 0022](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0022-hero-choice.md), décision D49 dans
 [`docs/dev/DECISIONS.md`](../../docs/dev/DECISIONS.md).
 
 <a name="what-you-learned"></a>

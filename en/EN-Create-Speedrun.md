@@ -53,8 +53,8 @@ when you run a Reality Bridge, its leaderboards rank the runs its isolated worke
 The engine's run clock observes the game and never writes its state; the run's random draws come from a seeded
 generator; the inputs are recorded in chunks chained by SHA-256 and sealed into the `.wsrun`. A verifier replays them
 on the real game and recomputes everything. The design is in
-[ADR 0016](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0016-run-clock-and-envelope.md) (the clock, the seeded generator, the chained proof) and
-[ADR 0017](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0017-speedrun-verdicts-and-trust.md) (verdicts and trust); the clock and the generator
+[ADR 0016](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0016-run-clock-and-envelope.md) (the clock, the seeded generator, the chained proof) and
+[ADR 0017](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0017-speedrun-verdicts-and-trust.md) (verdicts and trust); the clock and the generator
 are explained in [Execution model](EN-Engine-Execution-Model#time-and-randomness).
 
 > **Limit** · `not-anti-cheat`
@@ -203,7 +203,7 @@ Time, Remix Fixed (`WS-0000-02DZ`), Remix Random, Daily, Mystery and Any% (wheel
 
 ## Worlds: Story, Fixed, Random, Daily, Mystery
 
-Since 4.1.16 (D29, [ADR 0019](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0019-run-world-binding.md)) the world a run is played in is `world`:
+Since 4.1.16 (D29, [ADR 0019](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0019-run-world-binding.md)) the world a run is played in is `world`:
 
 - `{ policy: 'story' }` (the default when `world` is absent);
 - `'fixed'` with its published `fixedSeed`;
@@ -301,7 +301,7 @@ leaderboard.
 What `replay-valid` proves (4.1.17): the run replays on the game, category and world it names; its chain, draws, final
 state and logical time agree; each minigame result that came with a **transcript** is the result its answers give (the
 code wheel's answers, by their place in the author's list, judged again on the wheel the world makes;
-[ADR 0020](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0020-minigame-transcripts.md)). It does not prove that a person produced those answers, that `inputsUsed`, the pauses
+[ADR 0020](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0020-minigame-transcripts.md)). It does not prove that a person produced those answers, that `inputsUsed`, the pauses
 or the RTA are complete, that a printed wheel was used, or that the envelope was not made outside the player: that is
 `server-witnessed` or `moderator-verified`, never "anti-cheat".
 
@@ -454,8 +454,8 @@ word, like RTA). The player's accessibility options are in [Accessibility](EN-Pl
 
 ## References
 
-- [ADR 0016](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0016-run-clock-and-envelope.md), [ADR 0017](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0017-speedrun-verdicts-and-trust.md),
-  [ADR 0019](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0019-run-world-binding.md), [ADR 0020](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0020-minigame-transcripts.md).
+- [ADR 0016](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0016-run-clock-and-envelope.md), [ADR 0017](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0017-speedrun-verdicts-and-trust.md),
+  [ADR 0019](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0019-run-world-binding.md), [ADR 0020](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0020-minigame-transcripts.md).
 - The types: [`src/engine/core/types/speedrun.ts`](../../src/engine/core/types/speedrun.ts); the verifier:
   [`src/engine/tools/speedrun/verify.ts`](../../src/engine/tools/speedrun/verify.ts) and
   [`tools/speedrun/verify.ts`](../../tools/speedrun/verify.ts).

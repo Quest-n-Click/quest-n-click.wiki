@@ -83,7 +83,7 @@ cible hors de la zone est remplacée par **le point le plus proche à l'intérie
 possible, puis l'action continue de là. Une salle sans `walk` se parcourt en ligne droite, partout.
 
 `scale` règle la taille d'un personnage selon la profondeur de ses pieds : dans le modèle, 0,8 à y 250 et 1 à y 396.
-Les tailles des personnages sont en unités logiques (dans la démo, Pixel mesure 36, Mamie 120).
+Les tailles des personnages sont en unités logiques (dans la démo, Pixel mesure 36, Grand-mère 120).
 
 <a name="hit-test"></a>
 
@@ -197,7 +197,7 @@ déplace tous les rectangles et aucune règle. La garder dans son propre fichier
 la logique, que le Studio peut l'écrire sans risque, et que le solveur l'ignore : la marche, la caméra et la scène sont
 de la présentation, et ce que prouve le solveur n'en dépend pas ([ce que prouve le solveur](FR-Creer-Ce-Que-Prouve-Le-Solveur)).
 Le peintre de référence est le DOM, pour l'accessibilité ; Canvas est permis pour les salles qui ont besoin de ses
-effets ([ADR 0001](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0001-dom-renderer.md), [ADR 0011](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0011-scene-frame-intents-journal.md)).
+effets ([ADR 0001](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0001-dom-renderer.md), [ADR 0011](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0011-scene-frame-intents-journal.md)).
 
 <a name="related"></a>
 

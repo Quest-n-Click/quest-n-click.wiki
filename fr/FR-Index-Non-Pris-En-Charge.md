@@ -156,7 +156,7 @@ est laissée dehors plutôt qu’à moitié prise en charge.
 - D10 (pas de Phaser, pas de moteur physique général), D18 (le programme 4.1.x), D38 (ce que promet la 4.2.0), D50
   (Clever Cloud seulement pour la documentation du Studio hébergé) :
   [`docs/dev/DECISIONS.md`](../../docs/dev/DECISIONS.md).
-- [ADR 0012](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0012-canvas-backend.md) : Canvas 2D reste le moteur de rendu complet.
+- [ADR 0012](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0012-canvas-backend.md) : Canvas 2D reste le moteur de rendu complet.
 - [Stabilité et support](FR-Demarrer-Stabilite) : ce qui est promis, surface par surface.
 
 ---

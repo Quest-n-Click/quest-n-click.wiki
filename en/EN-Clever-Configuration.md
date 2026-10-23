@@ -256,7 +256,7 @@ per-address rate limits.
   [`ops/studio/studio.config.example.json`](../../ops/studio/studio.config.example.json); the commands:
   [`studio-server/src/server/main.ts`](../../studio-server/src/server/main.ts).
 - [Environment variables](EN-Reference-Environment-Variables#studio-config-json);
-  [ADR 0027](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0027-studio-oidc-sessions-tokens.md) (secrets in variables on Clever).
+  [ADR 0027](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0027-studio-oidc-sessions-tokens.md) (secrets in variables on Clever).
 - Next: [First deployment](EN-Clever-First-Deployment).
 
 ---

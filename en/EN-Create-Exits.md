@@ -30,7 +30,7 @@ exits: {
 ```
 
 What the engine makes of it, when it compiles the game (`normalizeExits` in
-[src/engine/core/define.ts](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/src/engine/core/define.ts)):
+[src/engine/core/define.ts](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/src/engine/core/define.ts)):
 
 1. **A hotspot of the same id**, of kind `exit` (plus the kinds you add in `kind`), visible when `visible` holds. You
    place it in the layout like any zone, and its look line goes in the room's `look`, as for any hotspot.
@@ -54,7 +54,7 @@ have no way back**; the Studio's Check tab, and in the engine repository `npm ru
 ### Form
 
 `exits` is a record in a room: the key is the exit's id (also the id of its hotspot), the value an object with the
-fields below. The type is `ExitDef` in [src/engine/core/types/content.ts](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/src/engine/core/types/content.ts).
+fields below. The type is `ExitDef` in [src/engine/core/types/content.ts](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/src/engine/core/types/content.ts).
 
 | Field | Type | Meaning |
 |---|---|---|

@@ -103,7 +103,7 @@ IA, Claude et Codex, sous l'arbitrage du mainteneur. Ses règles, en bref :
 
 - D3 (l'arbitrage, l'échange en anglais), D9 (la cadence), D12 (les passes rapportées), D18 et D38 (ce que demande
   « stable »), D30 et D37 (les signatures), D50 (la documentation) : [`docs/dev/DECISIONS.md`](../../docs/dev/DECISIONS.md).
-- [ADR 0024](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0024-pass-surfaces-and-carry-attestations.md) : une passe est liée à sa surface, et
+- [ADR 0024](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0024-pass-surfaces-and-carry-attestations.md) : une passe est liée à sa surface, et
   reportée seulement par une attestation signée.
 
 ---

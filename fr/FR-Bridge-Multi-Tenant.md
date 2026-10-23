@@ -158,7 +158,7 @@ tenant.
 - Le routage : [`bridge/src/server.ts`](../../bridge/src/server.ts) ; la configuration d’un tenant :
   [`bridge/src/config.ts`](../../bridge/src/config.ts) ; les stockages :
   [`bridge/src/store-async.ts`](../../bridge/src/store-async.ts).
-- [ADR 0009](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0009-reality-store.md), [ADR 0010](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0010-signal-v2.md), le modèle de
+- [ADR 0009](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0009-reality-store.md), [ADR 0010](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0010-signal-v2.md), le modèle de
   menace [`docs/dev/threat-models/constellation.md`](../../docs/dev/threat-models/constellation.md).
 - Testé par [`tests/bridge-tenancy.test.ts`](../../tests/bridge-tenancy.test.ts) et
   [`tests/bridge-fanout.test.ts`](../../tests/bridge-fanout.test.ts).

@@ -210,7 +210,7 @@ the head you noted in step 1, or later. Step 5 shows the same files at the same 
   [`studio-server/src/ops/ship.ts`](../../studio-server/src/ops/ship.ts); the commands:
   [`studio-server/src/server/main.ts`](../../studio-server/src/server/main.ts).
 - The test behind the guarantee: [`tests/studio-backup.test.ts`](../../tests/studio-backup.test.ts).
-- The design: [ADR 0025](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0025-studio-server.md).
+- The design: [ADR 0025](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0025-studio-server.md).
 
 ---
 

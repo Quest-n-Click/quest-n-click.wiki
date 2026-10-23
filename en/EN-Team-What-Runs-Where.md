@@ -68,14 +68,14 @@ In words:
   it without a restart.
 - **The game's code never runs in the Studio.** A game is TypeScript: reading or validating it means running it. So
   validation, reads of the game module, previews, builds, lint, the solver and playtests go to `studio-worker`, which
-  holds no password, key or database access ([ADR 0028](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0028-studio-content-execution.md)).
+  holds no password, key or database access ([ADR 0028](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0028-studio-content-execution.md)).
 - **The game is played on another origin** (`playUrl`). Its code cannot act with a member's Studio session: the
   Studio's cookie never goes there, and no Studio API answers there.
 - **The provider gives identity only.** Roles, invitations and the audit live in the Studio's database
-  ([ADR 0027](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0027-studio-oidc-sessions-tokens.md)).
+  ([ADR 0027](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0027-studio-oidc-sessions-tokens.md)).
 - **One writer per project.** Every change is a transaction in a journal, every file belongs to one span, and one
   instance at a time serves writes, under a service lease in PostgreSQL
-  ([ADR 0025](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0025-studio-server.md)). The words are explained in
+  ([ADR 0025](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0025-studio-server.md)). The words are explained in
   [Concepts](EN-Team-Concepts).
 
 <a name="alternatives"></a>
@@ -107,11 +107,11 @@ In words:
 
 ## Decisions and ADRs
 
-- [ADR 0025: one shared game, edited live](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0025-studio-server.md)
-- [ADR 0026: saves across revisions](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0026-saves-across-revisions.md)
-- [ADR 0027: OIDC for who, the Studio for what](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0027-studio-oidc-sessions-tokens.md)
-- [ADR 0028: a worker without secrets](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0028-studio-content-execution.md)
-- [ADR 0029: the remote MCP](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0029-remote-mcp.md)
+- [ADR 0025: one shared game, edited live](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0025-studio-server.md)
+- [ADR 0026: saves across revisions](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0026-saves-across-revisions.md)
+- [ADR 0027: OIDC for who, the Studio for what](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0027-studio-oidc-sessions-tokens.md)
+- [ADR 0028: a worker without secrets](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0028-studio-content-execution.md)
+- [ADR 0029: the remote MCP](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0029-remote-mcp.md)
 - Decisions D39 to D47 in [`docs/dev/DECISIONS.md`](../../docs/dev/DECISIONS.md).
 
 ---

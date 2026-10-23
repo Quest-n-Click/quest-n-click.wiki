@@ -346,12 +346,12 @@ offline and renders a room never visited (Chromium; WebKit cannot navigate offli
 
 ## Decisions and ADRs
 
-- [ADR 0001, DOM renderer](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0001-dom-renderer.md)
-- [ADR 0002, declarative content](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0002-declarative-content.md)
-- [ADR 0011, scene frame, intents, journal](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0011-scene-frame-intents-journal.md) (D21)
-- [ADR 0012, Canvas backend](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0012-canvas-backend.md)
-- [ADR 0014, objectives](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0014-objectives.md)
-- [Decisions](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/DECISIONS.md) (D10: a Canvas painter beside the DOM reference, Phaser out)
+- [ADR 0001, DOM renderer](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0001-dom-renderer.md)
+- [ADR 0002, declarative content](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0002-declarative-content.md)
+- [ADR 0011, scene frame, intents, journal](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0011-scene-frame-intents-journal.md) (D21)
+- [ADR 0012, Canvas backend](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0012-canvas-backend.md)
+- [ADR 0014, objectives](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0014-objectives.md)
+- [Decisions](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/DECISIONS.md) (D10: a Canvas painter beside the DOM reference, Phaser out)
 - To write a game: [Your first game](EN-Create-First-Game); the commands: [npm scripts](EN-Reference-NPM-Scripts); the
   prompts for consistent art: [Images](EN-Create-Images).
 

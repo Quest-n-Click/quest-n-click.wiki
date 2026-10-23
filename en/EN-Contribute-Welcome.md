@@ -63,8 +63,8 @@ is in [Governance](EN-Contribute-Governance) and [Decisions and ADRs](EN-Contrib
 
 ## Decisions and ADRs
 
-- The public development documentation lives in `docs/dev/`, in English; disagreements are arbitrated by the maintainer and the exchange is committed there ([D3](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/DECISIONS.md)).
-- [ADR 0030](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0030-documentation-from-wiki-sources.md): the documentation is generated from
+- The public development documentation lives in `docs/dev/`, in English; disagreements are arbitrated by the maintainer and the exchange is committed there ([D3](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/DECISIONS.md)).
+- [ADR 0030](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0030-documentation-from-wiki-sources.md): the documentation is generated from
   `wiki/`; this page is one of its sources.
 
 ---

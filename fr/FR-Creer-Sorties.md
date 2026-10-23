@@ -32,7 +32,7 @@ exits: {
 ```
 
 Ce qu’en fait le moteur quand il compile le jeu (`normalizeExits` dans
-[src/engine/core/define.ts](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/src/engine/core/define.ts)) :
+[src/engine/core/define.ts](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/src/engine/core/define.ts)) :
 
 1. **Un hotspot du même id**, de kind `exit` (plus les kinds ajoutés dans `kind`), visible quand `visible` tient. On le
    place dans le layout comme toute zone, et sa ligne de regard va dans le `look` du lieu, comme pour tout hotspot.
@@ -57,7 +57,7 @@ cette carte (voir [Pages de relecture](FR-Creer-Pages-De-Relecture)). Ce que fai
 
 `exits` est un dictionnaire dans un lieu : la clé est l’id de la sortie (c’est aussi l’id de son hotspot), la valeur
 un objet avec les champs ci-dessous. Le type est `ExitDef`, dans
-[src/engine/core/types/content.ts](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/src/engine/core/types/content.ts).
+[src/engine/core/types/content.ts](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/src/engine/core/types/content.ts).
 
 | Champ | Type | Sens |
 |---|---|---|

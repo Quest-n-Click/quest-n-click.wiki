@@ -407,7 +407,7 @@ and `/healthz` counts moderations accepted and refused.
 - [The Bridge's command line](EN-Bridge-CLI) · [Backup and restore](EN-Bridge-Backup-And-Restore) ·
   [Several tenants](EN-Bridge-Multi-Tenant) · [Security](EN-Bridge-Security) ·
   [Troubleshooting](EN-Bridge-Troubleshooting).
-- The design: [ADR 0009](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0009-reality-store.md); the threat model of several instances:
+- The design: [ADR 0009](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0009-reality-store.md); the threat model of several instances:
   [`docs/dev/threat-models/constellation.md`](../../docs/dev/threat-models/constellation.md).
 
 ---

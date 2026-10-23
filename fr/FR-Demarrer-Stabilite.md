@@ -5,7 +5,7 @@
 Ce que quest'n'click promet, surface par surface, jusqu’où chaque promesse est prouvée, comment les versions la font
 évoluer, et combien de temps une version est suivie. À la 4.4.0 (22 octobre 2026). Les sources uniques sont
 [`docs/dev/contracts.json`](../../docs/dev/contracts.json) (le registre des statuts),
-[`docs/fr/SUPPORT.md`](../../docs/fr/SUPPORT.md) (la politique, citée par le registre et testée contre lui) et la fiche
+cette page (la politique : le registre cite son tableau des surfaces, et `tests/contracts.test.ts` vérifie les citations) et la fiche
 des passes humaines de la release, [`docs/dev/passes/4.4.0.md`](../../docs/dev/passes/4.4.0.md).
 
 <a name="overview"></a>
@@ -66,7 +66,7 @@ de `docs/dev/passes/4.4.0.md`, où **aucune des 21 passes n’a été faite**.
 | Les archives des packages et leur installation | stable | Limité jusqu’à ce qu’une personne les installe | Installées hors du dépôt sous Ubuntu (Node 22 et 24), macOS et Windows | external-consumer, fresh-install | `archive-human-install` (#75) : pas faite |
 | Le Studio local | stable | Partiel sous Windows | Chromium de bout en bout (les vérifications du Studio) ; Windows : la suite unitaire seulement | e2e, windows | `studio-hero-matrix` (#238) : pas faite |
 | Le Studio Server (Studio d’équipe hébergé) | expérimental | Expérimental dans son ensemble | Postgres, S3 et Keycloak en CI ; Chromium et Firefox (job `studio-hosted`) ; WebKit sous macOS, à la main seulement | studio-hosted, studio-install-smoke | `studio-hosted` (#149), `studio-collab` (#150), `studio-preview` (#166), `studio-assets-hosted` (#167), `studio-mcp-remote` (#196), `studio-oidc-generic` (#197) : pas faites |
-| La documentation (ce wiki, son paquet, sa recherche) | expérimental | Pas encore dans SUPPORT (elle y entre à la bascule) | — | check, external-consumer | `docs-beginner-reader` : demandée à partir de la 4.5.0 |
+| La documentation (ce wiki, son paquet, sa recherche) | expérimental | Expérimental, depuis la 4.5.0 | `npm run wiki -- check` et les questions d’acceptation ; le paquet lu par MCP depuis un projet installé hors du dépôt | check, external-consumer | `docs-beginner-reader` : demandée à partir de la 4.5.0 |
 
 Les lignes de la matrice de support derrière la colonne « Vérifiée par la CI », avec ce que des personnes vérifient
 pour chacune : [Matrice de support](FR-Reference-Matrice-De-Support). Chaque passe est un ticket ouvert avec l’étiquette
@@ -222,7 +222,7 @@ format du contenu et ses outils, le lecteur de jeu sur Chromium d’ordinateur e
 sur SQLite. **Limité** : le lecteur DOM sur téléphone et au lecteur d’écran, la PWA Safari, Firefox (la PWA
 seulement), speedrun et Remix, voix et musique, les quatre archives de packages installées par une personne.
 **Expérimental** : le peintre Canvas, le profil `distributed`, les quatre connecteurs. **Partiel** : le Studio sous
-Windows. Chacun ne change qu’avec sa passe faite sur un candidat ([GO / NO-GO 4.2](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/GO-NO-GO-4.2.md)).
+Windows. Chacun ne change qu’avec sa passe faite sur un candidat ([GO / NO-GO 4.2](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/GO-NO-GO-4.2.md)).
 La promesse SemVer de l’API publique n’est pas touchée. La 4.2.0 a rétabli le **SemVer strict** : à partir d’elle, une
 mineure ajoute et une majeure retire.
 

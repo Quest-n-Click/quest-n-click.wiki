@@ -104,9 +104,9 @@ onEnter: [{ if: 'bell_rang_once', then: [{ say: ['butler', 'Vous avez sonné ?']
 
 ## Décisions et ADR
 
-- [ADR 0002, le contenu est une donnée](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0002-declarative-content.md) : écouteurs et drapeaux sont des
+- [ADR 0002, le contenu est une donnée](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0002-declarative-content.md) : écouteurs et drapeaux sont des
   données que lisent les outils.
-- [ADR 0003, le solveur fait tourner le vrai moteur](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0003-solver-runs-the-engine.md) : chaque
+- [ADR 0003, le solveur fait tourner le vrai moteur](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0003-solver-runs-the-engine.md) : chaque
   drapeau fait partie de l'état qu'il explore.
 - Références : [commandes, logique](FR-Creer-Commandes-Du-Jeu#logic), [conditions](FR-Creer-Conditions),
   [scripts et événements](FR-Creer-Scripts-Evenements), la [référence du DSL](FR-Creer-Reference-DSL), générée.

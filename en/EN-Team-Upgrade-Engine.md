@@ -159,7 +159,7 @@ the former name, every TypeScript source that imported `web-scumm/…`.
 
 ## References
 
-- [`docs/en/UPGRADING.md`](../../docs/en/UPGRADING.md), [Upgrade notes: 4.3](EN-Install-Upgrade-Notes-4-3).
+- [Upgrade](EN-Install-Upgrade), [Upgrade notes: 4.3](EN-Install-Upgrade-Notes-4-3).
 - [`tests/studio-engine-upgrade.test.ts`](../../tests/studio-engine-upgrade.test.ts).
 
 ---

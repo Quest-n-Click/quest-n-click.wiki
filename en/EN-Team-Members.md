@@ -150,7 +150,7 @@ The Studio checks each browser session with the provider every 5 minutes. When t
 sessions end at the next check, within 15 minutes (R). A back-channel logout from the provider ends the named sessions
 at once. While the provider cannot be reached for more than 15 minutes, sessions are suspended (503) until it answers
 again. Removing someone in the Studio is immediate; disabling them at the provider is the way to stop them on every
-service at once. See [ADR 0027](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0027-studio-oidc-sessions-tokens.md).
+service at once. See [ADR 0027](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0027-studio-oidc-sessions-tokens.md).
 
 <a name="audit-log"></a>
 
@@ -241,7 +241,7 @@ not possible through these routes; if the owner's account is lost at the provide
 ## References
 
 - [Roles and actions](EN-Team-Roles), [Invitations](EN-Team-Invitations).
-- [ADR 0027](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0027-studio-oidc-sessions-tokens.md): identity, revocation within R = 15 min.
+- [ADR 0027](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0027-studio-oidc-sessions-tokens.md): identity, revocation within R = 15 min.
 
 ---
 

@@ -210,7 +210,7 @@ Même avec le bon rôle, une écriture peut être refusée :
 
 - [Gérer les membres](FR-Equipe-Membres), [Invitations](FR-Equipe-Invitations).
 - [Concepts](FR-Equipe-Concepts) : pans, baux, bail exclusif.
-- [ADR 0027](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/adr/0027-studio-oidc-sessions-tokens.md) : les quatre politiques HTTP.
+- [ADR 0027](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0027-studio-oidc-sessions-tokens.md) : les quatre politiques HTTP.
 
 ---
 

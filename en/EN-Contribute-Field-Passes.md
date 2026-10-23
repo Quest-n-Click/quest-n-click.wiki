@@ -125,7 +125,7 @@ A pass has a stable id (`tools/field/schema.ts`). A pass added later is not aske
 | `studio-oidc-generic` | The Studio Server behind a second OpenID Connect provider (GitLab, D44): login, roles, a revoked member refused, verified by a person | 4.2.3 |
 | `heroes-two-languages` | The heroes example (`games/heroes`) on a real phone, in English and French: each hero's card, name, lines and voice, a save resumed | 4.4.0 |
 | `studio-hero-matrix` | The Studio's hero × language matrix read by an author on their own game: what it shows, what is missing, what it should say | 4.4.0 |
-| `docs-beginner-reader` | A beginner reads the published documentation for answers to ten real questions ([BEGINNER-READER.md](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/acceptance/BEGINNER-READER.md)): found, missing or misread, in their language | 4.5.0 |
+| `docs-beginner-reader` | A beginner reads the published documentation for answers to ten real questions ([BEGINNER-READER.md](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/acceptance/BEGINNER-READER.md)): found, missing or misread, in their language | 4.5.0 |
 
 <a name="playtesters"></a>
 
@@ -159,8 +159,8 @@ them when a release has no sheet at all:
 
 | # | Pass | How | Bring back |
 |---|---|---|---|
-| 1 | Screen reader | [SCREEN-READER.md](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/SCREEN-READER.md): VoiceOver on iOS or TalkBack on Android, a game from the title to the first puzzle solved | the sheet's row: device, OS, what could not be reached or was not read |
-| 2 | Safari offline | [SAFARI-OFFLINE.md](https://github.com/wanoo/quest-n-click/blob/0789e018578f44fe0de22dbbf124a392f4e792c3/docs/dev/SAFARI-OFFLINE.md): first visit online, airplane mode, a room never visited, a reload | the row: iOS and Safari versions, the step that failed |
+| 1 | Screen reader | [SCREEN-READER.md](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/SCREEN-READER.md): VoiceOver on iOS or TalkBack on Android, a game from the title to the first puzzle solved | the sheet's row: device, OS, what could not be reached or was not read |
+| 2 | Safari offline | [SAFARI-OFFLINE.md](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/SAFARI-OFFLINE.md): first visit online, airplane mode, a room never visited, a reload | the row: iOS and Safari versions, the step that failed |
 | 3 | A real phone | the heaviest scene (the reference market, the demo's garden) on a mid-range phone, the frame rate overlay (`?fps`) | the lowest FPS seen (≥ 30 wanted), the phone |
 | 4 | Playtesters | five people who do not know the puzzles, each on their own phone, no help given | their session files (above), then `npm run verify:field` |
 | 5 | Recorded voices | `npm run voices -- check --release` after recording: lines approved out of lines with an id | the count, the lines left |
