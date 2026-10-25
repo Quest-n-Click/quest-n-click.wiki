@@ -1,12 +1,18 @@
 # Gérer les membres
 
-> [English](EN-Team-Members) · Type : procédure + référence · Public : administrateur · Contexte : Studio hébergé · Statut : prête · S'applique depuis : 4.2.1
->
-> **Le Studio Server (Studio d'équipe hébergé)** · contrat : expérimental · vérifié par la CI (matrice de support de la 4.4.0, 2026-10-23) : Postgres, S3 et Keycloak en CI ; Chromium et Firefox (job studio-hosted) ; WebKit sous macOS, à la main seulement · vérifications automatiques : jobs `studio-hosted`, `studio-install-smoke` ; plan de CI `studioHosted` ; 3 fichiers de tests · passes humaines : `studio-hosted` pas faite ([#149](https://github.com/wanoo/quest-n-click/issues/149)), `studio-collab` pas faite ([#150](https://github.com/wanoo/quest-n-click/issues/150)), `studio-preview` pas faite ([#166](https://github.com/wanoo/quest-n-click/issues/166)), `studio-assets-hosted` pas faite ([#167](https://github.com/wanoo/quest-n-click/issues/167)), `studio-mcp-remote` pas faite ([#196](https://github.com/wanoo/quest-n-click/issues/196)), `studio-oidc-generic` pas faite ([#197](https://github.com/wanoo/quest-n-click/issues/197)) · limites connues : `audit-no-paging`
+> [English](EN-Team-Members) · Procédure + référence · Publiée, relue par une personne · S'applique depuis : 4.2.1
 
 Un owner d'un Studio d'équipe liste les membres, change un rôle, retire quelqu'un, met fin aux sessions de quelqu'un,
 et lit le journal d'audit. Cette page donne chaque action dans le Studio et par l'API, les routes telles que le code
 les définit, et ce qui n'est pas possible.
+
+<details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
+
+> Public : administrateur · Contexte : Studio hébergé
+>
+> **Le Studio Server (Studio d'équipe hébergé)** · contrat : expérimental · vérifié par la CI (matrice de support de la 4.4.0, 2026-10-23) : Postgres, S3 et Keycloak en CI ; Chromium et Firefox (job studio-hosted) ; WebKit sous macOS, à la main seulement · vérifications automatiques : jobs `studio-hosted`, `studio-install-smoke` ; plan de CI `studioHosted` ; 3 fichiers de tests · passes humaines : `studio-hosted` pas faite ([#149](https://github.com/Quest-n-Click/quest-n-click/issues/149)), `studio-collab` pas faite ([#150](https://github.com/Quest-n-Click/quest-n-click/issues/150)), `studio-preview` pas faite ([#166](https://github.com/Quest-n-Click/quest-n-click/issues/166)), `studio-assets-hosted` pas faite ([#167](https://github.com/Quest-n-Click/quest-n-click/issues/167)), `studio-mcp-remote` pas faite ([#196](https://github.com/Quest-n-Click/quest-n-click/issues/196)), `studio-oidc-generic` pas faite ([#197](https://github.com/Quest-n-Click/quest-n-click/issues/197)) · limites connues : `audit-no-paging`
+
+</details>
 
 <a name="what-you-get"></a>
 
@@ -21,9 +27,9 @@ quoi.
 
 Un Studio hébergé (le Studio Server) avec un fournisseur OpenID Connect, depuis la 4.2.1. Toutes les actions de cette
 page reviennent à un owner. Les routes sont dans
-[`studio-server/src/server/auth/routes.ts`](../../studio-server/src/server/auth/routes.ts) et
-[`auth/store.ts`](../../studio-server/src/server/auth/store.ts) ; le panneau est
-[`src/studio/members.ts`](../../src/studio/members.ts).
+[`studio-server/src/server/auth/routes.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/server/auth/routes.ts) et
+[`auth/store.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/server/auth/store.ts) ; le panneau est
+[`src/studio/members.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/studio/members.ts).
 
 <a name="prerequisites"></a>
 
@@ -141,7 +147,7 @@ changement de mot de passe chez le fournisseur. Le journal d'audit note `session
 - **Le dernier owner ne peut pas être retiré** (409 `the last owner stays an owner`).
 - Pour revenir, la personne a besoin d'une nouvelle invitation.
 
-> **Garantie** · `owner-last-owner-and-removal` · référencée · portée vérifiée par son auteur (IA), pas relue
+> **Garantie** · `owner-last-owner-and-removal` · référencée · exécutée sur `b061c4ae6fbe` · portée relue
 > Le dernier owner ne peut pas être rétrogradé (409), et un membre retiré perd l'accès à sa requête suivante, session
 > comme jetons d'accès plus anciens.
 
@@ -156,7 +162,7 @@ désactive un compte, ses sessions prennent fin à la vérification suivante, en
 back-channel du fournisseur met fin aux sessions qu'elle nomme aussitôt. Si le fournisseur reste injoignable plus de
 15 minutes, les sessions sont suspendues (503) jusqu'à ce qu'il réponde de nouveau. Retirer quelqu'un dans le Studio
 est immédiat ; le désactiver chez le fournisseur l'arrête sur tous les services à la fois. Voir
-[ADR 0027](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0027-studio-oidc-sessions-tokens.md).
+[ADR 0027](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0027-studio-oidc-sessions-tokens.md).
 
 <a name="audit-log"></a>
 
@@ -250,8 +256,8 @@ owners n'est pas possible par ces routes ; si le compte de l'owner est perdu che
 ## Références
 
 - [Rôles et actions](FR-Equipe-Roles), [Invitations](FR-Equipe-Invitations).
-- [ADR 0027](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0027-studio-oidc-sessions-tokens.md) : l'identité, la révocation en R = 15 min.
+- [ADR 0027](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0027-studio-oidc-sessions-tokens.md) : l'identité, la révocation en R = 15 min.
 
 ---
 
-[Modifier la source de cette page](https://github.com/wanoo/quest-n-click/edit/main/wiki/fr/team.members.md) · [Signaler une erreur](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20team.members%20(fr%2C%204.4.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/team.members.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20team.members%20(fr%2C%204.5.3))

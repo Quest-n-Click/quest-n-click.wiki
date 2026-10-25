@@ -1,9 +1,15 @@
 # Testing on a phone over the LAN
 
-> [Français](FR-Creer-Telephone-En-Reseau-Local) · Type: how-to · Audience: author · Context: engine repository, created project · Status: ready · Applies from: 4.1.2
+> [Français](FR-Creer-Telephone-En-Reseau-Local) · How-to · Published, partly reviewed by a person · Applies from: 4.1.2
 
 A game is made for a phone held in landscape. This page starts the development server so that a phone on the same
 Wi-Fi opens the game you are writing, with the reloads as you edit, and says what stays protected while it does.
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: author · Context: engine repository, created project
+
+</details>
 
 <a name="what-you-get"></a>
 
@@ -19,7 +25,7 @@ command prints.
 
 - **Engine repository**: `npm run dev:lan` (and `npm run studio:lan` for the Studio). It exists since 3.0.0; since
   4.1.2 the Studio's write routes also check the `Host` the browser sends (below).
-- **Created project** (made by `npx create-quest-n-click <folder>` or `quest-n-click create <folder>`): there is no `dev:lan` script. Its `dev`
+- **Created project** (made by `npx @quest-n-click/create <folder>` or `quest-n-click create <folder>`): there is no `dev:lan` script. Its `dev`
   passes extra options to Vite, so `npm run dev -- --host` serves the game on the network. That mode gives no token:
   the phone plays, but the Studio and the placement editor refuse every write that does not come from this machine
   (see [Limits](#limits)).
@@ -107,7 +113,7 @@ Nothing runs on the phone: it only opens a URL.
   plays the game, and any write through the Studio or the placement editor from the phone is refused with a 403.
   Edit on the machine itself.
 
-> **Guarantee** · `lan-writes-need-token` · referenced · scope self-checked by the author (AI), not reviewed
+> **Guarantee** · `lan-writes-need-token` · referenced · executed on `b061c4ae6fbe` · scope reviewed
 > In LAN mode, the Studio answers 401 to a request without the token, and 403 to a write whose `Origin` is another
 > site even with the token. The test runs the guard on a local HTTP server; it does not start Vite.
 
@@ -153,11 +159,11 @@ Stop the server with `Ctrl+C`: the token dies with it, and `npm run dev` goes ba
 
 ## References
 
-- [`tools/serve.ts`](../../tools/serve.ts) and [`tools/serve-args.ts`](../../tools/serve-args.ts): what `dev:lan`
+- [`tools/serve.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/serve.ts) and [`tools/serve-args.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/serve-args.ts): what `dev:lan`
   and `studio:lan` start, the token and the banner.
-- [`tools/studio/security.ts`](../../tools/studio/security.ts): the token, the names and the origin checked on each
+- [`tools/studio/security.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/studio/security.ts): the token, the names and the origin checked on each
   write.
-- [`vite.config.ts`](../../vite.config.ts): `server.host`, `127.0.0.1` unless `WEB_SCUMM_LAN=1`.
+- [`vite.config.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/vite.config.ts): `server.host`, `127.0.0.1` unless `WEB_SCUMM_LAN=1`.
 - [Your first game](EN-Create-First-Game), [The working loop](EN-Create-Working-Loop),
   [Local and LAN security](EN-Studio-Security).
 - Next: [DSL reference](EN-Create-DSL-Reference) for every field, [Classic mechanics](EN-Create-Classic-Mechanics) for famous mechanics
@@ -166,4 +172,4 @@ Stop the server with `Ctrl+C`: the token dies with it, and `npm run dev` goes ba
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/create.lan-testing.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.lan-testing%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.lan-testing.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.lan-testing%20(en%2C%204.5.3))

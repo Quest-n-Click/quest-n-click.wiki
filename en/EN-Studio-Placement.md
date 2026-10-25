@@ -1,11 +1,17 @@
 # Placement and stage
 
-> [Français](FR-Studio-Placement) · Type: how-to · Audience: author · Context: local Studio · Status: ready · Applies from: 4.2.1
->
-> **The local Studio** · contract: stable · verified by CI (support matrix of 4.4.0, 2026-10-23): Chromium end to end (the Studio's checks); Windows: the unit suite only · automated checks: jobs `e2e`, `windows`; CI plan `e2e`, `windows`; 2 test files · people's passes: `studio-hero-matrix` not run ([#238](https://github.com/wanoo/quest-n-click/issues/238)) · known limits: `stage-save-blocked`
+> [Français](FR-Studio-Placement) · How-to · Published, reviewed by a person · Applies from: 4.2.1
 
 Where things stand in a room (zones, feet, heights, approach points, the walkable area, depth scale, entries) and the
 room's stage geometry (layers, masks, walk zones and their links) are placed with the mouse, never typed by hand.
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: author · Context: local Studio
+>
+> **The local Studio** · contract: stable · verified by CI (support matrix of 4.4.0, 2026-10-23): Chromium end to end (the Studio's checks); Windows: the unit suite only · automated checks: jobs `e2e`, `windows`; CI plan `e2e`, `windows`; 2 test files · people's passes: `studio-hero-matrix` not run ([#238](https://github.com/Quest-n-Click/quest-n-click/issues/238)) · known limits: `stage-save-blocked`
+
+</details>
 
 <a name="what-you-get"></a>
 
@@ -96,7 +102,11 @@ The editor's panel:
   reloads with the saved file.
 - **Reload (undo)**: discards unsaved changes.
 - **hidden zones**: also shows zones and props whose visibility condition is false (dashed).
-- **Selection**: the touched element and its values.
+- **Selection**: the touched element and its values. For a prop or a character, **mirror ↔** turns it around (the
+  layout's `flip`) and, for a prop, **mirror ↕** turns it upside down (`flipV`), as the placement page does; the room
+  is redrawn at once and the change is saved with the layout. A prop is mirrored in the state shown when that state
+  sets its own mirror, otherwise on the prop itself. A character whose room sets `facing` keeps it: the room's
+  `facing` wins over the layout's `flip`, and the panel says so under the checkbox.
 - **To place**: one button per hotspot, prop or actor defined in the room but missing from the layout; it creates it
   at the centre, ready to be moved.
 - **Walkable zone**: create the zone, add a hole.
@@ -137,7 +147,7 @@ zones (green) and the links between zones.
 
 > **Limit** · `stage-save-blocked`
 > **Save stage** stays off while a mask closes no surface or a zone has no link: the validator refuses both too
-> ([`src/engine/tools/validate-stage.ts`](../../src/engine/tools/validate-stage.ts)).
+> ([`src/engine/tools/validate-stage.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/tools/validate-stage.ts)).
 
 <a name="layout-fields"></a>
 
@@ -146,8 +156,8 @@ zones (green) and the links between zones.
 Fields the engine reads: on a prop (and in each of its `states`) `rot` (degrees, clockwise, pivot at the feet), `flip`
 (horizontal mirror), `flipV` (vertical mirror: the image sits below the feet line, as on the placement page), `z`
 (forced layer); a field missing from a state falls back to the prop's own. On an actor, `z` forces their layer
-(otherwise it follows their feet). On the room, `floor` (default 395) is the bottom of the floor: a computed approach
-point never goes lower.
+(otherwise it follows their feet) and `flip` turns them to face left, unless the room sets their `facing`. On the
+room, `floor` (default 395) is the bottom of the floor: a computed approach point never goes lower.
 
 An actor with no `approach` point in the layout is reached from the side facing the middle of the room, 44 units away
 whatever the characters' size. The whole layout format: [Geometry](EN-Create-Geometry#layout-file).
@@ -198,8 +208,8 @@ Before saving: **Reload (undo)**. After: the Studio's Undo (one step per save), 
 ## References
 
 - [Geometry: placement, walk zones, masks, layers, camera](EN-Create-Geometry), [Dev URL parameters](EN-Reference-Dev-URL-Parameters#edit).
-- [`src/studio/rooms-stage.ts`](../../src/studio/rooms-stage.ts), [`src/studio/rooms-bridge.ts`](../../src/studio/rooms-bridge.ts).
+- [`src/studio/rooms-stage.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/studio/rooms-stage.ts), [`src/studio/rooms-bridge.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/studio/rooms-bridge.ts).
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/studio.placement.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.placement%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/studio.placement.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.placement%20(en%2C%204.5.3))

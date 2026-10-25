@@ -1,11 +1,17 @@
 # Limites connues
 
-> [English](EN-Team-Known-Limits) · Type : référence · Public : auteur, administrateur · Contexte : Studio hébergé · Statut : prête · S'applique depuis : 4.4.0
->
-> **Le Studio Server (Studio d'équipe hébergé)** · contrat : expérimental · vérifié par la CI (matrice de support de la 4.4.0, 2026-10-23) : Postgres, S3 et Keycloak en CI ; Chromium et Firefox (job studio-hosted) ; WebKit sous macOS, à la main seulement · vérifications automatiques : jobs `studio-hosted`, `studio-install-smoke` ; plan de CI `studioHosted` ; 3 fichiers de tests · passes humaines : `studio-hosted` pas faite ([#149](https://github.com/wanoo/quest-n-click/issues/149)), `studio-collab` pas faite ([#150](https://github.com/wanoo/quest-n-click/issues/150)), `studio-preview` pas faite ([#166](https://github.com/wanoo/quest-n-click/issues/166)), `studio-assets-hosted` pas faite ([#167](https://github.com/wanoo/quest-n-click/issues/167)), `studio-mcp-remote` pas faite ([#196](https://github.com/wanoo/quest-n-click/issues/196)), `studio-oidc-generic` pas faite ([#197](https://github.com/wanoo/quest-n-click/issues/197)) · limites connues : `one-instance`, `preview-of-a-revision`, `preview-text-only`, `preview-kept`, `game-frame-idle`, `diagnostics-on-worker`, `read-revision`, `health-bounds`, `worker-lanes`, `snapshot-shared`, `outside-folder`, `assets-hosted`, `local-only-features`, `base-revision-scope`, `room-editor-save`, `groupings-span-by-hand`, `undo-not-for-all`, `people-limits`, `browsers`
+> [English](EN-Team-Known-Limits) · Référence · Publiée, relue par une personne · S'applique depuis : 4.4.0
 
 Ce que le Studio d'équipe (le Studio Server) ne fait pas, ou ne fait que dans certaines bornes, d'après le code
 actuel. Chaque limite dit où elle s'applique ; les pages liées donnent le détail.
+
+<details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
+
+> Public : auteur, administrateur · Contexte : Studio hébergé
+>
+> **Le Studio Server (Studio d'équipe hébergé)** · contrat : expérimental · vérifié par la CI (matrice de support de la 4.4.0, 2026-10-23) : Postgres, S3 et Keycloak en CI ; Chromium et Firefox (job studio-hosted) ; WebKit sous macOS, à la main seulement · vérifications automatiques : jobs `studio-hosted`, `studio-install-smoke` ; plan de CI `studioHosted` ; 3 fichiers de tests · passes humaines : `studio-hosted` pas faite ([#149](https://github.com/Quest-n-Click/quest-n-click/issues/149)), `studio-collab` pas faite ([#150](https://github.com/Quest-n-Click/quest-n-click/issues/150)), `studio-preview` pas faite ([#166](https://github.com/Quest-n-Click/quest-n-click/issues/166)), `studio-assets-hosted` pas faite ([#167](https://github.com/Quest-n-Click/quest-n-click/issues/167)), `studio-mcp-remote` pas faite ([#196](https://github.com/Quest-n-Click/quest-n-click/issues/196)), `studio-oidc-generic` pas faite ([#197](https://github.com/Quest-n-Click/quest-n-click/issues/197)) · limites connues : `one-instance`, `preview-of-a-revision`, `preview-text-only`, `preview-kept`, `game-frame-idle`, `diagnostics-on-worker`, `read-revision`, `health-bounds`, `worker-lanes`, `snapshot-shared`, `outside-folder`, `assets-hosted`, `local-only-features`, `base-revision-scope`, `room-editor-save`, `groupings-span-by-hand`, `undo-not-for-all`, `people-limits`, `browsers`
+
+</details>
 
 <a name="instance"></a>
 
@@ -37,7 +43,7 @@ actuel. Chaque limite dit où elle s'applique ; les pages liées donnent le dét
 > L'aperçu de chaque révision est gardé, sans expiration : `gc` ne ramasse jamais un blob qu'un aperçu nomme. La base
 > `/preview/<rev>/` est écrite dans la page et son code, si bien que peu de fichiers sont partagés d'une révision à
 > l'autre (moins de 1 Mo de code par révision pour le jeu de démo : un chiffre de conception, pas une mesure, tiré
-> [du spike d'aperçu de la 4.2.2](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/SPIKE-4.2.2-PREVIEW.md), 18 octobre 2026).
+> [du spike d'aperçu de la 4.2.2](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/SPIKE-4.2.2-PREVIEW.md), 18 octobre 2026).
 
 > **Limite** · `game-frame-idle`
 > Un cadre de jeu resté inactif au-delà de sa session de jeu de 15 minutes ne montre plus rien de neuf : « Reload
@@ -169,4 +175,4 @@ actuel. Chaque limite dit où elle s'applique ; les pages liées donnent le dét
 
 ---
 
-[Modifier la source de cette page](https://github.com/wanoo/quest-n-click/edit/main/wiki/fr/team.limits.md) · [Signaler une erreur](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20team.limits%20(fr%2C%204.4.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/team.limits.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20team.limits%20(fr%2C%204.5.3))

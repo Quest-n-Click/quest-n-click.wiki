@@ -1,10 +1,16 @@
 # Frontières d'import
 
-> [English](EN-Contribute-Import-Boundaries) · Type : référence · Public : contributeur · Contexte : dépôt du moteur · Statut : prête · S'applique depuis : 4.1.14
+> [English](EN-Contribute-Import-Boundaries) · Référence · Publiée, relue en partie par une personne · S'applique depuis : 4.1.14
 
 Ce que chaque dossier de `src/engine/` peut importer, où vit chaque responsabilité du moteur, du joueur et du solveur,
-et ce qui est public. La source est [`src/engine/BOUNDARIES.md`](../../src/engine/BOUNDARIES.md) (en anglais) ;
-[`tests/boundaries.test.ts`](../../tests/boundaries.test.ts) vérifie les règles à chaque exécution de la suite unitaire.
+et ce qui est public. La source est [`src/engine/BOUNDARIES.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/BOUNDARIES.md) (en anglais) ;
+[`tests/boundaries.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tests/boundaries.test.ts) vérifie les règles à chaque exécution de la suite unitaire.
+
+<details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
+
+> Public : contributeur · Contexte : dépôt du moteur
+
+</details>
 
 <a name="layers"></a>
 
@@ -28,7 +34,7 @@ Hors de `src/engine/`, le test tient aussi deux règles de la 4.1.1 : **le moteu
 les clés et le serveur restent hors de tout jeu), et **le Bridge n'atteint ni le Studio, ni les outils, ni un jeu** :
 seulement le protocole qu'il partage avec le joueur.
 
-> **Garantie** · `core-imports-no-dom` · référencée · portée vérifiée par son auteur (IA), pas relue
+> **Garantie** · `core-imports-no-dom` · référencée · exécutée sur `b061c4ae6fbe` · portée relue
 > Le cœur n'importe aucune autre couche du moteur : ni la couche DOM (`dom/`), ni les outils, ni le code de dev, ni les
 > mini-jeux, ni `ending/`, ni le Studio. Un import statique qui enfreint cette règle fait échouer la suite unitaire. La
 > vérification lit les instructions d'import des fichiers ; elle ne voit pas un module atteint par une variable globale
@@ -156,8 +162,8 @@ raison, chacune plafonnée à sa taille : une exception ne grossit jamais, et qu
 ## Public et interne
 
 Public, et tenu au versionnage sémantique : les cinq entrées de `src/engine/api/`, publiées comme
-`quest-n-click/content` (les types et `defineGame`), `quest-n-click/player` (le démarrage), `quest-n-click/minigames`,
-`quest-n-click/testing` (`Engine`, les doublures, l'enveloppe de sauvegarde, `solve`) et `quest-n-click/reality`
+`@quest-n-click/engine/content` (les types et `defineGame`), `@quest-n-click/engine/player` (le démarrage), `@quest-n-click/engine/minigames`,
+`@quest-n-click/engine/testing` (`Engine`, les doublures, l'enveloppe de sauvegarde, `solve`) et `@quest-n-click/engine/reality`
 (depuis la 4.1.1) ; le format du contenu, l'enveloppe de sauvegarde et les outils MCP. Ils sont tenus par
 `tests/api-surface.json` et la politique de support ([Stabilité et support](FR-Demarrer-Stabilite),
 [API publique](FR-Moteur-API-Publique)).
@@ -175,4 +181,4 @@ solveur, le code des outils. Ils peuvent bouger d'une version mineure à l'autre
 
 ---
 
-[Modifier la source de cette page](https://github.com/wanoo/quest-n-click/edit/main/wiki/fr/contribute.boundaries.md) · [Signaler une erreur](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.boundaries%20(fr%2C%204.4.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/contribute.boundaries.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.boundaries%20(fr%2C%204.5.3))

@@ -1,6 +1,6 @@
 # Upgrade notes: v2 to v3
 
-> [Français](FR-Installer-Notes-Mise-A-Jour-V2-Vers-V3) · Type: reference · Audience: author · Context: created project · Status: ready · Applies from: 3.0.0
+> [Français](FR-Installer-Notes-Mise-A-Jour-V2-Vers-V3) · Reference · Published, reviewed by a person · Applies from: 3.0.0
 
 These are the notes written for 3.0.0, when v3 broke the authoring contract once (authoring schema 2 to 3). They are
 kept, unchanged, for a game still on authoring schema 2: a game written before 3.0.0, or a 4.1.x game that never
@@ -20,6 +20,12 @@ The original introduction:
 
 v3 deliberately breaks the authoring contract once so saves can become durable afterwards. Migrate on a branch, keep
 a representative v2 save, and do not change prose or reorder content until the ids below have been assigned.
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: author · Context: created project
+
+</details>
 
 <a name="baseline"></a>
 
@@ -168,4 +174,4 @@ verdict (`Witness status:` / `Proof status:`), everything else is unchanged.
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/install.upgrade-notes-v2-to-v3.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.upgrade-notes-v2-to-v3%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/install.upgrade-notes-v2-to-v3.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.upgrade-notes-v2-to-v3%20(en%2C%204.5.3))

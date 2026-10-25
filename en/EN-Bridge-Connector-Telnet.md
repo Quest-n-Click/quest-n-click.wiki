@@ -1,12 +1,18 @@
 # Telnet connector
 
-> [Français](FR-Bridge-Connecteur-Telnet) · Type: how-to + reference · Audience: admin · Context: Reality Bridge · Status: ready · Applies from: 4.2.5
->
-> **The connectors (email, Telnet, SSH, Open Badges)** · contract: experimental · verified by CI (support matrix of 4.4.0, 2026-10-23): Node 22 on Ubuntu (Telnet and SSH not on Windows) · automated checks: jobs `connectors`, `connector-archive-e2e`; CI plan `reality`; 3 test files · people's passes: `connectors-real-security` not run ([#79](https://github.com/wanoo/quest-n-click/issues/79)) · known limits: `bridge-telnet-clear-text`
+> [Français](FR-Bridge-Connecteur-Telnet) · How-to + reference · Published, reviewed by a person · Applies from: 4.2.5
 
 The Telnet connector opens a small virtual terminal on a TCP port: a player connects, types the pairing code their
 game shows, then the commands the game declares (`lamp on`), and each declared command proposes its signal. Nothing
 typed is ever run: there is no shell behind it. It is experimental, like every connector ([Connectors overview](EN-Bridge-Connectors)).
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: admin · Context: Reality Bridge
+>
+> **The connectors (email, Telnet, SSH, Open Badges)** · contract: experimental · verified by CI (support matrix of 4.4.0, 2026-10-23): Node 22 on Ubuntu (Telnet and SSH not on Windows) · automated checks: jobs `connectors`, `connector-archive-e2e`; CI plan `reality`; 3 test files · people's passes: `connectors-real-security` not run ([#79](https://github.com/Quest-n-Click/quest-n-click/issues/79)) · known limits: `bridge-telnet-clear-text`
+
+</details>
 
 <a name="what-you-get"></a>
 
@@ -151,7 +157,7 @@ Stop the process (SIGTERM: it reads nothing more, drains, exits 0). If its token
 | Connections per address (`perAddress`) / in all (`maxConnections`) | 3 / 20 |
 | Wrong codes per address (`triesPerAddress` in `triesWindowMs`) | 6 in 10 minutes, across reconnections |
 
-> **Guarantee** · `bridge-telnet-address-limits` · referenced · scope self-checked by the author (AI), not reviewed
+> **Guarantee** · `bridge-telnet-address-limits` · referenced · executed on `b061c4ae6fbe` · scope reviewed
 > One address holds three connections at most, and its wrong codes are counted across reconnections; an unlinked
 > connection is closed.
 
@@ -168,12 +174,12 @@ of them.
 
 ## References
 
-- The code: [`connectors/src/telnet/connector.ts`](../../connectors/src/telnet/connector.ts),
-  [`connectors/src/terminal/`](../../connectors/src/terminal/guard.ts) (limits, lines, the virtual shell).
-- The threat model: [`docs/dev/threat-models/telnet.md`](../../docs/dev/threat-models/telnet.md).
-- Tested by [`tests/connectors-terminal.test.ts`](../../tests/connectors-terminal.test.ts): floods, slow clients, a
+- The code: [`connectors/src/telnet/connector.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/connectors/src/telnet/connector.ts),
+  [`connectors/src/terminal/`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/connectors/src/terminal/guard.ts) (limits, lines, the virtual shell).
+- The threat model: [`docs/dev/threat-models/telnet.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/threat-models/telnet.md).
+- Tested by [`tests/connectors-terminal.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tests/connectors-terminal.test.ts): floods, slow clients, a
   thousand connections.
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/bridge.connector-telnet.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20bridge.connector-telnet%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/bridge.connector-telnet.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20bridge.connector-telnet%20(en%2C%204.5.3))

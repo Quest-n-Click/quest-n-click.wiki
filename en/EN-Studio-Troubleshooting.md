@@ -1,12 +1,18 @@
 # Studio troubleshooting
 
-> [Français](FR-Studio-Depannage) · Type: troubleshooting · Audience: author · Context: local Studio · Status: ready · Applies from: 4.2.1
->
-> **The local Studio** · contract: stable · verified by CI (support matrix of 4.4.0, 2026-10-23): Chromium end to end (the Studio's checks); Windows: the unit suite only · automated checks: jobs `e2e`, `windows`; CI plan `e2e`, `windows`; 2 test files · people's passes: `studio-hero-matrix` not run ([#238](https://github.com/wanoo/quest-n-click/issues/238)) · known limits: `local-only-page`
+> [Français](FR-Studio-Depannage) · Troubleshooting · Published, reviewed by a person · Applies from: 4.2.1
 
 The local Studio refuses something, or a tool in it says it is unavailable. Find the exact message below: each one
 has its cause and its fix. Nothing in this page concerns the hosted Studio, whose 409 and 423 have their own pages
 (see "Neighbouring cases").
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: author · Context: local Studio
+>
+> **The local Studio** · contract: stable · verified by CI (support matrix of 4.4.0, 2026-10-23): Chromium end to end (the Studio's checks); Windows: the unit suite only · automated checks: jobs `e2e`, `windows`; CI plan `e2e`, `windows`; 2 test files · people's passes: `studio-hero-matrix` not run ([#238](https://github.com/Quest-n-Click/quest-n-click/issues/238)) · known limits: `local-only-page`
+
+</details>
 
 <a name="symptom"></a>
 
@@ -178,4 +184,4 @@ answers; the MCP client lists the `quest-n-click` tools and `list_rooms` answers
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/studio.troubleshooting.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.troubleshooting%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/studio.troubleshooting.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.troubleshooting%20(en%2C%204.5.3))

@@ -1,11 +1,17 @@
 # Local and LAN security
 
-> [Français](FR-Studio-Securite) · Type: explanation + reference · Audience: author · Context: local Studio · Status: ready · Applies from: 4.2.1
->
-> **The local Studio** · contract: stable · verified by CI (support matrix of 4.4.0, 2026-10-23): Chromium end to end (the Studio's checks); Windows: the unit suite only · automated checks: jobs `e2e`, `windows`; CI plan `e2e`, `windows`; 2 test files · people's passes: `studio-hero-matrix` not run ([#238](https://github.com/wanoo/quest-n-click/issues/238)) · known limits: `lan-is-not-public`
+> [Français](FR-Studio-Securite) · Explanation + reference · Published, reviewed by a person · Applies from: 4.2.1
 
 The local Studio writes files on your machine and can call a model provider with your key. This page says what
 protects those routes, on your own machine and on your local network, and where the protection stops.
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: author · Context: local Studio
+>
+> **The local Studio** · contract: stable · verified by CI (support matrix of 4.4.0, 2026-10-23): Chromium end to end (the Studio's checks); Windows: the unit suite only · automated checks: jobs `e2e`, `windows`; CI plan `e2e`, `windows`; 2 test files · people's passes: `studio-hero-matrix` not run ([#238](https://github.com/Quest-n-Click/quest-n-click/issues/238)) · known limits: `lan-is-not-public`
+
+</details>
 
 <a name="why"></a>
 
@@ -36,11 +42,11 @@ network ("SSRF"). The Studio closes each one by default and opens only what you 
 - **Never on the Internet.** Do not expose the development port to the Internet: the token protects a session on your
   network, not a public server. To put a Studio online, use the hosted Studio ([What runs where](EN-Team-What-Runs-Where)).
 
-> **Guarantee** · `lan-token-same-origin` · referenced · scope self-checked by the author (AI), not reviewed
+> **Guarantee** · `lan-token-same-origin` · referenced · executed on `b061c4ae6fbe` · scope reviewed
 > In LAN mode the Studio answers 401 to a request without the session's token, and 403 to a write whose `Origin` is
 > another site, even with the token.
 
-> **Guarantee** · `own-names-only` · referenced · scope self-checked by the author (AI), not reviewed
+> **Guarantee** · `own-names-only` · referenced · executed on `b061c4ae6fbe` · scope reviewed
 > A `Host` that is not this machine (or an address `studio:lan` serves) is refused, even with a matching `Origin`.
 
 <a name="providers"></a>
@@ -62,7 +68,7 @@ network ("SSRF"). The Studio closes each one by default and opens only what you 
 
 A game's TypeScript and its custom commands are trusted code, not sandboxed data: the Studio, the validator and the
 solver run them on your machine. Open only games you trust, as you would any project you `npm install`. See
-[`SECURITY.md`](../../SECURITY.md).
+[`SECURITY.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/SECURITY.md).
 
 > **Limit** · `lan-is-not-public`
 > The LAN token is a convenience for a phone on your own network: it is shown in the terminal and in the URL, and
@@ -90,14 +96,14 @@ solver run them on your machine. Open only games you trust, as you would any pro
 
 ## Decisions and ADRs
 
-- Sources: [`tools/studio/security.ts`](../../tools/studio/security.ts), [`tools/serve-args.ts`](../../tools/serve-args.ts),
-  [`tools/studio/assistant.ts`](../../tools/studio/assistant.ts), [`vite.config.ts`](../../vite.config.ts).
-- The variables: [`WEB_SCUMM_STUDIO_TOKEN`](reference.environment-variables.md#web-scumm-studio-token),
-  [`WEB_SCUMM_STUDIO_HOSTS`](reference.environment-variables.md#web-scumm-studio-hosts),
-  [`WEB_SCUMM_LAN`](reference.environment-variables.md#web-scumm-lan),
-  [`WEB_SCUMM_ALLOW_CUSTOM_PROVIDER`](reference.environment-variables.md#web-scumm-allow-custom-provider).
+- Sources: [`tools/studio/security.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/studio/security.ts), [`tools/serve-args.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/serve-args.ts),
+  [`tools/studio/assistant.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/studio/assistant.ts), [`vite.config.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/vite.config.ts).
+- The variables: [`WEB_SCUMM_STUDIO_TOKEN`](EN-Reference-Environment-Variables#web-scumm-studio-token),
+  [`WEB_SCUMM_STUDIO_HOSTS`](EN-Reference-Environment-Variables#web-scumm-studio-hosts),
+  [`WEB_SCUMM_LAN`](EN-Reference-Environment-Variables#web-scumm-lan),
+  [`WEB_SCUMM_ALLOW_CUSTOM_PROVIDER`](EN-Reference-Environment-Variables#web-scumm-allow-custom-provider).
 - When a route refuses: [Studio troubleshooting](EN-Studio-Troubleshooting).
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/studio.security.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.security%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/studio.security.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.security%20(en%2C%204.5.3))

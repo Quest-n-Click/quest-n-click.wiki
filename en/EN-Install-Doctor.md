@@ -1,10 +1,16 @@
 # doctor: checking your machine
 
-> [Français](FR-Installer-Doctor) · Type: reference + troubleshooting · Audience: author, contributor · Context: engine repository, created project · Status: ready · Applies from: 4.1.8
+> [Français](FR-Installer-Doctor) · Reference + troubleshooting · Published, partly reviewed by a person · Applies from: 4.1.8
 
 `doctor` reports, one line each, whether the prerequisites of quest'n'click are on this machine, and how to install
 what is missing. It never installs anything. It runs in the engine repository as `npm run doctor`, and in a created
 project as `npx quest-n-click doctor` (which needs a workaround today: [below](#in-created-project)).
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: author, contributor · Context: engine repository, created project
+
+</details>
 
 <a name="run"></a>
 
@@ -31,7 +37,7 @@ Both run the same file, `tools/doctor.ts`, whose checks live in `tools/doctor-ch
 |---|---|---|---|
 | `Node.js` | the running Node's major version is 22 or more | yes | `Install Node.js 22 or newer.` |
 | `Python` | `python3 -c …` prints its version | optional (required with `--release`) | `Install Python 3 to prepare the assets (npm run assets).` |
-| `Python image modules` | `python3` imports Pillow, NumPy and SciPy | optional (required with `--release`) | `Run: python3 -m pip install -r requirements.txt` |
+| `Python image modules` | `python3` imports Pillow, NumPy and SciPy | optional (required with `--release`) | `Run: python3 -m pip install --require-hashes -r requirements.txt` |
 | `ffmpeg` | `ffmpeg -version` succeeds | optional (required with `--release`) | `Install ffmpeg to build audio.` |
 | `Playwright Chromium` | Playwright's Chromium executable exists | yes | `Run: npx playwright install chromium` |
 | `Playwright Firefox` | its executable exists | optional | `Run: npx playwright install firefox` |
@@ -42,7 +48,7 @@ The `Reality Bridge` line fails only when Node's WebCrypto has no Ed25519. When 
 says `Biscuit not installed (only a Bridge needs it)`: a game that runs no Bridge never needs it.
 
 The Python fix names `requirements.txt` at the current folder: in a created project the file is
-`node_modules/quest-n-click/requirements.txt`.
+`node_modules/@quest-n-click/engine/requirements.txt`.
 
 <a name="output"></a>
 
@@ -74,7 +80,7 @@ Development, asset and browser-test prerequisites are ready.
 That run shows a limit of the probe: Pillow 12.3.0 passes, while `requirements.txt` pins 13.0.0. `doctor` checks
 that the modules import, not their versions.
 
-> **Guarantee** · `doctor-optional-not-fatal` · referenced · scope self-checked by the author (AI), not reviewed
+> **Guarantee** · `doctor-optional-not-fatal` · referenced · executed on `b061c4ae6fbe` · scope reviewed
 > A missing Python, Python module, ffmpeg or WebKit is reported with its fix and does not make `doctor` fail; a
 > missing Node 22 or Chromium does. With `--release`, Python, its modules and ffmpeg become required, and WebKit stays
 > optional. The test runs the checks with probes it injects, not on a real machine.
@@ -110,7 +116,7 @@ the browsers' executables. The engine package does not depend on Playwright (`sc
 other test tools), so in a fresh project the command stops before printing anything:
 
 ```text
-Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'playwright' imported from …/my-game/node_modules/quest-n-click/tools/doctor.ts
+Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'playwright' imported from …/my-game/node_modules/@quest-n-click/engine/tools/doctor.ts
 ```
 
 Observed on 23 Oct 2026 in a project created from the v4.4.0 archive; the code of `main` is the same. Nothing in a
@@ -151,4 +157,4 @@ what a created project needs: `node --version` (22.12 or newer), `python3 -c "im
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/install.doctor.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.doctor%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/install.doctor.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.doctor%20(en%2C%204.5.3))

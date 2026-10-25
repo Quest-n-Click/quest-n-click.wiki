@@ -1,14 +1,20 @@
 # Voix et matrice héros × langues
 
-> [English](EN-Studio-Voices-Matrix) · Type : procédure · Public : auteur · Contexte : Studio local · Statut : prête · S'applique depuis : 4.4.0
->
-> **Le Studio local** · contrat : stable · vérifié par la CI (matrice de support de la 4.4.0, 2026-10-23) : Chromium de bout en bout (les vérifications du Studio) ; Windows : la suite unitaire seulement · vérifications automatiques : jobs `e2e`, `windows` ; plan de CI `e2e`, `windows` ; 2 fichiers de tests · passes humaines : `studio-hero-matrix` pas faite ([#238](https://github.com/wanoo/quest-n-click/issues/238)) · limites connues : `table-dev-server`, `matrix-bounds`
->
-> **Voix et musique** · contrat : stable · vérifié par la CI (matrice de support de la 4.4.0, 2026-10-23) : Le directeur musical dans Chromium et WebKit · vérifications automatiques : jobs `e2e` ; plan de CI `e2e` ; 2 fichiers de tests · passes humaines : `voices-listening` pas faite ([#87](https://github.com/wanoo/quest-n-click/issues/87)) · limites connues : `table-dev-server`, `matrix-bounds`
+> [English](EN-Studio-Voices-Matrix) · Procédure · Publiée, relue par une personne · S'applique depuis : 4.4.0
 
 L'onglet Voices porte le tableau d'enregistrement des voix, par langue, et sa seconde vue, **Heroes × languages** :
 chaque réplique qui dépend du héros, le texte que lit chaque héros dans chaque langue et le clip qui se joue, avec ce
 qui manque.
+
+<details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
+
+> Public : auteur · Contexte : Studio local
+>
+> **Le Studio local** · contrat : stable · vérifié par la CI (matrice de support de la 4.4.0, 2026-10-23) : Chromium de bout en bout (les vérifications du Studio) ; Windows : la suite unitaire seulement · vérifications automatiques : jobs `e2e`, `windows` ; plan de CI `e2e`, `windows` ; 2 fichiers de tests · passes humaines : `studio-hero-matrix` pas faite ([#238](https://github.com/Quest-n-Click/quest-n-click/issues/238)) · limites connues : `table-dev-server`, `matrix-bounds`
+>
+> **Voix et musique** · contrat : stable · vérifié par la CI (matrice de support de la 4.4.0, 2026-10-23) : Le directeur musical dans Chromium et WebKit · vérifications automatiques : jobs `e2e` ; plan de CI `e2e` ; 2 fichiers de tests · passes humaines : `voices-listening` pas faite ([#87](https://github.com/Quest-n-Click/quest-n-click/issues/87)) · limites connues : `table-dev-server`, `matrix-bounds`
+
+</details>
 
 <a name="what-you-get"></a>
 
@@ -124,11 +130,11 @@ Un changement de statut, de comédien ou de note s'annule depuis l'en-tête pend
 
 ## Références
 
-- [`src/studio/voices.ts`](../../src/studio/voices.ts), [`src/studio/hero-matrix.ts`](../../src/studio/hero-matrix.ts),
-  [`src/engine/tools/hero-matrix.ts`](../../src/engine/tools/hero-matrix.ts), [`tools/voices.ts`](../../tools/voices.ts).
+- [`src/studio/voices.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/studio/voices.ts), [`src/studio/hero-matrix.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/studio/hero-matrix.ts),
+  [`src/engine/tools/hero-matrix.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/tools/hero-matrix.ts), [`tools/voices.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/voices.ts).
 - Les routes `GET voices[/:lang]`, `PUT voices/:lang/:id`, `GET voices/:lang/csv` et `GET hero-matrix`
   (`{ langs, flags, columns, rows, truncated? }`) : [API du Studio](FR-Studio-API).
 
 ---
 
-[Modifier la source de cette page](https://github.com/wanoo/quest-n-click/edit/main/wiki/fr/studio.voices-matrix.md) · [Signaler une erreur](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.voices-matrix%20(fr%2C%204.4.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/studio.voices-matrix.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.voices-matrix%20(fr%2C%204.5.3))

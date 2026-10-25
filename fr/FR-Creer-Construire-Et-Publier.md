@@ -1,11 +1,17 @@
 # Construire et publier un jeu
 
-> [English](EN-Create-Build-And-Release) · Type : procédure · Public : auteur · Contexte : dépôt du moteur, projet créé · Statut : prête · S'applique depuis : 4.2.5
+> [English](EN-Create-Build-And-Release) · Procédure · Publiée, relue en partie par une personne · S'applique depuis : 4.2.5
 
 `npm run build` fait d'un jeu un dossier statique, `dist/`, que n'importe quel hébergeur web sait servir : le jeu, ses
 assets, son service worker et ses licences. Une construction de release ajoute les contrôles qu'un jeu doit passer
 avant que des gens y jouent : provenance verrouillée, budgets, traductions, voix, playtests et preuve exhaustive. Cette
 page dit ce que vérifie chaque commande, dans quel dossier elle se lance, et quoi regarder avant d'envoyer le lien.
+
+<details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
+
+> Public : auteur · Contexte : dépôt du moteur, projet créé
+
+</details>
 
 <a name="what-you-get"></a>
 
@@ -40,7 +46,7 @@ ses commandes `build` et `release` existent depuis la 3.9.0 ; `npm start` est un
   Voir [Prérequis](FR-Installer-Prerequis).
 - Python 3 avec les paquets de `requirements.txt` (Pillow d'abord) : `npm run assets` transforme `art/` et `audio/` en
   `public/assets`, et le `build` d'un projet créé le lance à chaque fois. Dans un projet créé, le fichier est
-  `node_modules/quest-n-click/requirements.txt`.
+  `node_modules/@quest-n-click/engine/requirements.txt`.
 - ffmpeg quand le jeu a des sons, des musiques ou des vidéos à encoder, et pour une release quand le jeu déclare une
   musique en stems (`validate --release` les mesure avec ffprobe).
 - Un jeu qui passe ses vérifications : [Vérifier son jeu](FR-Creer-Verifier-Son-Jeu). La construction les relance et s'arrête
@@ -51,7 +57,7 @@ ses commandes `build` et `release` existent depuis la 3.9.0 ; `npm start` est un
 ## Où lancer les commandes
 
 - « Dans le projet créé » : le dossier fait par `quest-n-click create`, celui qui contient `game/` et `package.json`.
-- « Dans le dépôt du moteur » : le clone de `wanoo/quest-n-click`. Le jeu construit est celui que nomme `GAME`, sinon
+- « Dans le dépôt du moteur » : le clone de `Quest-n-Click/quest-n-click`. Le jeu construit est celui que nomme `GAME`, sinon
   celui choisi par `npm run game`, sinon `package.json` → `config.game`, sinon `demo`.
 
 <a name="steps"></a>
@@ -216,12 +222,30 @@ ajoutez-les-y.
 
 | Symptôme | Cause | Correction |
 |---|---|---|
-| `python3` introuvable, ou `No module named 'PIL'` | L'étape des assets demande Python 3 et Pillow | `pip install -r node_modules/quest-n-click/requirements.txt` (projet créé) ou `pip install -r requirements.txt` (dépôt du moteur) |
+| `python3` introuvable, ou `No module named 'PIL'` | L'étape des assets demande Python 3 et Pillow | `pip install --require-hashes -r node_modules/@quest-n-click/engine/requirements.txt` (projet créé) ou `pip install --require-hashes -r requirements.txt` (dépôt du moteur) |
 | `provenance.lock.json › missing: a release ships the files that were reviewed` | Pas encore de verrou | Relire les assets, puis les verrouiller (étape 3) |
 | Un placeholder refusé par `validate --release` | Les images du modèle sont toujours là | Les remplacer, ou les nommer dans `releaseExceptions` avec une raison (refusé par `--commercial`) |
 | `audio.scores › ffprobe not found` | Une release mesure les stems | Installer ffmpeg, puis `npx quest-n-click doctor` |
 | Un fichier de `dist/` non recensé | Un fichier égaré dans `public/`, ou un asset d'un autre jeu | Le retirer, ou le déclarer (un fichier de données que le jeu nomme) |
 | Une page blanche une fois en ligne, sous `/<dépôt>/` | Construit sans `BASE_PATH` | [Sous-chemin](FR-Creer-Sous-Chemin-Et-Cache#sub-path) |
+| `audit: <n> leak(s) found` sur un mot de votre jeu | Un mot du projet privé d'origine du moteur est aussi, par hasard, un mot de votre jeu (le prénom d'une vraie personne) | [L'autoriser pour votre jeu](#audit-allow) |
+
+<a name="audit-allow"></a>
+
+### Un mot de votre jeu bloqué par l'audit des fuites
+
+`audit:assets` (lancé par `build:game`) bloque les mots du projet privé d'origine du moteur, gardés en préfixes SHA-1.
+Quand l'un d'eux est aussi un mot dont votre jeu a besoin, autorisez-le pour votre jeu seulement, dans
+`games/<id>/audit-allow.json`, par le préfixe que l'audit garde déjà et une raison qui n'écrit pas le mot :
+
+```json
+{ "allow": [{ "sha1": "<les 12 premiers chiffres hexadécimaux du SHA-1 du mot>", "why": "une collègue dans le jeu" }] }
+```
+
+Le préfixe d'un mot : `node -e "console.log(require('crypto').createHash('sha1').update('<mot>').digest('hex').slice(0, 12))"`,
+en minuscules. Le mot est alors autorisé dans `games/<id>/` (sauf dans `audit-allow.json` lui-même) et, quand `<id>`
+est le jeu construit, dans `public/assets/` ; partout ailleurs, c'est toujours une fuite. Un préfixe que l'audit ne
+bloque pas arrête l'audit : le fichier ne peut pas survivre au mot qu'il excuse.
 
 <a name="files-changed"></a>
 
@@ -231,7 +255,7 @@ ajoutez-les-y.
 - `public/assets/` et `.cache/refs.json` : écrits par `assets` (commités dans le dépôt du moteur, pas dans un projet
   créé).
 - `games/<id>/data/` (dépôt du moteur) : le fichier de la fin scellée, écrit par `seal`.
-- Rien dans `node_modules/quest-n-click` : le moteur est lu, jamais écrit.
+- Rien dans `node_modules/@quest-n-click/engine` : le moteur est lu, jamais écrit.
 
 <a name="recovery"></a>
 
@@ -245,14 +269,14 @@ sauvegardes des joueurs est dans [Retour arrière](FR-Creer-Sous-Chemin-Et-Cache
 
 ## Références
 
-- [`cli/quest-n-click.mjs`](../../cli/quest-n-click.mjs) : ce que lancent `build` et `release` dans un projet créé.
-- [`package.json`](../../package.json) : `build`, `build:game`, `verify:release`, `verify:commercial`, `prove:game`,
-  `start` dans le dépôt du moteur ; [`scripts/start.mjs`](../../scripts/start.mjs).
-- [`tools/dist.ts`](../../tools/dist.ts) : ce que `dist/` peut contenir ; [`tools/validate.ts`](../../tools/validate.ts) :
+- [`cli/quest-n-click.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/cli/quest-n-click.mjs) : ce que lancent `build` et `release` dans un projet créé.
+- [`package.json`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/package.json) : `build`, `build:game`, `verify:release`, `verify:commercial`, `prove:game`,
+  `start` dans le dépôt du moteur ; [`scripts/start.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/scripts/start.mjs).
+- [`tools/dist.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/dist.ts) : ce que `dist/` peut contenir ; [`tools/validate.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/validate.ts) :
   les contrôles de release et commerciaux.
-- [`vite.config.ts`](../../vite.config.ts) : la construction et le service worker.
+- [`vite.config.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/vite.config.ts) : la construction et le service worker.
 - [Scripts npm](FR-Reference-Scripts-NPM), [Le paquet](FR-Installer-Paquet).
 
 ---
 
-[Modifier la source de cette page](https://github.com/wanoo/quest-n-click/edit/main/wiki/fr/create.build-release.md) · [Signaler une erreur](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.build-release%20(fr%2C%204.4.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.build-release.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.build-release%20(fr%2C%204.5.3))

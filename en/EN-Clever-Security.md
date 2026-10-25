@@ -1,11 +1,17 @@
 # Security
 
-> [Français](FR-Clever-Securite) · Type: explanation + reference · Audience: admin · Context: hosted Studio · Status: ready · Applies from: 4.2.3
->
-> **The Studio Server (hosted team Studio)** · contract: experimental · verified by CI (support matrix of 4.4.0, 2026-10-23): Postgres, S3 and Keycloak in CI; Chromium and Firefox (job studio-hosted); WebKit on macOS, by hand only · automated checks: jobs `studio-hosted`, `studio-install-smoke`; CI plan `studioHosted`; 3 test files · people's passes: `studio-hosted` not run ([#149](https://github.com/wanoo/quest-n-click/issues/149)), `studio-collab` not run ([#150](https://github.com/wanoo/quest-n-click/issues/150)), `studio-preview` not run ([#166](https://github.com/wanoo/quest-n-click/issues/166)), `studio-assets-hosted` not run ([#167](https://github.com/wanoo/quest-n-click/issues/167)), `studio-mcp-remote` not run ([#196](https://github.com/wanoo/quest-n-click/issues/196)), `studio-oidc-generic` not run ([#197](https://github.com/wanoo/quest-n-click/issues/197)) · known limits: `worker-network`
+> [Français](FR-Clever-Securite) · Explanation + reference · Published, partly reviewed by a person · Applies from: 4.2.3
 
 How a hosted Studio on Clever Cloud decides who a request is, what it may do, how fast a removed member loses access,
 and why the game's code never touches a secret. Each rule here is read from the current code; its limits are said.
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: admin · Context: hosted Studio
+>
+> **The Studio Server (hosted team Studio)** · contract: experimental · verified by CI (support matrix of 4.4.0, 2026-10-23): Postgres, S3 and Keycloak in CI; Chromium and Firefox (job studio-hosted); WebKit on macOS, by hand only · automated checks: jobs `studio-hosted`, `studio-install-smoke`; CI plan `studioHosted`; 3 test files · people's passes: `studio-hosted` not run ([#149](https://github.com/Quest-n-Click/quest-n-click/issues/149)), `studio-collab` not run ([#150](https://github.com/Quest-n-Click/quest-n-click/issues/150)), `studio-preview` not run ([#166](https://github.com/Quest-n-Click/quest-n-click/issues/166)), `studio-assets-hosted` not run ([#167](https://github.com/Quest-n-Click/quest-n-click/issues/167)), `studio-mcp-remote` not run ([#196](https://github.com/Quest-n-Click/quest-n-click/issues/196)), `studio-oidc-generic` not run ([#197](https://github.com/Quest-n-Click/quest-n-click/issues/197)) · known limits: `worker-network`
+
+</details>
 
 <a name="why"></a>
 
@@ -48,7 +54,7 @@ owner can be neither demoted nor removed.
 
 Browser sessions also end after 8 h idle or 24 h in all (`sessions.idleHours`, `sessions.absoluteHours`).
 
-> **Guarantee** · `provider-unreachable-suspends` · referenced · scope self-checked by the author (AI), not reviewed
+> **Guarantee** · `provider-unreachable-suspends` · referenced · executed on `b061c4ae6fbe` · scope reviewed
 > When the provider cannot be reached for longer than R, a session is suspended: the Studio answers 503 rather than
 > serving it unchecked, and the session comes back once the provider answers a check. The test runs on a simulated
 > clock, against a test provider.
@@ -95,7 +101,8 @@ input (it can add owners). The full list: [Configuration](EN-Clever-Configuratio
 ## The game's cookie and the domains
 
 With `publicUrl` and `playUrl` on two subdomains of one domain, the Studio and the game are one site and the game's
-frame keeps its cookie in every browser. Two `*.cleverapps.io` names are two sites, where the cookie survives only as a
+frame keeps its cookie in Chromium, Firefox and WebKit on macOS, where the hosted e2e checks it (not WebKit on Linux;
+a real Safari is not checked yet). Two `*.cleverapps.io` names are two sites, where the cookie survives only as a
 partitioned one (CHIPS), which WebKit on Linux does not keep: [Domains and TLS](EN-Clever-Domains-And-TLS#why-one-domain).
 
 <a name="alternatives"></a>
@@ -119,15 +126,15 @@ partitioned one (CHIPS), which WebKit on Linux does not keep: [Domains and TLS](
 
 ## Decisions and ADRs
 
-- [ADR 0027, identity, sessions, tokens](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0027-studio-oidc-sessions-tokens.md);
-  [ADR 0028, where the game's code runs](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0028-studio-content-execution.md);
-  [the threat model](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/threat-models/studio-server.md).
-- The code: [`studio-server/src/server/auth/gate.ts`](../../studio-server/src/server/auth/gate.ts),
-  [`studio-server/src/server/auth/routes.ts`](../../studio-server/src/server/auth/routes.ts),
-  [`studio-server/src/server/play.ts`](../../studio-server/src/server/play.ts),
-  [`studio-server/src/worker/job.ts`](../../studio-server/src/worker/job.ts).
-- The test behind the guarantee: [`tests/studio-auth.test.ts`](../../tests/studio-auth.test.ts).
+- [ADR 0027, identity, sessions, tokens](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0027-studio-oidc-sessions-tokens.md);
+  [ADR 0028, where the game's code runs](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0028-studio-content-execution.md);
+  [the threat model](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/threat-models/studio-server.md).
+- The code: [`studio-server/src/server/auth/gate.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/server/auth/gate.ts),
+  [`studio-server/src/server/auth/routes.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/server/auth/routes.ts),
+  [`studio-server/src/server/play.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/server/play.ts),
+  [`studio-server/src/worker/job.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/worker/job.ts).
+- The test behind the guarantee: [`tests/studio-auth.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tests/studio-auth.test.ts).
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/clever.security.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20clever.security%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/clever.security.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20clever.security%20(en%2C%204.5.3))

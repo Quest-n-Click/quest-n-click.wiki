@@ -1,28 +1,34 @@
 # API publique
 
-> [English](EN-Engine-Public-API) · Type : référence · Public : auteur, contributeur · Contexte : dépôt du moteur, projet créé · Statut : prête · S'applique depuis : 4.4.0
->
-> **L'API publique** · contrat : stable · vérifié par la CI (matrice de support de la 4.4.0, 2026-10-23) : Node 22 et 24 sous Ubuntu · vérifications automatiques : jobs `check`, `external-consumer` ; plan de CI `node24`, `freshInstall` ; 2 fichiers de tests · passes humaines : aucune · limites connues : aucune listée sur cette page
+> [English](EN-Engine-Public-API) · Référence · Publiée, relue en partie par une personne · S'applique depuis : 4.4.0
 
 Ce qu'un jeu, une page hôte et les tests d'un jeu peuvent importer du moteur : cinq modules d'entrée et la commande
 `quest-n-click`. Leurs noms sont le contrat ; tout le reste de `src/engine` est interne. La partie
 [Signatures](#signatures) de la fin est générée depuis les sources.
+
+<details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
+
+> Public : auteur, contributeur · Contexte : dépôt du moteur, projet créé
+>
+> **L'API publique** · contrat : stable · vérifié par la CI (matrice de support de la 4.4.0, 2026-10-23) : Node 22 et 24 sous Ubuntu · vérifications automatiques : jobs `check`, `external-consumer` ; plan de CI `node24`, `freshInstall` ; 2 fichiers de tests · passes humaines : aucune · limites connues : aucune listée sur cette page
+
+</details>
 
 <a name="overview"></a>
 
 ## Le contrat
 
 Depuis la 4.0, un jeu, une page hôte et les tests d'un jeu utilisent les modules d'entrée et la commande
-`quest-n-click`. Leurs noms sont le contrat : [`tests/api-surface.json`](../../tests/api-surface.json) les liste,
-[`tests/api-surface.test.ts`](../../tests/api-surface.test.ts) échoue quand l'un change sans la documentation, et
+`quest-n-click`. Leurs noms sont le contrat : [`tests/api-surface.json`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tests/api-surface.json) les liste,
+[`tests/api-surface.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tests/api-surface.test.ts) échoue quand l'un change sans la documentation, et
 [start.stability.md](FR-Demarrer-Stabilite) dit comment un changement se fait (annoncé dans le CHANGELOG, puis retiré à la
 version majeure suivante). Tout le reste de `src/engine` est interne et peut changer à chaque release ; l'alias
 `@engine/*` y mène toujours, sans cette promesse.
 
-- **Dans un projet créé**, les entrées sont `quest-n-click/content`, `quest-n-click/player`,
-  `quest-n-click/minigames`, `quest-n-click/testing` et, depuis la 4.1.1, `quest-n-click/reality` (les `exports` du
+- **Dans un projet créé**, les entrées sont `@quest-n-click/engine/content`, `@quest-n-click/engine/player`,
+  `@quest-n-click/engine/minigames`, `@quest-n-click/engine/testing` et, depuis la 4.1.1, `@quest-n-click/engine/reality` (les `exports` du
   paquet).
-- **Dans le dépôt du moteur**, les mêmes noms mènent à [`src/engine/api/`](../../src/engine/api/).
+- **Dans le dépôt du moteur**, les mêmes noms mènent à [`src/engine/api/`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/api).
 - Les anciens noms `web-scumm/content` et les autres (avant la 4.2.5, décision D47) se résolvaient pendant toute la
   4.2.x et disparaissent en 4.3.0 : `quest-n-click migrate` les renomme.
 - Le `web-scumm-save` de l'enveloppe de sauvegarde et les autres chaînes `format` des fichiers sont des identifiants de
@@ -37,7 +43,7 @@ transcriptions des mini-jeux, `WorldSignalV2`).
 
 <a name="content"></a>
 
-## `quest-n-click/content` : écrire un jeu
+## `@quest-n-click/engine/content` : écrire un jeu
 
 | Nom | Quoi |
 |---|---|
@@ -82,7 +88,7 @@ transcriptions des mini-jeux, `WorldSignalV2`).
 
 <a name="player"></a>
 
-## `quest-n-click/player` : lancer le jeu dans une page
+## `@quest-n-click/engine/player` : lancer le jeu dans une page
 
 | Nom | Quoi |
 |---|---|
@@ -99,7 +105,7 @@ transcriptions des mini-jeux, `WorldSignalV2`).
 
 <a name="minigames"></a>
 
-## `quest-n-click/minigames` : les mini-jeux comme greffons
+## `@quest-n-click/engine/minigames` : les mini-jeux comme greffons
 
 | Nom | Quoi |
 |---|---|
@@ -114,7 +120,7 @@ Comment en écrire un : [create.custom-minigame.md](FR-Creer-Mini-Jeu-Sur-Mesure
 
 <a name="testing"></a>
 
-## `quest-n-click/testing` : les tests d'un jeu
+## `@quest-n-click/engine/testing` : les tests d'un jeu
 
 | Nom | Quoi |
 |---|---|
@@ -131,7 +137,7 @@ Comment en écrire un : [create.custom-minigame.md](FR-Creer-Mini-Jeu-Sur-Mesure
 
 <a name="reality"></a>
 
-## `quest-n-click/reality` : les signaux du monde extérieur (4.1.1)
+## `@quest-n-click/engine/reality` : les signaux du monde extérieur (4.1.1)
 
 Le signal signé et sa vérification, le client et son transport HTTP, le simulateur, le manifeste. Un jeu avec son
 propre transport implémente `WorldSignalPort`. Ce qu'un jeu déclare et comment un Bridge le vérifie :
@@ -156,7 +162,7 @@ propre transport implémente `WorldSignalPort`. Ce qu'un jeu déclare et comment
 - **Schéma d'écriture** : `schemaVersion: 3` dans `defineGame` ; `quest-n-click migrate` (dans un projet créé) y amène
   un jeu plus ancien.
 - **Sauvegardes** : l'enveloppe `web-scumm-save` schéma 3 ; chaque sauvegarde de la lignée 3.x se charge en 4.x
-  ([`tests/save-v3.test.ts`](../../tests/save-v3.test.ts) en garde une par release).
+  ([`tests/save-v3.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tests/save-v3.test.ts) en garde une par release).
 - **Studio et MCP** : les outils de `npm run mcp` sont décrits par leurs schémas
   ([studio.mcp-tools.md](FR-Studio-Outils-MCP)) ; leurs noms et leurs arguments obligatoires et facultatifs sont dans
   `tests/api-surface.json` (`mcp`) : un outil retiré ou un argument obligatoire ajouté est un changement d'API comme un
@@ -168,7 +174,7 @@ propre transport implémente `WorldSignalPort`. Ce qu'un jeu déclare et comment
 ## Signatures
 
 Une table par entrée, une ligne par export, lues dans les sources avec le compilateur TypeScript
-([`tools/api-doc.ts`](../../tools/api-doc.ts)) : la signature (une plus large est coupée à 160 caractères : la page est
+([`tools/api-doc.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/api-doc.ts)) : la signature (une plus large est coupée à 160 caractères : la page est
 une carte, la source est le territoire), la stabilité déclarée, et la première phrase du commentaire de la
 déclaration, en anglais comme l'écrit la source. Pour la régénérer, dans le dépôt du moteur, depuis son dossier racine :
 
@@ -179,13 +185,13 @@ npm run wiki -- generate engine.api
 
 `npm run wiki -- check` échoue quand elle est en retard sur le code, ou quand un export n'a ni description ni
 stabilité. `npx tsx tools/api-doc.ts` (`--check` pour seulement vérifier) la réécrit, comme
-`npm run wiki -- generate engine.api`, et [`tests/api-doc.test.ts`](../../tests/api-doc.test.ts) la vérifie.
+`npm run wiki -- generate engine.api`, et [`tests/api-doc.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tests/api-doc.test.ts) la vérifie.
 
 <!-- generated:begin -->
 
 <a name="content-reference"></a>
 
-### quest-n-click/content
+### @quest-n-click/engine/content
 
 | Nom | Signature | Stabilité | Doc |
 |---|---|---|---|
@@ -328,7 +334,7 @@ stabilité. `npx tsx tools/api-doc.ts` (`--check` pour seulement vérifier) la r
 
 <a name="player-reference"></a>
 
-### quest-n-click/player
+### @quest-n-click/engine/player
 
 | Nom | Signature | Stabilité | Doc |
 |---|---|---|---|
@@ -356,7 +362,7 @@ stabilité. `npx tsx tools/api-doc.ts` (`--check` pour seulement vérifier) la r
 
 <a name="minigames-reference"></a>
 
-### quest-n-click/minigames
+### @quest-n-click/engine/minigames
 
 | Nom | Signature | Stabilité | Doc |
 |---|---|---|---|
@@ -367,7 +373,7 @@ stabilité. `npx tsx tools/api-doc.ts` (`--check` pour seulement vérifier) la r
 
 <a name="testing-reference"></a>
 
-### quest-n-click/testing
+### @quest-n-click/engine/testing
 
 | Nom | Signature | Stabilité | Doc |
 |---|---|---|---|
@@ -418,7 +424,7 @@ stabilité. `npx tsx tools/api-doc.ts` (`--check` pour seulement vérifier) la r
 
 <a name="reality-reference"></a>
 
-### quest-n-click/reality
+### @quest-n-click/engine/reality
 
 | Nom | Signature | Stabilité | Doc |
 |---|---|---|---|
@@ -460,4 +466,4 @@ stabilité. `npx tsx tools/api-doc.ts` (`--check` pour seulement vérifier) la r
 
 ---
 
-[Modifier la source de cette page](https://github.com/wanoo/quest-n-click/edit/main/wiki/fr/engine.api.md) · [Signaler une erreur](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20engine.api%20(fr%2C%204.4.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/engine.api.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20engine.api%20(fr%2C%204.5.3))

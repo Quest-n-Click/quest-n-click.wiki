@@ -1,11 +1,17 @@
 # Rotating keys
 
-> [Français](FR-Clever-Renouveler-Les-Cles) · Type: how-to · Audience: admin · Context: hosted Studio · Status: ready · Applies from: 4.2.3
->
-> **The Studio Server (hosted team Studio)** · contract: experimental · verified by CI (support matrix of 4.4.0, 2026-10-23): Postgres, S3 and Keycloak in CI; Chromium and Firefox (job studio-hosted); WebKit on macOS, by hand only · automated checks: jobs `studio-hosted`, `studio-install-smoke`; CI plan `studioHosted`; 3 test files · people's passes: `studio-hosted` not run ([#149](https://github.com/wanoo/quest-n-click/issues/149)), `studio-collab` not run ([#150](https://github.com/wanoo/quest-n-click/issues/150)), `studio-preview` not run ([#166](https://github.com/wanoo/quest-n-click/issues/166)), `studio-assets-hosted` not run ([#167](https://github.com/wanoo/quest-n-click/issues/167)), `studio-mcp-remote` not run ([#196](https://github.com/wanoo/quest-n-click/issues/196)), `studio-oidc-generic` not run ([#197](https://github.com/wanoo/quest-n-click/issues/197)) · known limits: `builds-old-key`
+> [Français](FR-Clever-Renouveler-Les-Cles) · How-to · Published, reviewed by a person · Applies from: 4.2.3
 
 How to replace each secret of a hosted Studio, and what each change does to the people logged in: the session key,
 the worker's job key, the provider's client secret, the Git deploy key and the metrics token.
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: admin · Context: hosted Studio
+>
+> **The Studio Server (hosted team Studio)** · contract: experimental · verified by CI (support matrix of 4.4.0, 2026-10-23): Postgres, S3 and Keycloak in CI; Chromium and Firefox (job studio-hosted); WebKit on macOS, by hand only · automated checks: jobs `studio-hosted`, `studio-install-smoke`; CI plan `studioHosted`; 3 test files · people's passes: `studio-hosted` not run ([#149](https://github.com/Quest-n-Click/quest-n-click/issues/149)), `studio-collab` not run ([#150](https://github.com/Quest-n-Click/quest-n-click/issues/150)), `studio-preview` not run ([#166](https://github.com/Quest-n-Click/quest-n-click/issues/166)), `studio-assets-hosted` not run ([#167](https://github.com/Quest-n-Click/quest-n-click/issues/167)), `studio-mcp-remote` not run ([#196](https://github.com/Quest-n-Click/quest-n-click/issues/196)), `studio-oidc-generic` not run ([#197](https://github.com/Quest-n-Click/quest-n-click/issues/197)) · known limits: `builds-old-key`
+
+</details>
 
 <a name="what-you-get"></a>
 
@@ -75,7 +81,7 @@ refresh token and id_token (AES-256-GCM). It is a ring, comma-separated: the **f
 checked: log in again" (401) and logs in again. The Bearer tokens of the CLI and the MCP are not sealed with this key
 and are not affected.
 
-> **Guarantee** · `unreadable-session-ends` · referenced · scope self-checked by the author (AI), not reviewed
+> **Guarantee** · `unreadable-session-ends` · referenced · executed on `b061c4ae6fbe` · scope reviewed
 > A session whose sealed refresh token can no longer be opened (its key left the ring) ends at its next check, with a
 > 401, rather than living unchecked to its absolute lifetime.
 
@@ -197,17 +203,17 @@ removed from the ring cannot be brought back for the sessions it sealed: they ha
 
 ## References
 
-- The ring: [`studio-server/src/server/auth/store.ts`](../../studio-server/src/server/auth/store.ts) (`Sealer`); the
-  checks: [`studio-server/src/server/auth/gate.ts`](../../studio-server/src/server/auth/gate.ts); the refresh errors:
-  [`studio-server/src/server/auth/oidc.ts`](../../studio-server/src/server/auth/oidc.ts); the job keys:
-  [`studio-server/src/worker/job.ts`](../../studio-server/src/worker/job.ts); the builds' signature:
-  [`studio-server/src/server/builds.ts`](../../studio-server/src/server/builds.ts).
-- [`STUDIO_SESSION_KEY`](reference.environment-variables.md#studio-session-key),
-  [`STUDIO_WORKER_KEY`](reference.environment-variables.md#studio-worker-key),
-  [`STUDIO_GIT_KEY`](reference.environment-variables.md#studio-git-key),
-  [`STUDIO_METRICS_TOKEN`](reference.environment-variables.md#studio-metrics-token).
-- The test behind the guarantee: [`tests/studio-auth.test.ts`](../../tests/studio-auth.test.ts).
+- The ring: [`studio-server/src/server/auth/store.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/server/auth/store.ts) (`Sealer`); the
+  checks: [`studio-server/src/server/auth/gate.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/server/auth/gate.ts); the refresh errors:
+  [`studio-server/src/server/auth/oidc.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/server/auth/oidc.ts); the job keys:
+  [`studio-server/src/worker/job.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/worker/job.ts); the builds' signature:
+  [`studio-server/src/server/builds.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/server/builds.ts).
+- [`STUDIO_SESSION_KEY`](EN-Reference-Environment-Variables#studio-session-key),
+  [`STUDIO_WORKER_KEY`](EN-Reference-Environment-Variables#studio-worker-key),
+  [`STUDIO_GIT_KEY`](EN-Reference-Environment-Variables#studio-git-key),
+  [`STUDIO_METRICS_TOKEN`](EN-Reference-Environment-Variables#studio-metrics-token).
+- The test behind the guarantee: [`tests/studio-auth.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tests/studio-auth.test.ts).
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/clever.key-rotation.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20clever.key-rotation%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/clever.key-rotation.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20clever.key-rotation%20(en%2C%204.5.3))

@@ -1,17 +1,23 @@
 # Sécurité : Biscuit et signatures
 
-> [English](EN-Bridge-Security) · Type : explication · Public : administrateur · Contexte : Reality Bridge · Statut : prête · S'applique depuis : 4.2.5
->
-> **Le Reality Bridge, profil `local` (SQLite)** · contrat : stable · vérifié par la CI (matrice de support de la 4.4.0, 2026-10-23) : Node 22.13+ avec node:sqlite, sous Ubuntu ; Chromium et WebKit de bout en bout · vérifications automatiques : jobs `reality`, `reality-xcheck` ; plan de CI `reality` ; 2 fichiers de tests · passes humaines : aucune · limites connues : `bridge-rotation-resets-run-quota`
->
-> **Le Reality Bridge, profil `distributed` (Postgres)** · contrat : expérimental · vérifié par la CI (matrice de support de la 4.4.0, 2026-10-23) : Postgres 16 en CI ; Le profil de qualification : HTTPS, trois instances (ops/qualify/) · vérifications automatiques : jobs `bridge-postgres`, `deployment-smoke` ; plan de CI `reality` ; 1 fichier de tests · passes humaines : `bridge-postgres-https` pas faite ([#77](https://github.com/wanoo/quest-n-click/issues/77)) · limites connues : `bridge-rotation-resets-run-quota`
->
-> **Les connecteurs (email, Telnet, SSH, Open Badges)** · contrat : expérimental · vérifié par la CI (matrice de support de la 4.4.0, 2026-10-23) : Node 22 sous Ubuntu (Telnet et SSH pas sous Windows) · vérifications automatiques : jobs `connectors`, `connector-archive-e2e` ; plan de CI `reality` ; 3 fichiers de tests · passes humaines : `connectors-real-security` pas faite ([#79](https://github.com/wanoo/quest-n-click/issues/79)) · limites connues : `bridge-rotation-resets-run-quota`
+> [English](EN-Bridge-Security) · Explication · Publiée, relue par une personne · S'applique depuis : 4.2.5
 
 Comment le Reality Bridge décide qui peut proposer un signal, comment un joueur sait que le Bridge l’a accepté, quels
 secrets existent et où ils vivent, comment les clés tournent et les jetons sont révoqués, et que faire quand l’un
 d’eux fuit. Deux mécanismes, chacun pour une question : **Biscuit** dit qui peut proposer quoi, sur le Bridge
 seulement ; une **signature Ed25519** dit ce que le Bridge a accepté, vérifiée par le joueur.
+
+<details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
+
+> Public : administrateur · Contexte : Reality Bridge
+>
+> **Le Reality Bridge, profil `local` (SQLite)** · contrat : stable · vérifié par la CI (matrice de support de la 4.4.0, 2026-10-23) : Node 22.13+ avec node:sqlite, sous Ubuntu ; Chromium et WebKit de bout en bout · vérifications automatiques : jobs `reality`, `reality-xcheck` ; plan de CI `reality` ; 2 fichiers de tests · passes humaines : aucune · limites connues : `bridge-rotation-resets-run-quota`
+>
+> **Le Reality Bridge, profil `distributed` (Postgres)** · contrat : expérimental · vérifié par la CI (matrice de support de la 4.4.0, 2026-10-23) : Postgres 16 en CI ; Le profil de qualification : HTTPS, trois instances (ops/qualify/) · vérifications automatiques : jobs `bridge-postgres`, `deployment-smoke` ; plan de CI `reality` ; 1 fichier de tests · passes humaines : `bridge-postgres-https` pas faite ([#77](https://github.com/Quest-n-Click/quest-n-click/issues/77)) · limites connues : `bridge-rotation-resets-run-quota`
+>
+> **Les connecteurs (email, Telnet, SSH, Open Badges)** · contrat : expérimental · vérifié par la CI (matrice de support de la 4.4.0, 2026-10-23) : Node 22 sous Ubuntu (Telnet et SSH pas sous Windows) · vérifications automatiques : jobs `connectors`, `connector-archive-e2e` ; plan de CI `reality` ; 3 fichiers de tests · passes humaines : `connectors-real-security` pas faite ([#79](https://github.com/Quest-n-Click/quest-n-click/issues/79)) · limites connues : `bridge-rotation-resets-run-quota`
+
+</details>
 
 <a name="secrets"></a>
 
@@ -37,8 +43,8 @@ Le jeton d’un connecteur est fabriqué par `grant` à partir de la clé racine
 sources, les signaux, les joueurs (ou n’importe quel joueur du jeu), l’audience du Bridge, le tenant (depuis la
 4.1.10), s’il peut confirmer des codes d’appairage (`--pair`), et une expiration à la seconde (refusé à partir de
 cette seconde). Le Bridge vérifie chaque proposition contre
-[`bridge/policy/propose.datalog`](../../bridge/policy/propose.datalog), et chaque confirmation d’appairage contre
-[`pair.datalog`](../../bridge/policy/pair.datalog), en 200 ms au plus de temps d’exécution Biscuit.
+[`bridge/policy/propose.datalog`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/bridge/policy/propose.datalog), et chaque confirmation d’appairage contre
+[`pair.datalog`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/bridge/policy/pair.datalog), en 200 ms au plus de temps d’exécution Biscuit.
 
 - Un connecteur peut atténuer son propre jeton (moins de joueurs, une expiration plus proche) avant de le transmettre ;
   il ne peut jamais l’élargir.
@@ -50,7 +56,7 @@ cette seconde). Le Bridge vérifie chaque proposition contre
 - Biscuit dit seulement qui peut proposer. Un connecteur vérifie lui-même ce qu’il affirme : la preuve d’un badge,
   l’expéditeur d’un e-mail.
 
-> **Garantie** · `bridge-bad-token-before-player` · référencée · portée vérifiée par son auteur (IA), pas relue
+> **Garantie** · `bridge-bad-token-before-player` · référencée · exécutée sur `b061c4ae6fbe` · portée relue
 > Un mauvais jeton est refusé avant qu’un joueur inconnu ne soit nommé, et une adresse à court d’authentifications
 > ratées attend.
 
@@ -167,14 +173,14 @@ se cacher à elle-même.
 
 ## Décisions et ADR
 
-- [ADR 0007](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0007-biscuit-and-signed-events.md) : Biscuit autorise un connecteur ; une signature
-  atteste un événement (D15, D16 ; les mesures dans [`docs/dev/reality-spike.md`](../../docs/dev/reality-spike.md)).
-- [ADR 0010](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0010-signal-v2.md) : un signal signé nomme le contexte pour lequel il a été signé.
-- Les modèles de menace : [`docs/dev/THREAT-MODEL.md`](../../docs/dev/THREAT-MODEL.md),
-  [`docs/dev/threat-models/constellation.md`](../../docs/dev/threat-models/constellation.md).
-- Le code : [`bridge/src/biscuit.ts`](../../bridge/src/biscuit.ts), [`bridge/src/policy.ts`](../../bridge/src/policy.ts),
-  [`bridge/src/sign.ts`](../../bridge/src/sign.ts), [`src/engine/reality/protocol.ts`](../../src/engine/reality/protocol.ts).
+- [ADR 0007](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0007-biscuit-and-signed-events.md) : Biscuit autorise un connecteur ; une signature
+  atteste un événement (D15, D16 ; les mesures dans [`docs/dev/reality-spike.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/reality-spike.md)).
+- [ADR 0010](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0010-signal-v2.md) : un signal signé nomme le contexte pour lequel il a été signé.
+- Les modèles de menace : [`docs/dev/THREAT-MODEL.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/THREAT-MODEL.md),
+  [`docs/dev/threat-models/constellation.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/threat-models/constellation.md).
+- Le code : [`bridge/src/biscuit.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/bridge/src/biscuit.ts), [`bridge/src/policy.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/bridge/src/policy.ts),
+  [`bridge/src/sign.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/bridge/src/sign.ts), [`src/engine/reality/protocol.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/reality/protocol.ts).
 
 ---
 
-[Modifier la source de cette page](https://github.com/wanoo/quest-n-click/edit/main/wiki/fr/bridge.security.md) · [Signaler une erreur](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20bridge.security%20(fr%2C%204.4.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/bridge.security.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20bridge.security%20(fr%2C%204.5.3))

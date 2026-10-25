@@ -1,11 +1,17 @@
 # Bienvenue
 
-> [English](EN-Contribute-Welcome) · Type : explication · Public : contributeur · Contexte : dépôt du moteur · Statut : prête · S'applique depuis : 4.4.0
+> [English](EN-Contribute-Welcome) · Explication · Publiée, relue par une personne · S'applique depuis : 4.4.0
 
 quest'n'click est un petit projet, avec un seul mainteneur, @wanoo. Une contribution est la bienvenue quand elle est
 petite, testée et expliquée : un correctif accompagné de son test de non-régression, un cas qui manquait au
 validateur, une page plus claire. Cette page dit pourquoi le projet fonctionne comme il fonctionne ; les pages qu'elle
 cite disent comment.
+
+<details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
+
+> Public : contributeur · Contexte : dépôt du moteur
+
+</details>
 
 <a name="why"></a>
 
@@ -68,10 +74,10 @@ et par qui, c'est dans [Gouvernance](FR-Contribuer-Gouvernance) et [Décisions e
 ## Décisions et ADR
 
 - La documentation publique de développement vit dans `docs/dev/`, en anglais ; le mainteneur tranche les désaccords
-  et l'échange y est committé ([D3](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/DECISIONS.md)).
-- [ADR 0030](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0030-documentation-from-wiki-sources.md) : la documentation est générée depuis
+  et l'échange y est committé ([D3](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/DECISIONS.md)).
+- [ADR 0030](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0030-documentation-from-wiki-sources.md) : la documentation est générée depuis
   `wiki/` ; cette page en est une des sources.
 
 ---
 
-[Modifier la source de cette page](https://github.com/wanoo/quest-n-click/edit/main/wiki/fr/contribute.welcome.md) · [Signaler une erreur](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.welcome%20(fr%2C%204.4.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/contribute.welcome.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.welcome%20(fr%2C%204.5.3))

@@ -1,10 +1,16 @@
 # Import boundaries
 
-> [Français](FR-Contribuer-Frontieres-D-Import) · Type: reference · Audience: contributor · Context: engine repository · Status: ready · Applies from: 4.1.14
+> [Français](FR-Contribuer-Frontieres-D-Import) · Reference · Published, partly reviewed by a person · Applies from: 4.1.14
 
 What each folder of `src/engine/` may import, where each responsibility of the engine, the player and the solver
-lives, and what is public. The source is [`src/engine/BOUNDARIES.md`](../../src/engine/BOUNDARIES.md);
-[`tests/boundaries.test.ts`](../../tests/boundaries.test.ts) checks the rules on every run of the unit suite.
+lives, and what is public. The source is [`src/engine/BOUNDARIES.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/BOUNDARIES.md);
+[`tests/boundaries.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tests/boundaries.test.ts) checks the rules on every run of the unit suite.
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: contributor · Context: engine repository
+
+</details>
 
 <a name="layers"></a>
 
@@ -28,7 +34,7 @@ Outside `src/engine/`, the test also holds two rules of 4.1.1: **the engine neve
 and the server stay out of every game), and **the Bridge reaches neither the Studio, the tools, nor a game**: only the
 protocol it shares with the player.
 
-> **Guarantee** · `core-imports-no-dom` · referenced · scope self-checked by the author (AI), not reviewed
+> **Guarantee** · `core-imports-no-dom` · referenced · executed on `b061c4ae6fbe` · scope reviewed
 > The core imports none of the engine's other layers: no DOM layer (`dom/`), no tools, no dev code, no minigames, no
 > `ending/`, no Studio. A static import that breaks this fails the unit suite. The check reads the import statements of
 > the files; it cannot see a module reached through a global or an `eval`.
@@ -152,9 +158,9 @@ at its size: an exception never grows, and leaves the list once under the limit.
 
 ## Public and internal
 
-Public, and held to semantic versioning: the five entries of `src/engine/api/`, published as `quest-n-click/content`
-(the types and `defineGame`), `quest-n-click/player` (boot), `quest-n-click/minigames`, `quest-n-click/testing`
-(`Engine`, the fakes, the save envelope, `solve`) and `quest-n-click/reality` (since 4.1.1); the content format, the
+Public, and held to semantic versioning: the five entries of `src/engine/api/`, published as `@quest-n-click/engine/content`
+(the types and `defineGame`), `@quest-n-click/engine/player` (boot), `@quest-n-click/engine/minigames`, `@quest-n-click/engine/testing`
+(`Engine`, the fakes, the save envelope, `solve`) and `@quest-n-click/engine/reality` (since 4.1.1); the content format, the
 save envelope and the MCP tools. They are held by `tests/api-surface.json` and the support policy
 ([Stability and support](EN-Start-Stability), [Public API](EN-Engine-Public-API)).
 
@@ -171,4 +177,4 @@ the tools' code. They may move between minor versions.
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/contribute.boundaries.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.boundaries%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/contribute.boundaries.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.boundaries%20(en%2C%204.5.3))

@@ -1,10 +1,30 @@
 # npm scripts
 
-> [Français](FR-Reference-Scripts-NPM) · Type: reference · Audience: author, contributor · Context: engine repository, created project · Status: ready · Applies from: 4.5.0
+> [Français](FR-Reference-Scripts-NPM) · Reference · Published, reviewed by a person · Applies from: 4.5.0
 
 Every `npm run` script of the engine repository, and every script a project made with `quest-n-click create` gets.
 Each script has its own section: link to it as `reference.npm-scripts.md#verify-game` (the name in lowercase, `:`
 written `-`; a created project's script is `#project-<name>`).
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: author, contributor · Context: engine repository, created project
+
+</details>
+
+<a name="quick-entry"></a>
+
+## Quick entry, by task
+
+| I want to… | In the engine repository | In a created project |
+|---|---|---|
+| play the game while I write it | [`npm run dev`](#dev) | [`npm run dev`](#project-dev) |
+| edit it with the mouse | [`npm run studio`](#studio) | [`npm run studio`](#project-studio) |
+| prepare the art | [`npm run assets`](#assets) | [`npm run assets`](#project-assets) |
+| check it after a change | [`npm run validate`](#validate), [`npm run solve`](#solve) | [`npm run verify`](#project-verify) |
+| prove that nobody gets stuck | [`npm run solve -- --prove`](#solve), [`npm run prove:game`](#prove-game) | `npx quest-n-click solve --prove` |
+| build it to publish | [`npm run build`](#build) | [`npm run build`](#project-build) |
+| contribute to the engine | [`npm run check`](#check), [`npm run quality`](#quality) | — |
 
 <a name="overview"></a>
 
@@ -16,7 +36,7 @@ All the commands run from the root folder of their project, the one that holds `
   [the engine repository](#repository) below. They work on the current game, `games/<id>/`: the `GAME` variable
   (`GAME=demo npm run dev`), else `package.json` → `"config": { "game": "demo" }`, else `demo`. How to choose it,
   and how `npm run game` keeps the editor in step: [create.working-loop](EN-Create-Working-Loop#choosing-the-game);
-- in a **created project** (made by `npx create-quest-n-click <folder>`), after `npm install`: only the eight scripts
+- in a **created project** (made by `npx @quest-n-click/create <folder>`), after `npm install`: only the eight scripts
   of [a created project](#project). Each calls the `quest-n-click` command of the installed engine; its other commands
   are in [reference.cli](EN-Reference-CLI#quest-n-click).
 
@@ -27,8 +47,8 @@ own lines (what an MCP client needs for `npm run -s mcp`).
 > The scripts of the engine repository are not in a created project: there, `npm run validate` does not exist, use
 > `npx quest-n-click validate` (or `npm run quest-n-click -- validate`).
 
-The sections below are generated from `package.json`, from [`cli/create.mjs`](../../cli/create.mjs) and from the
-descriptions of [`wiki/data/npm-scripts.json`](../../wiki/data/npm-scripts.json) (`npm run wiki -- generate
+The sections below are generated from `package.json`, from [`cli/create.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/cli/create.mjs) and from the
+descriptions of [`wiki/data/npm-scripts.json`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/wiki/data/npm-scripts.json) (`npm run wiki -- generate
 reference.npm-scripts`): a script added without a description, or a description whose script is gone, fails
 `npm run wiki -- check`.
 
@@ -790,7 +810,7 @@ Runs `audit:assets`.
 
 #### `npm run audit:assets`
 
-Fails the build if anything from the private origin project leaks into the public repository (names of real people, private sheet ids, the private project name), the blocked words stored as SHA-1 prefixes. `build:game` runs it. The licences of `dist/`'s files are `verify:dist`'s job.
+Fails the build if anything from the private origin project leaks into the public repository (names of real people, private sheet ids, the private project name), the blocked words stored as SHA-1 prefixes. A game may allow some of these words in its own files, by their SHA-1 prefix and a reason, in `games/<id>/audit-allow.json` ([create.build-release](EN-Create-Build-And-Release#audit-allow)). `build:game` runs it. The licences of `dist/`'s files are `verify:dist`'s job.
 
 - Runs: `tsx tools/audit-assets.ts`
 
@@ -847,7 +867,7 @@ The four connectors played end to end from their archive against a Bridge from i
 
 #### `npm run external-consumer`
 
-The four archives used as a third party uses them, on Linux, macOS and Windows (4.1.18): read (names, versions, licences, binaries, exports, dependencies), a game made on the older release moved to them (since 4.3.0 as its author would: the old `web-scumm` package uninstalled, `quest-n-click` installed, migrate, verify, build, its save and a new game played to the end through `quest-n-click/testing`), `create-quest-n-click`, the Bridge (SQLite, Postgres with `CONSUMER_PG_URL`) and a connector scenario (a pairing code, a signed letter accepted, its duplicate, a forged one refused); no module of the checkout. The candidate runs it on its own archives.
+The four archives used as a third party uses them, on Linux, macOS and Windows (4.1.18): read (names, versions, licences, binaries, exports, dependencies), a game made on the older release moved to them (since 4.3.0 as its author would: the old `web-scumm` package uninstalled, `quest-n-click` installed, migrate, verify, build, its save and a new game played to the end through `@quest-n-click/engine/testing`), `create-quest-n-click`, the Bridge (SQLite, Postgres with `CONSUMER_PG_URL`) and a connector scenario (a pairing code, a signed letter accepted, its duplicate, a forged one refused); no module of the checkout. The candidate runs it on its own archives.
 
 - Runs: `node scripts/external-consumer.mjs`
 - Usage: `npm run external-consumer -- [--tarballs=<dir>] [--from=4.1.17] [--dir=<folder>] [--keep]`
@@ -1217,7 +1237,7 @@ The documentation's source in `wiki/` (4.5.0, `tools/wiki.ts`): `check` validate
 
 ## Scripts of a created project
 
-Written by `quest-n-click create` (or `npx create-quest-n-click`) into the new project's `package.json`. Run them from the project's folder, after `npm install`: each calls the `quest-n-click` command of the installed engine.
+Written by `quest-n-click create` (or `npm init @quest-n-click`) into the new project's `package.json`. Run them from the project's folder, after `npm install`: each calls the `quest-n-click` command of the installed engine.
 
 <a name="project-dev"></a>
 
@@ -1289,4 +1309,4 @@ The engine's command itself, for every other command (`doctor`, `validate`, `sol
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/reference.npm-scripts.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20reference.npm-scripts%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/reference.npm-scripts.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20reference.npm-scripts%20(en%2C%204.5.3))

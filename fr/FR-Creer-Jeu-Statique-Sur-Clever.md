@@ -1,10 +1,16 @@
 # Le jeu statique sur Clever Cloud
 
-> [English](EN-Create-Static-Game-On-Clever) · Type : procédure · Public : auteur · Contexte : dépôt du moteur, projet créé · Statut : prête · S'applique depuis : 4.2.5
+> [English](EN-Create-Static-Game-On-Clever) · Procédure · Publiée, relue en partie par une personne · S'applique depuis : 4.2.5
 
 Le jeu est un site statique ; sur Clever Cloud, il tourne comme une petite application Node qui construit `dist/` à
 chaque déploiement et le sert. Cette page ne traite que du jeu. Héberger le Studio d'équipe est une autre affaire :
 [Vue d'ensemble Clever Cloud](FR-Clever-Vue-D-Ensemble).
+
+<details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
+
+> Public : auteur · Contexte : dépôt du moteur, projet créé
+
+</details>
 
 <a name="what-you-get"></a>
 
@@ -20,7 +26,7 @@ Chaque déploiement reconstruit le jeu à partir du commit poussé.
 Deux cas, deux réglages :
 
 - **Le dépôt du moteur** (un jeu dans `games/<id>/`) : `npm start` sert `dist/` avec sirv
-  ([`scripts/start.mjs`](../../scripts/start.mjs)), sur toutes les interfaces, sur `$PORT` (8080 s'il n'est pas
+  ([`scripts/start.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/scripts/start.mjs)), sur toutes les interfaces, sur `$PORT` (8080 s'il n'est pas
   défini), chaque fichier avec `Cache-Control` `max-age=3600`. Ce lanceur existe depuis la 4.1.8. `public/assets` est
   commité dans ce dépôt : le déploiement n'a besoin que de Vite, pas de Python.
 - **Un projet créé** (`quest-n-click create`) : il n'a ni script `start` ni serveur statique (le paquet du moteur
@@ -79,7 +85,7 @@ pousse son historique Git. La construction elle-même tourne sur Clever Cloud.
    # dans le projet créé
    npm install sirv-cli@3
    npm pkg set scripts.start="sirv dist --host 0.0.0.0 --port \$PORT --maxage 3600"
-   clever env set CC_POST_BUILD_HOOK "python3 -m pip install --target .python -r node_modules/quest-n-click/requirements.txt && PYTHONPATH=.python npm run build"
+   clever env set CC_POST_BUILD_HOOK "python3 -m pip install --target .python --require-hashes -r node_modules/@quest-n-click/engine/requirements.txt && PYTHONPATH=.python npm run build"
    git add package.json package-lock.json && git commit -m "Serve dist/ on Clever Cloud"
    ```
 
@@ -147,14 +153,14 @@ joueurs suivent alors [Retour arrière](FR-Creer-Sous-Chemin-Et-Cache#going-back
 
 ## Références
 
-- [`scripts/start.mjs`](../../scripts/start.mjs) (`npm start`), [`package.json`](../../package.json) (`build:web`).
-- [`tools/game.ts`](../../tools/game.ts) : comment `GAME` choisit le jeu.
-- [`cli/quest-n-click.mjs`](../../cli/quest-n-click.mjs) et [`scripts/pack.mjs`](../../scripts/pack.mjs) : les commandes
+- [`scripts/start.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/scripts/start.mjs) (`npm start`), [`package.json`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/package.json) (`build:web`).
+- [`tools/game.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/game.ts) : comment `GAME` choisit le jeu.
+- [`cli/quest-n-click.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/cli/quest-n-click.mjs) et [`scripts/pack.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/scripts/pack.mjs) : les commandes
   d'un projet créé, et le paquet sans `sirv-cli`.
-- Les variables : [`CC_POST_BUILD_HOOK`](reference.environment-variables.md#cc-post-build-hook),
-  [`CC_NODE_DEV_DEPENDENCIES`](reference.environment-variables.md#cc-node-dev-dependencies),
-  [`PORT`](reference.environment-variables.md#port), [`GAME`](reference.environment-variables.md#game).
+- Les variables : [`CC_POST_BUILD_HOOK`](FR-Reference-Variables-D-Environnement#cc-post-build-hook),
+  [`CC_NODE_DEV_DEPENDENCIES`](FR-Reference-Variables-D-Environnement#cc-node-dev-dependencies),
+  [`PORT`](FR-Reference-Variables-D-Environnement#port), [`GAME`](FR-Reference-Variables-D-Environnement#game).
 
 ---
 
-[Modifier la source de cette page](https://github.com/wanoo/quest-n-click/edit/main/wiki/fr/create.clever-static.md) · [Signaler une erreur](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.clever-static%20(fr%2C%204.4.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.clever-static.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.clever-static%20(fr%2C%204.5.3))

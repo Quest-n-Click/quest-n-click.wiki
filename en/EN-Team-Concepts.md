@@ -1,12 +1,18 @@
 # Concepts: revision, transaction, span, lease, preview, build
 
-> [Français](FR-Equipe-Concepts) · Type: explanation · Audience: author, admin · Context: hosted Studio · Status: ready · Applies from: 4.2.3
->
-> **The Studio Server (hosted team Studio)** · contract: experimental · verified by CI (support matrix of 4.4.0, 2026-10-23): Postgres, S3 and Keycloak in CI; Chromium and Firefox (job studio-hosted); WebKit on macOS, by hand only · automated checks: jobs `studio-hosted`, `studio-install-smoke`; CI plan `studioHosted`; 3 test files · people's passes: `studio-hosted` not run ([#149](https://github.com/wanoo/quest-n-click/issues/149)), `studio-collab` not run ([#150](https://github.com/wanoo/quest-n-click/issues/150)), `studio-preview` not run ([#166](https://github.com/wanoo/quest-n-click/issues/166)), `studio-assets-hosted` not run ([#167](https://github.com/wanoo/quest-n-click/issues/167)), `studio-mcp-remote` not run ([#196](https://github.com/wanoo/quest-n-click/issues/196)), `studio-oidc-generic` not run ([#197](https://github.com/wanoo/quest-n-click/issues/197)) · known limits: `hosted-only`
+> [Français](FR-Equipe-Concepts) · Explanation · Published, reviewed by a person · Applies from: 4.2.3
 
 The team Studio uses a few words in its messages, its screens and its API. This page says what each one means, why it
 exists, and where you meet it. The words are the same in French and English in the code: *span* is *pan*, *lease* is
 *bail* (a lock).
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: author, admin · Context: hosted Studio
+>
+> **The Studio Server (hosted team Studio)** · contract: experimental · verified by CI (support matrix of 4.4.0, 2026-10-23): Postgres, S3 and Keycloak in CI; Chromium and Firefox (job studio-hosted); WebKit on macOS, by hand only · automated checks: jobs `studio-hosted`, `studio-install-smoke`; CI plan `studioHosted`; 3 test files · people's passes: `studio-hosted` not run ([#149](https://github.com/Quest-n-Click/quest-n-click/issues/149)), `studio-collab` not run ([#150](https://github.com/Quest-n-Click/quest-n-click/issues/150)), `studio-preview` not run ([#166](https://github.com/Quest-n-Click/quest-n-click/issues/166)), `studio-assets-hosted` not run ([#167](https://github.com/Quest-n-Click/quest-n-click/issues/167)), `studio-mcp-remote` not run ([#196](https://github.com/Quest-n-Click/quest-n-click/issues/196)), `studio-oidc-generic` not run ([#197](https://github.com/Quest-n-Click/quest-n-click/issues/197)) · known limits: `hosted-only`
+
+</details>
 
 <a name="why"></a>
 
@@ -14,7 +20,7 @@ exists, and where you meet it. The words are the same in French and English in t
 
 Several people edit one live copy of a game at the same time. The server must answer three questions for every
 change: did it land (and only once), which version is everyone looking at, and who may write what right now. Each
-concept below answers one of them ([ADR 0025](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0025-studio-server.md)).
+concept below answers one of them ([ADR 0025](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0025-studio-server.md)).
 
 <a name="transaction"></a>
 
@@ -46,7 +52,7 @@ The **base revision** is the revision an editor read before writing. The Studio 
 ## Span
 
 Every file of the game belongs to exactly one **span**, decided by its path
-([`studio-server/src/ops/spans.ts`](../../studio-server/src/ops/spans.ts)):
+([`studio-server/src/ops/spans.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/ops/spans.ts)):
 
 | Span | Files |
 |---|---|
@@ -58,11 +64,23 @@ Every file of the game belongs to exactly one **span**, decided by its path
 | `assets` | `art/`, `audio/`, `assets.gen.json`, `talk-kits.json`, `provenance.json`, `provenance.lock.json` |
 | `notes` | `notes.json` |
 | `groupings` | `groupings.json` (the scenario map) |
-| `meta` | `index.ts`, `site.json`, `e2e.mjs`, `ending.config.example.ts`, `ids.paths.json`, `ids.migration.json`, `tests/` |
+| `meta` | `index.ts`, `site.json`, `e2e.mjs`, `ending.config.example.ts`, `ids.paths.json`, `ids.migration.json`, `spans.json`, `audit-allow.json`, `tests/` |
 | `playtests` | `playtests/`, `replays/` |
 | `reality` | `reality/` |
 
 A file no rule names is refused (422) on a shared Studio until the engine gives it a span.
+
+A game's own files (4.5.1), which the engine cannot know (the modules its `index.ts` imports, its notes, its scripts),
+get their span from the game's `spans.json`, `meta` itself: a path, a folder (`minigames/`) or a glob (`prompts-*.md`,
+`art-tools/**/*.py`), each with a span a client may take. The first that matches wins; the engine's rules above come
+first, so a game never moves an engine file, and a key that names an engine file or folder literally (`cast.ts`,
+`art/`) is refused. A file neither names is still refused. The file holds at most 256 entries of at most 256
+characters, in 64 KiB; the hosted Studio reads it again when it changes, and while it is faulty it reports why and
+the game's own files have no span, `spans.json` itself staying writable to repair it.
+
+```json
+{ "minigames/": "meta", "commands/": "meta", "swag.ts": "items", "prompts-*.md": "story", "art-tools/": "assets" }
+```
 
 <a name="lease"></a>
 
@@ -136,10 +154,10 @@ matrix is [Roles and actions](EN-Team-Roles).
 
 ## Decisions and ADRs
 
-- [ADR 0025](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0025-studio-server.md): transactions, one owner per file, revisions.
-- [ADR 0026](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0026-saves-across-revisions.md): saves across revisions.
+- [ADR 0025](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0025-studio-server.md): transactions, one owner per file, revisions.
+- [ADR 0026](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0026-saves-across-revisions.md): saves across revisions.
 - [What runs where](EN-Team-What-Runs-Where): the parts that hold all this.
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/team.concepts.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20team.concepts%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/team.concepts.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20team.concepts%20(en%2C%204.5.3))

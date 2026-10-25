@@ -1,11 +1,17 @@
 # Review pages: validate from a phone
 
-> [Français](FR-Creer-Pages-De-Relecture) · Type: reference · Audience: author · Context: engine repository, created project · Status: ready · Applies from: 4.2.5
+> [Français](FR-Creer-Pages-De-Relecture) · Reference · Published, reviewed by a person · Applies from: 4.2.5
 
 Five generated HTML pages let the author check the game away from the computer. Three take annotations: the
 **storyboard**, the **sprite review** and the **placement** page. Two are read-only pictures: the **world** and the
 **puzzles**. Each page is a single self-contained file (images embedded, no server), made to be published as a
 claude.ai artifact: the author annotates on a phone, the AI reads the annotations back and acts on them.
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: author · Context: engine repository, created project
+
+</details>
 
 <a name="commands"></a>
 
@@ -43,7 +49,7 @@ a page under 16 MB, the artifact limit: the generator prints the page's size and
 
 ### Storyboard
 
-`tools/pages/storyboard.ts`, schema in [`tools/pages/storyboard-schema.md`](../../tools/pages/storyboard-schema.md).
+`tools/pages/storyboard.ts`, schema in [`tools/pages/storyboard-schema.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/pages/storyboard-schema.md).
 One section per board: the room's decor, the goal, then every panel with its action, its lines (portrait, name, text),
 its sounds, and a notes box. Talk topics, optional reactions and hints follow. Notes go to the collection `notes` (doc
 id = panel id; also `general`, `<board>__talk__<character>`, `<board>__reactions`, `<board>__hints`). Whatever Claude
@@ -168,19 +174,19 @@ entity replaces the stored one), `walk`, `scale` and `floor` are replaced when p
 command prints every change (`+` added, `~` changed) and `<n> room(s) updated in …` (`would change` with `--dry`).
 Then run `npm run validate` and look at the room (`?dev&at=<checkpoint>`).
 
-> **Guarantee** · `import-layout-merges` · referenced · scope self-checked by the author (AI), not reviewed
+> **Guarantee** · `import-layout-merges` · referenced · executed on `b061c4ae6fbe` · scope reviewed
 > `import-layout` replaces the exported entities, and keeps the other entities and the keys the export did not carry.
 
 <a name="related"></a>
 
 ## Related
 
-- Sources: [`tools/pages/`](../../tools/pages/storyboard.ts) (`storyboard.ts`, `review.ts`, `placement.ts`,
-  `world.ts`, `puzzles.ts`, `import-layout.ts`, `lib.ts`), [`tests/pages.test.ts`](../../tests/pages.test.ts).
+- Sources: [`tools/pages/`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/pages/storyboard.ts) (`storyboard.ts`, `review.ts`, `placement.ts`,
+  `world.ts`, `puzzles.ts`, `import-layout.ts`, `lib.ts`), [`tests/pages.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tests/pages.test.ts).
 - [The storyboard, source of truth](EN-Create-Storyboard) · [Images](EN-Create-Images) ·
   [Placement and stage](EN-Studio-Placement) · [Check in the Studio](EN-Studio-Check) ·
   [Working with an AI](EN-Create-Working-With-An-AI).
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/create.review-pages.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.review-pages%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.review-pages.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.review-pages%20(en%2C%204.5.3))

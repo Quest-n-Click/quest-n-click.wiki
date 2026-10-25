@@ -1,10 +1,16 @@
 # Characters
 
-> [Français](FR-Creer-Personnages) · Type: reference · Audience: author · Context: engine repository, created project · Status: ready · Applies from: 4.3.0
+> [Français](FR-Creer-Personnages) · Reference · Published, reviewed by a person · Applies from: 4.3.0
 
 A character is declared once, in `game.ts` (`characters`, usually from `cast.ts`), and placed in a room as an actor.
 This page lists a character's fields, its poses and mouths, the variants its state selects, palette swaps, and
 characters that are seen but not acted on.
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: author · Context: engine repository, created project
+
+</details>
 
 <a name="characters"></a>
 
@@ -138,10 +144,10 @@ sheet.
 
 ## Related identifiers
 
-- `CharacterDef`, `ActorDef`, `MouthSet` in [`src/engine/core/types/content.ts`](../../src/engine/core/types/content.ts).
+- `CharacterDef`, `ActorDef`, `MouthSet` in [`src/engine/core/types/content.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/core/types/content.ts).
 - [Rooms: actors](EN-Create-Rooms#actors), [dialogues](EN-Create-Dialogues), [heroes](EN-Create-Heroes),
   [images](EN-Create-Images), [voices](EN-Create-Voices).
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/create.characters.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.characters%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.characters.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.characters%20(en%2C%204.5.3))

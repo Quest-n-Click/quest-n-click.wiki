@@ -1,11 +1,17 @@
 # Writing documentation
 
-> [Français](FR-Contribuer-Ecrire-La-Documentation) · Type: how-to + reference · Audience: contributor · Context: engine repository · Status: ready · Applies from: 4.5.0
+> [Français](FR-Contribuer-Ecrire-La-Documentation) · How-to + reference · Published, partly reviewed by a person · Applies from: 4.5.0
 
 How the documentation of quest'n'click is written, checked and published: one source, `wiki/`, in English and
 French, from which the GitHub wiki, the versioned Pages site, the bundle in the package and the MCP documentation tools
 are all generated. This page is the procedure for writing or changing a page, then the reference of what a page and
 the manifest may hold.
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: contributor · Context: engine repository
+
+</details>
 
 <a name="what-you-get"></a>
 
@@ -106,8 +112,11 @@ reads another folder, as the tests do).
 ## Expected result, and how to check it
 
 `npm run wiki -- check` ends with `✔` and 0 error. `npm run wiki -- stats` shows the page in its state. When the page
-answers a real question, `npm run wiki -- acceptance` finds it in the top three for that question
-([the commands](#commands)).
+answers a real question, `npm run wiki -- acceptance` finds it in the top three for that question, and first for a
+question marked `top1` (a clear symptom such as "no sound", a message typed whole); the report gives the top 3 and
+the top 1 apart ([the commands](#commands)). Neither says a reader understands the answer or can follow it: that is the
+AI reader's test and the people's passes. Add a new wording to `questions.json` rather than to the page's aliases, so
+the test keeps measuring wordings the page was not written for.
 
 <a name="common-errors"></a>
 
@@ -253,7 +262,7 @@ Blockquotes with an id, paired by id between the languages, and rendered by the 
 > - version: 4.2.3
 > - volume: 508 journal lines
 > - conditions: the smallest plans
-> - source: https://github.com/wanoo/quest-n-click/blob/<40-hex sha>/docs/dev/QUALIF-4.2.3-REFERENCE.md
+> - source: https://github.com/Quest-n-Click/quest-n-click/blob/<40-hex sha>/docs/dev/QUALIF-4.2.3-REFERENCE.md
 ```
 
 - **`[!LIMIT]`**: what the page does not cover, or where a feature stops, said plainly.
@@ -298,10 +307,12 @@ an image the section shows, changes, the pair is "to review": a warning at the w
 test file).
 
 Each reviewer is `{ name, kind: human|ai, relation: author|independent, date }`, and both commands require `--by`,
-`--kind` and `--relation`. The same text read again adds a reviewer; a changed text starts over. A published page needs
-a review by a person (`kind: human`) for every translation pair and every claim; until then the page says
-"self-checked by the author (AI), not reviewed" (or "checked by an independent AI, not reviewed by a person"), never
-"reviewed".
+`--kind` and `--relation`. The same text read again adds a reviewer; a changed text starts over. A published claim
+needs a review by a person (`kind: human`); until then it says "self-checked by the author (AI), not reviewed" (or
+"checked by an independent AI, not reviewed by a person"), never "reviewed". A published translation pair needs a
+record, an AI's included: a pair checked by an AI only does not stop `check --publish`, which lists how many there are
+among its gaps, and the page's header says who read it ("written and self-checked by an AI, not reviewed by a person",
+"partly reviewed by a person"…). Only a pair "to review" stops it.
 
 > **Limit** · `ai-review-is-not-review`
 > An AI's check of what it wrote is recorded as `--kind ai --relation author` and is never shown as a review. Only a
@@ -357,10 +368,10 @@ and CI's `docs` family runs on them. A page's `sources` are therefore its precis
 
 ## Decisions and ADRs
 
-- [ADR 0030](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0030-documentation-from-wiki-sources.md): the documentation is generated from one
-  source in the repository, and published per release; D50 in [`docs/dev/DECISIONS.md`](../../docs/dev/DECISIONS.md).
-- The plan: [`docs/dev/PLAN-4.5-WIKI.md`](../../docs/dev/PLAN-4.5-WIKI.md).
+- [ADR 0030](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0030-documentation-from-wiki-sources.md): the documentation is generated from one
+  source in the repository, and published per release; D50 in [`docs/dev/DECISIONS.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/DECISIONS.md).
+- The plan: [`docs/dev/PLAN-4.5-WIKI.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/PLAN-4.5-WIKI.md).
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/contribute.writing-docs.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.writing-docs%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/contribute.writing-docs.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.writing-docs%20(en%2C%204.5.3))

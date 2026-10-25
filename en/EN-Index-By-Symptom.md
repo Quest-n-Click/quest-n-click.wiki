@@ -1,6 +1,6 @@
 # Index by symptom or error
 
-> [Français](FR-Index-Par-Symptome) · Type: index · Audience: player, admin, author, contributor · Context: player's browser, engine repository, created project, local Studio, hosted Studio, Reality Bridge · Status: generated
+> [Français](FR-Index-Par-Symptome) · Index · Generated from the published pages
 
 ## I see…
 

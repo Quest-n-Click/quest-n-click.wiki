@@ -1,11 +1,17 @@
 # Images: prompts, cutting sheets, transparency, scale
 
-> [Français](FR-Creer-Images) · Type: how-to + reference + troubleshooting · Audience: author · Context: engine repository, created project · Status: ready · Applies from: 4.2.5
+> [Français](FR-Creer-Images) · How-to + reference + troubleshooting · Published, partly reviewed by a person · Applies from: 4.2.5
 
 The art of a game is generated as sheets (a grid of figures on a flat or transparent background), cut into one file per
 cell, then prepared for the browser. This page takes you from a character description to an image the game shows, and
 says what to do when a new image does not appear. It also holds the reference: how an image is named, the prompt
 templates, and the rules that keep the art consistent.
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: author · Context: engine repository, created project
+
+</details>
 
 <a name="what-you-get"></a>
 
@@ -25,7 +31,7 @@ Both contexts, with different command names:
   and the Python tools under `tools/`.
 - **Created project** (made with `quest-n-click create`): the game is `game/`; the commands go through the engine's
   command, `npx quest-n-click prompts` and `npm run assets`; the Python tools are in
-  `node_modules/quest-n-click/tools/`.
+  `node_modules/@quest-n-click/engine/tools/`.
 
 What this page says is true from 4.2.5 (the `quest-n-click` command name; the choice of sheet background came in 4.2.4).
 The Studio's **Assets** tab does the same cutting from the browser: see [Assets and cutting in the Studio](EN-Studio-Assets).
@@ -101,7 +107,7 @@ On your machine, at the root of the engine repository or of the created project.
 
    ```bash
    # in the created project
-   python3 node_modules/quest-n-click/tools/cut-sheet.py <sheet.png> <sheet-id> --out game/art
+   python3 node_modules/@quest-n-click/engine/tools/cut-sheet.py <sheet.png> <sheet-id> --out game/art
    ```
 
    Cut only the new sheet. The cutter writes over a cell that already exists without asking: give `--cells` with the
@@ -667,14 +673,14 @@ The design reasons behind these rules are in [Puzzle design](EN-Create-Puzzle-De
 
 ## References
 
-- [`tools/prompts.ts`](../../tools/prompts.ts), [`tools/cut-sheet.py`](../../tools/cut-sheet.py),
-  [`tools/check-alpha.py`](../../tools/check-alpha.py), [`tools/pick-bg.py`](../../tools/pick-bg.py),
-  [`tools/refs.ts`](../../tools/refs.ts), [`tools/assets.py`](../../tools/assets.py),
-  [`src/engine/dom/assets.ts`](../../src/engine/dom/assets.ts) (the `?v=` version on asset URLs).
+- [`tools/prompts.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/prompts.ts), [`tools/cut-sheet.py`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/cut-sheet.py),
+  [`tools/check-alpha.py`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/check-alpha.py), [`tools/pick-bg.py`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/pick-bg.py),
+  [`tools/refs.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/refs.ts), [`tools/assets.py`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/assets.py),
+  [`src/engine/dom/assets.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/dom/assets.ts) (the `?v=` version on asset URLs).
 - [Image toolchain](EN-Install-Image-Toolchain) · [Assets and cutting in the Studio](EN-Studio-Assets) ·
   [Asset provenance](EN-Create-Asset-Provenance) · [Review pages](EN-Create-Review-Pages) ·
   [Sound effects](EN-Create-Sound-Effects).
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/create.images.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.images%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.images.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.images%20(en%2C%204.5.3))

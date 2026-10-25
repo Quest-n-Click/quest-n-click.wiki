@@ -1,9 +1,15 @@
 # Install troubleshooting
 
-> [Français](FR-Installer-Depannage) · Type: troubleshooting · Audience: author, contributor · Context: engine repository, created project · Status: ready · Applies from: 4.3.0
+> [Français](FR-Installer-Depannage) · Troubleshooting · Published, partly reviewed by a person · Applies from: 4.3.0
 
 What goes wrong while installing the engine, creating a project or checking a machine, from what you see to the fix.
 Each section says where it happens: in a **created project** or in the **engine repository**.
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: author, contributor · Context: engine repository, created project
+
+</details>
 
 <a name="doctor-in-created-project"></a>
 
@@ -12,7 +18,7 @@ Each section says where it happens: in a **created project** or in the **engine 
 **Symptom.** In a created project, `npx quest-n-click doctor` prints no report and stops with:
 
 ```text
-Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'playwright' imported from …/node_modules/quest-n-click/tools/doctor.ts
+Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'playwright' imported from …/node_modules/@quest-n-click/engine/tools/doctor.ts
 ```
 
 **Cause.** `doctor` imports Playwright to locate the browsers. The engine package leaves Playwright out of its
@@ -68,13 +74,13 @@ nothing else in it uses Playwright.
 ## `npm install` answers 404
 
 **Symptom.** `npm error 404 Not Found - GET https://registry.npmjs.org/quest-n-click - Not found`, at `npm install` in
-a created project, or at `npx create-quest-n-click`.
+a created project, or at `npm init @quest-n-click`.
 
 **Cause.** The engine is not on npm (checked on 23 Oct 2026). A project created without `--engine=<archive URL>`
 depends on `^<version>`, which npm looks up in the registry.
 
 **Fix.** In the created project, install the archive: `npm install
-https://github.com/wanoo/quest-n-click/releases/download/v<version>/quest-n-click-<version>.tgz`. For a new project,
+https://github.com/Quest-n-Click/quest-n-click/releases/download/v<version>/quest-n-click-<version>.tgz`. For a new project,
 pass `--engine=$T`: [Install from the release archive](EN-Install-From-Archive).
 
 <a name="node-version"></a>
@@ -98,8 +104,8 @@ without a flag. `doctor` does not catch this: it checks only the major version.
 
 **Cause.** The modules are not installed for the `python3` the tools run.
 
-**Fix.** In the engine repository, `python3 -m pip install -r requirements.txt`; in a created project,
-`python3 -m pip install -r node_modules/quest-n-click/requirements.txt`. If pip answers
+**Fix.** In the engine repository, `python3 -m pip install --require-hashes -r requirements.txt`; in a created project,
+`python3 -m pip install --require-hashes -r node_modules/@quest-n-click/engine/requirements.txt`. If pip answers
 `error: externally-managed-environment` (a system Python, PEP 668), create a virtual environment first
 (`python3 -m venv .venv && . .venv/bin/activate`); in a created project, `PYTHON=.venv/bin/python npm run assets` then
 uses it.
@@ -172,4 +178,4 @@ video.
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/install.troubleshooting.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.troubleshooting%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/install.troubleshooting.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.troubleshooting%20(en%2C%204.5.3))

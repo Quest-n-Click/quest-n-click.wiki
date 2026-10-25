@@ -1,11 +1,17 @@
 # The storyboard, source of truth
 
-> [Français](FR-Creer-Storyboard) · Type: explanation + how-to · Audience: author · Context: engine repository, created project · Status: ready · Applies from: 4.2.5
+> [Français](FR-Creer-Storyboard) · Explanation + how-to · Published, reviewed by a person · Applies from: 4.2.5
 
 `storyboard.json` holds the script of a game: one board per room, one panel per beat, who says what, the player action
 that triggers each beat, the sounds, and the hints. The method says the storyboard is the source of truth for every
 text, and the rooms are written from it. The engine, though, never reads it. This page explains what that choice
 gives, where the storyboard and the game can drift apart, and how to keep them in step.
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: author · Context: engine repository, created project
+
+</details>
 
 <a name="story-first"></a>
 
@@ -59,7 +65,7 @@ entities but no rule, a close line, a character not in that room), `missing` (th
 everything is in the game", "~" partly, "✗" missing), the **Storyboard coverage** panel of the Check tab, the MCP tool
 `storyboard_coverage`, and `npm run page:storyboard`.
 
-> **Guarantee** · `storyboard-coverage-reports-missing` · referenced · scope self-checked by the author (AI), not reviewed
+> **Guarantee** · `storyboard-coverage-reports-missing` · referenced · executed on `b061c4ae6fbe` · scope reviewed
 > A panel whose room, speaker, line or sound the game lacks is reported missing, not marked as in the game.
 
 > **Limit** · `coverage-is-textual`
@@ -71,7 +77,7 @@ everything is in the game", "~" partly, "✗" missing), the **Storyboard coverag
 
 ## Write it as the storyboard
 
-The schema is [`tools/pages/storyboard-schema.md`](../../tools/pages/storyboard-schema.md). The habits that make it
+The schema is [`tools/pages/storyboard-schema.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/pages/storyboard-schema.md). The habits that make it
 useful:
 
 - **One board per room**, in play order, with its `goal`. The sample game has `opening`, `house`, `garden`, `market`,
@@ -144,15 +150,15 @@ languages or voices are involved.
 
 ## Decisions and references
 
-- [`tools/pages/storyboard-schema.md`](../../tools/pages/storyboard-schema.md),
-  [`tools/pages/storyboard-data.ts`](../../tools/pages/storyboard-data.ts) (normalisation and `storyboardProblems`),
-  [`src/engine/tools/coverage.ts`](../../src/engine/tools/coverage.ts) (coverage),
-  [`tests/coverage.test.ts`](../../tests/coverage.test.ts),
-  [`tests/diagnostics-parity.test.ts`](../../tests/diagnostics-parity.test.ts).
-- One normalisation and one diagnostic for every reader since 4.1.0 ([`CHANGELOG.md`](../../CHANGELOG.md)).
+- [`tools/pages/storyboard-schema.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/pages/storyboard-schema.md),
+  [`tools/pages/storyboard-data.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/pages/storyboard-data.ts) (normalisation and `storyboardProblems`),
+  [`src/engine/tools/coverage.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/tools/coverage.ts) (coverage),
+  [`tests/coverage.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tests/coverage.test.ts),
+  [`tests/diagnostics-parity.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tests/diagnostics-parity.test.ts).
+- One normalisation and one diagnostic for every reader since 4.1.0 ([`CHANGELOG.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/CHANGELOG.md)).
 - [Storyboard in the Studio](EN-Studio-Storyboard) · [Review pages](EN-Create-Review-Pages) ·
   [Puzzle design](EN-Create-Puzzle-Design) · [Working with an AI](EN-Create-Working-With-An-AI).
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/create.storyboard.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.storyboard%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.storyboard.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.storyboard%20(en%2C%204.5.3))

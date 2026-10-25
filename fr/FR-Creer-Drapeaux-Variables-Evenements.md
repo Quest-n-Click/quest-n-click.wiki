@@ -1,11 +1,17 @@
 # Drapeaux, variables et événements : lequel choisir
 
-> [English](EN-Create-Flags-Variables-Events) · Type : explication · Public : auteur · Contexte : dépôt du moteur, projet créé · Statut : prête · S'applique depuis : 4.3.0
+> [English](EN-Create-Flags-Variables-Events) · Explication · Publiée, relue par une personne · S'applique depuis : 4.3.0
 
 Un drapeau (flag) est un état : la porte *est* ouverte. Un événement est un moment : la cloche *vient* de sonner.
 quest'n'click n'a pas de « variable » à part : un drapeau contient une valeur (un booléen, un nombre ou une chaîne),
 si bien qu'un compteur ou un choix est aussi un drapeau. Cette page dit ce qu'est chacun, ce que le moteur en garde, et
 comment choisir.
+
+<details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
+
+> Public : auteur · Contexte : dépôt du moteur, projet créé
+
+</details>
 
 <a name="why"></a>
 
@@ -104,13 +110,13 @@ onEnter: [{ if: 'bell_rang_once', then: [{ say: ['butler', 'Vous avez sonné ?']
 
 ## Décisions et ADR
 
-- [ADR 0002, le contenu est une donnée](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0002-declarative-content.md) : écouteurs et drapeaux sont des
+- [ADR 0002, le contenu est une donnée](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0002-declarative-content.md) : écouteurs et drapeaux sont des
   données que lisent les outils.
-- [ADR 0003, le solveur fait tourner le vrai moteur](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0003-solver-runs-the-engine.md) : chaque
+- [ADR 0003, le solveur fait tourner le vrai moteur](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0003-solver-runs-the-engine.md) : chaque
   drapeau fait partie de l'état qu'il explore.
 - Références : [commandes, logique](FR-Creer-Commandes-Du-Jeu#logic), [conditions](FR-Creer-Conditions),
   [scripts et événements](FR-Creer-Scripts-Evenements), la [référence du DSL](FR-Creer-Reference-DSL), générée.
 
 ---
 
-[Modifier la source de cette page](https://github.com/wanoo/quest-n-click/edit/main/wiki/fr/create.flags-variables-events.md) · [Signaler une erreur](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.flags-variables-events%20(fr%2C%204.4.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.flags-variables-events.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.flags-variables-events%20(fr%2C%204.5.3))

@@ -1,17 +1,23 @@
 # Gouvernance
 
-> [English](EN-Contribute-Governance) · Type : explication · Public : contributeur · Contexte : dépôt du moteur · Statut : prête · S'applique depuis : 4.4.0
+> [English](EN-Contribute-Governance) · Explication · Publiée, relue par une personne · S'applique depuis : 4.4.0
 
 Qui décide dans quest'n'click, comment une décision est consignée, et ce qu'une personne doit faire qu'aucun assistant
 ni aucun test ne peut faire à sa place. Le projet a un seul mainteneur, @wanoo ; l'essentiel de son code est écrit par
 des assistants IA et relu par des barrières, par une seconde lecture et par ce mainteneur.
+
+<details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
+
+> Public : contributeur · Contexte : dépôt du moteur
+
+</details>
 
 <a name="why"></a>
 
 ## Pourquoi ça fonctionne ainsi
 
 **Une personne décide, par écrit.** Le mainteneur tranche chaque désaccord (D3). Une décision est une ligne datée de
-[`docs/dev/DECISIONS.md`](../../docs/dev/DECISIONS.md), écrite par l'assistant qui l'a reçue et jamais sans décision
+[`docs/dev/DECISIONS.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/DECISIONS.md), écrite par l'assistant qui l'a reçue et jamais sans décision
 humaine, avec les mots du mainteneur cités, souvent en français avec l'anglais à côté. L'échange qui y mène vit dans
 `docs/dev/LOG.md`, committé, en anglais (D3). Une décision qui semblerait surprenante sans son contexte reçoit aussi un
 ADR dans `docs/dev/adr/` ([Décisions et ADR](FR-Contribuer-Decisions)). Tout ce qui est dans `docs/dev/` est de la
@@ -58,7 +64,7 @@ approuvée. « tu peux signer la 4.5 » est le oui pour la v4.5.0 seulement (D50
 
 ## La charte de la v3
 
-[`docs/dev/CHARTER.md`](../../docs/dev/CHARTER.md) a fixé les règles quand la v3 était développée par deux assistants
+[`docs/dev/CHARTER.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/CHARTER.md) a fixé les règles quand la v3 était développée par deux assistants
 IA, Claude et Codex, sous l'arbitrage du mainteneur. Ses règles, en bref :
 
 1. **Rôles** : deux assistants, mêmes règles ; l'humain tranche, chaque désaccord finit en ligne de `DECISIONS.md`.
@@ -102,10 +108,10 @@ IA, Claude et Codex, sous l'arbitrage du mainteneur. Ses règles, en bref :
 ## Décisions et ADR
 
 - D3 (l'arbitrage, l'échange en anglais), D9 (la cadence), D12 (les passes rapportées), D18 et D38 (ce que demande
-  « stable »), D30 et D37 (les signatures), D50 (la documentation) : [`docs/dev/DECISIONS.md`](../../docs/dev/DECISIONS.md).
-- [ADR 0024](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0024-pass-surfaces-and-carry-attestations.md) : une passe est liée à sa surface, et
+  « stable »), D30 et D37 (les signatures), D50 (la documentation) : [`docs/dev/DECISIONS.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/DECISIONS.md).
+- [ADR 0024](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0024-pass-surfaces-and-carry-attestations.md) : une passe est liée à sa surface, et
   reportée seulement par une attestation signée.
 
 ---
 
-[Modifier la source de cette page](https://github.com/wanoo/quest-n-click/edit/main/wiki/fr/contribute.governance.md) · [Signaler une erreur](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.governance%20(fr%2C%204.4.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/contribute.governance.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.governance%20(fr%2C%204.5.3))

@@ -1,11 +1,17 @@
 # Skin and fonts
 
-> [Français](FR-Creer-Habillage-Et-Polices) · Type: reference · Audience: author · Context: engine repository, created project · Status: ready · Applies from: 4.3.0
+> [Français](FR-Creer-Habillage-Et-Polices) · Reference · Published, reviewed by a person · Applies from: 4.3.0
 
 The skin is everything the engine shows or plays without your content naming it: the buttons of the right-hand
 column, the map's pins and vehicles, the sealed ending's confetti, the interface fonts, default character heights. The
 `ui` texts are the interface's words. This page is the reference of `skin` in `game.ts` and of the `ui` keys the engine
 fills in when you leave them out.
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: author · Context: engine repository, created project
+
+</details>
 
 <a name="skin"></a>
 
@@ -31,7 +37,7 @@ skin: {
 },
 ```
 
-The type is `SkinDef` in [src/engine/core/types/game.ts](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/src/engine/core/types/game.ts).
+The type is `SkinDef` in [src/engine/core/types/game.ts](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/core/types/game.ts).
 
 <a name="skin-icons"></a>
 
@@ -64,10 +70,10 @@ or an id with no file, plays nothing.
 | `readable` | The family the "Readable font" setting switches `--font-ui` to (for instance a dyslexia-friendly family). | None: the setting is not offered. |
 
 The value is a **CSS font family name**. The engine ships three families with their `@font-face` rules
-([src/engine/dom/style.css](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/src/engine/dom/style.css)), all under the OFL: Galmuri11 (a 125 KB Latin subset),
+([src/engine/dom/style.css](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/dom/style.css)), all under the OFL: Galmuri11 (a 125 KB Latin subset),
 DotGothic16 and Press Start 2P. Every interface family gets a fallback stack: the family, then DotGothic16 (for
 Japanese text and the symbols Galmuri11 lacks), then `'Courier New'`, then `monospace`
-([src/engine/dom/fonts.ts](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/src/engine/dom/fonts.ts)). Galmuri11 is drawn with a `size-adjust`, so a game's text
+([src/engine/dom/fonts.ts](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/dom/fonts.ts)). Galmuri11 is drawn with a `size-adjust`, so a game's text
 keeps its size.
 
 - A game that wants the look of 4.2 and before sets `skin.fonts.ui: 'DotGothic16'`.
@@ -96,7 +102,7 @@ The "Readable font" setting is on [Staging](EN-Create-Staging#settings).
 
 Interface texts are in `ui` in `game.ts`, including `tapToContinue` ("▼ tap to continue") and `ok` (the password
 button). The keys the engine shows by itself have an **English default** when the game leaves them out
-([src/engine/dom/ui-defaults.ts](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/src/engine/dom/ui-defaults.ts)). As of 4.4.0 they are:
+([src/engine/dom/ui-defaults.ts](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/dom/ui-defaults.ts)). As of 4.4.0 they are:
 
 | Group | Keys |
 |---|---|
@@ -133,4 +139,4 @@ Translating the rest of the game is on [Translations](EN-Create-Translations).
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/create.skin-fonts.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.skin-fonts%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.skin-fonts.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.skin-fonts%20(en%2C%204.5.3))

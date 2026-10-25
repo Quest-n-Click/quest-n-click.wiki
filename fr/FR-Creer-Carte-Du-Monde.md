@@ -1,10 +1,16 @@
 # Carte du monde
 
-> [English](EN-Create-World-Map) · Type : référence · Public : auteur · Contexte : dépôt du moteur, projet créé · Statut : prête · S'applique depuis : 4.3.0
+> [English](EN-Create-World-Map) · Référence · Publiée, relue par une personne · S'applique depuis : 4.3.0
 
 La carte de voyage : des régions, des lieux qui ouvrent des salles, le trajet entre eux, et le marqueur de nouveauté.
 Elle se déclare une fois dans `game.ts` (`map`). Un jeu de deux ou trois salles reliées par des portes n'en a pas
 besoin.
+
+<details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
+
+> Public : auteur · Contexte : dépôt du moteur, projet créé
+
+</details>
 
 <a name="map"></a>
 
@@ -85,12 +91,12 @@ Comment la carte sert l'histoire : [concevoir les énigmes](FR-Creer-Concevoir-D
 
 ## Identifiants liés
 
-- `MapDef`, `MapRegion`, `PlaceDef` dans [`src/engine/core/types/game.ts`](../../src/engine/core/types/game.ts) ; les
-  règles du validateur dans [`src/engine/tools/validate/map.ts`](../../src/engine/tools/validate/map.ts).
+- `MapDef`, `MapRegion`, `PlaceDef` dans [`src/engine/core/types/game.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/core/types/game.ts) ; les
+  règles du validateur dans [`src/engine/tools/validate/map.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/tools/validate/map.ts).
 - `unlock`, `map` ([commandes](FR-Creer-Commandes-Du-Jeu#world)), `{ unlocked }` ([conditions](FR-Creer-Conditions)), les
   textes de la carte `ui.mapTitle`, `ui.mapBack`, `ui.world`, `ui.zoomIn`, `ui.arrival`. La vue carte du Studio :
   [carte du Studio](FR-Studio-Carte).
 
 ---
 
-[Modifier la source de cette page](https://github.com/wanoo/quest-n-click/edit/main/wiki/fr/create.world-map.md) · [Signaler une erreur](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.world-map%20(fr%2C%204.4.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.world-map.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.world-map%20(fr%2C%204.5.3))

@@ -1,10 +1,16 @@
 # Classic mechanics
 
-> [Français](FR-Creer-Mecaniques-Classiques) · Type: reference · Audience: author · Context: engine repository, created project · Status: ready · Applies from: 4.3.0
+> [Français](FR-Creer-Mecaniques-Classiques) · Reference · Published, reviewed by a person · Applies from: 4.3.0
 
 The famous mechanics of the LucasArts adventures, written with this engine's DSL. Before asking for a new primitive,
 look here: most of what made those games memorable is a mix of rules, flags, scripts and events the engine already
 has. Each entry gives a verdict and the DSL that does it.
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: author · Context: engine repository, created project
+
+</details>
 
 <a name="overview"></a>
 
@@ -19,10 +25,10 @@ has. Each entry gives a verdict and the DSL that does it.
 
 The entries were written for v2.1 and checked against the 4.4.0 code. Every "native" entry is the real DSL. The ones
 marked **(tested)** are played by the engine and proven by the solver in
-[`tests/classics.test.ts`](../../tests/classics.test.ts), from the games in
-[`tests/fixtures/classics.ts`](../../tests/fixtures/classics.ts): the insult duel, the haggling, the melting mug, the
+[`tests/classics.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tests/classics.test.ts), from the games in
+[`tests/fixtures/classics.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tests/fixtures/classics.ts): the insult duel, the haggling, the melting mug, the
 tree planted in the past and its fruit sent through the Chron-O-John, and the nurse's patrol. The hero choice is tested
-by [`tests/hero-choice.test.ts`](../../tests/hero-choice.test.ts).
+by [`tests/hero-choice.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tests/hero-choice.test.ts).
 
 The blocks below are fragments of a game written in TypeScript (`games/<id>/game.ts` and its rooms), not whole rooms:
 they show the keys that matter. Where a line starts with `// past:` or `// hall:`, it is the part that lives in that
@@ -32,7 +38,7 @@ Where the commands run: they are written for the engine repository (`npm run sol
 project the same solver is `npx quest-n-click solve --chapters` (and `--prove`), and the game's sources are in
 `game/` instead of `games/<id>/`.
 
-> **Guarantee** · `classics-insult-duel` · referenced · scope self-checked by the author (AI), not reviewed
+> **Guarantee** · `classics-insult-duel` · referenced · executed on `b061c4ae6fbe` · scope reviewed
 > Challenging the master before learning the insults cannot win the duel; once the thug taught two of them, the right
 > replies win it and the game ends. Limit: the test plays the fixture of `tests/fixtures/classics.ts` (the same DSL as
 > the block below, its own wording), not your game: run `npm run solve` on yours.
@@ -144,7 +150,7 @@ room with `{ end: true }`.
 > The engine has no "reload the last save" command. The player presses Continue on the title screen. A `custom`
 > command cannot do it either: its `run` receives the game, the state (read-only), the room, its arguments, the
 > presenter and the scene, not the engine (`CustomContext` in
-> [`src/engine/core/custom.ts`](../../src/engine/core/custom.ts)).
+> [`src/engine/core/custom.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/core/custom.ts)).
 
 <a name="spitting-contest"></a>
 
@@ -321,4 +327,4 @@ The whole list of what quest'n'click does not do: [What quest'n'click does not d
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/create.classics.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.classics%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.classics.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.classics%20(en%2C%204.5.3))

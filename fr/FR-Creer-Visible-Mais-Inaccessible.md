@@ -1,10 +1,16 @@
 # Un objet est visible mais inaccessible
 
-> [English](EN-Create-Visible-But-Unreachable) · Type : dépannage · Public : auteur · Contexte : dépôt du moteur, projet créé · Statut : prête · S'applique depuis : 4.3.0
+> [English](EN-Create-Visible-But-Unreachable) · Dépannage · Publiée, relue par une personne · S'applique depuis : 4.3.0
 
 Vous voyez une chose dans la salle, mais la toucher ne fait rien, en choisit une autre, ou le héros s'arrête avant
 elle. Cette page part de ce que vous voyez pour remonter à la cause, dans la géométrie (`layout/<salle>.json`) ou dans
 le contenu de la salle.
+
+<details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
+
+> Public : auteur · Contexte : dépôt du moteur, projet créé
+
+</details>
 
 <a name="symptom"></a>
 
@@ -168,4 +174,4 @@ retouche à la main est perdue au prochain enregistrement ([géométrie](FR-Cree
 
 ---
 
-[Modifier la source de cette page](https://github.com/wanoo/quest-n-click/edit/main/wiki/fr/create.unreachable.md) · [Signaler une erreur](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.unreachable%20(fr%2C%204.4.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.unreachable.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.unreachable%20(fr%2C%204.5.3))

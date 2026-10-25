@@ -1,10 +1,16 @@
 # Contributing with AI agents
 
-> [Français](FR-Contribuer-Agents-IA) · Type: how-to · Audience: contributor · Context: engine repository · Status: ready · Applies from: 4.5.0
+> [Français](FR-Contribuer-Agents-IA) · How-to · Published, partly reviewed by a person · Applies from: 4.5.0
 
 quest'n'click is made with AI assistants and reviewed by people. This page says how an assistant (Claude Code, Cursor,
 Codex, Gemini CLI, Aider or a hand-written agent) is set up in the engine repository, which rules it follows, and how
 its work is checked before it is merged.
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: contributor · Context: engine repository
+
+</details>
 
 <a name="what-you-get"></a>
 
@@ -19,7 +25,8 @@ and whose change is read again by a second context before the maintainer merges 
 ## Context and versions
 
 The engine repository. `AGENTS.md` and the MCP server exist since 1.0.0; the documentation tools `search_docs`,
-`list_docs` and `read_doc { id, section }` since 4.5.0 (`read_doc { name }`, the whole legacy page, exists before).
+`list_docs` and `read_doc { id, section }` since 4.5.0 (`read_doc { name }`, the legacy page, exists before;
+since 4.5.0 it may shorten a long section to a pointer to `read_doc { id, section }`).
 
 <a name="prerequisites"></a>
 
@@ -44,8 +51,8 @@ src/engine/      core (the DSL, the engine), tools (validate, solve, lint, i18n�
 games/demo/      the sample game: rooms, layouts, art, audio, locales, storyboard
 games/_template/ copied by npm run new-game
 tools/           the commands, the Studio, the MCP server, the art and audio pipelines, the Vite plugins
-bridge/          the Reality Bridge (the package quest-n-click-bridge)
-connectors/      the connectors of the world outside (the package quest-n-click-connectors)
+bridge/          the Reality Bridge (the package @quest-n-click/bridge)
+connectors/      the connectors of the world outside (the package @quest-n-click/connectors)
 wiki/            the documentation, in English and French (4.5.0); docs/dev: the work log, the decisions, each release's passes
 ```
 
@@ -63,8 +70,8 @@ its own mistakes before a person does. Every result stays reviewable, in the Stu
 ## Steps
 
 <!-- step: read-agents -->
-1. **Point the assistant at [`AGENTS.md`](../../AGENTS.md) first.** It is vendor-neutral: every assistant reads it.
-   [`CLAUDE.md`](../../CLAUDE.md) is a short pointer to it for Claude Code, with what is specific to Claude Code
+1. **Point the assistant at [`AGENTS.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/AGENTS.md) first.** It is vendor-neutral: every assistant reads it.
+   [`CLAUDE.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/CLAUDE.md) is a short pointer to it for Claude Code, with what is specific to Claude Code
    (skills, MCP through `.mcp.json`). `AGENTS.md` holds:
    - the files an assistant edits and who edits each (the storyboard first; rooms mostly by the AI; layouts never by
      hand, but by the Studio or the placement page; `notes.json` shared by both);
@@ -101,7 +108,8 @@ its own mistakes before a person does. Every result stays reviewable, in the Stu
      where the text comes from (version, commit, doc revision) at its top;
    - `list_docs { audience?, context?, type?, lang? }` lists the pages there are to read.
 
-   `read_doc { name: "CONTENT_GUIDE" }` still returns a whole legacy page in one block; prefer `id` and `section`.
+   `read_doc { name: "CONTENT_GUIDE" }` still returns a legacy page in one block, possibly shortened: a long section
+   gives its heading, first paragraph and the `read_doc { id, section }` for the rest. Prefer `id` and `section`.
 
 <!-- step: skills -->
 4. **Use the project's skills (Claude Code).** `.claude/skills/` holds `new-game`, `new-room`, `new-character`,
@@ -158,11 +166,11 @@ Everything the assistant writes is in Git and in the Studio's undo: `git restore
 
 ## References
 
-- [`AGENTS.md`](../../AGENTS.md), [`CLAUDE.md`](../../CLAUDE.md), [`.mcp.json`](../../.mcp.json).
+- [`AGENTS.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/AGENTS.md), [`CLAUDE.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/CLAUDE.md), [`.mcp.json`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/.mcp.json).
 - [Working with an AI on a game](EN-Create-Working-With-An-AI), [MCP tools](EN-Studio-MCP-Tools),
   [Local MCP setup](EN-Studio-MCP-Setup).
 - [Governance](EN-Contribute-Governance), [Before a pull request](EN-Contribute-Before-A-Pull-Request).
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/contribute.ai-agents.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.ai-agents%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/contribute.ai-agents.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.ai-agents%20(en%2C%204.5.3))

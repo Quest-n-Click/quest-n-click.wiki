@@ -1,15 +1,21 @@
 # Install from the repository to work on the engine
 
-> [Français](FR-Installer-Depuis-Depot) · Type: how-to · Audience: contributor · Context: engine repository · Status: ready · Applies from: 4.2.5
+> [Français](FR-Installer-Depuis-Depot) · How-to · Published, partly reviewed by a person · Applies from: 4.2.5
 
 To change the engine itself, its tools or its Studio, or to play its sample games from source, you work in a clone of
 the engine repository. To make a game of your own, you do not need it: [Install from the release archive](EN-Install-From-Archive).
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: contributor · Context: engine repository
+
+</details>
 
 <a name="what-you-get"></a>
 
 ## What you get
 
-A clone of `wanoo/quest-n-click` with its development dependencies, the Python modules and Chromium installed,
+A clone of `Quest-n-Click/quest-n-click` with its development dependencies, the Python modules and Chromium installed,
 checked by `npm run doctor`, and the sample game running with `npm run dev`.
 
 <a name="context-and-versions"></a>
@@ -18,8 +24,8 @@ checked by `npm run doctor`, and the sample game running with `npm run dev`.
 
 - The **engine repository**, on your machine. Every command runs at the root of the clone.
 - `main` holds work not released yet. To work on a released version, check out its tag (`git checkout v4.4.0`).
-- The repository is `github.com/wanoo/quest-n-click` since 4.2.5; the old `github.com/wanoo/web-scumm` address
-  redirects to it.
+- The repository is `github.com/Quest-n-Click/quest-n-click` since 4.5.2; the older addresses,
+  `github.com/wanoo/quest-n-click` (4.2.5 to 4.5.1) and `github.com/wanoo/web-scumm`, redirect to it.
 - The whole contributor setup, with the conventions and the checks before a pull request, is
   [Developer setup](EN-Contribute-Developer-Setup); this page is the installation only.
 
@@ -47,7 +53,7 @@ On your machine, in the folder that will hold the clone, then at the clone's roo
 
    ```bash
    # in the folder that will hold the clone
-   git clone https://github.com/wanoo/quest-n-click.git
+   git clone https://github.com/Quest-n-Click/quest-n-click.git
    cd quest-n-click
    ```
 
@@ -73,7 +79,7 @@ On your machine, in the folder that will hold the clone, then at the clone's roo
 
    ```bash
    # at the root of the clone
-   python3 -m pip install -r requirements.txt
+   python3 -m pip install --require-hashes -r requirements.txt
    ```
 
 <!-- step: chromium -->
@@ -145,8 +151,8 @@ Delete the clone. Playwright's browsers stay in its cache until `npx playwright 
 
 - [Developer setup](EN-Contribute-Developer-Setup), [Dev loop](EN-Contribute-Dev-Loop), [Before a PR](EN-Contribute-Before-A-Pull-Request)
 - [Requirements](EN-Install-Requirements), [doctor](EN-Install-Doctor)
-- [`CONTRIBUTING.md`](../../CONTRIBUTING.md), [`tools/select-game.ts`](../../tools/select-game.ts) (how the game is chosen)
+- [`CONTRIBUTING.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/CONTRIBUTING.md), [`tools/select-game.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/select-game.ts) (how the game is chosen)
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/install.from-repository.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.from-repository%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/install.from-repository.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.from-repository%20(en%2C%204.5.3))

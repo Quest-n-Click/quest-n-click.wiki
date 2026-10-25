@@ -1,12 +1,18 @@
 # Dépannage du Studio
 
-> [English](EN-Studio-Troubleshooting) · Type : dépannage · Public : auteur · Contexte : Studio local · Statut : prête · S'applique depuis : 4.2.1
->
-> **Le Studio local** · contrat : stable · vérifié par la CI (matrice de support de la 4.4.0, 2026-10-23) : Chromium de bout en bout (les vérifications du Studio) ; Windows : la suite unitaire seulement · vérifications automatiques : jobs `e2e`, `windows` ; plan de CI `e2e`, `windows` ; 2 fichiers de tests · passes humaines : `studio-hero-matrix` pas faite ([#238](https://github.com/wanoo/quest-n-click/issues/238)) · limites connues : `local-only-page`
+> [English](EN-Studio-Troubleshooting) · Dépannage · Publiée, relue par une personne · S'applique depuis : 4.2.1
 
 Le Studio local refuse quelque chose, ou un outil y dit qu'il n'est pas disponible. Retrouvez le message exact
 ci-dessous : chacun a sa cause et son remède. Rien ici ne concerne le Studio hébergé, dont les 409 et 423 ont leurs
 propres pages (voir « Cas voisins »).
+
+<details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
+
+> Public : auteur · Contexte : Studio local
+>
+> **Le Studio local** · contrat : stable · vérifié par la CI (matrice de support de la 4.4.0, 2026-10-23) : Chromium de bout en bout (les vérifications du Studio) ; Windows : la suite unitaire seulement · vérifications automatiques : jobs `e2e`, `windows` ; plan de CI `e2e`, `windows` ; 2 fichiers de tests · passes humaines : `studio-hero-matrix` pas faite ([#238](https://github.com/Quest-n-Click/quest-n-click/issues/238)) · limites connues : `local-only-page`
+
+</details>
 
 <a name="symptom"></a>
 
@@ -182,4 +188,4 @@ vert ; l'Assistant répond ; le client MCP liste les outils `quest-n-click` et `
 
 ---
 
-[Modifier la source de cette page](https://github.com/wanoo/quest-n-click/edit/main/wiki/fr/studio.troubleshooting.md) · [Signaler une erreur](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.troubleshooting%20(fr%2C%204.4.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/studio.troubleshooting.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.troubleshooting%20(fr%2C%204.5.3))

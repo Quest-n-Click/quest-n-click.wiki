@@ -1,6 +1,6 @@
 # Galerie
 
-> [English](EN-Start-Gallery) · Type : référence · Public : joueur, auteur · Contexte : navigateur du joueur · Statut : prête · S'applique depuis : 4.1.19
+> [English](EN-Start-Gallery) · Référence · Publiée, relue par une personne · S'applique depuis : 4.1.19
 
 Des captures du jeu d’exemple, *La Clé du garde-manger*, et du Studio local, prises sur le vrai build de production et
 le vrai Studio par `npm run docs:screenshots`, jamais des maquettes. Chaque image a ses libellés importants écrits en
@@ -9,7 +9,13 @@ dessous. Les captures sont en anglais, la langue de base du jeu.
 Ces captures ont été prises à la **4.1.19** (11 octobre 2026). Depuis, la police de l’interface a changé (Galmuri11,
 4.3.0), le héros se choisit à la Nouvelle partie (4.3.0), et le Studio a gagné une matrice héros × langue et des
 captures avant/après (4.4.0) : rien de cela n’apparaît encore ici. Pour voir la version actuelle, jouez sur
-[wanoo.github.io/quest-n-click](https://wanoo.github.io/quest-n-click/).
+[quest-n-click.cleverapps.io/demo](https://quest-n-click.cleverapps.io/demo/).
+
+<details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
+
+> Public : joueur, auteur · Contexte : navigateur du joueur
+
+</details>
 
 <a name="player"></a>
 
@@ -72,6 +78,24 @@ sounds**. La planche **hero** (Pixel, une grille de 6 × 4, 24 cases, 19 utilis�
 path** activé : **40 critical, 47 out of the solver’s state** ; des nœuds comme **tank_drained**, **shell phone**,
 **use pipe + tank**, **pantry key**.
 
+<a name="not-shown"></a>
+
+## Pas encore montré
+
+Aucune capture ici ne montre ces écrans, chacun l’étape décisive d’un parcours récent :
+
+| Écran | Depuis | Où le voir aujourd’hui |
+|---|---|---|
+| Le choix du héros à la Nouvelle partie, en deux langues (`games/heroes`) | 4.3.0 | [Choisir son héros](FR-Creer-Heros) |
+| L’onglet Voices du Studio, la matrice « Heroes × languages » | 4.4.0 | [La matrice héros × langue](FR-Studio-Matrice-Des-Voix) |
+| Les captures avant/après du diff sémantique (Studio local) | 4.4.0 | le Studio local |
+| Un Studio hébergé : la modification d’un membre refusée par un 423, la prévisualisation hébergée, l’onglet Check après un enregistrement | 4.2.x | [423 sur le Studio hébergé](FR-Equipe-Ecriture-Refusee-423) |
+
+`npm run docs:screenshots` ne sait pas les prendre tel quel : il joue le jeu d’exemple, *La Clé du garde-manger*, et
+ouvre quatre onglets du Studio local sur lui ; il n’a aucune étape pour `games/heroes`, pour l’onglet Voices ni pour un
+Studio hébergé. Les prendre demande d’ajouter ces étapes au script, puis de placer chaque capture dans la page de son
+parcours.
+
 <a name="regenerate"></a>
 
 ## Les reprendre
@@ -84,8 +108,8 @@ npm run docs:screenshots
 Le script construit le jeu dans `.cache/docs-dist`, joue le jeu d’exemple par le harnais de bout en bout et pilote le
 Studio avec Playwright, puis écrit des fichiers WebP nommés d’après la release qui les a pris (`4119-<nom>.webp` à la
 4.1.19) ; les captures d’une release n’écrasent jamais celles d’une autre. `--only=game|studio` n’en prend qu’une
-moitié ; `--keep-png` garde les captures brutes. Le script : [`scripts/docs-screenshots.mjs`](../../scripts/docs-screenshots.mjs).
+moitié ; `--keep-png` garde les captures brutes. Le script : [`scripts/docs-screenshots.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/scripts/docs-screenshots.mjs).
 
 ---
 
-[Modifier la source de cette page](https://github.com/wanoo/quest-n-click/edit/main/wiki/fr/start.gallery.md) · [Signaler une erreur](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20start.gallery%20(fr%2C%204.4.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/start.gallery.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20start.gallery%20(fr%2C%204.5.3))

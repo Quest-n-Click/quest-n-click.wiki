@@ -1,6 +1,6 @@
 # Index par tâche
 
-> [English](EN-Index-By-Task) · Type : index · Public : joueur, administrateur, auteur, contributeur · Contexte : navigateur du joueur, dépôt du moteur, projet créé, Studio local, Studio hébergé, Reality Bridge · Statut : générée
+> [English](EN-Index-By-Task) · Index · Générée depuis les pages publiées
 
 ## Je veux…
 
@@ -278,7 +278,7 @@
 - conversation → [L'Assistant : votre propre clé](FR-Studio-Assistant)
 - Coûts et démontage → [Coûts et démontage](FR-Clever-Couts-Et-Demontage)
 - couverture du storyboard → [Le storyboard, source de vérité](FR-Creer-Storyboard)
-- create-quest-n-click → [Installer depuis npm, une fois publié](FR-Installer-Depuis-NPM)
+- create-quest-n-click → [Installer depuis npm](FR-Installer-Depuis-NPM)
 - crédits → [Provenance des assets](FR-Creer-Provenance-Des-Assets)
 - Cursor → [MCP local : configurer chaque client](FR-Studio-Configurer-MCP)
 - Cursor → [Contribuer avec des agents IA](FR-Contribuer-Agents-IA)
@@ -374,7 +374,7 @@
 - installation développeur → [Installer depuis le dépôt pour travailler sur le moteur](FR-Installer-Depuis-Depot)
 - Installer depuis l'archive de la release → [Installer depuis l'archive de la release](FR-Installer-Depuis-Archive)
 - Installer depuis le dépôt pour travailler sur le moteur → [Installer depuis le dépôt pour travailler sur le moteur](FR-Installer-Depuis-Depot)
-- Installer depuis npm, une fois publié → [Installer depuis npm, une fois publié](FR-Installer-Depuis-NPM)
+- Installer depuis npm → [Installer depuis npm](FR-Installer-Depuis-NPM)
 - Installer et lancer le Bridge → [Installer et lancer le Bridge](FR-Bridge-Installer-Et-Lancer)
 - installer l'application → [Installer le jeu comme une application](FR-Jouer-Installer-Application)
 - installer l'archive → [Installer depuis l'archive de la release](FR-Installer-Depuis-Archive)
@@ -554,7 +554,7 @@
 - Pourquoi mon e-mail ne devient-il pas un signal ? → [Connecteur email](FR-Bridge-Connecteur-Email)
 - Pourquoi mon push vers Git est-il refusé par une 409 ? → [Le jeu dans Git](FR-Equipe-Jeu-Dans-Git)
 - Pourquoi mon rapport de passe ne se vérifie plus sur le nouveau candidat ? → [Passes de terrain](FR-Contribuer-Passes-De-Terrain)
-- Pourquoi npm install quest-n-click répond 404 ? → [Installer depuis npm, une fois publié](FR-Installer-Depuis-NPM)
+- Pourquoi npm install quest-n-click répond 404 ? → [Installer depuis npm](FR-Installer-Depuis-NPM)
 - Pourquoi npm run wiki -- check échoue sur ma page ? → [Écrire la documentation](FR-Contribuer-Ecrire-La-Documentation)
 - Pourquoi Prepare assets est-il refusé sur le Studio hébergé ? → [Assets hébergés](FR-Equipe-Assets-Heberges)
 - Pourquoi Save stage est grisé ? → [Placement et scène](FR-Studio-Placement)
@@ -577,7 +577,7 @@
 - Provenance des assets → [Provenance des assets](FR-Creer-Provenance-Des-Assets)
 - provenance.json → [Provenance des assets](FR-Creer-Provenance-Des-Assets)
 - Public Suffix List → [Domaines et TLS](FR-Clever-Domaines-Et-TLS)
-- publication npm → [Installer depuis npm, une fois publié](FR-Installer-Depuis-NPM)
+- publication npm → [Installer depuis npm](FR-Installer-Depuis-NPM)
 - publicUrl → [Domaines et TLS](FR-Clever-Domaines-Et-TLS)
 - Publier des builds → [Publier des builds](FR-Equipe-Builds)
 - Publier sur GitHub Pages → [Publier sur GitHub Pages](FR-Creer-GitHub-Pages)
@@ -623,7 +623,7 @@
 - Quels outils MCP marchent sur un Studio hébergé ? → [MCP distant](FR-Equipe-MCP-Distant)
 - Quels tests lancer avant une pull request ? → [Avant une pull request](FR-Contribuer-Avant-Une-Pull-Request)
 - quest-n-click-studio-server → [Premier déploiement](FR-Clever-Premier-Deploiement)
-- quest'n'click est-il sur npm ? → [Installer depuis npm, une fois publié](FR-Installer-Depuis-NPM)
+- quest'n'click est-il sur npm ? → [Installer depuis npm](FR-Installer-Depuis-NPM)
 - quotas de terrain → [Playtests](FR-Creer-Playtests)
 - ramassage → [Sauvegardes](FR-Clever-Sauvegardes)
 - REALITY-OPS → [Installer et lancer le Bridge](FR-Bridge-Installer-Et-Lancer)

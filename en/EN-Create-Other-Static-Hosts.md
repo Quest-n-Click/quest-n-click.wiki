@@ -1,10 +1,16 @@
 # Other static hosts
 
-> [Français](FR-Creer-Autres-Hebergeurs-Statiques) · Type: how-to · Audience: author · Context: engine repository, created project · Status: ready · Applies from: 4.2.5
+> [Français](FR-Creer-Autres-Hebergeurs-Statiques) · How-to · Published, partly reviewed by a person · Applies from: 4.2.5
 
 `dist/` is a static folder: Netlify, Cloudflare Pages, an nginx or Apache server, an object storage bucket with a web
 front, any host that serves files can serve the game. This page says what such a host needs, whether it builds the game
 itself or you upload a `dist/` built elsewhere.
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: author · Context: engine repository, created project
+
+</details>
 
 <a name="what-you-get"></a>
 
@@ -20,7 +26,7 @@ The game served by the host of your choice, with its service worker updating cle
 - From 4.2.5.
 - **Verified on: not verified.** The project builds and checks `dist/` on every push, and deploys it to GitHub Pages
   only; no other host is tested by the project. The settings below follow from what the build produces
-  ([`vite.config.ts`](../../vite.config.ts)), not from a run on each host.
+  ([`vite.config.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/vite.config.ts)), not from a run on each host.
 
 <a name="prerequisites"></a>
 
@@ -49,7 +55,7 @@ step. The upload (or the host's settings) is the host's own tool.
 
    | Setting | Value |
    |---|---|
-   | Build command (created project) | `pip install -r node_modules/quest-n-click/requirements.txt && npm run build` |
+   | Build command (created project) | `pip install --require-hashes -r node_modules/@quest-n-click/engine/requirements.txt && npm run build` |
    | Build command (engine repository, `public/assets` committed) | `npm run build:web` after the checks, or `npm run build` |
    | Output folder | `dist` |
    | Node | 22.12 or later |
@@ -136,10 +142,10 @@ the update banner; see [Going back](EN-Create-Sub-Path-And-Cache#going-back).
 
 ## References
 
-- [`vite.config.ts`](../../vite.config.ts): the service worker, its precache and its runtime caches.
-- [`src/engine/dom/assets.ts`](../../src/engine/dom/assets.ts): the assets' addresses and their `?v=`.
+- [`vite.config.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/vite.config.ts): the service worker, its precache and its runtime caches.
+- [`src/engine/dom/assets.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/dom/assets.ts): the assets' addresses and their `?v=`.
 - [Publish on GitHub Pages](EN-Create-GitHub-Pages), [The static game on Clever Cloud](EN-Create-Static-Game-On-Clever).
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/create.other-hosts.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.other-hosts%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.other-hosts.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.other-hosts%20(en%2C%204.5.3))

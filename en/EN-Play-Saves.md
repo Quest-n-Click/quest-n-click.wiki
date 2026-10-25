@@ -1,11 +1,17 @@
 # Saves: slots, export and import
 
-> [Français](FR-Jouer-Sauvegardes) · Type: how-to + explanation · Audience: player · Context: player's browser · Status: ready · Applies from: 4.1.15
->
-> **The player (DOM painter)** · contract: stable · verified by CI (support matrix of 4.4.0, 2026-10-23): Chromium on the desktop, mouse and keyboard; Chromium and WebKit at a phone's size, touch and keyboard (emulated); axe-core on every screen (not a WCAG claim) · automated checks: jobs `e2e`; CI plan `e2e`; 2 test files · people's passes: `phone-both-renderers` not run ([#83](https://github.com/wanoo/quest-n-click/issues/83)), `code-wheel-human` not run ([#78](https://github.com/wanoo/quest-n-click/issues/78)), `blind-playtesters` not run ([#76](https://github.com/wanoo/quest-n-click/issues/76)) · known limits: `saves-device-only`
+> [Français](FR-Jouer-Sauvegardes) · How-to + explanation · Published, reviewed by a person · Applies from: 4.1.15
 
 How a quest'n'click game keeps your progress, how to save in a slot, how to move a save to another device, and what a
 save holds. The labels are the engine's defaults; a game may word them otherwise.
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: player · Context: player's browser
+>
+> **The player (DOM painter)** · contract: stable · verified by CI (support matrix of 4.4.0, 2026-10-23): Chromium on the desktop, mouse and keyboard; Chromium and WebKit at a phone's size, touch and keyboard (emulated); axe-core on every screen (not a WCAG claim) · automated checks: jobs `e2e`; CI plan `e2e`; 2 test files · people's passes: `phone-both-renderers` not run ([#83](https://github.com/Quest-n-Click/quest-n-click/issues/83)), `code-wheel-human` not run ([#78](https://github.com/Quest-n-Click/quest-n-click/issues/78)), `blind-playtesters` not run ([#76](https://github.com/Quest-n-Click/quest-n-click/issues/76)) · known limits: `saves-device-only`
+
+</details>
 
 <a name="what-you-get"></a>
 
@@ -90,16 +96,25 @@ speedrun records.
 
 A save written by any 3.x or 4.x release of the engine loads in every later 4.x: when the author changes the game in
 a way an old save cannot follow, the game carries the save over itself. When a newer version of a game no longer has
-something your save names (an item, a place), the save still loads, without it, and the game says "Save adjusted for
-this version" with what it left out. See [Stability and support](EN-Start-Stability#saves).
+something your save names, two cases:
 
-> **Guarantee** · `play-save-refused-untouched` · referenced · scope self-checked by the author (AI), not reviewed
+- **the room you saved in, or the hero you were playing, is gone**: the save is **refused** ("state.room: unknown current
+  room …"), and the game you are playing stays as it was. Load an earlier slot or an exported file saved elsewhere, or
+  ask the game's author: a room renamed with a migration carries the save over and loads;
+- **anything else is gone** (an item in the bag, a place on the map, a room you visited, a character's position): the
+  save loads without it, and the game says "Save adjusted for this version" with what it left out.
+
+See [Stability and support](EN-Start-Stability#saves), and for an author [State and saves](EN-Create-State-And-Saves).
+
+> **Guarantee** · `play-save-refused-untouched` · referenced · executed on `b061c4ae6fbe` · scope reviewed
 > A save of another game, a corrupt one, or one whose current room no longer exists is refused, and the game you are
 > playing is left as it was.
 
 > **Limit** · `saves-device-only`
-> Saves live in this browser on this device. Clearing the site's data, or Safari clearing a site unopened for seven
-> days, erases them: export the ones you care about.
+> Saves live in this browser on this device. Clearing the site's data erases them. In a Safari tab, Safari may also
+> erase them after seven days of Safari use without a visit to the game; a game added to the Home Screen is exempt from
+> that rule ([WebKit](https://webkit.org/tracking-prevention/)). Any browser may evict a site's data when the device runs short of space. The project has not
+> tested these rules on a real device: export the saves you care about.
 
 <a name="expected-result"></a>
 
@@ -173,10 +188,10 @@ room or an unknown active player is rejected without changing the current sessio
 
 - [Stability and support](EN-Start-Stability#saves): which saves load in which versions.
 - [Privacy](EN-Play-Privacy#device): what stays on the device.
-- The code: [`src/engine/core/save.ts`](../../src/engine/core/save.ts),
-  [`src/engine/dom/save-store.ts`](../../src/engine/dom/save-store.ts),
-  [`src/engine/dom/menus.ts`](../../src/engine/dom/menus.ts).
+- The code: [`src/engine/core/save.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/core/save.ts),
+  [`src/engine/dom/save-store.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/dom/save-store.ts),
+  [`src/engine/dom/menus.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/dom/menus.ts).
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/play.saves.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20play.saves%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/play.saves.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20play.saves%20(en%2C%204.5.3))

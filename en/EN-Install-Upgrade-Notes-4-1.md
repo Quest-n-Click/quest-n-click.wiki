@@ -1,6 +1,6 @@
 # Upgrade notes: 4.1
 
-> [Français](FR-Installer-Notes-Mise-A-Jour-4-1) · Type: reference · Audience: author · Context: created project · Status: ready · Applies from: 4.1.0
+> [Français](FR-Installer-Notes-Mise-A-Jour-4-1) · Reference · Published, reviewed by a person · Applies from: 4.1.0
 
 What each release of the 4.1 line changed, from 4.0 to 4.1.20, kept unchanged. The 4.1 line could still break, each break with its
 migration ([Stability and support](EN-Start-Stability)); strict SemVer starts at 4.2.0. Two breaks matter to a game upgraded across it: the
@@ -12,6 +12,12 @@ of a game's sources (the `tsconfig.json` of 4.1.8, the former name of 4.3.0). Re
 Bridge operator or a tool of yours must change. The names `web-scumm…` they use are `quest-n-click…` since 4.2.5
 ([Coming from web-scumm](EN-Install-From-Web-Scumm)). The section numbers are those of the former
 `docs/en/UPGRADING.md`, so "§27" still finds its section.
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: author · Context: created project
+
+</details>
 
 <a name="from-4-0-to-4-1"></a>
 
@@ -442,4 +448,4 @@ instead.
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/install.upgrade-notes-4-1.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.upgrade-notes-4-1%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/install.upgrade-notes-4-1.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.upgrade-notes-4-1%20(en%2C%204.5.3))

@@ -1,9 +1,15 @@
 # Items and inventory
 
-> [Français](FR-Creer-Objets) · Type: reference · Audience: author · Context: engine repository, created project · Status: ready · Applies from: 4.3.0
+> [Français](FR-Creer-Objets) · Reference · Published, reviewed by a person · Applies from: 4.3.0
 
 An inventory item is declared once, in `game.ts` (`items`, usually from `items.ts`), and enters the bag with
 `{ gain }`. This page gives an item's fields, how the bag works, how items combine, and what a "used" item is.
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: author · Context: engine repository, created project
+
+</details>
 
 <a name="items"></a>
 
@@ -101,11 +107,11 @@ that is not an item.
 
 ## Related identifiers
 
-- `ItemDef` in [`src/engine/core/types/content.ts`](../../src/engine/core/types/content.ts); `gain`, `lose`, `used`,
+- `ItemDef` in [`src/engine/core/types/content.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/core/types/content.ts); `gain`, `lose`, `used`,
   `transfer` ([commands](EN-Create-Game-Commands#world)); `{ has }` ([conditions](EN-Create-Conditions)).
 - `npm run lint` reports an item never gained (`item-never-gained`) and a red herring nothing uses
   (`item-red-herring`) ([checking your game](EN-Create-Checking-Your-Game)).
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/create.items.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.items%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.items.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.items%20(en%2C%204.5.3))

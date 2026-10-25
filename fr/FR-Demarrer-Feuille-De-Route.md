@@ -1,11 +1,17 @@
 # Feuille de route
 
-> [English](EN-Start-Roadmap) · Type : explication · Public : auteur, contributeur · Contexte : dépôt du moteur · Statut : prête · S'applique depuis : 4.4.0
+> [English](EN-Start-Roadmap) · Explication · Publiée, relue en partie par une personne · S'applique depuis : 4.4.0
 
 D’où vient quest'n'click, ce qu’on a décidé de laisser dehors, ce que chaque release a laissé ouvert et où en est
 chacun de ces points à la 4.4.0, et ce qui vient ensuite. L’histoire complète, release par release, est le
 [changelog](FR-Reference-Journal-Des-Modifications) et la feuille de route telle qu’elle a été écrite, conservée à
-[`blob/v4.4.0/docs/fr/ROADMAP.md`](https://github.com/wanoo/quest-n-click/blob/v4.4.0/docs/fr/ROADMAP.md).
+[`blob/v4.4.0/docs/fr/ROADMAP.md`](https://github.com/Quest-n-Click/quest-n-click/blob/v4.4.0/docs/fr/ROADMAP.md).
+
+<details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
+
+> Public : auteur, contributeur · Contexte : dépôt du moteur
+
+</details>
 
 <a name="overview"></a>
 
@@ -208,11 +214,11 @@ La liste complète de ce que le projet ne fait pas, avec les raisons :
 
 - **La 4.5.0 « Wiki »** (D50, 23 octobre 2026, ADR 0030) : la documentation passe dans ce wiki bilingue, généré depuis
   `wiki/` dans le dépôt, lu par les outils MCP `search_docs`, `list_docs` et `read_doc`, livré dans le package et publié
-  par version. Le plan : [`docs/dev/PLAN-4.5-WIKI.md`](../../docs/dev/PLAN-4.5-WIKI.md). Il porte aussi les
+  par version. Le plan : [`docs/dev/PLAN-4.5-WIKI.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/PLAN-4.5-WIKI.md). Il porte aussi les
   corrections que son inventaire a trouvées (captures d’écran refaites, scripts manquants d’un projet créé dits, un
   ticket pour eux).
 - **Rien n’est décidé après la 4.5** : le registre des décisions n’a aucune question en attente
-  ([`docs/dev/DECISIONS.md`](../../docs/dev/DECISIONS.md), « Pending: none »). Les points ouverts ci-dessus, et d’abord
+  ([`docs/dev/DECISIONS.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/DECISIONS.md), « Pending: none »). Les points ouverts ci-dessus, et d’abord
   les passes humaines, sont les candidats.
 
 <a name="verification"></a>
@@ -241,10 +247,10 @@ La liste d’aujourd’hui pour un changement : [Avant une pull request](FR-Cont
 - [Changelog](FR-Reference-Journal-Des-Modifications), [Stabilité et support](FR-Demarrer-Stabilite),
   [Décisions et ADR](FR-Contribuer-Decisions).
 - La feuille de route telle qu’écrite jusqu’à la 4.4.0 :
-  [`blob/v4.4.0/docs/fr/ROADMAP.md`](https://github.com/wanoo/quest-n-click/blob/v4.4.0/docs/fr/ROADMAP.md).
+  [`blob/v4.4.0/docs/fr/ROADMAP.md`](https://github.com/Quest-n-Click/quest-n-click/blob/v4.4.0/docs/fr/ROADMAP.md).
 - [Mesures de performance](FR-Contribuer-Mesures-De-Performance) pour les mesures du solveur,
-  [`docs/dev/PROOF-MATRIX.md`](../../docs/dev/PROOF-MATRIX.md) pour la matrice des jeux à trois personnages.
+  [`docs/dev/PROOF-MATRIX.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/PROOF-MATRIX.md) pour la matrice des jeux à trois personnages.
 
 ---
 
-[Modifier la source de cette page](https://github.com/wanoo/quest-n-click/edit/main/wiki/fr/start.roadmap.md) · [Signaler une erreur](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20start.roadmap%20(fr%2C%204.4.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/start.roadmap.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20start.roadmap%20(fr%2C%204.5.3))

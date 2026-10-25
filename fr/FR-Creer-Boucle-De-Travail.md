@@ -1,9 +1,15 @@
 # La boucle de travail
 
-> [English](EN-Create-Working-Loop) · Type : procédure · Public : auteur · Contexte : dépôt du moteur, projet créé · Statut : prête · S'applique depuis : 4.3.0
+> [English](EN-Create-Working-Loop) · Procédure · Publiée, relue par une personne · S'applique depuis : 4.3.0
 
 Écrire une règle, la placer, la vérifier, y jouer : la boucle par laquelle passe chaque modification d'un jeu, avec
 les commandes de chaque étape dans un projet créé et dans le dépôt du moteur.
+
+<details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
+
+> Public : auteur · Contexte : dépôt du moteur, projet créé
+
+</details>
 
 <a name="what-you-get"></a>
 
@@ -104,7 +110,7 @@ dossier du projet créé, ou le clone du dépôt du moteur). `npm run dev` et `n
 Dans un projet créé il n'y a qu'un jeu, `game/`, rien à choisir.
 
 Le dépôt du moteur peut contenir plusieurs jeux, chacun dans `games/<id>/`. Le jeu courant est, dans cet ordre
-([`tools/game.ts`](../../tools/game.ts)) :
+([`tools/game.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/game.ts)) :
 
 1. la variable d'environnement `GAME` (`GAME=demo npm run dev`) ;
 2. sinon le jeu vers lequel pointe `.cache/game` (posé par `npm run game` ou `npm run new-game`) ;
@@ -197,9 +203,9 @@ fichiers pour revenir en arrière. `public/assets/` se reconstruit avec `npm run
 
 - [Organisation d'un projet créé et du dépôt du moteur](FR-Creer-Organisation-Projet)
 - [Vérifier son jeu](FR-Creer-Verifier-Son-Jeu), [le Studio local](FR-Studio-Presentation)
-- [`tools/game.ts`](../../tools/game.ts), [`cli/quest-n-click.mjs`](../../cli/quest-n-click.mjs),
-  [`src/engine/dev/index.ts`](../../src/engine/dev/index.ts)
+- [`tools/game.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/game.ts), [`cli/quest-n-click.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/cli/quest-n-click.mjs),
+  [`src/engine/dev/index.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/dev/index.ts)
 
 ---
 
-[Modifier la source de cette page](https://github.com/wanoo/quest-n-click/edit/main/wiki/fr/create.working-loop.md) · [Signaler une erreur](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.working-loop%20(fr%2C%204.4.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.working-loop.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.working-loop%20(fr%2C%204.5.3))

@@ -1,12 +1,18 @@
 # Outils audio : ffmpeg, fluidsynth, Furnace, uv
 
-> [English](EN-Install-Audio-Toolchain) · Type : procédure · Public : auteur · Contexte : dépôt du moteur, projet créé · Statut : prête · S'applique depuis : 3.7.0
+> [English](EN-Install-Audio-Toolchain) · Procédure · Publiée, relue en partie par une personne · S'applique depuis : 3.7.0
 
 `npm run audio` est la chaîne Mega Drive du dépôt du moteur : elle transforme un MIDI (ou un fichier audio) en
 arrangement Sega Mega Drive (FM YM2612, PSG SN76489 et batterie DAC) et synthétise les bruitages d'un jeu depuis la
 même banque de sons, si bien que chaque piste et chaque blip d'un jeu partagent une identité sonore. Cette page
 installe ce sur quoi elle tourne. Comment écrire une piste, la palette et la spec : voir [Musique](FR-Creer-Musique) et
 [Bruitages](FR-Creer-Bruitages).
+
+<details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
+
+> Public : auteur · Contexte : dépôt du moteur, projet créé
+
+</details>
 
 <a name="what-you-get"></a>
 
@@ -27,7 +33,7 @@ Python 3.11 qui transcrit des sources audio en MIDI.
 
 > **Limite** · `audio-repository-only`
 > La chaîne n'est proposée que dans le dépôt du moteur. Ses fichiers sont dans le paquet du moteur
-> (`node_modules/quest-n-click/tools/audio/`), mais aucune commande d'un projet créé ne la lance, et la lancer de là n'a
+> (`node_modules/@quest-n-click/engine/tools/audio/`), mais aucune commande d'un projet créé ne la lance, et la lancer de là n'a
 > pas été vérifié.
 
 <a name="prerequisites"></a>
@@ -36,7 +42,7 @@ Python 3.11 qui transcrit des sources audio en MIDI.
 
 | Outil | Sert à | Installer |
 |---|---|---|
-| Python 3 avec NumPy | chaque commande | `python3 -m pip install -r requirements.txt` ([Prérequis](FR-Installer-Prerequis#python)) |
+| Python 3 avec NumPy | chaque commande | `python3 -m pip install --require-hashes -r requirements.txt` ([Prérequis](FR-Installer-Prerequis#python)) |
 | ffmpeg | encoder les `.mp3`, la loudness | `brew install ffmpeg`, ou le paquet de votre système |
 | fluidsynth | le rendu de référence General MIDI, pour comparer avec l'arrangement | `brew install fluid-synth`, ou le paquet de votre système |
 | curl | les téléchargements de `setup` | en général déjà là |
@@ -109,7 +115,7 @@ Python 3.11 qui transcrit des sources audio en MIDI.
 
 ### Où la chaîne le trouve
 
-Dans cet ordre : la variable [`FURNACE_BIN`](reference.environment-variables.md#furnace-bin), puis
+Dans cet ordre : la variable [`FURNACE_BIN`](FR-Reference-Variables-D-Environnement#furnace-bin), puis
 `tools/audio/.furnace/Furnace.app/Contents/MacOS/Furnace`, `tools/audio/.furnace/furnace`, puis un `furnace` dans
 votre `PATH`. Rien trouvé : `Furnace not found: run python -m mdpipe setup or set FURNACE_BIN`.
 
@@ -169,9 +175,9 @@ Supprimez `tools/audio/.furnace/` et `tools/audio/.venv/` ; `setup` retéléchar
 
 - [Musique](FR-Creer-Musique) (la palette, la spec, la démarche), [Bruitages](FR-Creer-Bruitages)
 - [Prérequis](FR-Installer-Prerequis), [Outils pour les images](FR-Installer-Outils-Images)
-- [`tools/audio/README.md`](../../tools/audio/README.md), [`tools/audio/mdpipe/render.py`](../../tools/audio/mdpipe/render.py),
-  [`tools/audio/requirements-audio.txt`](../../tools/audio/requirements-audio.txt)
+- [`tools/audio/README.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/audio/README.md), [`tools/audio/mdpipe/render.py`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/audio/mdpipe/render.py),
+  [`tools/audio/requirements-audio.txt`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/audio/requirements-audio.txt)
 
 ---
 
-[Modifier la source de cette page](https://github.com/wanoo/quest-n-click/edit/main/wiki/fr/install.audio-toolchain.md) · [Signaler une erreur](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.audio-toolchain%20(fr%2C%204.4.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/install.audio-toolchain.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.audio-toolchain%20(fr%2C%204.5.3))

@@ -1,14 +1,20 @@
 # The Bridge's command line
 
-> [Français](FR-Bridge-CLI) · Type: reference · Audience: admin · Context: Reality Bridge · Status: ready · Applies from: 4.3.0
->
-> **The Reality Bridge, `local` profile (SQLite)** · contract: stable · verified by CI (support matrix of 4.4.0, 2026-10-23): Node 22.13+ with node:sqlite, on Ubuntu; Chromium and WebKit end to end · automated checks: jobs `reality`, `reality-xcheck`; CI plan `reality`; 2 test files · people's passes: none · known limits: `bridge-init-store-url`
->
-> **The Reality Bridge, `distributed` profile (Postgres)** · contract: experimental · verified by CI (support matrix of 4.4.0, 2026-10-23): Postgres 16 in CI; The qualification profile: HTTPS, three instances (ops/qualify/) · automated checks: jobs `bridge-postgres`, `deployment-smoke`; CI plan `reality`; 1 test file · people's passes: `bridge-postgres-https` not run ([#77](https://github.com/wanoo/quest-n-click/issues/77)) · known limits: `bridge-init-store-url`
+> [Français](FR-Bridge-CLI) · Reference · Published, reviewed by a person · Applies from: 4.3.0
 
 Every subcommand of the reference Reality Bridge, with its options, defaults, output and exit codes, read from
 `bridge/src/cli.ts` and `bridge/src/cli-store.ts`. How to use them in order:
 [Install and run the Bridge](EN-Bridge-Install-And-Run).
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: admin · Context: Reality Bridge
+>
+> **The Reality Bridge, `local` profile (SQLite)** · contract: stable · verified by CI (support matrix of 4.4.0, 2026-10-23): Node 22.13+ with node:sqlite, on Ubuntu; Chromium and WebKit end to end · automated checks: jobs `reality`, `reality-xcheck`; CI plan `reality`; 2 test files · people's passes: none · known limits: `bridge-init-store-url`
+>
+> **The Reality Bridge, `distributed` profile (Postgres)** · contract: experimental · verified by CI (support matrix of 4.4.0, 2026-10-23): Postgres 16 in CI; The qualification profile: HTTPS, three instances (ops/qualify/) · automated checks: jobs `bridge-postgres`, `deployment-smoke`; CI plan `reality`; 1 test file · people's passes: `bridge-postgres-https` not run ([#77](https://github.com/Quest-n-Click/quest-n-click/issues/77)) · known limits: `bridge-init-store-url`
+
+</details>
 
 <a name="invocation"></a>
 
@@ -22,7 +28,7 @@ Every subcommand of the reference Reality Bridge, with its options, defaults, ou
 | Where | Command |
 |---|---|
 | The engine repository | `npm run bridge -- <subcommand> [options]` (the current game, or `GAME=<id>`) |
-| A created project | `npx quest-n-click bridge <subcommand> [options]` (needs `quest-n-click-bridge` installed beside the engine) |
+| A created project | `npx quest-n-click bridge <subcommand> [options]` (needs `@quest-n-click/bridge` installed beside the engine) |
 | The standalone package | `npx quest-n-click-bridge <subcommand> [options]` |
 
 An option is `--name=value` or `--name value`. Every subcommand takes `--dir=<folder>`, the Bridge's folder holding
@@ -39,7 +45,7 @@ Subcommands: `init`, `serve`, `grant`, `rotate`, `revoke`, `doctor`, `compact`, 
 
 Another subcommand prints `usage: quest-n-click-bridge <init|serve|grant|rotate|revoke|doctor|compact|migrate|tenant|backup|restore>`
 and exits 2. Outside the engine repository, without the package: `✖  the Reality Bridge is a separate package: npm
-install quest-n-click-bridge`, exit 1.
+install @quest-n-click/bridge`, exit 1.
 
 ### Minimal example
 
@@ -131,9 +137,9 @@ its locks (five seconds at most) and exits 0. It logs JSON lines on standard out
 - `--tenants`: one folder per tenant, all on one SQL store.
 - `--trust-proxy` alone trusts the loopback; with a list, those addresses or IPv4 networks.
 - `--tenant-header`: a request may name its tenant in `X-Web-Scumm-Tenant`.
-- The variables [`BRIDGE_STORE`](reference.environment-variables.md#bridge-store),
-  [`BRIDGE_STORE_FILE`](reference.environment-variables.md#bridge-store-file) and
-  [`OTEL_EXPORTER_OTLP_ENDPOINT`](reference.environment-variables.md#otel-exporter-otlp-endpoint).
+- The variables [`BRIDGE_STORE`](EN-Reference-Environment-Variables#bridge-store),
+  [`BRIDGE_STORE_FILE`](EN-Reference-Environment-Variables#bridge-store-file) and
+  [`OTEL_EXPORTER_OTLP_ENDPOINT`](EN-Reference-Environment-Variables#otel-exporter-otlp-endpoint).
 
 ### Constraints
 
@@ -608,4 +614,4 @@ The Bridge's route 4.1.1; the connectors' part 4.1.9. What each place keeps: [Pr
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/bridge.cli.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20bridge.cli%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/bridge.cli.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20bridge.cli%20(en%2C%204.5.3))

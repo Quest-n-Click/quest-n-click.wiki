@@ -1,14 +1,20 @@
 # Retention
 
-> [Français](FR-Clever-Retention) · Type: reference + how-to · Audience: admin · Context: hosted Studio · Status: ready · Applies from: 4.2.3
->
-> **The Studio Server (hosted team Studio)** · contract: experimental · verified by CI (support matrix of 4.4.0, 2026-10-23): Postgres, S3 and Keycloak in CI; Chromium and Firefox (job studio-hosted); WebKit on macOS, by hand only · automated checks: jobs `studio-hosted`, `studio-install-smoke`; CI plan `studioHosted`; 3 test files · people's passes: `studio-hosted` not run ([#149](https://github.com/wanoo/quest-n-click/issues/149)), `studio-collab` not run ([#150](https://github.com/wanoo/quest-n-click/issues/150)), `studio-preview` not run ([#166](https://github.com/wanoo/quest-n-click/issues/166)), `studio-assets-hosted` not run ([#167](https://github.com/wanoo/quest-n-click/issues/167)), `studio-mcp-remote` not run ([#196](https://github.com/wanoo/quest-n-click/issues/196)), `studio-oidc-generic` not run ([#197](https://github.com/wanoo/quest-n-click/issues/197)) · known limits: `no-erasure-command`
+> [Français](FR-Clever-Retention) · Reference + how-to · Published, reviewed by a person · Applies from: 4.2.3
 
 What a hosted Studio keeps, where, and for how long, read from the code of the current version; then what you can
 delete, and how. Most of the project is kept for good on purpose: the journal is the game's history.
 
 **Verified on: not verified on a live installation** for the deletions below (`gc --delete` was not run on the
 reference deployment); `--keep` was ([Backups](EN-Clever-Backups)). Applies from 4.2.3.
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: admin · Context: hosted Studio
+>
+> **The Studio Server (hosted team Studio)** · contract: experimental · verified by CI (support matrix of 4.4.0, 2026-10-23): Postgres, S3 and Keycloak in CI; Chromium and Firefox (job studio-hosted); WebKit on macOS, by hand only · automated checks: jobs `studio-hosted`, `studio-install-smoke`; CI plan `studioHosted`; 3 test files · people's passes: `studio-hosted` not run ([#149](https://github.com/Quest-n-Click/quest-n-click/issues/149)), `studio-collab` not run ([#150](https://github.com/Quest-n-Click/quest-n-click/issues/150)), `studio-preview` not run ([#166](https://github.com/Quest-n-Click/quest-n-click/issues/166)), `studio-assets-hosted` not run ([#167](https://github.com/Quest-n-Click/quest-n-click/issues/167)), `studio-mcp-remote` not run ([#196](https://github.com/Quest-n-Click/quest-n-click/issues/196)), `studio-oidc-generic` not run ([#197](https://github.com/Quest-n-Click/quest-n-click/issues/197)) · known limits: `no-erasure-command`
+
+</details>
 
 <a name="journal"></a>
 
@@ -98,7 +104,7 @@ form. Copies you make elsewhere are yours to delete ([Backups](EN-Clever-Backups
    collection took (counted as `dropped`). Never run it against a drill's database: it would delete blobs production
    still names.
 
-> **Guarantee** · `gc-keeps-referenced` · referenced · scope self-checked by the author (AI), not reviewed
+> **Guarantee** · `gc-keeps-referenced` · referenced · executed on `b061c4ae6fbe` · scope reviewed
 > The collection keeps every blob a row names and every blob still in its grace period (a write may be storing it now),
 > and deletes the rest only with `--delete`.
 
@@ -108,13 +114,13 @@ The grace period is a day by default.
 
 ## Related identifiers
 
-- `npm run studio-server -- gc`, `backup --to-bucket --keep`, [`STUDIO_BACKUP_KEEP`](reference.environment-variables.md#studio-backup-keep).
-- The code: [`studio-server/src/ops/gc.ts`](../../studio-server/src/ops/gc.ts),
-  [`studio-server/src/ops/backup.ts`](../../studio-server/src/ops/backup.ts) (what a backup keeps or skips, and why),
-  [`studio-server/src/server/auth/store.ts`](../../studio-server/src/server/auth/store.ts); the test:
-  [`tests/studio-backup.test.ts`](../../tests/studio-backup.test.ts).
+- `npm run studio-server -- gc`, `backup --to-bucket --keep`, [`STUDIO_BACKUP_KEEP`](EN-Reference-Environment-Variables#studio-backup-keep).
+- The code: [`studio-server/src/ops/gc.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/ops/gc.ts),
+  [`studio-server/src/ops/backup.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/ops/backup.ts) (what a backup keeps or skips, and why),
+  [`studio-server/src/server/auth/store.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/server/auth/store.ts); the test:
+  [`tests/studio-backup.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tests/studio-backup.test.ts).
 - Leaving altogether: [Exporting the game](EN-Clever-Export-And-Leave), [Costs and teardown](EN-Clever-Costs-And-Teardown).
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/clever.retention.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20clever.retention%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/clever.retention.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20clever.retention%20(en%2C%204.5.3))

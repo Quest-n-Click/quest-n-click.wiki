@@ -1,11 +1,17 @@
 # Working with an AI
 
-> [Français](FR-Creer-Travailler-Avec-Une-IA) · Type: how-to · Audience: author · Context: engine repository, created project · Status: ready · Applies from: 4.2.5
+> [Français](FR-Creer-Travailler-Avec-Une-IA) · How-to · Published, reviewed by a person · Applies from: 4.2.5
 
 quest'n'click is built to be written with an AI assistant: the game is data, every step has a tool that says whether
 it is right, and the human sees each change in the Studio. This page gives the method, the MCP server that hands the
 Studio's operations to any assistant, a typical session, the documentation search an agent uses, and how to split a
 big game between sub-agents.
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: author · Context: engine repository, created project
+
+</details>
 
 <a name="what-you-get"></a>
 
@@ -115,9 +121,9 @@ delete an asset; a note in `notes.json` rather than a guess.
 reads and edits a game exactly as the Studio does, and the human sees the result live in `npm run studio`, which
 watches the files.
 
-- Server: [`tools/mcp/server.ts`](../../tools/mcp/server.ts), SDK `@modelcontextprotocol/sdk` 1.x. Its version is the
+- Server: [`tools/mcp/server.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/mcp/server.ts), SDK `@modelcontextprotocol/sdk` 1.x. Its version is the
   engine's, read from `package.json`.
-- The tools are defined once, in [`tools/studio/tools.ts`](../../tools/studio/tools.ts), and shared with the Studio's
+- The tools are defined once, in [`tools/studio/tools.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/studio/tools.ts), and shared with the Studio's
   Assistant ([The Assistant](EN-Studio-Assistant)). Each one, with its arguments: [MCP tools](EN-Studio-MCP-Tools).
   In short: `list_rooms`, `get_room`, `set_layout`, `set_text`, `set_value`, `add_entity`, `get_storyboard`,
   `set_storyboard`, `get_notes`, `add_note`, `validate`, `solve`, `content_report`, `get_ir`, `world_graph`,
@@ -143,7 +149,8 @@ It still works. The AI edits the files; the Studio reloads (it watches them); th
 ## A typical session
 
 1. Learn the game and the format: `list_rooms`, `get_storyboard`, `get_notes`, and the documentation (below:
-   `search_docs` then `read_doc { id, section }`; or, whole, `read_doc { name: "CONTENT_GUIDE" }`).
+   `search_docs` then `read_doc { id, section }`; or the historical page `read_doc { name: "CONTENT_GUIDE" }`, which may
+   shorten long sections to a pointer to `read_doc { id, section }`).
 2. Edit: `set_storyboard` first, then `set_text` / `add_entity` in the rooms.
 3. Check: `validate`, `solve`, `lint`, `run_tests`; `screenshot` if the human runs the Studio.
 4. Ask: `add_note` for anything the human must decide or place; read their answer with `get_notes`. Notes with
@@ -166,8 +173,10 @@ the rest). `version` leaves out what does not apply to that version. `list_docs`
 context, type, language or state. With no confident match, `search_docs` gives an empty list and the index pages to
 try.
 
-`read_doc { name }` still returns one of the eight historical pages whole: `CONTENT_GUIDE`, `ENGINE`, `TOOLS`,
-`STUDIO`, `WORKFLOW`, `AUDIO`, `UPGRADING`, `CLASSICS`. Give `name` or `id`, not both.
+`read_doc { name }` still returns one of the eight historical pages: `CONTENT_GUIDE`, `ENGINE`, `TOOLS`, `STUDIO`,
+`WORKFLOW`, `AUDIO`, `UPGRADING`, `CLASSICS`. It is not always the whole text: rebuilt from the wiki within 1.5 times
+its 4.4.0 size, it shortens its longest sections to their heading, first paragraph and the `read_doc { id, section }`
+that gives the rest; read those too before relying on a section. Give `name` or `id`, not both.
 
 <a name="publish-read-back"></a>
 
@@ -237,12 +246,12 @@ Every write is a file change in your working copy: `git diff` shows it and `git 
 
 ## References
 
-- [`AGENTS.md`](../../AGENTS.md): the rules and commands for any assistant.
-- [`tools/mcp/server.ts`](../../tools/mcp/server.ts), [`tools/studio/tools.ts`](../../tools/studio/tools.ts).
+- [`AGENTS.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/AGENTS.md): the rules and commands for any assistant.
+- [`tools/mcp/server.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/mcp/server.ts), [`tools/studio/tools.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/studio/tools.ts).
 - [Local MCP: setting up each client](EN-Studio-MCP-Setup), [MCP tools](EN-Studio-MCP-Tools),
   [Remote MCP](EN-Team-Remote-MCP), [The Assistant](EN-Studio-Assistant).
 - [Production template](EN-Create-Production-Template), [Contributing with AI agents](EN-Contribute-AI-Agents).
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/create.working-with-ai.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.working-with-ai%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.working-with-ai.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.working-with-ai%20(en%2C%204.5.3))

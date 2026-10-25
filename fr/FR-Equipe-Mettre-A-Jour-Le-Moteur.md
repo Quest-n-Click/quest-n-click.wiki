@@ -1,8 +1,6 @@
 # Mettre à jour le moteur d'un jeu hébergé
 
-> [English](EN-Team-Upgrade-Engine) · Type : procédure · Public : administrateur · Contexte : Studio hébergé · Statut : prête · S'applique depuis : 4.2.3
->
-> **Le Studio Server (Studio d'équipe hébergé)** · contrat : expérimental · vérifié par la CI (matrice de support de la 4.4.0, 2026-10-23) : Postgres, S3 et Keycloak en CI ; Chromium et Firefox (job studio-hosted) ; WebKit sous macOS, à la main seulement · vérifications automatiques : jobs `studio-hosted`, `studio-install-smoke` ; plan de CI `studioHosted` ; 3 fichiers de tests · passes humaines : `studio-hosted` pas faite ([#149](https://github.com/wanoo/quest-n-click/issues/149)), `studio-collab` pas faite ([#150](https://github.com/wanoo/quest-n-click/issues/150)), `studio-preview` pas faite ([#166](https://github.com/wanoo/quest-n-click/issues/166)), `studio-assets-hosted` pas faite ([#167](https://github.com/wanoo/quest-n-click/issues/167)), `studio-mcp-remote` pas faite ([#196](https://github.com/wanoo/quest-n-click/issues/196)), `studio-oidc-generic` pas faite ([#197](https://github.com/wanoo/quest-n-click/issues/197)) · limites connues : `engine-upgrade-scope`
+> [English](EN-Team-Upgrade-Engine) · Procédure · Publiée, relue par une personne · S'applique depuis : 4.2.3
 
 Un jeu importé dans un Studio d'équipe depuis un projet plus ancien peut être encore écrit pour un moteur plus ancien :
 au schéma d'écriture 2 (un projet 4.1.x qui n'a jamais lancé `quest-n-click migrate`), ou avec des imports sous
@@ -10,6 +8,14 @@ l'ancien nom `web-scumm/…`. Un owner le met à niveau sur le serveur, en un ap
 
 Cette page parle du **contenu du jeu**. Passer le **serveur** à une nouvelle version du moteur est un redéploiement :
 voir [Mettre à jour le serveur](FR-Clever-Mettre-A-Jour-Le-Serveur).
+
+<details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
+
+> Public : administrateur · Contexte : Studio hébergé
+>
+> **Le Studio Server (Studio d'équipe hébergé)** · contrat : expérimental · vérifié par la CI (matrice de support de la 4.4.0, 2026-10-23) : Postgres, S3 et Keycloak en CI ; Chromium et Firefox (job studio-hosted) ; WebKit sous macOS, à la main seulement · vérifications automatiques : jobs `studio-hosted`, `studio-install-smoke` ; plan de CI `studioHosted` ; 3 fichiers de tests · passes humaines : `studio-hosted` pas faite ([#149](https://github.com/Quest-n-Click/quest-n-click/issues/149)), `studio-collab` pas faite ([#150](https://github.com/Quest-n-Click/quest-n-click/issues/150)), `studio-preview` pas faite ([#166](https://github.com/Quest-n-Click/quest-n-click/issues/166)), `studio-assets-hosted` pas faite ([#167](https://github.com/Quest-n-Click/quest-n-click/issues/167)), `studio-mcp-remote` pas faite ([#196](https://github.com/Quest-n-Click/quest-n-click/issues/196)), `studio-oidc-generic` pas faite ([#197](https://github.com/Quest-n-Click/quest-n-click/issues/197)) · limites connues : `engine-upgrade-scope`
+
+</details>
 
 <a name="what-you-get"></a>
 
@@ -23,7 +29,7 @@ ou deux révisions, ou bien un refus qui laisse la tête telle qu'elle était.
 ## Contexte et versions
 
 Un Studio hébergé avec son worker, depuis la 4.2.3 ; le renommage de l'ancien nom depuis la 4.3.0 (D47). Le code est
-[`studio-server/src/server/engine-upgrade.ts`](../../studio-server/src/server/engine-upgrade.ts). Un Studio local n'a
+[`studio-server/src/server/engine-upgrade.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/server/engine-upgrade.ts). Un Studio local n'a
 pas cette route : lancez `quest-n-click migrate` dans le projet (voir [Mettre à jour](FR-Installer-Mise-A-Jour)).
 
 Dans la ligne 4.2.x, le format du contenu est gelé (D40) : la migration du schéma vise un jeu fait sur une 4.1.x.
@@ -110,12 +116,16 @@ jeu doit se charger après et, s'il se chargeait avant, ne gagner aucune erreur.
 qu'un jeu qu'on ne peut pas encore finir n'est jamais bloqué. La migration du schéma suit, jugée comme ci-dessus ; si
 elle est refusée, le `body.renamed` de la réponse dit que le renommage est gardé.
 
+À partir de la 4.5.2, le même renommage passe aussi les imports sans scope de la 4.5.1 et avant, `quest-n-click/…`, au
+paquet à scope, `@quest-n-click/engine/…` (D53). Ceux-là se chargent encore sur un Studio 4.5.x d'ici là, si bien
+qu'un tel jeu n'est pas refusé avant sa mise à jour.
+
 Le renommage est écrit **sans annulation** (elle ramènerait des imports qui ne se résolvent plus), si bien que
 l'historique antérieur de l'owner reste accessible ; une sauvegarde faite avant est le chemin du retour. Un worker qui
 refuse, dépasse son délai ou ne laisse aucun résultat pendant que la garde l'interroge ne compte jamais comme un jeu
 qui ne se charge pas : l'écriture échoue (503) et la suivante redemande.
 
-> **Garantie** · `engine-upgrade-judged-first` · référencée · portée vérifiée par son auteur (IA), pas relue
+> **Garantie** · `engine-upgrade-judged-first` · référencée · exécutée sur `b061c4ae6fbe` · portée relue
 > Un jeu que la migration casserait est refusé avant que rien ne soit écrit, et la tête reste intacte.
 
 > **Limite** · `engine-upgrade-scope`
@@ -149,7 +159,7 @@ la nouvelle tête. Un second appel répond `{ "changed": 0 }`.
 ## Fichiers ou données modifiés
 
 `rooms/*.ts`, `rules.ts`, `items.ts`, `game.ts`, les tables de traduction, `ids.migration.json`, `ids.paths.json` ;
-pour l'ancien nom, chaque source TypeScript qui importait `web-scumm/…`.
+pour l'ancien nom, chaque source TypeScript qui importait `web-scumm/…` (à partir de la 4.5.2, ou `quest-n-click/…`).
 
 <a name="recovery"></a>
 
@@ -165,8 +175,8 @@ pour l'ancien nom, chaque source TypeScript qui importait `web-scumm/…`.
 ## Références
 
 - [Mettre à jour](FR-Installer-Mise-A-Jour), [Notes de mise à jour : 4.3](FR-Installer-Notes-Mise-A-Jour-4-3).
-- [`tests/studio-engine-upgrade.test.ts`](../../tests/studio-engine-upgrade.test.ts).
+- [`tests/studio-engine-upgrade.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tests/studio-engine-upgrade.test.ts).
 
 ---
 
-[Modifier la source de cette page](https://github.com/wanoo/quest-n-click/edit/main/wiki/fr/team.upgrade-engine.md) · [Signaler une erreur](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20team.upgrade-engine%20(fr%2C%204.4.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/team.upgrade-engine.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20team.upgrade-engine%20(fr%2C%204.5.3))

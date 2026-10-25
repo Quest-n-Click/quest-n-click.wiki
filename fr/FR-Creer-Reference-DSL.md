@@ -1,13 +1,19 @@
 # Référence du DSL
 
-> [English](EN-Create-DSL-Reference) · Type : référence · Public : auteur · Contexte : dépôt du moteur, projet créé · Statut : prête · S'applique depuis : 4.4.0
->
-> **Le format du contenu et ses outils** · contrat : stable · vérifié par la CI (matrice de support de la 4.4.0, 2026-10-23) : Node 22 et 24 sous Ubuntu ; Windows (windows-latest) : la suite unitaire moins six fichiers POSIX · vérifications automatiques : jobs `check`, `coverage`, `second-game`, `upgrade` ; plan de CI `node24`, `windows`, `secondGame`, `freshInstall`, `upgrade`, `reference` ; 4 fichiers de tests · passes humaines : `heroes-two-languages` pas faite ([#237](https://github.com/wanoo/quest-n-click/issues/237)) · limites connues : `generated-dsl`
+> [English](EN-Create-DSL-Reference) · Référence · Publiée, relue en partie par une personne · S'applique depuis : 4.4.0
 
 Un jeu est une donnée : des conditions et des commandes dans les salles, les règles, les sujets, les écouteurs et les
-scripts, typées par `quest-n-click/content` ([create.rooms.md](FR-Creer-Salles) montre comment les écrire). Cette page
+scripts, typées par `@quest-n-click/engine/content` ([create.rooms.md](FR-Creer-Salles) montre comment les écrire). Cette page
 est la référence de ce vocabulaire. Sa partie [Référence](#reference) est générée depuis les schémas que lisent les
 outils eux-mêmes : ce que vous y lisez est ce qu'acceptent le validateur, le solveur et le Studio.
+
+<details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
+
+> Public : auteur · Contexte : dépôt du moteur, projet créé
+>
+> **Le format du contenu et ses outils** · contrat : stable · vérifié par la CI (matrice de support de la 4.4.0, 2026-10-23) : Node 22 et 24 sous Ubuntu ; Windows (windows-latest) : la suite unitaire moins six fichiers POSIX · vérifications automatiques : jobs `check`, `coverage`, `second-game`, `upgrade` ; plan de CI `node24`, `windows`, `secondGame`, `freshInstall`, `upgrade`, `reference` ; 4 fichiers de tests · passes humaines : `heroes-two-languages` pas faite ([#237](https://github.com/Quest-n-Click/quest-n-click/issues/237)) · limites connues : `generated-dsl`
+
+</details>
 
 <a name="overview"></a>
 
@@ -15,11 +21,11 @@ outils eux-mêmes : ce que vous y lisez est ce qu'acceptent le validateur, le so
 
 La référence ci-dessous est générée depuis trois sources du moteur :
 
-- les formulaires du Studio, [`src/studio/schema.ts`](../../src/studio/schema.ts) (`COND_KINDS`, `CMD_SPECS`), avec la
-  phrase de chaque condition et de chaque commande dans [`tools/dsl-meta.ts`](../../tools/dsl-meta.ts) ;
-- le schéma de l'IR, [`src/engine/core/ir-schema.ts`](../../src/engine/core/ir-schema.ts) (les champs des objectifs) ;
+- les formulaires du Studio, [`src/studio/schema.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/studio/schema.ts) (`COND_KINDS`, `CMD_SPECS`), avec la
+  phrase de chaque condition et de chaque commande dans [`tools/dsl-meta.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/dsl-meta.ts) ;
+- le schéma de l'IR, [`src/engine/core/ir-schema.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/core/ir-schema.ts) (les champs des objectifs) ;
 - la table qui dit ce que compte chaque champ d'un jeu et d'une salle,
-  [`src/engine/core/ir-fields.ts`](../../src/engine/core/ir-fields.ts).
+  [`src/engine/core/ir-fields.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/core/ir-fields.ts).
 
 Pour la régénérer, dans un clone du dépôt du moteur, depuis son dossier racine :
 
@@ -30,7 +36,7 @@ npm run wiki -- generate create.dsl
 
 `npm run wiki -- check` échoue quand cette page est en retard sur les schémas. `npx tsx tools/dsl-doc.ts` la réécrit
 (lancé dans le dépôt du moteur ; `--check` sort en 1 quand la page est en retard), comme
-`npm run wiki -- generate create.dsl`, et [`tests/dsl-doc.test.ts`](../../tests/dsl-doc.test.ts) échoue quand elle est
+`npm run wiki -- generate create.dsl`, et [`tests/dsl-doc.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tests/dsl-doc.test.ts) échoue quand elle est
 en retard. Un projet créé lit le même
 vocabulaire dans son moteur installé : il n'y a rien à générer de son côté.
 
@@ -40,10 +46,10 @@ vocabulaire dans son moteur installé : il n'y a rien à générer de son côté
 
 Depuis la 4.1.12, les noms et les sens listés ci-dessous sont **stables** (décision D22) : en changer un est une rupture
 livrée avec sa migration des jeux fournis et des sauvegardes. Ce qui pouvait encore grandir jusqu'à la 4.1.15, et ce
-qui est gelé ensuite pour la 4.2, est écrit dans [`docs/dev/DSL-STABILITY.md`](../../docs/dev/DSL-STABILITY.md), avec
+qui est gelé ensuite pour la 4.2, est écrit dans [`docs/dev/DSL-STABILITY.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/DSL-STABILITY.md), avec
 les primitives proposées pour cette version et pourquoi chacune a été admise ou refusée. Une nouvelle primitive entre
 avec un court enregistrement de décision et atteint le runtime, le validateur, le solveur, le replay, le Studio, MCP et
-cette page ([`tests/propagation.test.ts`](../../tests/propagation.test.ts) le vérifie). Ce que le produit promet dans
+cette page ([`tests/propagation.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tests/propagation.test.ts) le vérifie). Ce que le produit promet dans
 son ensemble est dans [start.stability.md](FR-Demarrer-Stabilite).
 
 <a name="game-as-data"></a>
@@ -55,7 +61,7 @@ représentation intermédiaire du jeu : sa logique en données simples, chaque i
 l'écrivent. L'onglet **Language** du Studio montre la même ([studio.language-objectives.md](FR-Studio-Langue-Et-Objectifs)),
 et l'outil MCP `get_ir` la renvoie ([studio.mcp-tools.md#get-ir](FR-Studio-Outils-MCP#get-ir)). L'empreinte du jeu la
 hache (`logic`), avec à part les extensions de confiance, la présentation et le moteur ; le menu pause en montre la
-forme courte. Voir [`docs/dev/adr/0013-game-ir-and-fingerprint.md`](../../docs/dev/adr/0013-game-ir-and-fingerprint.md)
+forme courte. Voir [`docs/dev/adr/0013-game-ir-and-fingerprint.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0013-game-ir-and-fingerprint.md)
 et, pour les fichiers eux-mêmes, [engine.file-formats.md](FR-Moteur-Formats-De-Fichiers).
 
 <a name="reference"></a>
@@ -204,4 +210,4 @@ Une salle (`RoomDef`) :
 
 ---
 
-[Modifier la source de cette page](https://github.com/wanoo/quest-n-click/edit/main/wiki/fr/create.dsl.md) · [Signaler une erreur](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.dsl%20(fr%2C%204.4.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.dsl.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.dsl%20(fr%2C%204.5.3))

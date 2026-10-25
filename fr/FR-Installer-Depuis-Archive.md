@@ -1,17 +1,23 @@
 # Installer depuis l'archive de la release
 
-> [English](EN-Install-From-Archive) · Type : procédure · Public : auteur · Contexte : projet créé · Statut : prête · S'applique depuis : 4.2.5
+> [English](EN-Install-From-Archive) · Procédure · Publiée, relue en partie par une personne · S'applique depuis : 4.2.5
 
-Le moteur n'est pas encore sur npm ([Installer depuis npm, une fois publié](FR-Installer-Depuis-NPM)). Chaque release
-GitHub le joint sous forme d'archive, `quest-n-click-<version>.tgz`, et c'est avec cette archive qu'on crée et qu'on
-fait tourner un jeu aujourd'hui.
+Le moteur est sur npm depuis la 4.5.2 ([Installer depuis npm](FR-Installer-Depuis-NPM)). Chaque release
+GitHub le joint aussi sous forme d'archive, `quest-n-click-<version>.tgz`, et cette archive crée et fait tourner un jeu
+de la même façon, sans le registre.
+
+<details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
+
+> Public : auteur · Contexte : projet créé
+
+</details>
 
 <a name="what-you-get"></a>
 
 ## Ce que vous obtenez
 
 Un projet de jeu à vous, hors du dépôt du moteur : un lieu, un héros et des images provisoires, le moteur installé
-depuis l'archive de la release sous `node_modules/quest-n-click`, jouable dans votre navigateur avec `npm run dev`.
+depuis l'archive de la release sous `node_modules/@quest-n-click/engine`, jouable dans votre navigateur avec `npm run dev`.
 
 <a name="context-and-versions"></a>
 
@@ -31,8 +37,9 @@ depuis l'archive de la release sous `node_modules/quest-n-click`, jouable dans v
 - Node.js 22.12 ou plus récent ; 22.13 si vous utiliserez le Studio local ([Prérequis](FR-Installer-Prerequis#node)).
 - Python 3, pour préparer les images avec `npm run assets` ([Prérequis](FR-Installer-Prerequis#python)).
 - ffmpeg est optionnel : il convertit les sons et les vidéos ([Prérequis](FR-Installer-Prerequis#ffmpeg)).
-- Une version de release. La dernière est sur <https://github.com/wanoo/quest-n-click/releases/latest> ; cette page
-  prend la 4.4.0.
+- Une version de release : prenez la dernière, sur <https://github.com/Quest-n-Click/quest-n-click/releases/latest>. Les
+  commandes et les sorties de cette page ont été jouées avec la 4.4.0, une release passée : mettez la dernière version
+  à sa place.
 
 <a name="where-to-run"></a>
 
@@ -48,11 +55,11 @@ Bash.
 
 <!-- step: set-archive-url -->
 1. Nommez l'archive de la release voulue. Le modèle d'URL est
-   `https://github.com/wanoo/quest-n-click/releases/download/v<version>/quest-n-click-<version>.tgz` :
+   `https://github.com/Quest-n-Click/quest-n-click/releases/download/v<version>/quest-n-click-<version>.tgz` :
 
    ```bash
    # dans le dossier qui contiendra le projet
-   T=https://github.com/wanoo/quest-n-click/releases/download/v4.4.0/quest-n-click-4.4.0.tgz
+   T=https://github.com/Quest-n-Click/quest-n-click/releases/download/v4.4.0/quest-n-click-4.4.0.tgz
    ```
 
 <!-- step: create-project -->
@@ -80,7 +87,7 @@ Bash.
 
    ```bash
    # dans le projet créé
-   python3 -m pip install -r node_modules/quest-n-click/requirements.txt
+   python3 -m pip install --require-hashes -r node_modules/@quest-n-click/engine/requirements.txt
    ```
 
 <!-- step: assets-and-dev -->
@@ -112,7 +119,7 @@ fichier :
 
 ```bash
 # dans le dossier qui contiendra le projet
-gh release download v4.4.0 --repo wanoo/quest-n-click -p 'quest-n-click-4.4.0.tgz' -p 'quest-n-click-v4.4.0-SHA256SUMS'
+gh release download v4.4.0 --repo Quest-n-Click/quest-n-click -p 'quest-n-click-4.4.0.tgz' -p 'quest-n-click-v4.4.0-SHA256SUMS'
 shasum -a 256 -c --ignore-missing quest-n-click-v4.4.0-SHA256SUMS
 npx --package=./quest-n-click-4.4.0.tgz quest-n-click create my-game "Mon jeu" --engine=file:../quest-n-click-4.4.0.tgz
 ```
@@ -132,7 +139,7 @@ quand les octets sont ceux que liste la release (vérifié le 23 octobre 2026 av
 `create` se termine par :
 
 ```text
-my-game: "Mon jeu" created (quest-n-click https://github.com/wanoo/quest-n-click/releases/download/v4.4.0/quest-n-click-4.4.0.tgz).
+my-game: "Mon jeu" created (quest-n-click https://github.com/Quest-n-Click/quest-n-click/releases/download/v4.4.0/quest-n-click-4.4.0.tgz).
 Next:
   cd my-game
   npm install
@@ -168,7 +175,7 @@ sans erreur (validation, solveur, état des traductions, lint, playtests).
 | `public/` | les icônes de la page, son image d'aperçu, la police complète ; `public/assets` est écrit par `npm run assets` (pas commité) |
 | `dist/` | le build, avec `licenses/` (`npm run build`) |
 | `package.json` | les scripts `dev`, `studio`, `assets`, `verify`, `build`, `release`, `preview`, qui appellent chacun `quest-n-click`, et le moteur comme seule dépendance |
-| `tsconfig.json` | `@engine/*` pointe dans `node_modules/quest-n-click/src/engine`, `quest-n-click/*` dans son API publique |
+| `tsconfig.json` | `@engine/*` pointe dans `node_modules/@quest-n-click/engine/src/engine`, `@quest-n-click/engine/*` dans son API publique |
 | `.gitignore`, `README.md` | `node_modules`, `dist`, `.cache`, `public/assets` ignorés ; les commandes ci-dessus |
 
 Les images du modèle sont provisoires, dessinées à partir de formes (`tools/placeholder-art.py`) : `game/provenance.json`
@@ -178,8 +185,8 @@ le dit, et `npm run release` les refuse tant que chaque fichier n'est pas rempla
 
 `npm install` ajoute `node_modules/` et `package-lock.json` ; `npm run assets` écrit `public/assets/` et `.cache/`, et
 met à jour `game/assets.gen.json` (les tailles en pixels des images préparées). Les commandes tournent avec le projet
-comme dossier de travail ([`WEB_SCUMM_PROJECT`](reference.environment-variables.md#web-scumm-project)) : le moteur dans
-`node_modules/quest-n-click` est lu, jamais écrit. Hors du projet, seuls le cache de npm et les modules Python de
+comme dossier de travail ([`WEB_SCUMM_PROJECT`](FR-Reference-Variables-D-Environnement#web-scumm-project)) : le moteur dans
+`node_modules/@quest-n-click/engine` est lu, jamais écrit. Hors du projet, seuls le cache de npm et les modules Python de
 l'étape 4 changent.
 
 <a name="recovery"></a>
@@ -197,7 +204,7 @@ voir [Mettre à jour](FR-Installer-Mise-A-Jour).
 > *S'applique depuis la 4.2.5 · fonction apparue en 4.2.1*
 
 Une release joint cinq archives npm, toutes à la même version (la liste de la v4.4.0, lue le 23 octobre 2026) :
-`quest-n-click-<version>.tgz` (le moteur), `create-quest-n-click-<version>.tgz` (`npx create-quest-n-click`, une fois
+`quest-n-click-<version>.tgz` (le moteur), `create-quest-n-click-<version>.tgz` (`npm init @quest-n-click`, une fois
 sur npm), `quest-n-click-bridge-<version>.tgz` (le Reality Bridge de référence, [Installer et lancer le Bridge](FR-Bridge-Installer-Et-Lancer)), `quest-n-click-connectors-<version>.tgz` (les connecteurs, ceux d'un opérateur,
 jamais d'un jeu) et, depuis la 4.2.1, `quest-n-click-studio-server-<version>.tgz`. Le contenu de chacune est dans la
 [Référence du paquet](FR-Installer-Paquet).
@@ -217,12 +224,13 @@ npx quest-n-click-studio-worker          # sur la machine du worker, avec WORKER
 ```
 
 Un worker installé depuis les archives prépare aussi les assets (depuis la 4.2.3) : son hook de build installe le
-verrou que porte le paquet du moteur, depuis le dossier du worker, où le worker cherche les paquets
-([`WORKER_PYTHON_PATH`](reference.environment-variables.md#worker-python-path) pour les mettre ailleurs) :
+`requirements.txt` à empreintes que porte le paquet du moteur, depuis le dossier du worker, où le worker cherche les
+paquets ([`WORKER_PYTHON_PATH`](FR-Reference-Variables-D-Environnement#worker-python-path) pour les mettre ailleurs) :
 `CC_POST_BUILD_HOOK=python3 -m pip install --target .python --require-hashes --only-binary=:all: -r
-node_modules/quest-n-click/ops/studio/worker-requirements.lock`. Le verrou vaut pour CPython 3.13 sous Linux x86_64,
-glibc 2.28 ou plus récente (le runtime natif de Clever Cloud) ; une autre plateforme le refait (son en-tête dit
-comment). En 4.2.2, il fallait un worker déployé depuis le dépôt.
+node_modules/@quest-n-click/engine/requirements.txt`. Ses empreintes couvrent les roues de toutes les
+plateformes que publie PyPI, dont le runtime natif de Clever Cloud (CPython 3.13, Linux x86_64) ; avant la 4.5.2, le
+hook nommait `ops/studio/worker-requirements.lock`, qui n'existe plus. En 4.2.2, il fallait un worker déployé depuis
+le dépôt.
 
 L'archive du moteur apporte Vite et tsx, dont le worker a besoin pour exécuter le code du jeu et construire ses
 prévisualisations (le Studio lui-même ne fait plus tourner Vite, depuis la 4.2.2). Mettez dans `publicDir` les assets
@@ -237,9 +245,9 @@ les remonte ou les imbrique (`scripts/studio-install-smoke.mjs`). Le déploiemen
 
 - [Prérequis](FR-Installer-Prerequis), [Référence du paquet](FR-Installer-Paquet), [Mettre à jour](FR-Installer-Mise-A-Jour)
 - [Votre premier jeu](FR-Creer-Premier-Jeu), [Jouer en ligne](FR-Demarrer-Jouer-En-Ligne)
-- [`cli/create.mjs`](../../cli/create.mjs) (ce qu'écrit `create`), [`scripts/readme-quickstart.mjs`](../../scripts/readme-quickstart.mjs)
+- [`cli/create.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/cli/create.mjs) (ce qu'écrit `create`), [`scripts/readme-quickstart.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/scripts/readme-quickstart.mjs)
   (le démarrage rapide rejoué par chaque candidat)
 
 ---
 
-[Modifier la source de cette page](https://github.com/wanoo/quest-n-click/edit/main/wiki/fr/install.from-archive.md) · [Signaler une erreur](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.from-archive%20(fr%2C%204.4.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/install.from-archive.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.from-archive%20(fr%2C%204.5.3))

@@ -1,8 +1,8 @@
 # What quest'n'click is, and its web-scumm history
 
-> [Français](FR-Demarrer-Presentation) · Type: explanation · Audience: player, author, contributor · Context: player's browser, engine repository, created project · Status: ready · Applies from: 4.3.0
+> [Français](FR-Demarrer-Presentation) · Explanation · Published, partly reviewed by a person · Applies from: 4.3.0
 
-![The quest'n'click logo: a pixel-art editor window with a harbour scene, a dialogue graph and a pointer, among picture cards, a treasure map, an AI panel, a notebook of puzzle diagrams and a coffee mug, under the words quest'n'click, Open source point & click engine](images/start/logo.png)
+![The Quest'n'Click logo: a pixel-art editor window with a harbour scene, a dialogue graph and a pointer, among picture cards, a treasure map, an AI panel, a notebook of puzzle diagrams and a coffee mug, under the words Quest'n'Click, Open source point & click engine](images/start/logo.png)
 
 *The logo: the words "quest'n'click, Open source point & click engine" under a pixel-art editor window.*
 
@@ -10,13 +10,19 @@
 check that it can be finished, and ship it as a web game that installs on a phone and plays offline.** It is an
 engine, its tools, a local Studio, a hosted Studio for a team, and a Reality Bridge, all open source (code under MIT).
 
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: player, author, contributor · Context: player's browser, engine repository, created project
+
+</details>
+
 <a name="what-you-can-do"></a>
 
 ## What you can do with it
 
 | | |
 |---|---|
-| **Play** | *The Pantry Key*, the sample game, on a phone in landscape or on a desktop: [wanoo.github.io/quest-n-click](https://wanoo.github.io/quest-n-click/) |
+| **Play** | *The Pantry Key*, the sample game, on a phone in landscape or on a desktop: [quest-n-click.cleverapps.io/demo](https://quest-n-click.cleverapps.io/demo/) |
 | **Try the Studio** | The Studio in demo mode: edit the sample game, your edits stay in your browser ([Play online and try the demo Studio](EN-Start-Play-Online)) |
 | **Make your own game** | In its own folder, from a release's archive ([Install from the release archive](EN-Install-From-Archive)), then a first room in fifteen minutes ([Your first game](EN-Create-First-Game)) |
 
@@ -47,11 +53,17 @@ The project was called **WebSCUMM**, then **web-scumm**, in homage to SCUMM, the
 follows. It was renamed **quest'n'click** in 4.2.5 (20 October 2026, decision D47) so its name would spark no needless
 debate. What that means today:
 
-- The repository is `wanoo/quest-n-click`; links to the old repository redirect there. The old demo address,
-  `wanoo.github.io/web-scumm`, redirects to [wanoo.github.io/quest-n-click](https://wanoo.github.io/quest-n-click/).
+- The repository is `Quest-n-Click/quest-n-click` since 4.5.2, in the Quest-n-Click organization; links to the older
+  ones (`wanoo/quest-n-click`, `wanoo/web-scumm`) redirect there. The old demo addresses, `wanoo.github.io/web-scumm`
+  and `wanoo.github.io/quest-n-click`, were GitHub Pages, abandoned in 4.5.2: the demo is on the project's website,
+  [quest-n-click.cleverapps.io/demo](https://quest-n-click.cleverapps.io/demo/).
 - From 4.2.5 the packages and commands are named `quest-n-click`. The old `web-scumm` names kept working through 4.2.x
   and are gone in 4.3.0, where `npx quest-n-click migrate` renames a game's imports and commands
   ([Coming from web-scumm](EN-Install-From-Web-Scumm)).
+- From 4.5.2 the packages are named under the npm organisation's scope: `@quest-n-click/engine`,
+  `@quest-n-click/create`, `@quest-n-click/bridge`, `@quest-n-click/connectors`, `@quest-n-click/studio-server`
+  ([Package reference](EN-Install-Package)). The commands keep their names (`quest-n-click`, `quest-n-click-bridge`…);
+  `npx quest-n-click migrate` moves a game's `quest-n-click/…` imports to `@quest-n-click/engine/…`.
 - Saves, runs and sessions keep their formats and load as before: identifiers such as `web-scumm-save` or the
   `web-scumm-saves` database are parts of the formats, not names of the project, and they stay.
 
@@ -72,9 +84,9 @@ games/demo/       the sample game: rooms, layouts, art, audio, locales, storyboa
 games/            also _template (copied for a new game), heroes, reference, signals
 tools/            the commands, the Studio's server side, the MCP server, the art and audio pipelines, the Vite plugins
 cli/              the quest-n-click and create commands of the package
-studio-server/    the hosted team Studio (the package quest-n-click-studio-server)
-bridge/           the Reality Bridge (the package quest-n-click-bridge)
-connectors/       the connectors of the world outside (the package quest-n-click-connectors)
+studio-server/    the hosted team Studio (the package @quest-n-click/studio-server)
+bridge/           the Reality Bridge (the package @quest-n-click/bridge)
+connectors/       the connectors of the world outside (the package @quest-n-click/connectors)
 ops/, clevercloud/ deployment and qualification scripts
 scripts/          build, end-to-end, packaging and release scripts
 tests/            the unit and property tests
@@ -118,10 +130,10 @@ their code, data or art. Licences: code MIT; the sample game's art, sound effect
 
 ## Decisions and ADRs
 
-- D47 (the new name), D8 (the private game frozen on 3.1.0): [`docs/dev/DECISIONS.md`](../../docs/dev/DECISIONS.md).
-- [ADR 0002](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0002-declarative-content.md) (declarative content),
-  [ADR 0003](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0003-solver-runs-the-engine.md) (the solver runs the engine).
+- D47 (the new name), D8 (the private game frozen on 3.1.0): [`docs/dev/DECISIONS.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/DECISIONS.md).
+- [ADR 0002](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0002-declarative-content.md) (declarative content),
+  [ADR 0003](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0003-solver-runs-the-engine.md) (the solver runs the engine).
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/start.what-it-is.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20start.what-it-is%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/start.what-it-is.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20start.what-it-is%20(en%2C%204.5.3))

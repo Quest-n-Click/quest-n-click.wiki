@@ -1,10 +1,16 @@
 # Reactions
 
-> [Français](FR-Creer-Reactions) · Type: reference · Audience: author · Context: engine repository, created project · Status: ready · Applies from: 4.3.0
+> [Français](FR-Creer-Reactions) · Reference · Published, reviewed by a person · Applies from: 4.3.0
 
 What answers the player's action: a written rule, a look line, a conversation, a reaction by kind, a refusal, or a
 fallback line. This page gives the fields of a rule, the exact order in which the engine looks for an answer, and the
 verb a double tap uses.
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: author · Context: engine repository, created project
+
+</details>
 
 <a name="reactions"></a>
 
@@ -41,7 +47,7 @@ verb picked selects it for Use). Any other verb is handled only through written 
 ## When nothing is written
 
 The engine looks for an answer in this order, and stops at the first one found
-([`src/engine/core/interactions.ts`](../../src/engine/core/interactions.ts)):
+([`src/engine/core/interactions.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/core/interactions.ts)):
 
 1. a room rule (`on`), then a game rule (`rules.on`), whose verb, `a`, `b` and condition match;
 2. Look on one thing: the room's `look` line for it, else, for an inventory item, the item's `look`;
@@ -77,7 +83,7 @@ In fallback, kind and refusal lines, `{item}` is replaced by the item's name, `{
 one), `{name}` by the name of whatever is targeted. `{objet}`, `{cible}` and `{nom}` are the same three under their
 names of 4.0: every game written with them keeps working. A kind rule's `item` restricts it to an item used or given.
 
-> **Guarantee** · `fallback-order` · referenced · scope self-checked by the author (AI), not reviewed
+> **Guarantee** · `fallback-order` · referenced · executed on `b061c4ae6fbe` · scope reviewed
 > With no written rule, a reaction by kind answers when one matches. An item given to a character who refuses gets
 > the refusal, not the verb's fallback line. Anything else gets the fallback line.
 
@@ -109,7 +115,7 @@ delivery). The engine remembers each in the save under the thing's stable id.
 ## A double tap: the verb a player means
 
 A single tap walks to a thing; a double tap acts on it without choosing a verb
-([`src/engine/core/default-verb.ts`](../../src/engine/core/default-verb.ts)):
+([`src/engine/core/default-verb.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/core/default-verb.ts)):
 
 - an exit is gone through (its first verb the game has);
 - a character is talked to;
@@ -206,8 +212,8 @@ accident); `npm run validate` warns about keys without a settings menu. Nothing 
 - `on`, `rules.on`, `rules.kinds`, `rules.fallbacks`, `refuse`, `defaultVerb`, `onTap`, `input.exitOnTap`,
   `VerbDef.key`.
 - [Commands](EN-Create-Game-Commands), [conditions](EN-Create-Conditions), [exits](EN-Create-Exits),
-  [the DSL reference](EN-Create-DSL-Reference), [ADR 0006, the double tap](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0006-double-tap-default-verb.md).
+  [the DSL reference](EN-Create-DSL-Reference), [ADR 0006, the double tap](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0006-double-tap-default-verb.md).
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/create.reactions.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.reactions%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.reactions.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.reactions%20(en%2C%204.5.3))

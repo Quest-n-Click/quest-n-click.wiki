@@ -1,12 +1,18 @@
 # Diff sémantique
 
-> [English](EN-Studio-Semantic-Diff) · Type : procédure · Public : auteur · Contexte : Studio local · Statut : prête · S'applique depuis : 4.2.3
->
-> **Le Studio local** · contrat : stable · vérifié par la CI (matrice de support de la 4.4.0, 2026-10-23) : Chromium de bout en bout (les vérifications du Studio) ; Windows : la suite unitaire seulement · vérifications automatiques : jobs `e2e`, `windows` ; plan de CI `e2e`, `windows` ; 2 fichiers de tests · passes humaines : `studio-hero-matrix` pas faite ([#238](https://github.com/wanoo/quest-n-click/issues/238)) · limites connues : `local-revision-numbers`
+> [English](EN-Studio-Semantic-Diff) · Procédure · Publiée, relue par une personne · S'applique depuis : 4.2.3
 
 « Changes between revisions », dans l'onglet Check, dit ce qui a changé entre deux révisions du jeu par ce que le jeu
 nomme : les règles, lieux, répliques et valeurs ajoutés, supprimés ou modifiés, fichier par fichier, plutôt qu'un diff
 de texte.
+
+<details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
+
+> Public : auteur · Contexte : Studio local
+>
+> **Le Studio local** · contrat : stable · vérifié par la CI (matrice de support de la 4.4.0, 2026-10-23) : Chromium de bout en bout (les vérifications du Studio) ; Windows : la suite unitaire seulement · vérifications automatiques : jobs `e2e`, `windows` ; plan de CI `e2e`, `windows` ; 2 fichiers de tests · passes humaines : `studio-hero-matrix` pas faite ([#238](https://github.com/Quest-n-Click/quest-n-click/issues/238)) · limites connues : `local-revision-numbers`
+
+</details>
 
 <a name="what-you-get"></a>
 
@@ -98,10 +104,10 @@ Aucun : le diff ne fait que lire le journal. Le dossier `private/` du jeu en est
 
 ## Références
 
-- [`tools/studio/semantic-diff.ts`](../../tools/studio/semantic-diff.ts), [`src/studio/diff-panel.ts`](../../src/studio/diff-panel.ts),
-  l'opération `diff` de [`studio-server/src/ops/core.ts`](../../studio-server/src/ops/core.ts).
+- [`tools/studio/semantic-diff.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/studio/semantic-diff.ts), [`src/studio/diff-panel.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/studio/diff-panel.ts),
+  l'opération `diff` de [`studio-server/src/ops/core.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/ops/core.ts).
 - La route `GET diff/<from>..<to>` : [API du Studio](FR-Studio-API).
 
 ---
 
-[Modifier la source de cette page](https://github.com/wanoo/quest-n-click/edit/main/wiki/fr/studio.semantic-diff.md) · [Signaler une erreur](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.semantic-diff%20(fr%2C%204.4.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/studio.semantic-diff.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.semantic-diff%20(fr%2C%204.5.3))

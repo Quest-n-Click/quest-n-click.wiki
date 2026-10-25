@@ -1,6 +1,6 @@
 # Upgrade notes: v3
 
-> [Français](FR-Installer-Notes-Mise-A-Jour-V3) · Type: reference · Audience: author · Context: created project · Status: ready · Applies from: 3.1.0
+> [Français](FR-Installer-Notes-Mise-A-Jour-V3) · Reference · Published, reviewed by a person · Applies from: 3.1.0
 
 The notes of the 3.x line, kept unchanged: a game that embeds the engine (3.1), line ids (3.2), list lines (3.3), the
 stage (3.4), then the step from 3.x to 4.0. The section numbers are those of the former `docs/en/UPGRADING.md`, so a
@@ -11,6 +11,12 @@ Read them with today's names: `web-scumm/content`, `npx web-scumm …` and `crea
 `quest-n-click/content`, `npx quest-n-click …` and `create-quest-n-click` since 4.2.5, and the old names no longer
 work since 4.3.0 ([Coming from web-scumm](EN-Install-From-Web-Scumm)). The whole upgrade procedure is
 [Upgrade](EN-Install-Upgrade).
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: author · Context: created project
+
+</details>
 
 <a name="embedded-engine"></a>
 
@@ -117,4 +123,4 @@ What changes is what is promised ([Stability and support](EN-Start-Stability)):
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/install.upgrade-notes-v3.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.upgrade-notes-v3%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/install.upgrade-notes-v3.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.upgrade-notes-v3%20(en%2C%204.5.3))

@@ -1,12 +1,18 @@
 # Managing members
 
-> [Français](FR-Equipe-Membres) · Type: how-to + reference · Audience: admin · Context: hosted Studio · Status: ready · Applies from: 4.2.1
->
-> **The Studio Server (hosted team Studio)** · contract: experimental · verified by CI (support matrix of 4.4.0, 2026-10-23): Postgres, S3 and Keycloak in CI; Chromium and Firefox (job studio-hosted); WebKit on macOS, by hand only · automated checks: jobs `studio-hosted`, `studio-install-smoke`; CI plan `studioHosted`; 3 test files · people's passes: `studio-hosted` not run ([#149](https://github.com/wanoo/quest-n-click/issues/149)), `studio-collab` not run ([#150](https://github.com/wanoo/quest-n-click/issues/150)), `studio-preview` not run ([#166](https://github.com/wanoo/quest-n-click/issues/166)), `studio-assets-hosted` not run ([#167](https://github.com/wanoo/quest-n-click/issues/167)), `studio-mcp-remote` not run ([#196](https://github.com/wanoo/quest-n-click/issues/196)), `studio-oidc-generic` not run ([#197](https://github.com/wanoo/quest-n-click/issues/197)) · known limits: `audit-no-paging`
+> [Français](FR-Equipe-Membres) · How-to + reference · Published, reviewed by a person · Applies from: 4.2.1
 
 An owner of a team Studio lists the members, changes a role, removes someone, ends someone's sessions, and reads the
 audit log. This page gives each action in the Studio and through the API, the routes as the code has them, and what
 cannot be done.
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: admin · Context: hosted Studio
+>
+> **The Studio Server (hosted team Studio)** · contract: experimental · verified by CI (support matrix of 4.4.0, 2026-10-23): Postgres, S3 and Keycloak in CI; Chromium and Firefox (job studio-hosted); WebKit on macOS, by hand only · automated checks: jobs `studio-hosted`, `studio-install-smoke`; CI plan `studioHosted`; 3 test files · people's passes: `studio-hosted` not run ([#149](https://github.com/Quest-n-Click/quest-n-click/issues/149)), `studio-collab` not run ([#150](https://github.com/Quest-n-Click/quest-n-click/issues/150)), `studio-preview` not run ([#166](https://github.com/Quest-n-Click/quest-n-click/issues/166)), `studio-assets-hosted` not run ([#167](https://github.com/Quest-n-Click/quest-n-click/issues/167)), `studio-mcp-remote` not run ([#196](https://github.com/Quest-n-Click/quest-n-click/issues/196)), `studio-oidc-generic` not run ([#197](https://github.com/Quest-n-Click/quest-n-click/issues/197)) · known limits: `audit-no-paging`
+
+</details>
 
 <a name="what-you-get"></a>
 
@@ -19,9 +25,9 @@ The team you want, with the rights you want: who is a member, with which role, a
 ## Context and versions
 
 A hosted Studio (the Studio Server) with an OpenID Connect provider, from 4.2.1. Every action here is an owner's. The
-routes are in [`studio-server/src/server/auth/routes.ts`](../../studio-server/src/server/auth/routes.ts) and
-[`auth/store.ts`](../../studio-server/src/server/auth/store.ts); the panel is
-[`src/studio/members.ts`](../../src/studio/members.ts).
+routes are in [`studio-server/src/server/auth/routes.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/server/auth/routes.ts) and
+[`auth/store.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/server/auth/store.ts); the panel is
+[`src/studio/members.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/studio/members.ts).
 
 <a name="prerequisites"></a>
 
@@ -136,7 +142,7 @@ log records `sessions-revoked`.
 - **The last owner cannot be removed** (409 `the last owner stays an owner`).
 - To come back, the person needs a new invitation.
 
-> **Guarantee** · `owner-last-owner-and-removal` · referenced · scope self-checked by the author (AI), not reviewed
+> **Guarantee** · `owner-last-owner-and-removal` · referenced · executed on `b061c4ae6fbe` · scope reviewed
 > The last owner cannot be demoted (409), and a member removed loses access at their next request, session and earlier
 > access tokens alike.
 
@@ -150,7 +156,7 @@ The Studio checks each browser session with the provider every 5 minutes. When t
 sessions end at the next check, within 15 minutes (R). A back-channel logout from the provider ends the named sessions
 at once. While the provider cannot be reached for more than 15 minutes, sessions are suspended (503) until it answers
 again. Removing someone in the Studio is immediate; disabling them at the provider is the way to stop them on every
-service at once. See [ADR 0027](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0027-studio-oidc-sessions-tokens.md).
+service at once. See [ADR 0027](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0027-studio-oidc-sessions-tokens.md).
 
 <a name="audit-log"></a>
 
@@ -241,8 +247,8 @@ not possible through these routes; if the owner's account is lost at the provide
 ## References
 
 - [Roles and actions](EN-Team-Roles), [Invitations](EN-Team-Invitations).
-- [ADR 0027](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0027-studio-oidc-sessions-tokens.md): identity, revocation within R = 15 min.
+- [ADR 0027](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0027-studio-oidc-sessions-tokens.md): identity, revocation within R = 15 min.
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/team.members.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20team.members%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/team.members.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20team.members%20(en%2C%204.5.3))

@@ -1,12 +1,18 @@
 # Heroes: several characters and hero choice
 
-> [Français](FR-Creer-Heros) · Type: tutorial + reference + explanation · Audience: author · Context: engine repository, created project · Status: ready · Applies from: 4.4.0
+> [Français](FR-Creer-Heros) · Tutorial + reference + explanation · Published, reviewed by a person · Applies from: 4.4.0
 
 A game can have more than one hero in two different ways. **Choosing the hero** (4.3.0): at New Game the player picks
 who the hero is (a knight, a witch or a robot; a boy or a girl), and the whole game follows that choice. **Several
 playable characters** (Day of the Tentacle style): the player switches between characters who each stand in their own
 room. This page walks through the first with the example game, then gives the reference of both and says when to use
 which.
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: author · Context: engine repository, created project
+
+</details>
 
 <a name="what-you-will-build"></a>
 
@@ -155,7 +161,7 @@ look: { grandma: 'Grandma. Dust makes {form?knight=him|witch=her|robot=it} sneez
   branches over the intro's choice, but `npm run solve` stops at the first winning path; `npm run solve -- --prove`
   checks every hero. Saves keep the flag; checkpoints take it in `flags`.
 
-> **Guarantee** · `hero-choice-save-keeps-hero` · referenced · scope self-checked by the author (AI), not reviewed
+> **Guarantee** · `hero-choice-save-keeps-hero` · referenced · executed on `b061c4ae6fbe` · scope reviewed
 > A save keeps the hero: the flag that chose it is in the saved state, so a game loaded in a new engine shows the same
 > hero, with its name. Limit: the test loads a save of the heroes fixture (`tests/fixtures/heroes.ts`) in the same
 > engine version; what a save does across an engine upgrade is in [State and saves](EN-Create-State-And-Saves).
@@ -262,8 +268,8 @@ a switch is filled only where a text is shown to the player (not in names, verbs
 > Nothing switches the hero mid-game in the player's interface: the choice is made in the intro. A command can set the
 > flag again later, and the variant then follows, but no screen offers it.
 
-The design record: [ADR 0022](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0022-hero-choice.md), decision D49 in
-[`docs/dev/DECISIONS.md`](../../docs/dev/DECISIONS.md).
+The design record: [ADR 0022](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0022-hero-choice.md), decision D49 in
+[`docs/dev/DECISIONS.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/DECISIONS.md).
 
 <a name="what-you-learned"></a>
 
@@ -285,4 +291,4 @@ The design record: [ADR 0022](https://github.com/wanoo/quest-n-click/blob/8dc717
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/create.heroes.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.heroes%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.heroes.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.heroes%20(en%2C%204.5.3))

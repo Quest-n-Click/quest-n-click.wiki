@@ -1,12 +1,18 @@
 # Routes de santé et de métriques
 
-> [English](EN-Team-Health-And-Metrics) · Type : référence · Public : administrateur · Contexte : Studio hébergé · Statut : prête · S'applique depuis : 4.2.3
->
-> **Le Studio Server (Studio d'équipe hébergé)** · contrat : expérimental · vérifié par la CI (matrice de support de la 4.4.0, 2026-10-23) : Postgres, S3 et Keycloak en CI ; Chromium et Firefox (job studio-hosted) ; WebKit sous macOS, à la main seulement · vérifications automatiques : jobs `studio-hosted`, `studio-install-smoke` ; plan de CI `studioHosted` ; 3 fichiers de tests · passes humaines : `studio-hosted` pas faite ([#149](https://github.com/wanoo/quest-n-click/issues/149)), `studio-collab` pas faite ([#150](https://github.com/wanoo/quest-n-click/issues/150)), `studio-preview` pas faite ([#166](https://github.com/wanoo/quest-n-click/issues/166)), `studio-assets-hosted` pas faite ([#167](https://github.com/wanoo/quest-n-click/issues/167)), `studio-mcp-remote` pas faite ([#196](https://github.com/wanoo/quest-n-click/issues/196)), `studio-oidc-generic` pas faite ([#197](https://github.com/wanoo/quest-n-click/issues/197)) · limites connues : `no-opentelemetry`, `health-not-a-proof`
+> [English](EN-Team-Health-And-Metrics) · Référence · Publiée, relue par une personne · S'applique depuis : 4.2.3
 
 Le Studio Server répond à trois sondes, sert des métriques Prometheus derrière un jeton à elles, et juge la santé du
 jeu à chaque révision. Cette page est la référence de ces routes, de chaque métrique, et des lignes de journal qui
 mesurent un aperçu. Comment alerter dessus : [Supervision](FR-Clever-Supervision).
+
+<details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
+
+> Public : administrateur · Contexte : Studio hébergé
+>
+> **Le Studio Server (Studio d'équipe hébergé)** · contrat : expérimental · vérifié par la CI (matrice de support de la 4.4.0, 2026-10-23) : Postgres, S3 et Keycloak en CI ; Chromium et Firefox (job studio-hosted) ; WebKit sous macOS, à la main seulement · vérifications automatiques : jobs `studio-hosted`, `studio-install-smoke` ; plan de CI `studioHosted` ; 3 fichiers de tests · passes humaines : `studio-hosted` pas faite ([#149](https://github.com/Quest-n-Click/quest-n-click/issues/149)), `studio-collab` pas faite ([#150](https://github.com/Quest-n-Click/quest-n-click/issues/150)), `studio-preview` pas faite ([#166](https://github.com/Quest-n-Click/quest-n-click/issues/166)), `studio-assets-hosted` pas faite ([#167](https://github.com/Quest-n-Click/quest-n-click/issues/167)), `studio-mcp-remote` pas faite ([#196](https://github.com/Quest-n-Click/quest-n-click/issues/196)), `studio-oidc-generic` pas faite ([#197](https://github.com/Quest-n-Click/quest-n-click/issues/197)) · limites connues : `no-opentelemetry`, `health-not-a-proof`
+
+</details>
 
 <a name="probes"></a>
 
@@ -79,7 +85,7 @@ Ce sont des comptes et des durées : aucun chemin, aucun nom, aucun auteur, aucu
 de l'instance : un redémarrage les remet à zéro (une remise à zéro de compteur, que `rate` de Prometheus lit comme
 telle). La file propre du worker n'est pas mesurée de son côté : celle du Studio l'est.
 
-> **Garantie** · `metrics-404-without-token` · référencée · portée vérifiée par son auteur (IA), pas relue
+> **Garantie** · `metrics-404-without-token` · référencée · exécutée sur `b061c4ae6fbe` · portée relue
 > Sans `STUDIO_METRICS_TOKEN` configuré, la route `/metrics` n'existe pas : elle répond 404.
 
 > **Limite** · `no-opentelemetry`
@@ -136,9 +142,9 @@ l'en-tête du Studio l'affiche.
 
 - `STUDIO_METRICS_TOKEN` : [Variables d'environnement](FR-Reference-Variables-D-Environnement#studio-metrics-token).
 - [Supervision](FR-Clever-Supervision) : les alertes conseillées. [Redéploiements](FR-Clever-Redeploiements).
-- [`studio-server/src/server/metrics.ts`](../../studio-server/src/server/metrics.ts),
-  [`studio-server/src/server/health.ts`](../../studio-server/src/server/health.ts).
+- [`studio-server/src/server/metrics.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/server/metrics.ts),
+  [`studio-server/src/server/health.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/server/health.ts).
 
 ---
 
-[Modifier la source de cette page](https://github.com/wanoo/quest-n-click/edit/main/wiki/fr/team.health-metrics.md) · [Signaler une erreur](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20team.health-metrics%20(fr%2C%204.4.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/team.health-metrics.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20team.health-metrics%20(fr%2C%204.5.3))

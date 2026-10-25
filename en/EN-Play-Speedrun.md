@@ -1,11 +1,17 @@
 # Speedrun for players: LiveSplit and OBS
 
-> [Français](FR-Jouer-Speedrun) · Type: how-to · Audience: player · Context: player's browser · Status: ready · Applies from: 4.1.14
->
-> **Speedrun and Remix** · contract: stable · verified by CI (support matrix of 4.4.0, 2026-10-23): Replays in four runtimes (cross-runtime) · automated checks: jobs `cross-runtime`, `e2e`; CI plan `e2e`; 2 test files · people's passes: `runs-real-players` not run ([#85](https://github.com/wanoo/quest-n-click/issues/85)), `run-resume-power-cycle` not run ([#84](https://github.com/wanoo/quest-n-click/issues/84)), `mystery-deployed` not run ([#82](https://github.com/wanoo/quest-n-click/issues/82)), `livesplit-obs` not run ([#81](https://github.com/wanoo/quest-n-click/issues/81)), `code-wheel-human` not run ([#78](https://github.com/wanoo/quest-n-click/issues/78)) · known limits: `integrity-not-authenticity`, `livesplit-obs-not-tried`
+> [Français](FR-Jouer-Speedrun) · How-to · Published, reviewed by a person · Applies from: 4.1.14
 
 How to run a quest'n'click game against the clock, export the proof of your run, and show your timer in OBS or drive
 LiveSplit. For authors who want to declare categories: [Speedrun for authors](EN-Create-Speedrun).
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: player · Context: player's browser
+>
+> **Speedrun and Remix** · contract: stable · verified by CI (support matrix of 4.4.0, 2026-10-23): Replays in four runtimes (cross-runtime) · automated checks: jobs `cross-runtime`, `e2e`; CI plan `e2e`; 2 test files · people's passes: `runs-real-players` not run ([#85](https://github.com/Quest-n-Click/quest-n-click/issues/85)), `run-resume-power-cycle` not run ([#84](https://github.com/Quest-n-Click/quest-n-click/issues/84)), `mystery-deployed` not run ([#82](https://github.com/Quest-n-Click/quest-n-click/issues/82)), `livesplit-obs` not run ([#81](https://github.com/Quest-n-Click/quest-n-click/issues/81)), `code-wheel-human` not run ([#78](https://github.com/Quest-n-Click/quest-n-click/issues/78)) · known limits: `integrity-not-authenticity`, `livesplit-obs-not-tried`
+
+</details>
 
 <a name="what-you-get"></a>
 
@@ -24,7 +30,7 @@ only a server's or a person's observation raises the trust further (see [the lim
 
 The player of a game that declares speedrun categories (`speedrun` in its content). The engine has had speedruns since
 4.1.14 "Time Attack"; this page holds from that version. The sample game at
-[wanoo.github.io/quest-n-click](https://wanoo.github.io/quest-n-click/) declares no category, so its pause menu has no
+[quest-n-click.cleverapps.io/demo](https://quest-n-click.cleverapps.io/demo/) declares no category, so its pause menu has no
 Speedrun row; the reference game in the engine repository (`games/reference`) declares several.
 
 <a name="prerequisites"></a>
@@ -41,7 +47,7 @@ Speedrun row; the reference game in the engine repository (`games/reference`) de
 
 The run itself needs no command: it happens in the game. The streaming tools are small Node processes on **your own
 machine**, never on a server and never in the game: in the engine repository through `npm run`, or in a created
-project from the engine package it installed (`node_modules/quest-n-click/tools/speedrun/`).
+project from the engine package it installed (`node_modules/@quest-n-click/engine/tools/speedrun/`).
 
 <a name="steps"></a>
 
@@ -87,12 +93,12 @@ browser cannot post fake splits.
 
    ```sh
    # in the engine repository, on your machine
-   npm run speedrun:overlay -- --port=7777 --origin=https://wanoo.github.io
+   npm run speedrun:overlay -- --port=7777 --origin=https://quest-n-click.cleverapps.io
    ```
 
    ```sh
    # in a created project, on your machine
-   node node_modules/quest-n-click/tools/speedrun/overlay.mjs --port=7777 --origin=https://wanoo.github.io
+   node node_modules/@quest-n-click/engine/tools/speedrun/overlay.mjs --port=7777 --origin=https://quest-n-click.cleverapps.io
    ```
 
    Then open the game at `https://…/?speedrunTool=7777`. Use your game's own address in `--origin`.
@@ -104,7 +110,7 @@ browser cannot post fake splits.
 
    ```sh
    # in the engine repository, on your machine
-   npm run speedrun:livesplit -- serve --port=7778 --origin=https://wanoo.github.io
+   npm run speedrun:livesplit -- serve --port=7778 --origin=https://quest-n-click.cleverapps.io
    ```
 
    `--livesplit=ws://…` points to another LiveSplit address.
@@ -166,7 +172,7 @@ deleted with the token the Bridge gave at submission ([Privacy](EN-Play-Privacy#
 
 > **Limit** · `livesplit-obs-not-tried`
 > OBS and LiveSplit are tested by machines only. A real session by a person is the pass `livesplit-obs`, open
-> ([#81](https://github.com/wanoo/quest-n-click/issues/81)) as of 4.4.0.
+> ([#81](https://github.com/Quest-n-Click/quest-n-click/issues/81)) as of 4.4.0.
 
 <a name="references"></a>
 
@@ -174,12 +180,12 @@ deleted with the token the Bridge gave at submission ([Privacy](EN-Play-Privacy#
 
 - [Speedrun for authors](EN-Create-Speedrun): categories, timing, verification, leaderboards, trust levels.
 - [Accessibility](EN-Play-Accessibility#fairness): options that never count as cheats.
-- Design: [ADR 0016](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0016-run-clock-and-envelope.md) (the clock, the seeded generator, the chained
-  proof), [ADR 0017](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0017-speedrun-verdicts-and-trust.md) (verdicts and trust).
-- The code: [`tools/speedrun/overlay.mjs`](../../tools/speedrun/overlay.mjs),
-  [`tools/speedrun/livesplit.mjs`](../../tools/speedrun/livesplit.mjs),
-  [`tools/speedrun/local.mjs`](../../tools/speedrun/local.mjs).
+- Design: [ADR 0016](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0016-run-clock-and-envelope.md) (the clock, the seeded generator, the chained
+  proof), [ADR 0017](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0017-speedrun-verdicts-and-trust.md) (verdicts and trust).
+- The code: [`tools/speedrun/overlay.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/speedrun/overlay.mjs),
+  [`tools/speedrun/livesplit.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/speedrun/livesplit.mjs),
+  [`tools/speedrun/local.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/speedrun/local.mjs).
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/play.speedrun.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20play.speedrun%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/play.speedrun.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20play.speedrun%20(en%2C%204.5.3))

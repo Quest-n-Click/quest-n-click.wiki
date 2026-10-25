@@ -1,12 +1,18 @@
 # Speedrun pour les joueurs : LiveSplit et OBS
 
-> [English](EN-Play-Speedrun) · Type : procédure · Public : joueur · Contexte : navigateur du joueur · Statut : prête · S'applique depuis : 4.1.14
->
-> **Speedrun et Remix** · contrat : stable · vérifié par la CI (matrice de support de la 4.4.0, 2026-10-23) : Replays dans quatre environnements d'exécution (cross-runtime) · vérifications automatiques : jobs `cross-runtime`, `e2e` ; plan de CI `e2e` ; 2 fichiers de tests · passes humaines : `runs-real-players` pas faite ([#85](https://github.com/wanoo/quest-n-click/issues/85)), `run-resume-power-cycle` pas faite ([#84](https://github.com/wanoo/quest-n-click/issues/84)), `mystery-deployed` pas faite ([#82](https://github.com/wanoo/quest-n-click/issues/82)), `livesplit-obs` pas faite ([#81](https://github.com/wanoo/quest-n-click/issues/81)), `code-wheel-human` pas faite ([#78](https://github.com/wanoo/quest-n-click/issues/78)) · limites connues : `integrity-not-authenticity`, `livesplit-obs-not-tried`
+> [English](EN-Play-Speedrun) · Procédure · Publiée, relue par une personne · S'applique depuis : 4.1.14
 
 Comment jouer un jeu quest'n'click contre la montre, exporter la preuve de votre run, et afficher votre chrono dans OBS
 ou piloter LiveSplit. Pour les auteurs qui veulent déclarer des catégories :
 [Speedrun pour les auteurs](FR-Creer-Speedrun).
+
+<details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
+
+> Public : joueur · Contexte : navigateur du joueur
+>
+> **Speedrun et Remix** · contrat : stable · vérifié par la CI (matrice de support de la 4.4.0, 2026-10-23) : Replays dans quatre environnements d'exécution (cross-runtime) · vérifications automatiques : jobs `cross-runtime`, `e2e` ; plan de CI `e2e` ; 2 fichiers de tests · passes humaines : `runs-real-players` pas faite ([#85](https://github.com/Quest-n-Click/quest-n-click/issues/85)), `run-resume-power-cycle` pas faite ([#84](https://github.com/Quest-n-Click/quest-n-click/issues/84)), `mystery-deployed` pas faite ([#82](https://github.com/Quest-n-Click/quest-n-click/issues/82)), `livesplit-obs` pas faite ([#81](https://github.com/Quest-n-Click/quest-n-click/issues/81)), `code-wheel-human` pas faite ([#78](https://github.com/Quest-n-Click/quest-n-click/issues/78)) · limites connues : `integrity-not-authenticity`, `livesplit-obs-not-tried`
+
+</details>
 
 <a name="what-you-get"></a>
 
@@ -26,7 +32,7 @@ seule l’observation d’un serveur ou d’une personne élève la confiance au
 
 Le joueur d’un jeu qui déclare des catégories de speedrun (`speedrun` dans son contenu). Le moteur a le speedrun depuis
 la 4.1.14 « Time Attack » ; cette page vaut depuis cette version. Le jeu d’exemple sur
-[wanoo.github.io/quest-n-click](https://wanoo.github.io/quest-n-click/) ne déclare aucune catégorie : son menu de pause
+[quest-n-click.cleverapps.io/demo](https://quest-n-click.cleverapps.io/demo/) ne déclare aucune catégorie : son menu de pause
 n’a pas de ligne Speedrun ; le jeu de référence du dépôt du moteur (`games/reference`) en déclare plusieurs.
 
 <a name="prerequisites"></a>
@@ -44,7 +50,7 @@ n’a pas de ligne Speedrun ; le jeu de référence du dépôt du moteur (`games
 
 Le run lui-même ne demande aucune commande : il se passe dans le jeu. Les outils de diffusion sont de petits processus
 Node sur **votre propre machine**, jamais sur un serveur et jamais dans le jeu : dans le dépôt du moteur par `npm run`,
-ou dans un projet créé depuis le package du moteur qu’il a installé (`node_modules/quest-n-click/tools/speedrun/`).
+ou dans un projet créé depuis le package du moteur qu’il a installé (`node_modules/@quest-n-click/engine/tools/speedrun/`).
 
 <a name="steps"></a>
 
@@ -94,12 +100,12 @@ peut pas envoyer de faux temps.
 
    ```sh
    # dans le dépôt du moteur, sur votre machine
-   npm run speedrun:overlay -- --port=7777 --origin=https://wanoo.github.io
+   npm run speedrun:overlay -- --port=7777 --origin=https://quest-n-click.cleverapps.io
    ```
 
    ```sh
    # dans un projet créé, sur votre machine
-   node node_modules/quest-n-click/tools/speedrun/overlay.mjs --port=7777 --origin=https://wanoo.github.io
+   node node_modules/@quest-n-click/engine/tools/speedrun/overlay.mjs --port=7777 --origin=https://quest-n-click.cleverapps.io
    ```
 
    Puis ouvrez le jeu à `https://…/?speedrunTool=7777`. Mettez l’adresse de votre jeu dans `--origin`.
@@ -111,7 +117,7 @@ peut pas envoyer de faux temps.
 
    ```sh
    # dans le dépôt du moteur, sur votre machine
-   npm run speedrun:livesplit -- serve --port=7778 --origin=https://wanoo.github.io
+   npm run speedrun:livesplit -- serve --port=7778 --origin=https://quest-n-click.cleverapps.io
    ```
 
    `--livesplit=ws://…` désigne une autre adresse de LiveSplit.
@@ -176,7 +182,7 @@ classement sur un Bridge se supprime avec le jeton donné par le Bridge à l’e
 
 > **Limite** · `livesplit-obs-not-tried`
 > OBS et LiveSplit ne sont testés que par des machines. Une vraie session par une personne, c’est la passe
-> `livesplit-obs`, ouverte ([#81](https://github.com/wanoo/quest-n-click/issues/81)) à la 4.4.0.
+> `livesplit-obs`, ouverte ([#81](https://github.com/Quest-n-Click/quest-n-click/issues/81)) à la 4.4.0.
 
 <a name="references"></a>
 
@@ -185,12 +191,12 @@ classement sur un Bridge se supprime avec le jeton donné par le Bridge à l’e
 - [Speedrun pour les auteurs](FR-Creer-Speedrun) : catégories, chronométrage, vérification, classements, niveaux de
   confiance.
 - [Accessibilité](FR-Jouer-Accessibilite#fairness) : les options qui ne comptent jamais comme triche.
-- Conception : [ADR 0016](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0016-run-clock-and-envelope.md) (l’horloge, le générateur à graine, la
-  preuve chaînée), [ADR 0017](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0017-speedrun-verdicts-and-trust.md) (verdicts et confiance).
-- Le code : [`tools/speedrun/overlay.mjs`](../../tools/speedrun/overlay.mjs),
-  [`tools/speedrun/livesplit.mjs`](../../tools/speedrun/livesplit.mjs),
-  [`tools/speedrun/local.mjs`](../../tools/speedrun/local.mjs).
+- Conception : [ADR 0016](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0016-run-clock-and-envelope.md) (l’horloge, le générateur à graine, la
+  preuve chaînée), [ADR 0017](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0017-speedrun-verdicts-and-trust.md) (verdicts et confiance).
+- Le code : [`tools/speedrun/overlay.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/speedrun/overlay.mjs),
+  [`tools/speedrun/livesplit.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/speedrun/livesplit.mjs),
+  [`tools/speedrun/local.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/speedrun/local.mjs).
 
 ---
 
-[Modifier la source de cette page](https://github.com/wanoo/quest-n-click/edit/main/wiki/fr/play.speedrun.md) · [Signaler une erreur](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20play.speedrun%20(fr%2C%204.4.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/play.speedrun.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20play.speedrun%20(fr%2C%204.5.3))

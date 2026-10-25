@@ -1,11 +1,17 @@
 # Habillage et polices
 
-> [English](EN-Create-Skin-And-Fonts) · Type : référence · Public : auteur · Contexte : dépôt du moteur, projet créé · Statut : prête · S'applique depuis : 4.3.0
+> [English](EN-Create-Skin-And-Fonts) · Référence · Publiée, relue par une personne · S'applique depuis : 4.3.0
 
 L’habillage, c’est tout ce que le moteur affiche ou joue sans que votre contenu le nomme : les boutons de la colonne de
 droite, les épingles et véhicules de la carte, les confettis de la fin scellée, les polices de l’interface, la hauteur
 par défaut des personnages. Les textes de `ui` sont les mots de l’interface. Cette page est la référence de `skin` dans
 `game.ts` et des clés de `ui` que le moteur remplit quand vous les omettez.
+
+<details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
+
+> Public : auteur · Contexte : dépôt du moteur, projet créé
+
+</details>
 
 <a name="skin"></a>
 
@@ -31,7 +37,7 @@ skin: {
 },
 ```
 
-Le type est `SkinDef`, dans [src/engine/core/types/game.ts](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/src/engine/core/types/game.ts).
+Le type est `SkinDef`, dans [src/engine/core/types/game.ts](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/core/types/game.ts).
 
 <a name="skin-icons"></a>
 
@@ -64,10 +70,10 @@ son omis, ou un id sans fichier, ne joue rien.
 | `readable` | La famille vers laquelle le réglage « Police lisible » bascule `--font-ui` (une famille adaptée à la dyslexie, par exemple). | Aucune : le réglage n’est pas proposé. |
 
 La valeur est un **nom de famille de police CSS**. Le moteur fournit trois familles avec leurs règles `@font-face`
-([src/engine/dom/style.css](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/src/engine/dom/style.css)), toutes sous licence OFL : Galmuri11 (un sous-ensemble
+([src/engine/dom/style.css](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/dom/style.css)), toutes sous licence OFL : Galmuri11 (un sous-ensemble
 latin de 125 Ko), DotGothic16 et Press Start 2P. Chaque famille d’interface reçoit une pile de repli : la famille, puis
 DotGothic16 (pour le japonais et les symboles qui manquent à Galmuri11), puis `'Courier New'`, puis `monospace`
-([src/engine/dom/fonts.ts](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/src/engine/dom/fonts.ts)). Galmuri11 est dessinée avec un `size-adjust`, si bien que
+([src/engine/dom/fonts.ts](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/dom/fonts.ts)). Galmuri11 est dessinée avec un `size-adjust`, si bien que
 le texte d’un jeu garde sa taille.
 
 - Un jeu qui veut l’allure de la 4.2 et d’avant pose `skin.fonts.ui: 'DotGothic16'`.
@@ -97,7 +103,7 @@ Le réglage « Police lisible » est décrit dans [Mise en scène](FR-Creer-Mise
 
 Les textes d’interface sont dans `ui`, dans `game.ts`, dont `tapToContinue` (« ▼ toucher pour continuer ») et `ok`
 (le bouton du mot de passe). Les clés que le moteur affiche de lui-même ont une **valeur anglaise par défaut** quand le
-jeu les omet ([src/engine/dom/ui-defaults.ts](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/src/engine/dom/ui-defaults.ts)). En 4.4.0, ce sont :
+jeu les omet ([src/engine/dom/ui-defaults.ts](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/dom/ui-defaults.ts)). En 4.4.0, ce sont :
 
 | Groupe | Clés |
 |---|---|
@@ -134,4 +140,4 @@ Dans le dépôt du moteur, `npm run e2e -- --lang <xx>` échoue aussi dès que l
 
 ---
 
-[Modifier la source de cette page](https://github.com/wanoo/quest-n-click/edit/main/wiki/fr/create.skin-fonts.md) · [Signaler une erreur](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.skin-fonts%20(fr%2C%204.4.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.skin-fonts.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.skin-fonts%20(fr%2C%204.5.3))

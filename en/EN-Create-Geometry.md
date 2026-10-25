@@ -1,10 +1,16 @@
 # Geometry: placement, walk zones, masks, layers, camera
 
-> [Français](FR-Creer-Geometrie) · Type: reference + explanation · Audience: author · Context: engine repository, created project · Status: ready · Applies from: 4.3.0
+> [Français](FR-Creer-Geometrie) · Reference + explanation · Published, reviewed by a person · Applies from: 4.3.0
 
 Where things stand in a room, and how the engine uses it: the layout file, the walk area, approach points, what a tap
 touches, the camera of a wide room, and the stage's floors, layers and masks. The logic of the room (what happens) is
 in `rooms/<room>.ts`; everything on this page is in `layout/<room>.json`.
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: author · Context: engine repository, created project
+
+</details>
 
 <a name="placement"></a>
 
@@ -45,7 +51,9 @@ Fields read by the engine besides positions:
 - On a prop (and in each of its `states`): `rot` (degrees, clockwise, pivot at the feet), `flip` (horizontal mirror),
   `flipV` (vertical mirror: the image sits below the feet line, as on the placement page), `z` (forced depth line).
   A field missing from a state falls back to the prop's own. `on: true` says the prop stands on a piece of furniture.
-- On an actor: `z` forces their depth (otherwise it follows their feet).
+- On an actor: `z` forces their depth (otherwise it follows their feet); `flip` turns them to face left, unless the
+  room's `facing` for them (or one a script left) says otherwise. The placement editor's **mirror ↔** sets it:
+  [Placement](EN-Studio-Placement#placement-editor).
 - On the room: `floor`.
 
 <a name="approach"></a>
@@ -53,7 +61,7 @@ Fields read by the engine besides positions:
 ## Approach points and distance to a character
 
 Before acting on something in the room, the hero walks to its approach point, then turns to it (and a character he
-acts on turns to him). The point is, in order ([`src/engine/core/world-queries.ts`](../../src/engine/core/world-queries.ts)):
+acts on turns to him). The point is, in order ([`src/engine/core/world-queries.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/core/world-queries.ts)):
 
 1. the `approach` the layout gives (a hotspot's always; a prop's or an actor's only if it is within 150 units of the
    thing, `NEAR`: farther, it predates a move and is recomputed);
@@ -72,7 +80,7 @@ presentation only, like approach points: no rule nor the solver reads it.
 ## The walk area
 
 The walk area is triangulated once (earcut), then a path between two points is the navmesh's shortest path, pulled
-straight where the shortcut stays inside ([`src/engine/dom/walk.ts`](../../src/engine/dom/walk.ts)). A target outside
+straight where the shortcut stays inside ([`src/engine/dom/walk.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/dom/walk.ts)). A target outside
 the area is replaced by the **closest point inside it**: the hero walks as near as he can, then the action goes on from
 there. A room without `walk` walks in a straight line anywhere.
 
@@ -84,7 +92,7 @@ heights are in logical units (in the demo, Pixel is 36, Grandma 120).
 ## What a tap touches
 
 The engine computes, for each frame, the targets of the room and their boxes
-([`src/engine/scene/frame.ts`](../../src/engine/scene/frame.ts)):
+([`src/engine/scene/frame.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/scene/frame.ts)):
 
 - the targets are the room's hotspots, its props **with a `name`**, its actors without `interactive: false`, and the
   other playable characters standing there, each only while it is visible;
@@ -154,10 +162,10 @@ The hero walks to its foot, says its `locked` line, and the action goes on from 
 behind it must check the same condition: `npm run lint` warns (`walk-link-gate`) when a rule on a target behind a
 closed link does not. The puzzle is the rule; the link only stops the walk.
 
-> **Guarantee** · `closed-link-stops-walk` · referenced · scope self-checked by the author (AI), not reviewed
+> **Guarantee** · `closed-link-stops-walk` · referenced · executed on `b061c4ae6fbe` · scope reviewed
 > A closed walk link is never crossed: the walk stops at its foot and names the link.
 
-> **Guarantee** · `geometry-stage-not-state` · referenced · scope self-checked by the author (AI), not reviewed
+> **Guarantee** · `geometry-stage-not-state` · referenced · executed on `b061c4ae6fbe` · scope reviewed
 > Layers and lights on the stage are not game state: they do not change what the solver sees. The sample game with a
 > foreground layer and a light on every room proves the same: same verdict, same number of states, same softlocks.
 
@@ -185,18 +193,18 @@ moves every rectangle and no rule. Keeping it in its own file means a placement 
 can write it safely, and the solver ignores it: walking, the camera and the stage are presentation, and what the
 solver proves does not depend on them ([what the solver proves](EN-Create-What-The-Solver-Proves)). The reference painter is
 the DOM, for accessibility; Canvas is allowed for rooms that need its effects
-([ADR 0001](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0001-dom-renderer.md), [ADR 0011](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0011-scene-frame-intents-journal.md)).
+([ADR 0001](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0001-dom-renderer.md), [ADR 0011](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0011-scene-frame-intents-journal.md)).
 
 <a name="related"></a>
 
 ## Related identifiers
 
-- `FLOOR` (395) and `NEAR` (150) in [`src/engine/core/define.ts`](../../src/engine/core/define.ts); `actorGap` in
+- `FLOOR` (395) and `NEAR` (150) in [`src/engine/core/define.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/core/define.ts); `actorGap` in
   `game.ts`.
-- The types: `Layout`, `StageDef` in [`src/engine/core/types/stage.ts`](../../src/engine/core/types/stage.ts).
+- The types: `Layout`, `StageDef` in [`src/engine/core/types/stage.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/core/types/stage.ts).
 - [Rooms](EN-Create-Rooms), [staging](EN-Create-Staging), [the stage](EN-Create-Stage),
   [placement in the Studio](EN-Studio-Placement).
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/create.geometry.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.geometry%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.geometry.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.geometry%20(en%2C%204.5.3))

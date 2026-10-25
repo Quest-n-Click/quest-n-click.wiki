@@ -1,8 +1,6 @@
 # Le SDK des connecteurs
 
-> [English](EN-Bridge-Connector-SDK) · Type : référence · Public : contributeur · Contexte : Reality Bridge · Statut : prête · S'applique depuis : 4.2.5
->
-> **Les connecteurs (email, Telnet, SSH, Open Badges)** · contrat : expérimental · vérifié par la CI (matrice de support de la 4.4.0, 2026-10-23) : Node 22 sous Ubuntu (Telnet et SSH pas sous Windows) · vérifications automatiques : jobs `connectors`, `connector-archive-e2e` ; plan de CI `reality` ; 3 fichiers de tests · passes humaines : `connectors-real-security` pas faite ([#79](https://github.com/wanoo/quest-n-click/issues/79)) · limites connues : `bridge-sdk-not-a-package-api`
+> [English](EN-Bridge-Connector-SDK) · Référence · Publiée, relue par une personne · S'applique depuis : 4.2.5
 
 Ce que partagent tous les connecteurs (`connectors/src/sdk.ts`, ADR 0008) : l’interface qu’un connecteur implémente,
 le contexte qu’il reçoit, le vocabulaire des refus, les limites, les fonctions utilitaires, et la façon dont les
@@ -10,9 +8,17 @@ connecteurs sont testés sans réseau. Pour les contributeurs qui modifient un c
 opérateurs lisent la [Vue d’ensemble des connecteurs](FR-Bridge-Connecteurs).
 
 > **Limite** · `bridge-sdk-not-a-package-api`
-> Le SDK n’est pas l’API publique d’un paquet : `quest-n-click-connectors` n’exporte que sa commande (`./run`), et les
+> Le SDK n’est pas l’API publique d’un paquet : `@quest-n-click/connectors` n’exporte que sa commande (`./run`), et les
 > quatre connecteurs sont listés par identifiant dans `connectors/src/registry.ts`. Un nouveau connecteur est une
 > modification du dépôt du moteur, avec son modèle de menace et ses tests, pas une extension chargée de l’extérieur.
+
+<details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
+
+> Public : contributeur · Contexte : Reality Bridge
+>
+> **Les connecteurs (email, Telnet, SSH, Open Badges)** · contrat : expérimental · vérifié par la CI (matrice de support de la 4.4.0, 2026-10-23) : Node 22 sous Ubuntu (Telnet et SSH pas sous Windows) · vérifications automatiques : jobs `connectors`, `connector-archive-e2e` ; plan de CI `reality` ; 3 fichiers de tests · passes humaines : `connectors-real-security` pas faite ([#79](https://github.com/Quest-n-Click/quest-n-click/issues/79)) · limites connues : `bridge-sdk-not-a-package-api`
+
+</details>
 
 <a name="realityconnector"></a>
 
@@ -283,7 +289,7 @@ npm run fuzz:connectors -- --cases=200 --seconds=30 --seed=1
 - `npm run connector-archive-e2e` joue les quatre depuis l’archive de leur release contre un Bridge venu de la sienne
   (Linux).
 
-> **Garantie** · `bridge-sdk-same-key-one-effect` · référencée · portée vérifiée par son auteur (IA), pas relue
+> **Garantie** · `bridge-sdk-same-key-one-effect` · référencée · exécutée sur `b061c4ae6fbe` · portée relue
 > Deux connecteurs qui envoient chacun trois fois la même clé font une seule séquence et un seul effet logique.
 
 <a name="related"></a>
@@ -297,4 +303,4 @@ npm run fuzz:connectors -- --cases=200 --seconds=30 --seed=1
 
 ---
 
-[Modifier la source de cette page](https://github.com/wanoo/quest-n-click/edit/main/wiki/fr/bridge.connector-sdk.md) · [Signaler une erreur](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20bridge.connector-sdk%20(fr%2C%204.4.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/bridge.connector-sdk.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20bridge.connector-sdk%20(fr%2C%204.5.3))

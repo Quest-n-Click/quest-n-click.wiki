@@ -1,15 +1,21 @@
 # Préparer son poste de développement
 
-> [English](EN-Contribute-Developer-Setup) · Type : tutoriel · Public : contributeur · Contexte : dépôt du moteur · Statut : prête · S'applique depuis : 4.4.0
+> [English](EN-Contribute-Developer-Setup) · Tutoriel · Publiée, relue en partie par une personne · S'applique depuis : 4.4.0
 
 D'un dossier vide à un dépôt du moteur dont les vérifications tournent sur votre machine. Une quinzaine de minutes,
 surtout des téléchargements.
+
+<details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
+
+> Public : contributeur · Contexte : dépôt du moteur
+
+</details>
 
 <a name="what-you-will-build"></a>
 
 ## Ce que vous allez obtenir
 
-Un clone de `wanoo/quest-n-click` avec ses dépendances, les modules Python d'image, un Chromium de Playwright, et un
+Un clone de `Quest-n-Click/quest-n-click` avec ses dépendances, les modules Python d'image, un Chromium de Playwright, et un
 rapport de `npm run doctor` sans élément obligatoire manquant. À la fin, le jeu d'exemple tourne dans votre navigateur
 et la suite unitaire passe.
 
@@ -25,7 +31,7 @@ Cette page sert à travailler **sur le moteur**. Pour faire un jeu avec un moteu
 - **Node.js 22.12 ou plus récent** (`engines` de `package.json` : `>=22.12`). Le `.nvmrc` du dépôt dit `22` : `nvm use`
   prend donc la 22 la plus récente que vous avez installée ; vérifiez qu'elle est au moins en 22.12. Le Studio, les
   outils qui écrivent un jeu et le Reality Bridge sur SQLite demandent **22.13 ou plus** (`node:sqlite`).
-- **Python 3** avec les modules de `requirements.txt` (Pillow 13.0.0, NumPy 2.4.6, SciPy 1.18.1) : les tests d'assets
+- **Python 3** avec les modules de `requirements.txt` (Pillow 13.0.0, NumPy 2.5.4, SciPy 1.18.1) : les tests d'assets
   et `npm run assets` s'en servent. La CI utilise Python 3.12.
 - **ffmpeg** (facultatif) : la création audio, et `validate --release`, qui mesure les stems de musique avec `ffprobe`.
 - Environ 2 Go de disque pour `node_modules` et les navigateurs.
@@ -43,7 +49,7 @@ Chaque commande ci-dessous se lance dans un terminal, dans le dépôt du moteur 
 
    ```sh
    # dans le dossier qui contiendra le clone
-   git clone https://github.com/wanoo/quest-n-click.git
+   git clone https://github.com/Quest-n-Click/quest-n-click.git
    cd quest-n-click
    ```
 
@@ -76,7 +82,7 @@ Chaque commande ci-dessous se lance dans un terminal, dans le dépôt du moteur 
 
    ```sh
    # dans le dépôt du moteur
-   python3 -m pip install -r requirements.txt
+   python3 -m pip install --require-hashes -r requirements.txt
    ```
 
    Un environnement virtuel convient aussi ; les outils appellent `python3`, activez-le donc avant de les lancer.
@@ -101,7 +107,8 @@ Chaque commande ci-dessous se lance dans un terminal, dans le dépôt du moteur 
    ```
 
    Chaque ligne est `✔` (présent), `○` (facultatif et absent) ou `✖` (obligatoire et absent), avec la commande qui
-   corrige, par exemple `Run: python3 -m pip install -r requirements.txt` ou `Run: npx playwright install chromium`. Il
+   corrige, par exemple `Run: python3 -m pip install --require-hashes -r requirements.txt` ou
+   `Run: npx playwright install chromium`. Il
    vérifie Node (version majeure 22 ou plus), Python 3, les modules d'image, ffmpeg, les trois navigateurs de
    Playwright, et Ed25519 et Biscuit pour le Reality Bridge. Seul un élément obligatoire fait échouer le rapport :
    Python, ffmpeg, WebKit et Firefox sont facultatifs au quotidien. `npm run doctor -- --release` rend obligatoires
@@ -145,7 +152,7 @@ Chaque commande ci-dessous se lance dans un terminal, dans le dépôt du moteur 
 ## Ce que vous avez appris
 
 - Les outils du dépôt sont des scripts npm ; [Scripts npm](FR-Reference-Scripts-NPM) les liste tous.
-- `npm run doctor` dit ce qui manque et comment le corriger : [`doctor`](install.doctor.md).
+- `npm run doctor` dit ce qui manque et comment le corriger : [`doctor`](FR-Installer-Doctor).
 - Le jeu courant se choisit par `GAME`, un lien, puis `package.json`.
 
 <a name="next"></a>
@@ -158,4 +165,4 @@ Chaque commande ci-dessous se lance dans un terminal, dans le dépôt du moteur 
 
 ---
 
-[Modifier la source de cette page](https://github.com/wanoo/quest-n-click/edit/main/wiki/fr/contribute.setup.md) · [Signaler une erreur](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.setup%20(fr%2C%204.4.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/contribute.setup.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.setup%20(fr%2C%204.5.3))

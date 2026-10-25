@@ -1,23 +1,29 @@
 # Pull requests des bots
 
-> [English](EN-Contribute-Bot-Pull-Requests) · Type : procédure · Public : contributeur · Contexte : dépôt du moteur · Statut : prête · S'applique depuis : 4.4.0
+> [English](EN-Contribute-Bot-Pull-Requests) · Procédure · Publiée, relue en partie par une personne · S'applique depuis : 4.4.0
 
 Comment le mainteneur, ou un assistant qui travaille pour lui, traite les pull requests qu'ouvre Dependabot : quand,
 comment juger chacune, et que faire d'une rouge.
+
+<details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
+
+> Public : contributeur · Contexte : dépôt du moteur
+
+</details>
 
 <a name="what-you-get"></a>
 
 ## Ce que vous obtenez
 
 Aucune pull request de bot laissée ouverte sans raison : chacune fusionnée au vert, corrigée et prise, ou fermée avec sa
-raison écrite, et la dépendance qu'elle fait bouger vérifiée partout où elle est recopiée (verrous des paquets, verrou
-Python du worker, épinglage des actions).
+raison écrite, et la dépendance qu'elle fait bouger vérifiée partout où elle est recopiée (verrous des paquets,
+épinglage des actions).
 
 <a name="context-and-versions"></a>
 
 ## Contexte et versions
 
-Le dépôt du moteur sur GitHub, `wanoo/quest-n-click`. `.github/dependabot.yml` en 4.4.0 : npm chaque semaine (mises à
+Le dépôt du moteur sur GitHub, `Quest-n-Click/quest-n-click`. `.github/dependabot.yml` en 4.4.0 : npm chaque semaine (mises à
 jour mineures et correctives regroupées sous `minor-and-patch`), GitHub Actions chaque semaine, pip
 (`requirements.txt`) chaque mois. Les versions majeures de `@types/node` sont ignorées : les types suivent la plus
 ancienne Node que le projet prend en charge (22.12, `engines`), et les types de Node 26 refusent du code juste sur la
@@ -53,8 +59,8 @@ des bots.
 
    ```sh
    # n'importe où, avec gh connecté
-   gh pr list -R wanoo/quest-n-click --author app/dependabot
-   gh pr checks <number> -R wanoo/quest-n-click
+   gh pr list -R Quest-n-Click/quest-n-click --author app/dependabot
+   gh pr checks <number> -R Quest-n-Click/quest-n-click
    ```
 
 <!-- step: merge-green -->
@@ -76,8 +82,9 @@ des bots.
    - les verrous propres des paquets sous `scripts/locks/` (le Bridge, les connecteurs, le Studio Server, l'image du
      Bridge) : lancez `npm run locks` quand une dépendance de ces paquets change, relisez le diff, committez-le ;
      `npm run locks -- --check` dit si chaque verrou convient encore ;
-   - le verrou Python du worker du Studio, qui suit `requirements.txt` avec ses empreintes (Pillow 13.0.0, #213 :
-     `tests/worker-python-lock.test.ts`) ;
+   - rien pour Python : `requirements.txt` porte le sha256 de chaque fichier de chaque version, et Dependabot les
+     réécrit avec la version (D54, #285) ; `tests/python-requirements.test.ts` vérifie que chaque ligne épingle `==`
+     avec une empreinte ;
    - l'épinglage d'une action : vérifiez le nouveau SHA contre le tag officiel
      (`gh api repos/<owner>/<action>/git/ref/tags/<tag>`).
 
@@ -94,7 +101,7 @@ des bots.
 
 ## Résultat attendu, et comment le vérifier
 
-`gh pr list -R wanoo/quest-n-click --author app/dependabot` ne liste rien, ou seulement des pull requests ouvertes
+`gh pr list -R Quest-n-Click/quest-n-click --author app/dependabot` ne liste rien, ou seulement des pull requests ouvertes
 depuis la dernière release. `main` est vert après les fusions.
 
 <a name="common-errors"></a>
@@ -112,7 +119,7 @@ depuis la dernière release. `main` est vert après les fusions.
 ## Fichiers ou données modifiés
 
 `package.json`, `package-lock.json`, `requirements.txt`, `.github/workflows/*.yml` (épinglage des actions),
-`scripts/locks/*.json`, le verrou Python du worker. Un changement de code qui suit une mise à jour porte son fragment
+`scripts/locks/*.json`. Un changement de code qui suit une mise à jour porte son fragment
 `changes/` ([Conventions](FR-Contribuer-Conventions#changes-fragments)).
 
 <a name="recovery"></a>
@@ -126,10 +133,10 @@ Dependabot la repropose ensuite, sauf si elle est ignorée dans `.github/dependa
 
 ## Références
 
-- [`.github/dependabot.yml`](../../.github/dependabot.yml), [`docs/dev/LOG.md`](../../docs/dev/LOG.md) (#169, les pull
+- [`.github/dependabot.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/.github/dependabot.yml), [`docs/dev/LOG.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/LOG.md) (#169, les pull
   requests du 11 octobre 2026).
 - [La CI expliquée](FR-Contribuer-CI), [Publier une release](FR-Contribuer-Publier-Une-Release), [Paquets npm](FR-Contribuer-Paquets-NPM).
 
 ---
 
-[Modifier la source de cette page](https://github.com/wanoo/quest-n-click/edit/main/wiki/fr/contribute.bot-prs.md) · [Signaler une erreur](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.bot-prs%20(fr%2C%204.4.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/contribute.bot-prs.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.bot-prs%20(fr%2C%204.5.3))

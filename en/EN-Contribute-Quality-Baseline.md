@@ -1,11 +1,17 @@
 # The quality baseline
 
-> [Français](FR-Contribuer-Reference-De-Qualite) · Type: how-to · Audience: contributor · Context: engine repository · Status: ready · Applies from: 4.4.0
+> [Français](FR-Contribuer-Reference-De-Qualite) · How-to · Published, reviewed by a person · Applies from: 4.4.0
 
 `tests/quality-baseline.json` freezes what the engine does: on a set of games, the witness the solver finds and the
 digest of the state after every input, the proof's verdict and state count, every golden save played to its end, the
 public surface, the number of tests and the first visit's JavaScript. A refactoring keeps it identical; a behaviour
 change rewrites it on purpose and says so.
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: contributor · Context: engine repository
+
+</details>
 
 <a name="what-you-get"></a>
 
@@ -22,7 +28,7 @@ The engine repository. The baseline dates from 4.1.0 "Clarity" (frozen before th
 "ratcheted" report from 4.1.3; the READMEs' figures from 4.1.8; the README's install section from 4.1.20; `heroes` in
 the measured games from 4.4.0.
 
-What it measures, as of 4.4.0 ([`tools/quality-baseline.ts`](../../tools/quality-baseline.ts)):
+What it measures, as of 4.4.0 ([`tools/quality-baseline.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/quality-baseline.ts)):
 
 | Part | What is frozen | Rule |
 |---|---|---|
@@ -134,10 +140,10 @@ golden saves, n test declarations, first visit n KB` and exit code 0.
 
 ## References
 
-- [`tools/quality-baseline.ts`](../../tools/quality-baseline.ts), [`tests/quality-baseline.json`](../../tests/quality-baseline.json).
+- [`tools/quality-baseline.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/quality-baseline.ts), [`tests/quality-baseline.json`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tests/quality-baseline.json).
 - [Before a pull request](EN-Contribute-Before-A-Pull-Request#steps), [The dev loop](EN-Contribute-Dev-Loop),
   [Benchmarks](EN-Contribute-Benchmarks).
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/contribute.quality-baseline.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.quality-baseline%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/contribute.quality-baseline.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.quality-baseline%20(en%2C%204.5.3))

@@ -1,17 +1,23 @@
 # Venir de web-scumm
 
-> [English](EN-Install-From-Web-Scumm) · Type : procédure · Public : auteur · Contexte : projet créé · Statut : prête · S'applique depuis : 4.3.0
+> [English](EN-Install-From-Web-Scumm) · Procédure · Publiée, relue en partie par une personne · S'applique depuis : 4.3.0
 
 quest'n'click s'appelait **web-scumm** jusqu'à la 4.2.4 (D47). La 4.2.5 a renommé les paquets, les commandes et les
 imports, en gardant les anciens noms comme alias pendant toute la 4.2.x ; **la 4.3.0 a retiré ces alias**. Un jeu qui
 dit encore `web-scumm` passe avec une commande, `npx quest-n-click migrate`. Les sauvegardes des joueurs ne sont pas
 touchées : les formats ont gardé leur nom.
 
+<details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
+
+> Public : auteur · Contexte : projet créé
+
+</details>
+
 <a name="what-you-get"></a>
 
 ## Ce que vous obtenez
 
-Un projet de jeu qui dépend de `quest-n-click`, importe `quest-n-click/…`, appelle `quest-n-click` dans ses scripts, et
+Un projet de jeu qui dépend de `@quest-n-click/engine`, importe `@quest-n-click/engine/…`, appelle `quest-n-click` dans ses scripts, et
 se construit et se joue comme avant, les sauvegardes de ses joueurs retrouvées là où elles étaient.
 
 <a name="context-and-versions"></a>
@@ -23,9 +29,10 @@ se construit et se joue comme avant, les sauvegardes de ses joueurs retrouvées 
   4.2.x livrait aussi les archives sous les anciens noms, dont les commandes tournaient après une ligne d'avertissement
   (« web-scumm is now quest-n-click; the old name works until 4.3 »). Depuis la 4.3.0, il n'y a plus d'archive, de
   commande ni d'import `web-scumm`.
-- Le dépôt est `github.com/wanoo/quest-n-click` ; les anciens liens `github.com/wanoo/web-scumm` redirigent, y compris
-  les téléchargements de release. Le jeu d'exemple et la démo du Studio sont passés à
-  `https://wanoo.github.io/quest-n-click/` ; l'ancienne adresse y redirige, mais mettez à jour vos favoris et vos liens.
+- Le dépôt est `github.com/Quest-n-Click/quest-n-click` ; les anciens liens `github.com/wanoo/web-scumm` redirigent, y compris
+  les téléchargements de release. Le jeu d'exemple et la démo du Studio sont maintenant sur
+  `https://quest-n-click.cleverapps.io/demo/` (depuis la 4.5.2 ; les adresses GitHub Pages d'avant sont abandonnées) :
+  mettez à jour vos favoris et vos liens.
 
 <a name="names"></a>
 
@@ -41,6 +48,11 @@ se construit et se joue comme avant, les sauvegardes de ses joueurs retrouvées 
 | `web-scumm-studio-server`, `web-scumm-studio-worker` | `quest-n-click-studio-server`, `quest-n-click-studio-worker` |
 | fichiers de release `web-scumm-<version>.tgz`, `web-scumm-<tag>-…` | `quest-n-click-<version>.tgz`, `quest-n-click-<tag>-…` |
 
+À partir de la 4.5.2, les paquets portent le scope de l'organisation npm (D53) : `@quest-n-click/engine`,
+`@quest-n-click/create`, `@quest-n-click/bridge`, `@quest-n-click/connectors`, `@quest-n-click/studio-server`, et les
+imports sont `@quest-n-click/engine/content`, … ; les commandes et les fichiers de release gardent les noms ci-dessus.
+En 4.5.2 ou après, `migrate` amène un projet `web-scumm` directement aux noms à scope.
+
 <a name="kept-names"></a>
 
 ## Ce qui garde son nom
@@ -55,8 +67,9 @@ de stockage `web-scumm.…` : les sauvegardes et les runs d'un joueur sont retro
 Studio Server ne changent pas.
 
 Les releases jusqu'à la v4.2.4 gardent les noms de leurs fichiers et leurs attestations, qui nomment le dépôt
-`wanoo/web-scumm` ; depuis la v4.2.5, les attestations nomment `wanoo/quest-n-click` (`ship verify` demande celui sous
-lequel chaque release a été signée). Les crédits du jeu d'exemple et du chapitre de référence disent quest'n'click :
+`wanoo/web-scumm` ; de la v4.2.5 à la v4.5.1, elles nomment `wanoo/quest-n-click`, et depuis la v4.5.2, après le passage
+dans l'organisation Quest-n-Click, `Quest-n-Click/quest-n-click` (`ship verify` demande celui sous lequel chaque release
+a été signée ; les attestations d'avant le passage sont cherchées sous l'utilisateur `wanoo`). Les crédits du jeu d'exemple et du chapitre de référence disent quest'n'click :
 leur empreinte de présentation a bougé et leur run de référence a été réenregistré. L'empreinte d'un jeu ne bouge que
 si son propre texte change.
 
@@ -90,7 +103,7 @@ Dans le dossier du projet créé, sur votre machine.
 
    ```bash
    # dans le projet créé
-   npm install https://github.com/wanoo/quest-n-click/releases/download/v4.4.0/quest-n-click-4.4.0.tgz
+   npm install https://github.com/Quest-n-Click/quest-n-click/releases/download/v4.4.0/quest-n-click-4.4.0.tgz
    ```
 
 <!-- step: migrate -->
@@ -106,14 +119,14 @@ Dans le dossier du projet créé, sur votre machine.
 
    `migrate` renomme, dans chaque fichier source du projet (`.ts`, `.tsx`, `.mts`, `.cts`, `.js`, `.jsx`, `.mjs`,
    `.cjs` ; `node_modules`, `dist`, `public` et les dossiers cachés laissés de côté), les imports `web-scumm/…` en
-   `quest-n-click/…`, quel que soit le style de guillemets ; dans `tsconfig.json`, le chemin `web-scumm/*` et les cibles
+   `@quest-n-click/engine/…` (`quest-n-click/…` avant la 4.5.2), quel que soit le style de guillemets ; dans `tsconfig.json`, le chemin `web-scumm/*` et les cibles
    `node_modules/web-scumm/…` ; dans `package.json`, les commandes des scripts (`web-scumm dev` devient
    `quest-n-click dev`, `web-scumm-bridge serve` devient `quest-n-click-bridge serve`), et il retire la dépendance à un
    ancien paquet quand le nouveau est installé. Toute chaîne qui commence par `web-scumm/` entre guillemets est
    renommée, import ou pas ; `web-scumm-save` et les autres noms de formats ne le sont pas. Il se relance ensuite dans
    un nouveau processus, qui lit le `tsconfig.json` renommé, pour la suite de la migration.
 
-> **Garantie** · `former-name-imports` · référencée · portée vérifiée par son auteur (IA), pas relue
+> **Garantie** · `former-name-imports` · référencée · exécutée sur `b061c4ae6fbe` · portée relue
 > `migrate` renomme les imports `web-scumm/…` quel que soit le style de guillemets, et rien de ce qui ne fait que
 > leur ressembler (`web-scumm-save` reste). Le test lance la fonction de renommage sur des textes d'exemple ; le
 > renommage d'un projet entier est couvert par les autres tests du même fichier et par l'`external-consumer` du
@@ -141,23 +154,25 @@ GNU comme BSD), puis `tsconfig.json` et `package.json` comme ci-dessous :
 grep -rl --null -E --include='*.ts' --include='*.tsx' --include='*.mts' --include='*.cts' --include='*.js' \
   --include='*.jsx' --include='*.mjs' --include='*.cjs' --exclude-dir=node_modules --exclude-dir=dist \
   --exclude-dir=public --exclude-dir='.*' "['\"]web-scumm/" * \
-  | xargs -0 sed -i.bak -e "s#'web-scumm/#'quest-n-click/#g" -e 's#"web-scumm/#"quest-n-click/#g'
+  | xargs -0 sed -i.bak -e "s#'web-scumm/#'@quest-n-click/engine/#g" -e 's#"web-scumm/#"@quest-n-click/engine/#g'
 find . -name '*.bak' -not -path './node_modules/*' -delete
 ```
 
-- `package.json` : la dépendance `"web-scumm": "<spec>"` devient `"quest-n-click": "<spec>"`, son archive
+- `package.json` : la dépendance `"web-scumm": "<spec>"` devient `"@quest-n-click/engine": "<spec>"`, son archive
   `quest-n-click-<version>.tgz` ; les scripts `web-scumm dev`, `web-scumm build`… deviennent `quest-n-click dev`,
   `quest-n-click build`….
-- `tsconfig.json` : le chemin `web-scumm/*` devient `quest-n-click/*`, qui pointe sur
-  `./node_modules/quest-n-click/src/engine/api/*` ; `@engine/*` pointe sur `./node_modules/quest-n-click/src/engine/*` ;
-  `include` nomme `node_modules/quest-n-click/src/env.d.ts`.
+- `tsconfig.json` : le chemin `web-scumm/*` devient `@quest-n-click/engine/*`, qui pointe sur
+  `./node_modules/@quest-n-click/engine/src/engine/api/*` ; `@engine/*` pointe sur
+  `./node_modules/@quest-n-click/engine/src/engine/*` ; `include` nomme
+  `node_modules/@quest-n-click/engine/src/env.d.ts`.
 
 <a name="expected-result"></a>
 
 ## Résultat attendu, et comment le vérifier
 
-`migrate` affiche `✔  the former name web-scumm renamed quest-n-click in <fichiers> (then: npm install)`, puis la ligne
-du schéma. `npx quest-n-click migrate --check` sort avec 0 ; `grep -rn "web-scumm/" game` ne trouve rien ;
+`migrate` affiche `✔  the former names renamed @quest-n-click/… in <fichiers> (then: npm install)` (de la 4.3.0 à la
+4.5.1, `✔  the former name web-scumm renamed quest-n-click in <fichiers> (then: npm install)`), puis la ligne du
+schéma. `npx quest-n-click migrate --check` sort avec 0 ; `grep -rn "web-scumm/" game` ne trouve rien ;
 `npm run verify` passe.
 
 <a name="common-errors"></a>
@@ -169,7 +184,7 @@ propre :
 
 | Ce qu'il dit | Que faire |
 |---|---|
-| `package.json depends on web-scumm: npm uninstall web-scumm && npm install quest-n-click` | Étapes 1 et 2 : le nouveau paquet n'était pas installé |
+| `package.json depends on web-scumm: npm uninstall web-scumm && npm install @quest-n-click/engine` | Étapes 1 et 2 : le nouveau paquet n'était pas installé |
 | `package.json has both a web-scumm and a quest-n-click script: the web-scumm one is left as it is` | Supprimez ou renommez vous-même le script `web-scumm` |
 | `<chemin>: a symbolic link out of the project, not renamed (rename what it leads to by hand)` | Renommez les fichiers liés là où ils sont |
 | `<chemin>: a symbolic link that leads nowhere, not renamed` | Supprimez ou réparez le lien |
@@ -206,9 +221,9 @@ renommage gardé). Le renommage ne s'annule pas : faites une sauvegarde avant po
 
 - [Mettre à jour](FR-Installer-Mise-A-Jour), [Notes de mise à jour : 4.2](FR-Installer-Notes-Mise-A-Jour-4-2) (§38),
   [Notes de mise à jour : 4.3](FR-Installer-Notes-Mise-A-Jour-4-3) (§39)
-- [`tools/migrate-name.ts`](../../tools/migrate-name.ts), [`tools/migrate.ts`](../../tools/migrate.ts),
-  [`tests/former-name.test.ts`](../../tests/former-name.test.ts)
+- [`tools/migrate-name.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/migrate-name.ts), [`tools/migrate.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/migrate.ts),
+  [`tests/former-name.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tests/former-name.test.ts)
 
 ---
 
-[Modifier la source de cette page](https://github.com/wanoo/quest-n-click/edit/main/wiki/fr/install.from-web-scumm.md) · [Signaler une erreur](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.from-web-scumm%20(fr%2C%204.4.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/install.from-web-scumm.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.from-web-scumm%20(fr%2C%204.5.3))

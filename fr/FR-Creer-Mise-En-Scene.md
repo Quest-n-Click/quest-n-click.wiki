@@ -1,11 +1,17 @@
 # Mise en scène : salles larges et animations
 
-> [English](EN-Create-Staging) · Type : référence · Public : auteur · Contexte : dépôt du moteur, projet créé · Statut : prête · S'applique depuis : 4.3.0
+> [English](EN-Create-Staging) · Référence · Publiée, relue par une personne · S'applique depuis : 4.3.0
 
 Comment un lieu bouge : un lieu plus large que l’écran, avec une caméra qui suit le héros ; des animations
 d’accessoires dont les images déclenchent sons et effets ; et les réglages du joueur, qui changent la façon dont tout
 cela se joue (animations réduites, vitesse du texte, volumes). Cette page est la référence de `layout.width`, de la
 commande `camera`, de `PropDef.anims`, de `play`, de `stopAnim`, des événements de frame et de `settings`.
+
+<details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
+
+> Public : auteur · Contexte : dépôt du moteur, projet créé
+
+</details>
 
 <a name="overview"></a>
 
@@ -89,7 +95,7 @@ props: {
 on: [{ verb: 'open', a: 'garde_manger', do: [{ play: ['garde_manger', 'secoue'] }, 'Fermé.'] }],
 ```
 
-Une animation (`PropAnim`, [src/engine/core/types/content.ts](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/src/engine/core/types/content.ts)) a :
+Une animation (`PropAnim`, [src/engine/core/types/content.ts](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/core/types/content.ts)) a :
 
 | Champ | Sens |
 |---|---|
@@ -180,4 +186,4 @@ Ce que le joueur voit de ces réglages, et ce qu’ils apportent à l’accessib
 
 ---
 
-[Modifier la source de cette page](https://github.com/wanoo/quest-n-click/edit/main/wiki/fr/create.staging.md) · [Signaler une erreur](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.staging%20(fr%2C%204.4.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.staging.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.staging%20(fr%2C%204.5.3))

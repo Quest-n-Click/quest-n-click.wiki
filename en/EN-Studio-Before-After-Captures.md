@@ -1,12 +1,18 @@
 # Before and after captures
 
-> [Français](FR-Studio-Captures-Avant-Apres) · Type: how-to · Audience: author · Context: local Studio · Status: ready · Applies from: 4.4.0
->
-> **The local Studio** · contract: stable · verified by CI (support matrix of 4.4.0, 2026-10-23): Chromium end to end (the Studio's checks); Windows: the unit suite only · automated checks: jobs `e2e`, `windows`; CI plan `e2e`, `windows`; 2 test files · people's passes: `studio-hero-matrix` not run ([#238](https://github.com/wanoo/quest-n-click/issues/238)) · known limits: `capture-scope`
+> [Français](FR-Studio-Captures-Avant-Apres) · How-to · Published, reviewed by a person · Applies from: 4.4.0
 
 Under the semantic diff, **Capture the rooms (before / after)** draws each room the changes name at both revisions,
 side by side, with the rectangle where they differ outlined: a moved placement, a font or a line that overflows shows
 at a glance.
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: author · Context: local Studio
+>
+> **The local Studio** · contract: stable · verified by CI (support matrix of 4.4.0, 2026-10-23): Chromium end to end (the Studio's checks); Windows: the unit suite only · automated checks: jobs `e2e`, `windows`; CI plan `e2e`, `windows`; 2 test files · people's passes: `studio-hero-matrix` not run ([#238](https://github.com/Quest-n-Click/quest-n-click/issues/238)) · known limits: `capture-scope`
+
+</details>
 
 <a name="what-you-get"></a>
 
@@ -21,7 +27,7 @@ For each room the diff names, two pictures (before, after) drawn by the real eng
 
 The local Studio only (`npm run studio`, engine repository or created project), from 4.4.0.
 
-> **Guarantee** · `captures-local-only` · referenced · scope self-checked by the author (AI), not reviewed
+> **Guarantee** · `captures-local-only` · referenced · executed on `b061c4ae6fbe` · scope reviewed
 > A hosted Studio (it runs the game in a worker, which has no browser) answers the diff's captures with `{ unavailable:
 > true }` instead of captures.
 
@@ -110,10 +116,10 @@ PNGs under `.cache/studio/<game>-diff-<from>-<to>/`; nothing in the game.
 
 ## References
 
-- [`studio-server/src/ops/diff-captures.ts`](../../studio-server/src/ops/diff-captures.ts),
-  [`tools/studio/diff-rooms.ts`](../../tools/studio/diff-rooms.ts), [`src/studio/diff-captures-view.ts`](../../src/studio/diff-captures-view.ts).
+- [`studio-server/src/ops/diff-captures.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/ops/diff-captures.ts),
+  [`tools/studio/diff-rooms.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/studio/diff-rooms.ts), [`src/studio/diff-captures-view.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/studio/diff-captures-view.ts).
 - The route `GET diff/<from>..<to>/captures`: [Studio API](EN-Studio-API).
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/studio.captures.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.captures%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/studio.captures.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.captures%20(en%2C%204.5.3))

@@ -1,11 +1,17 @@
 # Install the game as an app
 
-> [Français](FR-Jouer-Installer-Application) · Type: how-to · Audience: player · Context: player's browser · Status: ready · Applies from: 4.1.8
->
-> **The installed game (PWA) and offline play** · contract: stable · verified by CI (support matrix of 4.4.0, 2026-10-23): Chromium, WebKit and Firefox: installed, updated after a durable save, reinstalled; Offline in Chromium and Firefox · automated checks: jobs `e2e`, `pwa-firefox`; CI plan `e2e`, `pwaFirefox`; 1 test file · people's passes: `safari-ios-offline-update` not run ([#86](https://github.com/wanoo/quest-n-click/issues/86)), `firefox-real-offline` not run ([#80](https://github.com/wanoo/quest-n-click/issues/80)) · known limits: `safari-not-tried-on-device`
+> [Français](FR-Jouer-Installer-Application) · How-to · Published, reviewed by a person · Applies from: 4.1.8
 
 A quest'n'click game is a web page that can be installed like an app (a PWA, a progressive web app) and then played
 without a network. This page is for players: phones and computers, browser by browser.
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: player · Context: player's browser
+>
+> **The installed game (PWA) and offline play** · contract: stable · verified by CI (support matrix of 4.4.0, 2026-10-23): Chromium, WebKit and Firefox: installed, updated after a durable save, reinstalled; Offline in Chromium and Firefox · automated checks: jobs `e2e`, `pwa-firefox`; CI plan `e2e`, `pwaFirefox`; 1 test file · people's passes: `safari-ios-offline-update` not run ([#86](https://github.com/Quest-n-Click/quest-n-click/issues/86)), `firefox-real-offline` not run ([#80](https://github.com/Quest-n-Click/quest-n-click/issues/80)) · known limits: `safari-not-tried-on-device`
+
+</details>
 
 <a name="what-you-get"></a>
 
@@ -19,7 +25,7 @@ An icon on your home screen or in your applications that opens the game full scr
 ## Context and versions
 
 Any game built with quest'n'click and served over HTTPS (the sample game is at
-[wanoo.github.io/quest-n-click](https://wanoo.github.io/quest-n-click/)). What this page says holds from 4.1.8, when
+[quest-n-click.cleverapps.io/demo](https://quest-n-click.cleverapps.io/demo/)). What this page says holds from 4.1.8, when
 install, update and reinstall were proven in Chromium, WebKit and Firefox in CI; the offline copy of the whole game
 exists since 3.1. A game's author can choose to cache only the rooms near you (`offline: 'nearby'`): the pause menu
 then shows no offline row, and a room never visited may need the network.
@@ -66,7 +72,7 @@ On the device you will play on, in its browser. Nothing to type in a terminal.
 4. **Check it**: turn on airplane mode, close the game completely, open it again. The title loads, **Continue**
    resumes your save, and a room you never visited shows its pictures and sounds.
 
-> **Guarantee** · `offline-complete-means-cached` · referenced · scope self-checked by the author (AI), not reviewed
+> **Guarantee** · `offline-complete-means-cached` · referenced · executed on `b061c4ae6fbe` · scope reviewed
 > When every file of the game's offline plan is in the cache, the offline status is complete, and the pause menu's line
 > says so.
 
@@ -74,9 +80,10 @@ A failed file, a skipped batch or a lack of space leaves it partial, with the re
 
 > **Limit** · `safari-not-tried-on-device`
 > Nobody has yet installed a game from Safari on a real iPhone, played it offline and updated it: the pass
-> `safari-ios-offline-update` is open ([#86](https://github.com/wanoo/quest-n-click/issues/86)) as of 4.4.0. CI cannot
-> navigate WebKit offline, so on Safari the offline game is only checked in its installed and updated parts. Safari
-> may also clear the storage of a site you have not opened for seven days: open the game now and then.
+> `safari-ios-offline-update` is open ([#86](https://github.com/Quest-n-Click/quest-n-click/issues/86)) as of 4.4.0. CI cannot
+> navigate WebKit offline, so on Safari the offline game is only checked in its installed and updated parts. Safari's
+> rule that erases a site's storage after seven days of use without a visit applies to a Safari tab, not to a game
+> added to the Home Screen ([WebKit](https://webkit.org/tracking-prevention/)); an iPhone short of space may still evict it. Export the saves you care about.
 
 <a name="expected-result"></a>
 
@@ -121,10 +128,10 @@ a save first if you want to keep it ([Saves](EN-Play-Saves#export-import)).
 
 - [Player troubleshooting](EN-Play-Troubleshooting), [Saves](EN-Play-Saves), [Stability and support](EN-Start-Stability).
 - For authors: [Sub-path, cache and service worker](EN-Create-Sub-Path-And-Cache).
-- The code: [`src/engine/dom/offline.ts`](../../src/engine/dom/offline.ts) (the plan and its status),
-  [`src/engine/dom/update.ts`](../../src/engine/dom/update.ts) (the warm-up and the update).
-- The Safari checklist people follow: [`docs/dev/SAFARI-OFFLINE.md`](../../docs/dev/SAFARI-OFFLINE.md).
+- The code: [`src/engine/dom/offline.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/dom/offline.ts) (the plan and its status),
+  [`src/engine/dom/update.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/dom/update.ts) (the warm-up and the update).
+- The Safari checklist people follow: [`docs/dev/SAFARI-OFFLINE.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/SAFARI-OFFLINE.md).
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/play.install-app.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20play.install-app%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/play.install-app.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20play.install-app%20(en%2C%204.5.3))

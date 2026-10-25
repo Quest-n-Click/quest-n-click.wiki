@@ -1,13 +1,19 @@
 # Vue d’ensemble des connecteurs
 
-> [English](EN-Bridge-Connectors) · Type : explication · Public : auteur, administrateur · Contexte : Reality Bridge · Statut : prête · S'applique depuis : 4.2.5
->
-> **Les connecteurs (email, Telnet, SSH, Open Badges)** · contrat : expérimental · vérifié par la CI (matrice de support de la 4.4.0, 2026-10-23) : Node 22 sous Ubuntu (Telnet et SSH pas sous Windows) · vérifications automatiques : jobs `connectors`, `connector-archive-e2e` ; plan de CI `reality` ; 3 fichiers de tests · passes humaines : `connectors-real-security` pas faite ([#79](https://github.com/wanoo/quest-n-click/issues/79)) · limites connues : aucune listée sur cette page
+> [English](EN-Bridge-Connectors) · Explication · Publiée, relue par une personne · S'applique depuis : 4.2.5
 
 Un connecteur transforme quelque chose qui se passe hors du jeu (un e-mail arrive, une commande est tapée dans un
 terminal, un badge est présenté) en l’un des signaux que le jeu déclare, et le propose au Reality Bridge. Quatre sont
-livrés depuis la 4.1.9, dans le paquet `quest-n-click-connectors` : **e-mail**, **Telnet**, **SSH** et **Open
+livrés depuis la 4.1.9, dans le paquet `@quest-n-click/connectors` : **e-mail**, **Telnet**, **SSH** et **Open
 Badges**. Cette page dit comment ils sont construits et lancés ; chacun a sa propre page.
+
+<details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
+
+> Public : auteur, administrateur · Contexte : Reality Bridge
+>
+> **Les connecteurs (email, Telnet, SSH, Open Badges)** · contrat : expérimental · vérifié par la CI (matrice de support de la 4.4.0, 2026-10-23) : Node 22 sous Ubuntu (Telnet et SSH pas sous Windows) · vérifications automatiques : jobs `connectors`, `connector-archive-e2e` ; plan de CI `reality` ; 3 fichiers de tests · passes humaines : `connectors-real-security` pas faite ([#79](https://github.com/Quest-n-Click/quest-n-click/issues/79)) · limites connues : aucune listée sur cette page
+
+</details>
 
 <a name="overview"></a>
 
@@ -16,7 +22,7 @@ Badges**. Cette page dit comment ils sont construits et lancés ; chacun a sa pr
 - **Un processus à part**, jamais dans le jeu : le build du jeu ne contient rien de `connectors/` (vérifié par
   `tools/dist.ts`), le jeu ne déclare que des données, et un jeu tourne sans aucun connecteur.
 - **Une entrée hostile d’un côté, un signal déclaré de l’autre.** Ce que lit un connecteur est traité comme hostile ;
-  chacun a son modèle de menace dans [`docs/dev/threat-models/`](../../docs/dev/threat-models/README.md).
+  chacun a son modèle de menace dans [`docs/dev/threat-models/`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/threat-models/README.md).
 - **Expérimental** (D19) : chaque test de contrat et d’abus tourne en CI, mais personne n’en a encore fait tourner un
   contre un vrai fournisseur d’e-mail, un vrai badge ou un terminal exposé sur un réseau ([Stabilité et support](FR-Demarrer-Stabilite)).
 
@@ -40,12 +46,12 @@ npm run connector -- telnet --config telnet.json
 ```
 
 ```sh
-# sur un serveur, avec le paquet quest-n-click-connectors installé
+# sur un serveur, avec le paquet @quest-n-click/connectors installé
 npx quest-n-click-connector telnet --config telnet.json
 ```
 
 La commande est `quest-n-click-connector <email|telnet|ssh|open-badge> --config <fichier.json>`. Installez le paquet
-sans code natif : `npm install --omit=optional --ignore-scripts quest-n-click-connectors`. La configuration nomme le
+sans code natif : `npm install --omit=optional --ignore-scripts @quest-n-click/connectors`. La configuration nomme le
 Bridge et le fichier du jeton du connecteur (jamais le jeton sur la ligne de commande), le jeu, ses limites, un port
 de santé facultatif, et une section au nom du connecteur :
 
@@ -168,12 +174,12 @@ même clé, le même journal qui masque, la même santé et le même arrêt.
 
 ## Décisions et ADR
 
-- [ADR 0008](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0008-connector-sdk.md) : un connecteur est un processus à part, derrière un petit SDK
+- [ADR 0008](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0008-connector-sdk.md) : un connecteur est un processus à part, derrière un petit SDK
   (D19).
-- [ADR 0007](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0007-biscuit-and-signed-events.md) : Biscuit autorise un connecteur.
-- Les modèles de menace : [e-mail](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/threat-models/email.md), [Telnet](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/threat-models/telnet.md),
-  [SSH](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/threat-models/ssh.md), [Open Badges](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/threat-models/open-badge.md).
+- [ADR 0007](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0007-biscuit-and-signed-events.md) : Biscuit autorise un connecteur.
+- Les modèles de menace : [e-mail](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/threat-models/email.md), [Telnet](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/threat-models/telnet.md),
+  [SSH](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/threat-models/ssh.md), [Open Badges](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/threat-models/open-badge.md).
 
 ---
 
-[Modifier la source de cette page](https://github.com/wanoo/quest-n-click/edit/main/wiki/fr/bridge.connectors.md) · [Signaler une erreur](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20bridge.connectors%20(fr%2C%204.4.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/bridge.connectors.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20bridge.connectors%20(fr%2C%204.5.3))

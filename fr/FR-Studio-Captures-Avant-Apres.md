@@ -1,12 +1,18 @@
 # Captures avant et après
 
-> [English](EN-Studio-Before-After-Captures) · Type : procédure · Public : auteur · Contexte : Studio local · Statut : prête · S'applique depuis : 4.4.0
->
-> **Le Studio local** · contrat : stable · vérifié par la CI (matrice de support de la 4.4.0, 2026-10-23) : Chromium de bout en bout (les vérifications du Studio) ; Windows : la suite unitaire seulement · vérifications automatiques : jobs `e2e`, `windows` ; plan de CI `e2e`, `windows` ; 2 fichiers de tests · passes humaines : `studio-hero-matrix` pas faite ([#238](https://github.com/wanoo/quest-n-click/issues/238)) · limites connues : `capture-scope`
+> [English](EN-Studio-Before-After-Captures) · Procédure · Publiée, relue par une personne · S'applique depuis : 4.4.0
 
 Sous le diff sémantique, **Capture the rooms (before / after)** dessine chaque lieu que les changements nomment aux
 deux révisions, côte à côte, avec le rectangle où elles diffèrent encadré : un placement déplacé, une police ou une
 ligne qui déborde se voient d'un coup d'œil.
+
+<details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
+
+> Public : auteur · Contexte : Studio local
+>
+> **Le Studio local** · contrat : stable · vérifié par la CI (matrice de support de la 4.4.0, 2026-10-23) : Chromium de bout en bout (les vérifications du Studio) ; Windows : la suite unitaire seulement · vérifications automatiques : jobs `e2e`, `windows` ; plan de CI `e2e`, `windows` ; 2 fichiers de tests · passes humaines : `studio-hero-matrix` pas faite ([#238](https://github.com/Quest-n-Click/quest-n-click/issues/238)) · limites connues : `capture-scope`
+
+</details>
 
 <a name="what-you-get"></a>
 
@@ -21,7 +27,7 @@ ou « no visible change » quand aucun pixel n'a bougé. Les PNG restent sur le 
 
 Le Studio local seulement (`npm run studio`, dépôt du moteur ou projet créé), depuis la 4.4.0.
 
-> **Garantie** · `captures-local-only` · référencée · portée vérifiée par son auteur (IA), pas relue
+> **Garantie** · `captures-local-only` · référencée · exécutée sur `b061c4ae6fbe` · portée relue
 > Un Studio hébergé (il fait tourner le jeu dans un worker, qui n'a pas de navigateur) répond aux captures du diff par
 > `{ unavailable: true }` au lieu de captures.
 
@@ -112,10 +118,10 @@ Des PNG sous `.cache/studio/<jeu>-diff-<de>-<à>/` ; rien dans le jeu.
 
 ## Références
 
-- [`studio-server/src/ops/diff-captures.ts`](../../studio-server/src/ops/diff-captures.ts),
-  [`tools/studio/diff-rooms.ts`](../../tools/studio/diff-rooms.ts), [`src/studio/diff-captures-view.ts`](../../src/studio/diff-captures-view.ts).
+- [`studio-server/src/ops/diff-captures.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/ops/diff-captures.ts),
+  [`tools/studio/diff-rooms.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/studio/diff-rooms.ts), [`src/studio/diff-captures-view.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/studio/diff-captures-view.ts).
 - La route `GET diff/<from>..<to>/captures` : [API du Studio](FR-Studio-API).
 
 ---
 
-[Modifier la source de cette page](https://github.com/wanoo/quest-n-click/edit/main/wiki/fr/studio.captures.md) · [Signaler une erreur](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.captures%20(fr%2C%204.4.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/studio.captures.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.captures%20(fr%2C%204.5.3))

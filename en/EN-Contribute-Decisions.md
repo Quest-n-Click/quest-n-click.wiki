@@ -1,10 +1,16 @@
 # Decisions and ADRs
 
-> [Français](FR-Contribuer-Decisions) · Type: reference · Audience: contributor · Context: engine repository · Status: ready · Applies from: 4.5.0
+> [Français](FR-Contribuer-Decisions) · Reference · Published, reviewed by a person · Applies from: 4.5.0
 
 An index of the project's recorded decisions: the maintainer's dated decisions (D1 to D50) and the architecture
 decision records (ADR 0001 to 0030). Both live in the public development documentation, `docs/dev/`, in English; this
 page indexes them, it does not copy them. The ADR titles below are the files' own.
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: contributor · Context: engine repository
+
+</details>
 
 <a name="where"></a>
 
@@ -12,9 +18,9 @@ page indexes them, it does not copy them. The ADR titles below are the files' ow
 
 | Record | File | What one entry is |
 |---|---|---|
-| Decisions | [`docs/dev/DECISIONS.md`](../../docs/dev/DECISIONS.md) | One line per decision, dated, written by the assistant who received it, never without a human decision; the maintainer's words quoted (often in French, with the English beside them) |
-| ADRs | [`docs/dev/adr/`](../../docs/dev/adr/README.md) | One file per decision that looks surprising without its context: the context, the decision, what it costs, what would change it |
-| The exchange | [`docs/dev/LOG.md`](../../docs/dev/LOG.md) | Numbered, dated, append-only entries (proposals, reviews, answers) that lead to the decisions |
+| Decisions | [`docs/dev/DECISIONS.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/DECISIONS.md) | One line per decision, dated, written by the assistant who received it, never without a human decision; the maintainer's words quoted (often in French, with the English beside them) |
+| ADRs | [`docs/dev/adr/`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/README.md) | One file per decision that looks surprising without its context: the context, the decision, what it costs, what would change it |
+| The exchange | [`docs/dev/LOG.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/LOG.md) | Numbered, dated, append-only entries (proposals, reviews, answers) that lead to the decisions |
 
 `DECISIONS.md` ends with a "Pending (asked, not decided)" list; on 23 October 2026 it says "(none)". There is no D6:
 the numbering goes from D5 to D7.
@@ -25,36 +31,36 @@ the numbering goes from D5 to D7.
 
 | ADR | Decision |
 |---|---|
-| [0001](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0001-dom-renderer.md) | The DOM is the reference renderer |
-| [0002](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0002-declarative-content.md) | Content is data; code a game needs is trusted and named |
-| [0003](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0003-solver-runs-the-engine.md) | The solver runs the real engine |
-| [0004](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0004-session-unit-of-reproduction.md) | A session is the unit of reproduction |
-| [0005](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0005-indexeddb-read-back.md) | A save is read back before it counts |
-| [0006](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0006-double-tap-default-verb.md) | A double tap acts with the verb a player means |
-| [0007](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0007-biscuit-and-signed-events.md) | Biscuit authorises a connector; a signature attests an event (4.1.1) |
-| [0008](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0008-connector-sdk.md) | A connector is a process of its own, behind one small SDK (4.1.9) |
-| [0009](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0009-reality-store.md) | The Bridge keeps its state behind an asynchronous `RealityStore` (4.1.10) |
-| [0010](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0010-signal-v2.md) | `SignalV2`: a signed signal names the context it was signed for (4.1.10) |
-| [0011](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0011-scene-frame-intents-journal.md) | A scene frame, intentions and a semantic journal (4.1.11) |
-| [0012](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0012-canvas-backend.md) | Canvas 2D stays the complete backend; WebGL/Pixi not measured in 4.1.11 |
-| [0013](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0013-game-ir-and-fingerprint.md) | One intermediate representation of a game (GameIR) and its fingerprint (4.1.12) |
-| [0014](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0014-objectives.md) | Objectives and the quest journal, the one primitive family admitted in 4.1.12 |
-| [0015](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0015-compact-state.md) | A search stores its states by index, with exact interned keys (4.1.13 "Solver Research") |
-| [0016](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0016-run-clock-and-envelope.md) | A run clock that observes, a seeded generator, a chained proof of a run (4.1.14) |
-| [0017](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0017-speedrun-verdicts-and-trust.md) | Speedrun verdicts and trust levels (4.1.14) |
-| [0018](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0018-variation-manifest-and-world-variant.md) | A variation manifest compiles to an immutable world (4.1.15) |
-| [0019](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0019-run-world-binding.md) | A run is bound to the world it was played in (4.1.16) |
-| [0020](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0020-minigame-transcripts.md) | A minigame's result is computed again from its transcript (4.1.17) |
-| [0021](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0021-backup-snapshot-and-atomic-restore.md) | A backup is one snapshot; a restore is all or nothing (4.1.19) |
-| [0022](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0022-hero-choice.md) | The player chooses the hero: variant names, text switches, portraits in a choice (4.3.0) |
-| [0023](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0023-backup-completeness-and-restore-modes.md) | A backup says what it holds; a restore says its mode (4.1.20) |
-| [0024](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0024-pass-surfaces-and-carry-attestations.md) | A pass is bound to its surface, and carried only by a signed attestation (4.1.20) |
-| [0025](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0025-studio-server.md) | One shared game, edited live: transactions, one owner per file, revisions (4.2.1) |
-| [0026](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0026-saves-across-revisions.md) | Saves across revisions: the envelope unchanged, a question before resuming (4.2.2) |
-| [0027](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0027-studio-oidc-sessions-tokens.md) | The Studio Server's identity: OIDC for who, the Studio for what (4.2.1) |
-| [0028](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0028-studio-content-execution.md) | Where a hosted Studio runs the game's code: a worker without secrets (4.2.1) |
-| [0029](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0029-remote-mcp.md) | The remote MCP: the same checks as the API, by going through it (4.2.3) |
-| [0030](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0030-documentation-from-wiki-sources.md) | The documentation is generated from one source in the repository, and published per release (4.5.0) |
+| [0001](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0001-dom-renderer.md) | The DOM is the reference renderer |
+| [0002](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0002-declarative-content.md) | Content is data; code a game needs is trusted and named |
+| [0003](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0003-solver-runs-the-engine.md) | The solver runs the real engine |
+| [0004](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0004-session-unit-of-reproduction.md) | A session is the unit of reproduction |
+| [0005](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0005-indexeddb-read-back.md) | A save is read back before it counts |
+| [0006](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0006-double-tap-default-verb.md) | A double tap acts with the verb a player means |
+| [0007](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0007-biscuit-and-signed-events.md) | Biscuit authorises a connector; a signature attests an event (4.1.1) |
+| [0008](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0008-connector-sdk.md) | A connector is a process of its own, behind one small SDK (4.1.9) |
+| [0009](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0009-reality-store.md) | The Bridge keeps its state behind an asynchronous `RealityStore` (4.1.10) |
+| [0010](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0010-signal-v2.md) | `SignalV2`: a signed signal names the context it was signed for (4.1.10) |
+| [0011](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0011-scene-frame-intents-journal.md) | A scene frame, intentions and a semantic journal (4.1.11) |
+| [0012](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0012-canvas-backend.md) | Canvas 2D stays the complete backend; WebGL/Pixi not measured in 4.1.11 |
+| [0013](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0013-game-ir-and-fingerprint.md) | One intermediate representation of a game (GameIR) and its fingerprint (4.1.12) |
+| [0014](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0014-objectives.md) | Objectives and the quest journal, the one primitive family admitted in 4.1.12 |
+| [0015](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0015-compact-state.md) | A search stores its states by index, with exact interned keys (4.1.13 "Solver Research") |
+| [0016](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0016-run-clock-and-envelope.md) | A run clock that observes, a seeded generator, a chained proof of a run (4.1.14) |
+| [0017](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0017-speedrun-verdicts-and-trust.md) | Speedrun verdicts and trust levels (4.1.14) |
+| [0018](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0018-variation-manifest-and-world-variant.md) | A variation manifest compiles to an immutable world (4.1.15) |
+| [0019](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0019-run-world-binding.md) | A run is bound to the world it was played in (4.1.16) |
+| [0020](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0020-minigame-transcripts.md) | A minigame's result is computed again from its transcript (4.1.17) |
+| [0021](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0021-backup-snapshot-and-atomic-restore.md) | A backup is one snapshot; a restore is all or nothing (4.1.19) |
+| [0022](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0022-hero-choice.md) | The player chooses the hero: variant names, text switches, portraits in a choice (4.3.0) |
+| [0023](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0023-backup-completeness-and-restore-modes.md) | A backup says what it holds; a restore says its mode (4.1.20) |
+| [0024](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0024-pass-surfaces-and-carry-attestations.md) | A pass is bound to its surface, and carried only by a signed attestation (4.1.20) |
+| [0025](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0025-studio-server.md) | One shared game, edited live: transactions, one owner per file, revisions (4.2.1) |
+| [0026](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0026-saves-across-revisions.md) | Saves across revisions: the envelope unchanged, a question before resuming (4.2.2) |
+| [0027](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0027-studio-oidc-sessions-tokens.md) | The Studio Server's identity: OIDC for who, the Studio for what (4.2.1) |
+| [0028](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0028-studio-content-execution.md) | Where a hosted Studio runs the game's code: a worker without secrets (4.2.1) |
+| [0029](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0029-remote-mcp.md) | The remote MCP: the same checks as the API, by going through it (4.2.3) |
+| [0030](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0030-documentation-from-wiki-sources.md) | The documentation is generated from one source in the repository, and published per release (4.5.0) |
 
 <a name="decisions-index"></a>
 
@@ -82,4 +88,4 @@ One line each; the full text, with the maintainer's own words, is in `DECISIONS.
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/contribute.decisions.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.decisions%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/contribute.decisions.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.decisions%20(en%2C%204.5.3))

@@ -1,14 +1,20 @@
 # Remix in the Studio
 
-> [Français](FR-Studio-Remix) · Type: how-to · Audience: author · Context: local Studio · Status: ready · Applies from: 4.1.15
->
-> **The local Studio** · contract: stable · verified by CI (support matrix of 4.4.0, 2026-10-23): Chromium end to end (the Studio's checks); Windows: the unit suite only · automated checks: jobs `e2e`, `windows`; CI plan `e2e`, `windows`; 2 test files · people's passes: `studio-hero-matrix` not run ([#238](https://github.com/wanoo/quest-n-click/issues/238)) · known limits: `remix-compiled`
->
-> **Speedrun and Remix** · contract: stable · verified by CI (support matrix of 4.4.0, 2026-10-23): Replays in four runtimes (cross-runtime) · automated checks: jobs `cross-runtime`, `e2e`; CI plan `e2e`; 2 test files · people's passes: `runs-real-players` not run ([#85](https://github.com/wanoo/quest-n-click/issues/85)), `run-resume-power-cycle` not run ([#84](https://github.com/wanoo/quest-n-click/issues/84)), `mystery-deployed` not run ([#82](https://github.com/wanoo/quest-n-click/issues/82)), `livesplit-obs` not run ([#81](https://github.com/wanoo/quest-n-click/issues/81)), `code-wheel-human` not run ([#78](https://github.com/wanoo/quest-n-click/issues/78)) · known limits: `remix-compiled`
+> [Français](FR-Studio-Remix) · How-to · Published, reviewed by a person · Applies from: 4.1.15
 
 For a game with a Remix manifest, the Remix tab shows its dimensions, previews any seed's world, locks some
 dimensions and rerolls the others, compares two worlds, and measures coverage and bias over many seeds, with the
 engine's own compiler: the Studio never shows a world the player would not play.
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: author · Context: local Studio
+>
+> **The local Studio** · contract: stable · verified by CI (support matrix of 4.4.0, 2026-10-23): Chromium end to end (the Studio's checks); Windows: the unit suite only · automated checks: jobs `e2e`, `windows`; CI plan `e2e`, `windows`; 2 test files · people's passes: `studio-hero-matrix` not run ([#238](https://github.com/Quest-n-Click/quest-n-click/issues/238)) · known limits: `remix-compiled`
+>
+> **Speedrun and Remix** · contract: stable · verified by CI (support matrix of 4.4.0, 2026-10-23): Replays in four runtimes (cross-runtime) · automated checks: jobs `cross-runtime`, `e2e`; CI plan `e2e`; 2 test files · people's passes: `runs-real-players` not run ([#85](https://github.com/Quest-n-Click/quest-n-click/issues/85)), `run-resume-power-cycle` not run ([#84](https://github.com/Quest-n-Click/quest-n-click/issues/84)), `mystery-deployed` not run ([#82](https://github.com/Quest-n-Click/quest-n-click/issues/82)), `livesplit-obs` not run ([#81](https://github.com/Quest-n-Click/quest-n-click/issues/81)), `code-wheel-human` not run ([#78](https://github.com/Quest-n-Click/quest-n-click/issues/78)) · known limits: `remix-compiled`
+
+</details>
 
 <a name="what-you-get"></a>
 
@@ -71,7 +77,7 @@ challenge; the page starts again in the chosen world. The pause menu shows the c
 in a masked mode. Accessibility options never touch the seed. A link names a world: `?seed=`, `?daily=`, `?world=`.
 
 > **Limit** · `remix-compiled`
-> Every world the tab shows is computed with the engine's compiler ([`src/studio/remix-model.ts`](../../src/studio/remix-model.ts)).
+> Every world the tab shows is computed with the engine's compiler ([`src/studio/remix-model.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/studio/remix-model.ts)).
 > The tab writes nothing in the game except an anchor you add; the manifest itself is edited in code.
 
 <a name="expected-result"></a>
@@ -99,9 +105,9 @@ downloads.
 
 ## References
 
-- [`src/studio/remix-tab.ts`](../../src/studio/remix-tab.ts), [`src/studio/remix-model.ts`](../../src/studio/remix-model.ts).
+- [`src/studio/remix-tab.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/studio/remix-tab.ts), [`src/studio/remix-model.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/studio/remix-model.ts).
 - [Remix](EN-Create-Remix).
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/studio.remix.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.remix%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/studio.remix.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.remix%20(en%2C%204.5.3))

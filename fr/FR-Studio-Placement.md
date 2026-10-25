@@ -1,12 +1,18 @@
 # Placement et scène
 
-> [English](EN-Studio-Placement) · Type : procédure · Public : auteur · Contexte : Studio local · Statut : prête · S'applique depuis : 4.2.1
->
-> **Le Studio local** · contrat : stable · vérifié par la CI (matrice de support de la 4.4.0, 2026-10-23) : Chromium de bout en bout (les vérifications du Studio) ; Windows : la suite unitaire seulement · vérifications automatiques : jobs `e2e`, `windows` ; plan de CI `e2e`, `windows` ; 2 fichiers de tests · passes humaines : `studio-hero-matrix` pas faite ([#238](https://github.com/wanoo/quest-n-click/issues/238)) · limites connues : `stage-save-blocked`
+> [English](EN-Studio-Placement) · Procédure · Publiée, relue par une personne · S'applique depuis : 4.2.1
 
 L'emplacement des choses dans un lieu (zones, pieds, hauteurs, points d'approche, zone marchable, échelle de
 profondeur, entrées) et la géométrie de sa scène (calques, masques, zones de marche et leurs liens) se placent à la
 souris, jamais à la main dans un fichier.
+
+<details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
+
+> Public : auteur · Contexte : Studio local
+>
+> **Le Studio local** · contrat : stable · vérifié par la CI (matrice de support de la 4.4.0, 2026-10-23) : Chromium de bout en bout (les vérifications du Studio) ; Windows : la suite unitaire seulement · vérifications automatiques : jobs `e2e`, `windows` ; plan de CI `e2e`, `windows` ; 2 fichiers de tests · passes humaines : `studio-hero-matrix` pas faite ([#238](https://github.com/Quest-n-Click/quest-n-click/issues/238)) · limites connues : `stage-save-blocked`
+
+</details>
 
 <a name="what-you-get"></a>
 
@@ -99,7 +105,11 @@ Le panneau de l'éditeur :
   recharge ensuite avec le fichier enregistré.
 - **Reload (undo)** : abandonne les changements non enregistrés.
 - **hidden zones** : montre aussi les zones et accessoires dont la condition de visibilité est fausse (en pointillés).
-- **Selection** : l'élément touché et ses valeurs.
+- **Selection** : l'élément touché et ses valeurs. Pour un accessoire ou un personnage, **mirror ↔** le retourne (le
+  `flip` du layout) et, pour un accessoire, **mirror ↕** le met à l'envers (`flipV`), comme la page de placement ; le
+  lieu est redessiné aussitôt et le changement est enregistré avec le layout. Un accessoire est retourné dans l'état
+  affiché quand cet état fixe son propre miroir, sinon sur l'accessoire lui-même. Un personnage dont le lieu fixe
+  `facing` le garde : le `facing` du lieu l'emporte sur le `flip` du layout, et le panneau le dit sous la case.
 - **To place** : un bouton par zone cliquable, accessoire ou acteur défini dans le lieu mais absent du layout ; il le
   crée au centre, prêt à être déplacé.
 - **Walkable zone** : créer la zone, ajouter un trou.
@@ -141,7 +151,7 @@ zones de marche (vertes) et les liens entre zones.
 
 > **Limite** · `stage-save-blocked`
 > **Save stage** reste éteint tant qu'un masque ne ferme aucune surface ou qu'une zone n'a pas de lien : le
-> validateur refuse les deux aussi ([`src/engine/tools/validate-stage.ts`](../../src/engine/tools/validate-stage.ts)).
+> validateur refuse les deux aussi ([`src/engine/tools/validate-stage.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/tools/validate-stage.ts)).
 
 <a name="layout-fields"></a>
 
@@ -150,8 +160,8 @@ zones de marche (vertes) et les liens entre zones.
 Champs lus par le moteur : sur un accessoire (et dans chacun de ses `states`) `rot` (degrés, sens horaire, pivot aux
 pieds), `flip` (miroir horizontal), `flipV` (miroir vertical : l'image passe sous la ligne des pieds, comme sur la page
 de placement), `z` (calque forcé) ; un champ absent d'un état reprend celui de l'accessoire. Sur un acteur, `z` force
-son calque (sinon, il suit ses pieds). Sur le lieu, `floor` (395 par défaut) est le bas du sol : un point d'approche
-calculé ne descend jamais plus bas.
+son calque (sinon, il suit ses pieds) et `flip` le tourne vers la gauche, sauf si le lieu fixe son `facing`. Sur le
+lieu, `floor` (395 par défaut) est le bas du sol : un point d'approche calculé ne descend jamais plus bas.
 
 Un acteur sans point `approach` dans le layout est abordé du côté qui fait face au milieu du lieu, à 44 unités quelle
 que soit la taille des personnages. Le format complet du layout : [Géométrie](FR-Creer-Geometrie#layout-file).
@@ -204,8 +214,8 @@ Avant d'enregistrer : **Reload (undo)**. Après : Undo du Studio (un pas par enr
 ## Références
 
 - [Géométrie : placement, zones de marche, masques, calques, caméra](FR-Creer-Geometrie), [Paramètres d'URL de dev](FR-Reference-Parametres-D-URL#edit).
-- [`src/studio/rooms-stage.ts`](../../src/studio/rooms-stage.ts), [`src/studio/rooms-bridge.ts`](../../src/studio/rooms-bridge.ts).
+- [`src/studio/rooms-stage.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/studio/rooms-stage.ts), [`src/studio/rooms-bridge.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/studio/rooms-bridge.ts).
 
 ---
 
-[Modifier la source de cette page](https://github.com/wanoo/quest-n-click/edit/main/wiki/fr/studio.placement.md) · [Signaler une erreur](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.placement%20(fr%2C%204.4.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/studio.placement.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.placement%20(fr%2C%204.5.3))

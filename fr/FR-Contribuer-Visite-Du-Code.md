@@ -1,10 +1,16 @@
 # Visite du code
 
-> [English](EN-Contribute-Code-Tour) · Type : tutoriel · Public : contributeur · Contexte : dépôt du moteur · Statut : prête · S'applique depuis : 4.1.11
+> [English](EN-Contribute-Code-Tour) · Tutoriel · Publiée, relue par une personne · S'applique depuis : 4.1.11
 
 Une demi-heure avec le code ouvert : huit étapes, d'un tout petit jeu jusqu'au test qui prouve chaque partie. Chaque
 étape nomme les fichiers à lire et le test qui les montre à l'œuvre. [Architecture](FR-Contribuer-Architecture) est la
 même carte vue d'en haut.
+
+<details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
+
+> Public : contributeur · Contexte : dépôt du moteur
+
+</details>
 
 <a name="overview"></a>
 
@@ -26,11 +32,11 @@ La visite suit le code de la 4.4.0 ; ses étapes datent de la 4.1.0 (et de la 4.
 ## 1. Déclarer un petit jeu
 
 <!-- step: declare -->
-Lisez [`tests/fixtures/classics.ts`](../../tests/fixtures/classics.ts) : cinq tout petits jeux d'après les classiques
+Lisez [`tests/fixtures/classics.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tests/fixtures/classics.ts) : cinq tout petits jeux d'après les classiques
 (`insults`, `grog`, `dott`, `mansion`, `stan`), chacun un `GameDef` de quelques lieux et règles. Une règle est
 `{ verb, a, b, if, do }` ; `do` est une liste de commandes (`Cmd`, dans
-[`src/engine/core/types/content.ts`](../../src/engine/core/types/content.ts)). Les types d'un jeu complet sont dans
-[`src/engine/core/types/game.ts`](../../src/engine/core/types/game.ts). La démo, écrite de la même façon mais plus
+[`src/engine/core/types/content.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/core/types/content.ts)). Les types d'un jeu complet sont dans
+[`src/engine/core/types/game.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/core/types/game.ts). La démo, écrite de la même façon mais plus
 grande, est `games/demo/`.
 
 ```sh
@@ -45,9 +51,9 @@ Vous voyez chaque mécanique classique jouée jusqu'au bout par le vrai moteur.
 ## 2. Le compiler et le figer
 
 <!-- step: compile -->
-`compileGame` dans [`src/engine/core/define.ts`](../../src/engine/core/define.ts) clone le contenu, remplit les valeurs
+`compileGame` dans [`src/engine/core/define.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/core/define.ts) clone le contenu, remplit les valeurs
 par défaut, le fige et donne à chaque règle, choix, sujet, écouteur et étape de script un id stable
-([`src/engine/core/content-ids.ts`](../../src/engine/core/content-ids.ts)). Sauvegardes et sessions parlent avec ces
+([`src/engine/core/content-ids.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/core/content-ids.ts)). Sauvegardes et sessions parlent avec ces
 ids : renommer une réplique ne casse pas une sauvegarde.
 
 ```sh
@@ -61,10 +67,10 @@ npx vitest run tests/compile.test.ts tests/stable-ids.test.ts
 
 <!-- step: start -->
 `new Engine(game, layouts, presenter, store)` puis `newGame()`
-([`src/engine/core/engine.ts`](../../src/engine/core/engine.ts)). Dans les tests, le presenter est `FakePresenter` et le
-stockage `MemoryStore` ([`src/engine/core/ports.ts`](../../src/engine/core/ports.ts)) ; dans le navigateur, `App`
-([`src/engine/dom/app.ts`](../../src/engine/dom/app.ts)) compose le moteur avec le `DomPresenter`, et `bootGame`
-([`src/engine/boot.ts`](../../src/engine/boot.ts)) branche le tout.
+([`src/engine/core/engine.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/core/engine.ts)). Dans les tests, le presenter est `FakePresenter` et le
+stockage `MemoryStore` ([`src/engine/core/ports.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/core/ports.ts)) ; dans le navigateur, `App`
+([`src/engine/dom/app.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/dom/app.ts)) compose le moteur avec le `DomPresenter`, et `bootGame`
+([`src/engine/boot.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/boot.ts)) branche le tout.
 
 ```sh
 # dans le dépôt du moteur
@@ -77,12 +83,12 @@ npx vitest run tests/core.test.ts -t "fixture game"
 
 <!-- step: run-an-action -->
 `Engine.act` y va, ouvre une entrée de session et appelle `resolve`
-([`src/engine/core/interactions.ts`](../../src/engine/core/interactions.ts)) : la règle que choisit `findRule`, sinon un
+([`src/engine/core/interactions.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/core/interactions.ts)) : la règle que choisit `findRule`, sinon un
 genre, sinon une réplique de repli. Ses commandes passent par `exec` et `step`
-([`src/engine/core/command-runtime.ts`](../../src/engine/core/command-runtime.ts)), chacune par son gestionnaire dans
-[`src/engine/core/command-handlers.ts`](../../src/engine/core/command-handlers.ts) ; les événements et les scripts dans
-[`src/engine/core/event-runtime.ts`](../../src/engine/core/event-runtime.ts) et
-[`src/engine/core/script-runtime.ts`](../../src/engine/core/script-runtime.ts).
+([`src/engine/core/command-runtime.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/core/command-runtime.ts)), chacune par son gestionnaire dans
+[`src/engine/core/command-handlers.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/core/command-handlers.ts) ; les événements et les scripts dans
+[`src/engine/core/event-runtime.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/core/event-runtime.ts) et
+[`src/engine/core/script-runtime.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/core/script-runtime.ts).
 
 ```sh
 # dans le dépôt du moteur
@@ -96,11 +102,11 @@ Chaque module d'exécution y est appelé seul, avec le moteur en premier argumen
 ## 5. Sauvegarder, charger, rejouer
 
 <!-- step: save-load-replay -->
-`saveEnvelope` et `parseSave` ([`src/engine/core/save.ts`](../../src/engine/core/save.ts)) écrivent et vérifient une
-sauvegarde ; `migrate` ([`src/engine/core/migrate.ts`](../../src/engine/core/migrate.ts)) fait suivre une ancienne ;
+`saveEnvelope` et `parseSave` ([`src/engine/core/save.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/core/save.ts)) écrivent et vérifient une
+sauvegarde ; `migrate` ([`src/engine/core/migrate.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/core/migrate.ts)) fait suivre une ancienne ;
 `tests/save-v3.test.ts` charge une sauvegarde par version depuis la 3.0 et la joue jusqu'à la fin. La session
-([`src/engine/core/session-runtime.ts`](../../src/engine/core/session-runtime.ts)) enregistre chaque entrée avec
-l'empreinte de l'état qui suit ; `replay` ([`src/engine/tools/replay.ts`](../../src/engine/tools/replay.ts)) la rejoue et
+([`src/engine/core/session-runtime.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/core/session-runtime.ts)) enregistre chaque entrée avec
+l'empreinte de l'état qui suit ; `replay` ([`src/engine/tools/replay.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/tools/replay.ts)) la rejoue et
 nomme la première entrée qui diffère.
 
 ```sh
@@ -113,12 +119,12 @@ npx vitest run tests/replay.test.ts -t "a recorded session"
 ## 6. La même action dans le solveur
 
 <!-- step: solver -->
-`solve` ([`src/engine/tools/solve/search.ts`](../../src/engine/tools/solve/search.ts)) prend un état de la frontière ;
-`makeExpander` ([`src/engine/tools/solve/expansion.ts`](../../src/engine/tools/solve/expansion.ts)) joue sur un vrai
+`solve` ([`src/engine/tools/solve/search.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/tools/solve/search.ts)) prend un état de la frontière ;
+`makeExpander` ([`src/engine/tools/solve/expansion.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/tools/solve/expansion.ts)) joue sur un vrai
 `Engine` chaque action qui vaut la peine, enregistre chaque transition (`TryRecord`,
-[`src/engine/tools/solve/model.ts`](../../src/engine/tools/solve/model.ts)) et ce qu'elle a lu et écrit ; la recherche
+[`src/engine/tools/solve/model.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/tools/solve/model.ts)) et ce qu'elle a lu et écrit ; la recherche
 les fusionne et rend son verdict. Ce dont un état est fait pour la recherche est dans
-[`src/engine/tools/solve/abstractions.ts`](../../src/engine/tools/solve/abstractions.ts).
+[`src/engine/tools/solve/abstractions.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/tools/solve/abstractions.ts).
 
 ```sh
 # dans le dépôt du moteur
@@ -135,12 +141,12 @@ npm run quality:baseline -- --check
 ## 7. Un signal du monde extérieur (4.1.1)
 
 <!-- step: signal -->
-[`tests/fixtures/signals.ts`](../../tests/fixtures/signals.ts) déclare trois signaux ;
-[`src/engine/reality/protocol.ts`](../../src/engine/reality/protocol.ts) vérifie un signal signé avant de le lire ;
-[`src/engine/reality/client.ts`](../../src/engine/reality/client.ts) le vérifie, le donne à `Engine.receive`
-([`src/engine/core/reality-runtime.ts`](../../src/engine/core/reality-runtime.ts) : appliqué au plus une fois, une entrée
+[`tests/fixtures/signals.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tests/fixtures/signals.ts) déclare trois signaux ;
+[`src/engine/reality/protocol.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/reality/protocol.ts) vérifie un signal signé avant de le lire ;
+[`src/engine/reality/client.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/reality/client.ts) le vérifie, le donne à `Engine.receive`
+([`src/engine/core/reality-runtime.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/core/reality-runtime.ts) : appliqué au plus une fois, une entrée
 de session), attend la sauvegarde durable, puis accuse réception. Le solveur propose des signaux selon une politique
-([`src/engine/tools/solve/scenarios.ts`](../../src/engine/tools/solve/scenarios.ts)). Le Bridge de référence est
+([`src/engine/tools/solve/scenarios.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/tools/solve/scenarios.ts)). Le Bridge de référence est
 `bridge/src/`.
 
 ```sh
@@ -185,4 +191,4 @@ Quelle suite tourne où, et quand : [Quels tests tournent quand](FR-Contribuer-Q
 
 ---
 
-[Modifier la source de cette page](https://github.com/wanoo/quest-n-click/edit/main/wiki/fr/contribute.code-tour.md) · [Signaler une erreur](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.code-tour%20(fr%2C%204.4.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/contribute.code-tour.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.code-tour%20(fr%2C%204.5.3))

@@ -1,13 +1,19 @@
 # Outils MCP
 
-> [English](EN-Studio-MCP-Tools) · Type : référence · Public : auteur, contributeur · Contexte : Studio local · Statut : prête · S'applique depuis : 4.5.0
->
-> **Le Studio local** · contrat : stable · vérifié par la CI (matrice de support de la 4.4.0, 2026-10-23) : Chromium de bout en bout (les vérifications du Studio) ; Windows : la suite unitaire seulement · vérifications automatiques : jobs `e2e`, `windows` ; plan de CI `e2e`, `windows` ; 2 fichiers de tests · passes humaines : `studio-hero-matrix` pas faite ([#238](https://github.com/wanoo/quest-n-click/issues/238)) · limites connues : `demo-writes`
+> [English](EN-Studio-MCP-Tools) · Référence · Publiée, relue par une personne · S'applique depuis : 4.5.0
 
 Chaque outil qu’un assistant IA peut appeler sur un jeu quest-n-click : le serveur MCP local, le MCP distant d’un Studio
 hébergé et l’Assistant du Studio servent tous le même registre,
-[`tools/studio/tools.ts`](../../tools/studio/tools.ts). Les sections des outils ci-dessous sont générées depuis ce
+[`tools/studio/tools.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/studio/tools.ts). Les sections des outils ci-dessous sont générées depuis ce
 registre (`npm run wiki -- generate studio.mcp-tools`) ; le client MCP, lui, reçoit la description anglaise du code.
+
+<details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
+
+> Public : auteur, contributeur · Contexte : Studio local
+>
+> **Le Studio local** · contrat : stable · vérifié par la CI (matrice de support de la 4.4.0, 2026-10-23) : Chromium de bout en bout (les vérifications du Studio) ; Windows : la suite unitaire seulement · vérifications automatiques : jobs `e2e`, `windows` ; plan de CI `e2e`, `windows` ; 2 fichiers de tests · passes humaines : `studio-hero-matrix` pas faite ([#238](https://github.com/Quest-n-Click/quest-n-click/issues/238)) · limites connues : `demo-writes`
+
+</details>
 
 <a name="overview"></a>
 
@@ -16,11 +22,11 @@ registre (`npm run wiki -- generate studio.mcp-tools`) ; le client MCP, lui, re�
 - **Serveur MCP local, dépôt du moteur.** Depuis la racine du dépôt du moteur, `npm run -s mcp` lance le serveur sur
   stdio pour le jeu courant (`GAME=<id>`, ou `GAME_DIR=<dossier>` ; par défaut `package.json` → `config.game`). Son nom
   de serveur est `quest-n-click` ; il utilise le SDK `@modelcontextprotocol/sdk` 1.x
-  ([`tools/mcp/server.ts`](../../tools/mcp/server.ts)). Mettez `-s` dans la configuration d’un client : sans lui, npm
+  ([`tools/mcp/server.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/mcp/server.ts)). Mettez `-s` dans la configuration d’un client : sans lui, npm
   écrit sa bannière `> quest-n-click mcp` sur stdout, ce que les clients stricts refusent. La configuration de chaque
   client : [studio.mcp-setup](FR-Studio-Configurer-MCP).
 - **Serveur MCP local, projet créé.** Depuis le dossier du projet, `npx quest-n-click mcp` (la commande
-  [`quest-n-click mcp`](reference.cli.md#quest-n-click-mcp)) lance le même serveur pour le jeu du projet.
+  [`quest-n-click mcp`](FR-Reference-CLI#quest-n-click-mcp)) lance le même serveur pour le jeu du projet.
 - **Un Studio hébergé.** `npm run mcp -- --server <url>` donne les mêmes outils sur un Studio Server, par son API avec
   le jeton de la CLI (`studio-server login --server <url>` d’abord) ; le Studio Server les sert aussi lui-même sur
   `/mcp`. Chaque écriture passe les contrôles de l’API. Voir [team.remote-mcp](FR-Equipe-MCP-Distant).
@@ -49,9 +55,9 @@ serveur continue de tourner.
 
 | Backend | Outils absents |
 |---|---|
-| Serveur local (`npm run mcp`, `quest-n-click mcp`, l’Assistant du serveur de dev) : [`tools/studio/backend.ts`](../../tools/studio/backend.ts) | aucun |
-| Un Studio hébergé (`npm run mcp -- --server <url>`, `/mcp`) : [`tools/studio/http-backend.ts`](../../tools/studio/http-backend.ts) | `screenshot`, `search_docs`, `list_docs`, `read_doc`, `run_tests`, `asset_prompts`, `speedrun_verify` |
-| L’Assistant de la démo, dans le navigateur : [`src/studio/assistant.ts`](../../src/studio/assistant.ts) | chaque outil qui requiert une capacité, sauf les outils de documentation quand l’instantané de la démo contient les pages ; `set_value` répond qu’il lui faut le serveur de dev |
+| Serveur local (`npm run mcp`, `quest-n-click mcp`, l’Assistant du serveur de dev) : [`tools/studio/backend.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/studio/backend.ts) | aucun |
+| Un Studio hébergé (`npm run mcp -- --server <url>`, `/mcp`) : [`tools/studio/http-backend.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/studio/http-backend.ts) | `screenshot`, `search_docs`, `list_docs`, `read_doc`, `run_tests`, `asset_prompts`, `speedrun_verify` |
+| L’Assistant de la démo, dans le navigateur : [`src/studio/assistant.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/studio/assistant.ts) | chaque outil qui requiert une capacité, sauf les outils de documentation quand l’instantané de la démo contient les pages ; `set_value` répond qu’il lui faut le serveur de dev |
 
 > **Limite** · `demo-writes`
 > Dans la démo, les outils n’écrivent que dans la copie du visiteur, dans son navigateur, et `set_value` est refusé :
@@ -435,7 +441,7 @@ Entrée :
 
 ### `read_doc`
 
-**Lire une page de la documentation.** Lit la documentation. Conseillé : search_docs, puis read_doc { id, section } pour la section trouvée (`lang` en ou fr, en par défaut ; `maxChars` 20000 par défaut, 100000 au plus, et un `cursor` pour la suite), avec en tête d’où vient le texte (version, commit, révision de la doc). `name` renvoie à la place une grande page historique entière d’un seul bloc, reconstruite à partir des sections de la documentation : CONTENT_GUIDE (le format du jeu, le DSL des salles, des conditions et des commandes), ENGINE, TOOLS, STUDIO, WORKFLOW, AUDIO (musique et effets), UPGRADING (de v2 à v3), CLASSICS (les mécaniques célèbres du genre, chacune avec son DSL : à lire avant de demander une nouvelle commande) ; avec `name`, les autres arguments sont ignorés. Donnez `name` ou `id`, pas les deux. Lecture seule.
+**Lire une page de la documentation.** Lit la documentation. Conseillé : search_docs, puis read_doc { id, section } pour la section trouvée (`lang` en ou fr, en par défaut ; `maxChars` 20000 par défaut, 100000 au plus, et un `cursor` pour la suite), avec en tête d’où vient le texte (version, commit, révision de la doc). `name` renvoie à la place une grande page historique d’un seul bloc, reconstruite à partir des sections de la documentation et peut-être abrégée : une section trop longue pour la borne de la page donne son titre, son premier paragraphe et le read_doc { id, section } qui renvoie la suite. Les noms : CONTENT_GUIDE (le format du jeu, le DSL des salles, des conditions et des commandes), ENGINE, TOOLS, STUDIO, WORKFLOW, AUDIO (musique et effets), UPGRADING (de v2 à v3), CLASSICS (les mécaniques célèbres du genre, chacune avec son DSL : à lire avant de demander une nouvelle commande) ; avec `name`, les autres arguments sont ignorés. Donnez `name` ou `id`, pas les deux. Lecture seule.
 
 - Écrit : non (lecture seule).
 - Requiert : la capacité `readDoc` du backend : un backend qui ne l’a pas (la démo, un Studio hébergé sans cette route) ne propose pas l’outil.
@@ -445,7 +451,7 @@ Entrée :
 
 | Champ | Type | Requis | Signifie |
 |---|---|---|---|
-| `name` | `"CONTENT_GUIDE" \| "ENGINE" \| "TOOLS" \| "STUDIO" \| "WORKFLOW" \| "AUDIO" \| "UPGRADING" \| "CLASSICS"` | non | Une des huit pages historiques, entière (les autres arguments sont alors ignorés). |
+| `name` | `"CONTENT_GUIDE" \| "ENGINE" \| "TOOLS" \| "STUDIO" \| "WORKFLOW" \| "AUDIO" \| "UPGRADING" \| "CLASSICS"` | non | Une des huit pages historiques, reconstruite et peut-être abrégée : une section longue renvoie à read_doc { id, section } pour la suite (les autres arguments sont alors ignorés). |
 | `id` | `string` | non | Un id de page venu de search_docs ou de list_docs, par exemple "create.rooms". |
 | `section` | `string` | non | Un id de section de cette page (son `<a name>`), par exemple "walkable-zones". |
 | `lang` | `"en" \| "fr"` | non | La langue de la page (en par défaut). |
@@ -529,4 +535,4 @@ Le serveur local donne aussi deux ressources, en JSON : `webscumm://game` (comme
 
 ---
 
-[Modifier la source de cette page](https://github.com/wanoo/quest-n-click/edit/main/wiki/fr/studio.mcp-tools.md) · [Signaler une erreur](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.mcp-tools%20(fr%2C%204.4.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/studio.mcp-tools.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.mcp-tools%20(fr%2C%204.5.3))

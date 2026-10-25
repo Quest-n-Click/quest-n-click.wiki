@@ -1,6 +1,6 @@
 # Glossaire bilingue
 
-> [English](EN-Index-Glossary) · Type : index · Public : joueur, administrateur, auteur, contributeur · Contexte : navigateur du joueur, dépôt du moteur, projet créé, Studio local, Studio hébergé, Reality Bridge · Statut : générée
+> [English](EN-Index-Glossary) · Index · Générée depuis les pages publiées
 
 - **aperçu** (aussi : preview, aperçu partagé ; anglais : preview). Sur un Studio d'équipe, un build d'une révision que les membres peuvent jouer sans serveur de développement. → [Concepts : révision, transaction, pan, bail, aperçu, build](FR-Equipe-Concepts)
 - **bail** (aussi : verrou, bail exclusif, lease ; anglais : lease). Sur un Studio d'équipe, le droit d'écrire un pan pendant un court moment, tenu par un seul membre. Un autre membre qui écrit le même pan est refusé avec une 423 jusqu'à la fin du bail. → [Concepts : révision, transaction, pan, bail, aperçu, build](FR-Equipe-Concepts), [Écriture refusée sur le Studio hébergé : pan verrouillé (423)](FR-Equipe-Ecriture-Refusee-423)
@@ -220,7 +220,7 @@
 - conversation → [L'Assistant : votre propre clé](FR-Studio-Assistant)
 - Coordination → [Notes de mise à jour : 4.2](FR-Installer-Notes-Mise-A-Jour-4-2)
 - couverture du storyboard → [Le storyboard, source de vérité](FR-Creer-Storyboard)
-- create-quest-n-click → [Installer depuis npm, une fois publié](FR-Installer-Depuis-NPM)
+- create-quest-n-click → [Installer depuis npm](FR-Installer-Depuis-NPM)
 - CREDITS → [Licences et crédits](FR-Contribuer-Licences-Et-Credits)
 - crédits → [Provenance des assets](FR-Creer-Provenance-Des-Assets)
 - Cursor → [MCP local : configurer chaque client](FR-Studio-Configurer-MCP)
@@ -617,7 +617,7 @@
 - propriétaire perdu → [Récupérer l'accès administrateur](FR-Clever-Recuperer-Acces-Admin)
 - provenance.json → [Provenance des assets](FR-Creer-Provenance-Des-Assets)
 - Public Suffix List → [Domaines et TLS](FR-Clever-Domaines-Et-TLS)
-- publication npm → [Installer depuis npm, une fois publié](FR-Installer-Depuis-NPM)
+- publication npm → [Installer depuis npm](FR-Installer-Depuis-NPM)
 - publicUrl → [Domaines et TLS](FR-Clever-Domaines-Et-TLS)
 - publier une version → [Publier une release](FR-Contribuer-Publier-Une-Release)
 - Publish this revision → [Publier des builds](FR-Equipe-Builds)
@@ -868,6 +868,7 @@
 - WebSCUMM → [Ce qu'est quest'n'click, et son histoire depuis web-scumm](FR-Demarrer-Presentation)
 - Who Am I Today? → [Jeux d'exemple](FR-Creer-Jeux-D-Exemple)
 - wiki → [Écrire la documentation](FR-Contribuer-Ecrire-La-Documentation)
+- Wiki → [Notes de mise à jour : 4.5](FR-Installer-Notes-Mise-A-Jour-4-5)
 - worker en panne → [Worker, PostgreSQL ou Cellar en panne](FR-Clever-Dependance-En-Panne)
 - worker sans secret → [Sécurité](FR-Clever-Securite)
 - workers de preuve → [Options du solveur](FR-Creer-Options-Du-Solveur)

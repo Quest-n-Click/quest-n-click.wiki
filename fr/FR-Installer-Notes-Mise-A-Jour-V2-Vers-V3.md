@@ -1,6 +1,6 @@
 # Notes de mise à jour : v2 vers v3
 
-> [English](EN-Install-Upgrade-Notes-V2-To-V3) · Type : référence · Public : auteur · Contexte : projet créé · Statut : prête · S'applique depuis : 3.0.0
+> [English](EN-Install-Upgrade-Notes-V2-To-V3) · Référence · Publiée, relue par une personne · S'applique depuis : 3.0.0
 
 Ces notes ont été écrites pour la 3.0.0, quand la v3 a cassé une fois le contrat d'écriture (schéma d'écriture 2 vers
 3). Elles sont conservées telles quelles pour un jeu encore au schéma d'écriture 2 : un jeu écrit avant la 3.0.0, ou un
@@ -22,6 +22,12 @@ L'introduction d'origine :
 La v3 casse volontairement une fois le contrat d'écriture afin de rendre ensuite les sauvegardes durables. Faire la
 migration sur une branche, garder une sauvegarde v2 représentative et ne pas traduire ni réordonner le contenu avant
 d'avoir posé les ids ci-dessous.
+
+<details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
+
+> Public : auteur · Contexte : projet créé
+
+</details>
 
 <a name="baseline"></a>
 
@@ -175,4 +181,4 @@ après le verdict (`Witness status:` / `Proof status:`), rien d'autre ne change.
 
 ---
 
-[Modifier la source de cette page](https://github.com/wanoo/quest-n-click/edit/main/wiki/fr/install.upgrade-notes-v2-to-v3.md) · [Signaler une erreur](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.upgrade-notes-v2-to-v3%20(fr%2C%204.4.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/install.upgrade-notes-v2-to-v3.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.upgrade-notes-v2-to-v3%20(fr%2C%204.5.3))

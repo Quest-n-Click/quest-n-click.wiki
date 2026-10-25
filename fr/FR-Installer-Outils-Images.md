@@ -1,11 +1,17 @@
 # Outils pour les images
 
-> [English](EN-Install-Image-Toolchain) · Type : procédure · Public : auteur · Contexte : dépôt du moteur, projet créé · Statut : prête · S'applique depuis : 4.3.0
+> [English](EN-Install-Image-Toolchain) · Procédure · Publiée, relue en partie par une personne · S'applique depuis : 4.3.0
 
 Les outils qui transforment des planches générées ou dessinées en images de jeu sont des scripts Python que le moteur
 livre sous `tools/` : ils découpent une planche en sprites, choisissent son fond, et préparent pour le navigateur
 chaque image qu'un jeu cite. Cette page les installe et lance chacun une fois, dans le dépôt du moteur et dans un projet
 créé. À quoi doivent ressembler les images, et comment s'écrivent les prompts : voir [Images](FR-Creer-Images).
+
+<details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
+
+> Public : auteur · Contexte : dépôt du moteur, projet créé
+
+</details>
 
 <a name="what-you-get"></a>
 
@@ -19,7 +25,7 @@ et ces sprites préparés dans `public/assets/` par `npm run assets`.
 ## Contexte et versions
 
 - Le **dépôt du moteur** (un jeu sous `games/<id>/`) ou un **projet créé** (le jeu sous `game/`, les outils sous
-  `node_modules/quest-n-click/tools/`). Les commandes ne diffèrent que par le chemin de l'outil et de sa sortie.
+  `node_modules/@quest-n-click/engine/tools/`). Les commandes ne diffèrent que par le chemin de l'outil et de sa sortie.
 - Depuis la 4.3.0, les modules sont Pillow 13.0.0, NumPy 2.4.6 et SciPy 1.18.1 (`requirements.txt`) ; avec ce passage,
   les images du jeu d'exemple sont sorties identiques octet pour octet ([notes 4.3](FR-Installer-Notes-Mise-A-Jour-4-3)).
 
@@ -46,12 +52,12 @@ et ces sprites préparés dans `public/assets/` par `npm run assets`.
 
    ```sh
    # dans le dépôt du moteur
-   python3 -m pip install -r requirements.txt
+   python3 -m pip install --require-hashes -r requirements.txt
    ```
 
    ```sh
    # dans un projet créé
-   python3 -m pip install -r node_modules/quest-n-click/requirements.txt
+   python3 -m pip install --require-hashes -r node_modules/@quest-n-click/engine/requirements.txt
    ```
 
 <!-- step: prompts -->
@@ -79,7 +85,7 @@ et ces sprites préparés dans `public/assets/` par `npm run assets`.
 
    ```sh
    # dans un projet créé : nommez le dossier de sortie, celui par défaut est games/<GAME>/art du dépôt
-   python3 node_modules/quest-n-click/tools/cut-sheet.py hero_sheet.png hero --out game/art
+   python3 node_modules/@quest-n-click/engine/tools/cut-sheet.py hero_sheet.png hero --out game/art
    ```
 
    Avec `"artStyle": "pixel"` dans `site.json` (ou `--pixel`), l'outil réduit aussi chaque case par 4 (`--scale`), la
@@ -91,7 +97,7 @@ et ces sprites préparés dans `public/assets/` par `npm run assets`.
 4. Choisissez le fond des planches, une fois par outil de génération d'images :
 
    ```sh
-   # dans le dépôt du moteur (dans un projet créé, préfixez l'outil par node_modules/quest-n-click/)
+   # dans le dépôt du moteur (dans un projet créé, préfixez l'outil par node_modules/@quest-n-click/engine/)
    python3 tools/check-alpha.py test_image.png
    python3 tools/pick-bg.py games/<id>/art/hero/
    ```
@@ -173,10 +179,10 @@ rangée d'une planche de parole au sprite validé. Les deux derniers importent O
 
 - [Images](FR-Creer-Images) (le pipeline, `sources.json`, le style graphique), [Bruitages](FR-Creer-Bruitages)
 - [Prérequis](FR-Installer-Prerequis#python), [Outils audio](FR-Installer-Outils-Audio)
-- [`tools/cut-sheet.py`](../../tools/cut-sheet.py), [`tools/assets.py`](../../tools/assets.py),
-  [`tools/check-alpha.py`](../../tools/check-alpha.py), [`tools/pick-bg.py`](../../tools/pick-bg.py),
-  [`requirements.txt`](../../requirements.txt)
+- [`tools/cut-sheet.py`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/cut-sheet.py), [`tools/assets.py`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/assets.py),
+  [`tools/check-alpha.py`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/check-alpha.py), [`tools/pick-bg.py`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/pick-bg.py),
+  [`requirements.txt`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/requirements.txt)
 
 ---
 
-[Modifier la source de cette page](https://github.com/wanoo/quest-n-click/edit/main/wiki/fr/install.image-toolchain.md) · [Signaler une erreur](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.image-toolchain%20(fr%2C%204.4.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/install.image-toolchain.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.image-toolchain%20(fr%2C%204.5.3))

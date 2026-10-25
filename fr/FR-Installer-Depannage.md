@@ -1,9 +1,15 @@
 # Dépannage de l'installation
 
-> [English](EN-Install-Troubleshooting) · Type : dépannage · Public : auteur, contributeur · Contexte : dépôt du moteur, projet créé · Statut : prête · S'applique depuis : 4.3.0
+> [English](EN-Install-Troubleshooting) · Dépannage · Publiée, relue en partie par une personne · S'applique depuis : 4.3.0
 
 Ce qui coince quand on installe le moteur, qu'on crée un projet ou qu'on vérifie sa machine, de ce que l'on voit
 jusqu'à la correction. Chaque section dit où cela arrive : dans un **projet créé** ou dans le **dépôt du moteur**.
+
+<details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
+
+> Public : auteur, contributeur · Contexte : dépôt du moteur, projet créé
+
+</details>
 
 <a name="doctor-in-created-project"></a>
 
@@ -12,7 +18,7 @@ jusqu'à la correction. Chaque section dit où cela arrive : dans un **projet cr
 **Symptôme.** Dans un projet créé, `npx quest-n-click doctor` n'affiche aucun rapport et s'arrête sur :
 
 ```text
-Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'playwright' imported from …/node_modules/quest-n-click/tools/doctor.ts
+Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'playwright' imported from …/node_modules/@quest-n-click/engine/tools/doctor.ts
 ```
 
 **Cause.** `doctor` importe Playwright pour trouver les navigateurs. Le paquet du moteur laisse Playwright hors de ses
@@ -68,13 +74,13 @@ n'est pas cassé : rien d'autre dedans ne se sert de Playwright.
 ## `npm install` répond 404
 
 **Symptôme.** `npm error 404 Not Found - GET https://registry.npmjs.org/quest-n-click - Not found`, à `npm install`
-dans un projet créé, ou à `npx create-quest-n-click`.
+dans un projet créé, ou à `npm init @quest-n-click`.
 
 **Cause.** Le moteur n'est pas sur npm (vérifié le 23 octobre 2026). Un projet créé sans `--engine=<URL de l'archive>`
 dépend de `^<version>`, que npm cherche dans le registre.
 
 **Correction.** Dans le projet créé, installez l'archive : `npm install
-https://github.com/wanoo/quest-n-click/releases/download/v<version>/quest-n-click-<version>.tgz`. Pour un nouveau
+https://github.com/Quest-n-Click/quest-n-click/releases/download/v<version>/quest-n-click-<version>.tgz`. Pour un nouveau
 projet, passez `--engine=$T` : [Installer depuis l'archive de la release](FR-Installer-Depuis-Archive).
 
 <a name="node-version"></a>
@@ -99,8 +105,9 @@ disponible sans option. `doctor` ne le voit pas : il ne vérifie que la version 
 
 **Cause.** Les modules ne sont pas installés pour le `python3` que lancent les outils.
 
-**Correction.** Dans le dépôt du moteur, `python3 -m pip install -r requirements.txt` ; dans un projet créé,
-`python3 -m pip install -r node_modules/quest-n-click/requirements.txt`. Si pip répond
+**Correction.** Dans le dépôt du moteur, `python3 -m pip install --require-hashes -r requirements.txt` ;
+dans un projet créé, `python3 -m pip install --require-hashes -r node_modules/@quest-n-click/engine/requirements.txt`.
+Si pip répond
 `error: externally-managed-environment` (un Python du système, PEP 668), créez d'abord un environnement virtuel
 (`python3 -m venv .venv && . .venv/bin/activate`) ; dans un projet créé, `PYTHON=.venv/bin/python npm run assets`
 l'utilise ensuite.
@@ -174,4 +181,4 @@ nommez-le avec `FURNACE_BIN` : [Outils audio](FR-Installer-Outils-Audio#furnace)
 
 ---
 
-[Modifier la source de cette page](https://github.com/wanoo/quest-n-click/edit/main/wiki/fr/install.troubleshooting.md) · [Signaler une erreur](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.troubleshooting%20(fr%2C%204.4.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/install.troubleshooting.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.troubleshooting%20(fr%2C%204.5.3))

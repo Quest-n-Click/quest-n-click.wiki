@@ -1,11 +1,17 @@
 # Apps and add-ons
 
-> [Français](FR-Clever-Applications-Et-Addons) · Type: how-to · Audience: admin · Context: hosted Studio · Status: ready · Applies from: 4.2.3
->
-> **The Studio Server (hosted team Studio)** · contract: experimental · verified by CI (support matrix of 4.4.0, 2026-10-23): Postgres, S3 and Keycloak in CI; Chromium and Firefox (job studio-hosted); WebKit on macOS, by hand only · automated checks: jobs `studio-hosted`, `studio-install-smoke`; CI plan `studioHosted`; 3 test files · people's passes: `studio-hosted` not run ([#149](https://github.com/wanoo/quest-n-click/issues/149)), `studio-collab` not run ([#150](https://github.com/wanoo/quest-n-click/issues/150)), `studio-preview` not run ([#166](https://github.com/wanoo/quest-n-click/issues/166)), `studio-assets-hosted` not run ([#167](https://github.com/wanoo/quest-n-click/issues/167)), `studio-mcp-remote` not run ([#196](https://github.com/wanoo/quest-n-click/issues/196)), `studio-oidc-generic` not run ([#197](https://github.com/wanoo/quest-n-click/issues/197)) · known limits: none listed on this page
+> [Français](FR-Clever-Applications-Et-Addons) · How-to · Published, partly reviewed by a person · Applies from: 4.2.3
 
 The first step of a hosted Studio on Clever Cloud: the two Node.js applications, the PostgreSQL and Cellar add-ons,
 the bucket, and the links between them, made with `clever-tools`.
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: admin · Context: hosted Studio
+>
+> **The Studio Server (hosted team Studio)** · contract: experimental · verified by CI (support matrix of 4.4.0, 2026-10-23): Postgres, S3 and Keycloak in CI; Chromium and Firefox (job studio-hosted); WebKit on macOS, by hand only · automated checks: jobs `studio-hosted`, `studio-install-smoke`; CI plan `studioHosted`; 3 test files · people's passes: `studio-hosted` not run ([#149](https://github.com/Quest-n-Click/quest-n-click/issues/149)), `studio-collab` not run ([#150](https://github.com/Quest-n-Click/quest-n-click/issues/150)), `studio-preview` not run ([#166](https://github.com/Quest-n-Click/quest-n-click/issues/166)), `studio-assets-hosted` not run ([#167](https://github.com/Quest-n-Click/quest-n-click/issues/167)), `studio-mcp-remote` not run ([#196](https://github.com/Quest-n-Click/quest-n-click/issues/196)), `studio-oidc-generic` not run ([#197](https://github.com/Quest-n-Click/quest-n-click/issues/197)) · known limits: none listed on this page
+
+</details>
 
 <a name="what-you-get"></a>
 
@@ -103,7 +109,7 @@ of 4, so a redeploy exceeds it.
 > - version: 4.2.2
 > - volume: three redeploys of the studio app, a probe writing a note every 3 s
 > - conditions: Clever Cloud test organisation, region par; studio app XS, one instance; PostgreSQL plan DEV (5 connections); engine at commits c66fbf56 then dd66b38d on main before the 4.2.3 tag (package.json said 4.2.2)
-> - source: [QUALIF-4.2.3-REFERENCE.md §5 and §5 bis](https://github.com/wanoo/quest-n-click/blob/78d77ff617f7db215f0c556a1768a90265e8ad74/docs/dev/QUALIF-4.2.3-REFERENCE.md)
+> - source: [QUALIF-4.2.3-REFERENCE.md §5 and §5 bis](https://github.com/Quest-n-Click/quest-n-click/blob/78d77ff617f7db215f0c556a1768a90265e8ad74/docs/dev/QUALIF-4.2.3-REFERENCE.md)
 
 For a deployment people use, take a PostgreSQL plan with more connections than DEV. This project has not measured
 which plan is enough: count about 4 connections per instance, two instances during a redeploy, plus the ones you open
@@ -154,14 +160,14 @@ Nothing holds data yet. Delete what you created with `clever addon delete` and `
 
 ## References
 
-- The variables the add-ons inject: [`POSTGRESQL_ADDON_URI`](reference.environment-variables.md#postgresql-addon-uri),
-  [`CELLAR_ADDON_KEY_ID`](reference.environment-variables.md#cellar-addon-key-id),
-  [`CELLAR_ADDON_KEY_SECRET`](reference.environment-variables.md#cellar-addon-key-secret),
-  [`APP_FOLDER`](reference.environment-variables.md#app-folder).
+- The variables the add-ons inject: [`POSTGRESQL_ADDON_URI`](EN-Reference-Environment-Variables#postgresql-addon-uri),
+  [`CELLAR_ADDON_KEY_ID`](EN-Reference-Environment-Variables#cellar-addon-key-id),
+  [`CELLAR_ADDON_KEY_SECRET`](EN-Reference-Environment-Variables#cellar-addon-key-secret),
+  [`APP_FOLDER`](EN-Reference-Environment-Variables#app-folder).
 - Next: [Domains and TLS](EN-Clever-Domains-And-TLS), then [Configuration](EN-Clever-Configuration).
-- The measures: [`docs/dev/QUALIF-4.2.3-REFERENCE.md`](../../docs/dev/QUALIF-4.2.3-REFERENCE.md); the runtime:
-  [`docs/dev/SPIKE-4.2.1-CLEVER.md`](../../docs/dev/SPIKE-4.2.1-CLEVER.md).
+- The measures: [`docs/dev/QUALIF-4.2.3-REFERENCE.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/QUALIF-4.2.3-REFERENCE.md); the runtime:
+  [`docs/dev/SPIKE-4.2.1-CLEVER.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/SPIKE-4.2.1-CLEVER.md).
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/clever.apps-addons.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20clever.apps-addons%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/clever.apps-addons.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20clever.apps-addons%20(en%2C%204.5.3))

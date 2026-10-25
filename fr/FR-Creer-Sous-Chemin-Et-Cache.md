@@ -1,10 +1,16 @@
 # Sous-chemin, cache et service worker, déploiement incomplet, retour arrière
 
-> [English](EN-Create-Sub-Path-And-Cache) · Type : explication + dépannage · Public : auteur · Contexte : dépôt du moteur, projet créé · Statut : prête · S'applique depuis : 4.2.5
+> [English](EN-Create-Sub-Path-And-Cache) · Explication + dépannage · Publiée, relue par une personne · S'applique depuis : 4.2.5
 
 Un jeu qui tourne bien sous `npm run dev` peut encore casser une fois en ligne : servi sous `/<dépôt>/` au lieu de `/`,
 figé par un service worker, téléversé à moitié, ou ramené en arrière par-dessus des sauvegardes plus récentes. Cette
 page explique comment la construction traite chaque cas, et comment savoir lequel vous avez sous les yeux.
+
+<details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
+
+> Public : auteur · Contexte : dépôt du moteur, projet créé
+
+</details>
 
 <a name="sub-path"></a>
 
@@ -18,7 +24,7 @@ Un site à la racine de son domaine (`https://play.example.org/`) n'a besoin de 
 BASE_PATH=/my-repo/ npm run build
 ```
 
-`BASE_PATH` (par défaut `/`) devient le `base` de Vite ([`tools/vite/plugins.ts`](../../tools/vite/plugins.ts)). Il est
+`BASE_PATH` (par défaut `/`) devient le `base` de Vite ([`tools/vite/plugins.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/vite/plugins.ts)). Il est
 écrit dans :
 
 - les scripts et les styles de la page (`/<dépôt>/assets/index-<empreinte>.js`) ;
@@ -36,7 +42,7 @@ bout : `BASE_PATH=/my-repo` donne des icônes à `/my-repoicons/…`.
 
 ## Cache et service worker
 
-Le service worker est produit par vite-plugin-pwa (Workbox) à partir de [`vite.config.ts`](../../vite.config.ts).
+Le service worker est produit par vite-plugin-pwa (Workbox) à partir de [`vite.config.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/vite.config.ts).
 
 **Ce qu'il garde, et comment.**
 
@@ -102,7 +108,7 @@ partir de la 4.5.0, il ne le fait pas pour une adresse qui contient `/docs/` (`n
 le Pages du projet sert la documentation sous `/<dépôt>/docs/`, à côté du jeu, et un lecteur qui a déjà joué doit
 recevoir cette page, pas le jeu.
 
-> **Garantie** · `sw-skips-docs` · référencée · portée vérifiée par son auteur (IA), pas relue
+> **Garantie** · `sw-skips-docs` · référencée · exécutée sur `b061c4ae6fbe` · portée relue
 > Le service worker du jeu est configuré pour ne jamais répondre par le jeu à une adresse qui contient `/docs/` : le
 > motif reconnaît les pages de la documentation sous le chemin de base de Pages et aucune page du jeu. Le test lit la
 > configuration et le motif ; il ne lance pas de navigateur.
@@ -216,12 +222,12 @@ corriger vers l'avant.
 ## Décisions et ADR
 
 - D5 (`docs/dev/DECISIONS.md`) : le jeu entier hors ligne après la première visite, `GameDef.offline`.
-- D50 et l'[ADR 0030](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0030-documentation-from-wiki-sources.md) : la documentation publiée sous
+- D50 et l'[ADR 0030](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0030-documentation-from-wiki-sources.md) : la documentation publiée sous
   `/docs/` à côté du jeu sur Pages.
-- Sources : [`vite.config.ts`](../../vite.config.ts), [`src/engine/dom/update.ts`](../../src/engine/dom/update.ts),
-  [`src/engine/dom/offline.ts`](../../src/engine/dom/offline.ts), [`src/engine/boot.ts`](../../src/engine/boot.ts),
-  [`src/engine/core/save.ts`](../../src/engine/core/save.ts), [`scripts/e2e-pwa.mjs`](../../scripts/e2e-pwa.mjs).
+- Sources : [`vite.config.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/vite.config.ts), [`src/engine/dom/update.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/dom/update.ts),
+  [`src/engine/dom/offline.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/dom/offline.ts), [`src/engine/boot.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/boot.ts),
+  [`src/engine/core/save.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/core/save.ts), [`scripts/e2e-pwa.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/scripts/e2e-pwa.mjs).
 
 ---
 
-[Modifier la source de cette page](https://github.com/wanoo/quest-n-click/edit/main/wiki/fr/create.deploy-issues.md) · [Signaler une erreur](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.deploy-issues%20(fr%2C%204.4.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.deploy-issues.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.deploy-issues%20(fr%2C%204.5.3))

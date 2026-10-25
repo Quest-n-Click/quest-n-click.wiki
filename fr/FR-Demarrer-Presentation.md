@@ -1,8 +1,8 @@
 # Ce qu’est quest'n'click, et son histoire depuis web-scumm
 
-> [English](EN-Start-What-It-Is) · Type : explication · Public : joueur, auteur, contributeur · Contexte : navigateur du joueur, dépôt du moteur, projet créé · Statut : prête · S'applique depuis : 4.3.0
+> [English](EN-Start-What-It-Is) · Explication · Publiée, relue en partie par une personne · S'applique depuis : 4.3.0
 
-![Le logo de quest'n'click : une fenêtre d’éditeur en pixel art avec une scène de port, un graphe de dialogue et un curseur, entourée de cartes illustrées, d’une carte au trésor, d’un panneau IA, d’un carnet de schémas d’énigmes et d’une tasse de café, sous les mots quest'n'click, Open source point & click engine](images/start/logo.png)
+![Le logo de Quest'n'Click : une fenêtre d’éditeur en pixel art avec une scène de port, un graphe de dialogue et un curseur, entourée de cartes illustrées, d’une carte au trésor, d’un panneau IA, d’un carnet de schémas d’énigmes et d’une tasse de café, sous les mots Quest'n'Click, Open source point & click engine](images/start/logo.png)
 
 *Le logo : les mots « quest'n'click, Open source point & click engine » sous une fenêtre d’éditeur en pixel art.*
 
@@ -11,13 +11,19 @@ un Studio visuel, on vérifie qu’on peut le finir, et on le livre comme un jeu
 joue hors ligne.** C’est un moteur, ses outils, un Studio local, un Studio hébergé pour une équipe, et un Bridge
 Reality, le tout libre (le code sous licence MIT).
 
+<details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
+
+> Public : joueur, auteur, contributeur · Contexte : navigateur du joueur, dépôt du moteur, projet créé
+
+</details>
+
 <a name="what-you-can-do"></a>
 
 ## Ce qu’on peut en faire
 
 | | |
 |---|---|
-| **Jouer** | *La Clé du garde-manger*, le jeu d’exemple, sur téléphone en paysage ou sur ordinateur : [wanoo.github.io/quest-n-click](https://wanoo.github.io/quest-n-click/) |
+| **Jouer** | *La Clé du garde-manger*, le jeu d’exemple, sur téléphone en paysage ou sur ordinateur : [quest-n-click.cleverapps.io/demo](https://quest-n-click.cleverapps.io/demo/) |
 | **Essayer le Studio** | Le Studio en mode démo : modifiez le jeu d’exemple, vos modifications restent dans votre navigateur ([Jouer en ligne et essayer le Studio de démo](FR-Demarrer-Jouer-En-Ligne)) |
 | **Faire son jeu** | Dans son propre dossier, depuis l’archive d’une release ([Installer depuis l’archive de la release](FR-Installer-Depuis-Archive)), puis une première salle en quinze minutes ([Votre premier jeu](FR-Creer-Premier-Jeu)) |
 
@@ -50,11 +56,18 @@ Le projet s’appelait **WebSCUMM**, puis **web-scumm**, en hommage à SCUMM, le
 l’esprit. Il a été renommé **quest'n'click** en 4.2.5 (20 octobre 2026, décision D47) pour que son nom ne suscite aucun
 débat inutile. Ce que cela veut dire aujourd’hui :
 
-- Le dépôt est `wanoo/quest-n-click` ; les liens vers l’ancien dépôt y sont redirigés. L’ancienne adresse de la démo,
-  `wanoo.github.io/web-scumm`, redirige vers [wanoo.github.io/quest-n-click](https://wanoo.github.io/quest-n-click/).
+- Le dépôt est `Quest-n-Click/quest-n-click` depuis la 4.5.2, dans l’organisation Quest-n-Click ; les liens vers les
+  précédents (`wanoo/quest-n-click`, `wanoo/web-scumm`) y sont redirigés. Les anciennes adresses de la démo,
+  `wanoo.github.io/web-scumm` et `wanoo.github.io/quest-n-click`, étaient sur GitHub Pages, abandonné en 4.5.2 : la
+  démo est sur le site web du projet, [quest-n-click.cleverapps.io/demo](https://quest-n-click.cleverapps.io/demo/).
 - À partir de la 4.2.5, les packages et les commandes s’appellent `quest-n-click`. Les anciens noms `web-scumm` ont
   marché pendant toute la 4.2.x et disparaissent en 4.3.0, où `npx quest-n-click migrate` renomme les imports et les
   commandes d’un jeu ([Venir de web-scumm](FR-Installer-Depuis-Web-Scumm)).
+- À partir de la 4.5.2, les paquets sont nommés sous le scope de l’organisation npm : `@quest-n-click/engine`,
+  `@quest-n-click/create`, `@quest-n-click/bridge`, `@quest-n-click/connectors`, `@quest-n-click/studio-server`
+  ([Référence du paquet](FR-Installer-Paquet)). Les commandes gardent leur nom (`quest-n-click`,
+  `quest-n-click-bridge`…) ; `npx quest-n-click migrate` passe les imports `quest-n-click/…` d’un jeu à
+  `@quest-n-click/engine/…`.
 - Les sauvegardes, les runs et les sessions gardent leurs formats et se chargent comme avant : des identifiants comme
   `web-scumm-save` ou la base `web-scumm-saves` font partie des formats, ce ne sont pas des noms du projet, et ils
   restent.
@@ -75,9 +88,9 @@ games/demo/       le jeu d'exemple : salles, mises en page, images, son, langues
 games/            aussi _template (copié pour un nouveau jeu), heroes, reference, signals
 tools/            les commandes, le côté serveur du Studio, le serveur MCP, les chaînes d'images et de son, les plugins Vite
 cli/              les commandes quest-n-click et create du package
-studio-server/    le Studio d'équipe hébergé (le package quest-n-click-studio-server)
-bridge/           le Bridge Reality (le package quest-n-click-bridge)
-connectors/       les connecteurs du monde extérieur (le package quest-n-click-connectors)
+studio-server/    le Studio d'équipe hébergé (le package @quest-n-click/studio-server)
+bridge/           le Bridge Reality (le package @quest-n-click/bridge)
+connectors/       les connecteurs du monde extérieur (le package @quest-n-click/connectors)
 ops/, clevercloud/ les scripts de déploiement et de qualification
 scripts/          les scripts de build, de bout en bout, d'empaquetage et de release
 tests/            les tests unitaires et de propriétés
@@ -122,10 +135,10 @@ code, ni données, ni images. Licences : le code sous MIT ; les images, bruitage
 
 ## Décisions et ADR
 
-- D47 (le nouveau nom), D8 (le jeu privé figé en 3.1.0) : [`docs/dev/DECISIONS.md`](../../docs/dev/DECISIONS.md).
-- [ADR 0002](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0002-declarative-content.md) (le contenu déclaratif),
-  [ADR 0003](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0003-solver-runs-the-engine.md) (le solveur fait tourner le moteur).
+- D47 (le nouveau nom), D8 (le jeu privé figé en 3.1.0) : [`docs/dev/DECISIONS.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/DECISIONS.md).
+- [ADR 0002](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0002-declarative-content.md) (le contenu déclaratif),
+  [ADR 0003](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0003-solver-runs-the-engine.md) (le solveur fait tourner le moteur).
 
 ---
 
-[Modifier la source de cette page](https://github.com/wanoo/quest-n-click/edit/main/wiki/fr/start.what-it-is.md) · [Signaler une erreur](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20start.what-it-is%20(fr%2C%204.4.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/start.what-it-is.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20start.what-it-is%20(fr%2C%204.5.3))

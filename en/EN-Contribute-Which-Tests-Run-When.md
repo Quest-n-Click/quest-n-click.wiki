@@ -1,10 +1,16 @@
 # Which tests run when
 
-> [Français](FR-Contribuer-Quels-Tests-Tournent-Quand) · Type: reference · Audience: contributor · Context: engine repository · Status: ready · Applies from: 4.5.0
+> [Français](FR-Contribuer-Quels-Tests-Tournent-Quand) · Reference · Published, reviewed by a person · Applies from: 4.5.0
 
 Every test suite of the engine repository, the command that runs it, and when CI runs it: on a pull request, on
 `main`, in a candidate, in the release, every night or every week. Read with [CI explained](EN-Contribute-CI), which
 says what each workflow and job is.
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: contributor · Context: engine repository
+
+</details>
 
 <a name="suites"></a>
 
@@ -86,4 +92,4 @@ To change a command end to end, follow [The dev loop](EN-Contribute-Dev-Loop#cha
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/contribute.which-tests.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.which-tests%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/contribute.which-tests.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.which-tests%20(en%2C%204.5.3))

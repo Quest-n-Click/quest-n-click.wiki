@@ -1,12 +1,18 @@
 # Rule explainer
 
-> [Français](FR-Studio-Explication-Des-Regles) · Type: reference · Audience: author · Context: local Studio · Status: ready · Applies from: 4.2.1
->
-> **The local Studio** · contract: stable · verified by CI (support matrix of 4.4.0, 2026-10-23): Chromium end to end (the Studio's checks); Windows: the unit suite only · automated checks: jobs `e2e`, `windows`; CI plan `e2e`, `windows`; 2 test files · people's passes: `studio-hero-matrix` not run ([#238](https://github.com/wanoo/quest-n-click/issues/238)) · known limits: `explainer-live-state-only`
+> [Français](FR-Studio-Explication-Des-Regles) · Reference · Published, reviewed by a person · Applies from: 4.2.1
 
 The Play tab's **Why?** panel answers "what happens if the player does this, now?": pick a verb, an item and a target,
 and it lists every rule that could answer, each condition evaluated against the live state of the game in the frame,
 and which answer wins.
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: author · Context: local Studio
+>
+> **The local Studio** · contract: stable · verified by CI (support matrix of 4.4.0, 2026-10-23): Chromium end to end (the Studio's checks); Windows: the unit suite only · automated checks: jobs `e2e`, `windows`; CI plan `e2e`, `windows`; 2 test files · people's passes: `studio-hero-matrix` not run ([#238](https://github.com/Quest-n-Click/quest-n-click/issues/238)) · known limits: `explainer-live-state-only`
+
+</details>
 
 <a name="where"></a>
 
@@ -72,8 +78,8 @@ The panel says which answer the engine falls back to: "No rule answers: …"
 ## Related identifiers
 
 - [Reactions](EN-Create-Reactions), [Conditions](EN-Create-Conditions).
-- [`src/studio/play.ts`](../../src/studio/play.ts) (the panel, `explainCond`).
+- [`src/studio/play.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/studio/play.ts) (the panel, `explainCond`).
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/studio.rule-explainer.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.rule-explainer%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/studio.rule-explainer.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.rule-explainer%20(en%2C%204.5.3))

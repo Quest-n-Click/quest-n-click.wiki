@@ -1,10 +1,16 @@
 # Game commands
 
-> [Français](FR-Creer-Commandes-Du-Jeu) · Type: reference · Audience: author · Context: engine repository, created project · Status: ready · Applies from: 4.3.0
+> [Français](FR-Creer-Commandes-Du-Jeu) · Reference · Published, reviewed by a person · Applies from: 4.3.0
 
 The commands a rule, a topic, a script or a listener runs, grouped by what they do. Every command is data: a plain
 string, or an object whose key names the command. The generated [DSL reference](EN-Create-DSL-Reference) gives each command's
 exact shape, field by field; this page says what each does and when to use it.
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: author · Context: engine repository, created project
+
+</details>
 
 <a name="overview"></a>
 
@@ -12,7 +18,7 @@ exact shape, field by field; this page says what each does and when to use it.
 
 A command list (`do`, `then`, `onEnter`…) runs in order, each command waiting for the previous one to finish. A single
 command written as plain text makes the hero speak: `'There. A step up.'`. The catalogue of commands is
-[`src/engine/core/cmds.ts`](../../src/engine/core/cmds.ts) (`CMD_KEYS`): it says which commands change the game's
+[`src/engine/core/cmds.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/core/cmds.ts) (`CMD_KEYS`): it says which commands change the game's
 state (what the solver and the saves care about) and which only show something. A key it does not know is refused by
 the validator.
 
@@ -132,10 +138,10 @@ In schema 3 each of `once`, `nth`, `cycle` and `random` needs a stable `id`: its
 ## Related identifiers
 
 - Every command's exact shape: [the DSL reference](EN-Create-DSL-Reference). The types: `Cmd` in
-  [`src/engine/core/types/content.ts`](../../src/engine/core/types/content.ts).
+  [`src/engine/core/types/content.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/core/types/content.ts).
 - [Reactions](EN-Create-Reactions), [conditions](EN-Create-Conditions),
   [scripts and events](EN-Create-Scripts-Events).
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/create.commands.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.commands%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.commands.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.commands%20(en%2C%204.5.3))

@@ -1,15 +1,21 @@
 # Roles and actions: the full matrix
 
-> [Français](FR-Equipe-Roles) · Type: reference · Audience: author, admin · Context: hosted Studio · Status: ready · Applies from: 4.4.0
->
-> **The Studio Server (hosted team Studio)** · contract: experimental · verified by CI (support matrix of 4.4.0, 2026-10-23): Postgres, S3 and Keycloak in CI; Chromium and Firefox (job studio-hosted); WebKit on macOS, by hand only · automated checks: jobs `studio-hosted`, `studio-install-smoke`; CI plan `studioHosted`; 3 test files · people's passes: `studio-hosted` not run ([#149](https://github.com/wanoo/quest-n-click/issues/149)), `studio-collab` not run ([#150](https://github.com/wanoo/quest-n-click/issues/150)), `studio-preview` not run ([#166](https://github.com/wanoo/quest-n-click/issues/166)), `studio-assets-hosted` not run ([#167](https://github.com/wanoo/quest-n-click/issues/167)), `studio-mcp-remote` not run ([#196](https://github.com/wanoo/quest-n-click/issues/196)), `studio-oidc-generic` not run ([#197](https://github.com/wanoo/quest-n-click/issues/197)) · known limits: `roles-fixed`
+> [Français](FR-Equipe-Roles) · Reference · Published, reviewed by a person · Applies from: 4.4.0
 
 On a team Studio every member has one role: `owner`, `dev` or `reviewer`. This page lists every route of the Studio
 Server and the role it needs, read from the code: the gate
-([`auth/gate.ts`](../../studio-server/src/server/auth/gate.ts)), the role of each API route (`roleFor` in
-[`http.ts`](../../studio-server/src/server/http.ts)), the owner's routes
-([`auth/routes.ts`](../../studio-server/src/server/auth/routes.ts)) and the API's table
-([`ops/routes.ts`](../../studio-server/src/ops/routes.ts)).
+([`auth/gate.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/server/auth/gate.ts)), the role of each API route (`roleFor` in
+[`http.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/server/http.ts)), the owner's routes
+([`auth/routes.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/server/auth/routes.ts)) and the API's table
+([`ops/routes.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/ops/routes.ts)).
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: author, admin · Context: hosted Studio
+>
+> **The Studio Server (hosted team Studio)** · contract: experimental · verified by CI (support matrix of 4.4.0, 2026-10-23): Postgres, S3 and Keycloak in CI; Chromium and Firefox (job studio-hosted); WebKit on macOS, by hand only · automated checks: jobs `studio-hosted`, `studio-install-smoke`; CI plan `studioHosted`; 3 test files · people's passes: `studio-hosted` not run ([#149](https://github.com/Quest-n-Click/quest-n-click/issues/149)), `studio-collab` not run ([#150](https://github.com/Quest-n-Click/quest-n-click/issues/150)), `studio-preview` not run ([#166](https://github.com/Quest-n-Click/quest-n-click/issues/166)), `studio-assets-hosted` not run ([#167](https://github.com/Quest-n-Click/quest-n-click/issues/167)), `studio-mcp-remote` not run ([#196](https://github.com/Quest-n-Click/quest-n-click/issues/196)), `studio-oidc-generic` not run ([#197](https://github.com/Quest-n-Click/quest-n-click/issues/197)) · known limits: `roles-fixed`
+
+</details>
 
 <a name="how-to-read"></a>
 
@@ -189,7 +195,7 @@ Even with the right role, a write can be refused:
   confirmed your session for 15 minutes (`suspended`).
 - **429**: too many refused authentications from one address in a minute (30), or a busy job queue.
 
-> **Guarantee** · `roles-read-review-write-dev` · referenced · scope self-checked by the author (AI), not reviewed
+> **Guarantee** · `roles-read-review-write-dev` · referenced · executed on `b061c4ae6fbe` · scope reviewed
 > Every route of the Studio API's table needs a reviewer when it only reads (a `GET`, or one of the read-only `POST`s)
 > and a dev otherwise; the test walks the whole table.
 
@@ -203,8 +209,8 @@ Even with the right role, a write can be refused:
 
 - [Managing members](EN-Team-Members), [Invitations](EN-Team-Invitations).
 - [Concepts](EN-Team-Concepts): spans, leases, the exclusive lease.
-- [ADR 0027](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0027-studio-oidc-sessions-tokens.md): the four HTTP policies.
+- [ADR 0027](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0027-studio-oidc-sessions-tokens.md): the four HTTP policies.
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/team.roles.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20team.roles%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/team.roles.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20team.roles%20(en%2C%204.5.3))

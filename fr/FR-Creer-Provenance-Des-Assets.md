@@ -1,10 +1,16 @@
 # Provenance des assets
 
-> [English](EN-Create-Asset-Provenance) · Type : procédure + référence · Public : auteur · Contexte : dépôt du moteur, projet créé · Statut : prête · S'applique depuis : 4.2.5
+> [English](EN-Create-Asset-Provenance) · Procédure + référence · Publiée, relue par une personne · S'applique depuis : 4.2.5
 
 Une release dit d’où vient chaque image, son, voix et vidéo qu’elle livre, sous quelle licence, et prouve que les
 fichiers sont bien ceux que quelqu’un a relus. Cette page montre comment écrire `provenance.json`, le verrouiller après
 une relecture, et passer une release ou une release commerciale.
+
+<details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
+
+> Public : auteur · Contexte : dépôt du moteur, projet créé
+
+</details>
 
 <a name="what-you-get"></a>
 
@@ -105,7 +111,7 @@ Sur votre machine, à la racine du dépôt du moteur (`npm run …`) ou du proje
    npm run release -- --commercial         # avec validate --commercial en plus
    ```
 
-> **Garantie** · `provenance-lock-detects-change` · référencée · portée vérifiée par son auteur (IA), pas relue
+> **Garantie** · `provenance-lock-detects-change` · référencée · exécutée sur `b061c4ae6fbe` · portée relue
 > Après `--lock`, un fichier dont les octets ont changé, un asset livré depuis, un fichier manquant ou une entrée dont
 > la licence a été modifiée est signalé.
 
@@ -232,12 +238,12 @@ Les budgets de poids et les vérifications de traduction que lancent les mêmes 
 
 ## Références
 
-- [`tools/provenance.ts`](../../tools/provenance.ts), [`tools/provenance-files.ts`](../../tools/provenance-files.ts),
-  [`src/engine/tools/provenance.ts`](../../src/engine/tools/provenance.ts), [`tools/dist.ts`](../../tools/dist.ts),
-  [`tests/provenance.test.ts`](../../tests/provenance.test.ts).
+- [`tools/provenance.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/provenance.ts), [`tools/provenance-files.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/provenance-files.ts),
+  [`src/engine/tools/provenance.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/tools/provenance.ts), [`tools/dist.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/dist.ts),
+  [`tests/provenance.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tests/provenance.test.ts).
 - [Build et release](FR-Creer-Construire-Et-Publier) · [Images](FR-Creer-Images) · [Bruitages](FR-Creer-Bruitages) ·
   [Voix](FR-Creer-Voix) · [Licences et crédits](FR-Contribuer-Licences-Et-Credits).
 
 ---
 
-[Modifier la source de cette page](https://github.com/wanoo/quest-n-click/edit/main/wiki/fr/create.asset-provenance.md) · [Signaler une erreur](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.asset-provenance%20(fr%2C%204.4.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.asset-provenance.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.asset-provenance%20(fr%2C%204.5.3))

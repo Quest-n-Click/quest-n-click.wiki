@@ -1,6 +1,6 @@
 # Index by task
 
-> [Français](FR-Index-Par-Tache) · Type: index · Audience: player, admin, author, contributor · Context: player's browser, engine repository, created project, local Studio, hosted Studio, Reality Bridge · Status: generated
+> [Français](FR-Index-Par-Tache) · Index · Generated from the published pages
 
 ## I want to…
 
@@ -120,7 +120,7 @@
 - Costs and teardown → [Costs and teardown](EN-Clever-Costs-And-Teardown)
 - coverage floor → [The coverage ratchet](EN-Contribute-Coverage-Ratchet)
 - coverage threshold → [The coverage ratchet](EN-Contribute-Coverage-Ratchet)
-- create-quest-n-click → [Install from npm, once published](EN-Install-From-NPM)
+- create-quest-n-click → [Install from npm](EN-Install-From-NPM)
 - credits → [Title and credits](EN-Create-Title-And-Credits)
 - credits → [Asset provenance](EN-Create-Asset-Provenance)
 - cron → [Backups](EN-Clever-Backups)
@@ -384,7 +384,7 @@
 - IndexedDB → [State and saves: persistent or temporary, renaming an id, migrations](EN-Create-State-And-Saves)
 - Install and run the Bridge → [Install and run the Bridge](EN-Bridge-Install-And-Run)
 - install app → [Install the game as an app](EN-Play-Install-App)
-- Install from npm, once published → [Install from npm, once published](EN-Install-From-NPM)
+- Install from npm → [Install from npm](EN-Install-From-NPM)
 - Install from the release archive → [Install from the release archive](EN-Install-From-Archive)
 - Install from the repository to work on the engine → [Install from the repository to work on the engine](EN-Install-From-Repository)
 - Install the game as an app → [Install the game as an app](EN-Play-Install-App)
@@ -395,7 +395,7 @@
 - invited dev → [Starting as an invited dev](EN-Team-Starting-As-A-Dev)
 - IR → [Language and objectives](EN-Studio-Language-And-Objectives)
 - Is anything lost during a redeploy of the Studio? → [Redeploys](EN-Clever-Redeploys)
-- Is quest'n'click on npm? → [Install from npm, once published](EN-Install-From-NPM)
+- Is quest'n'click on npm? → [Install from npm](EN-Install-From-NPM)
 - Is there a GitHub Actions workflow for a created project? → [Publish on GitHub Pages](EN-Create-GitHub-Pages)
 - jobs → [Hosted assets](EN-Team-Hosted-Assets)
 - journal → [Play and replay a session](EN-Studio-Sessions)
@@ -472,7 +472,7 @@
 - Notes tab → [Notes](EN-Studio-Notes)
 - notes.json → [Notes](EN-Studio-Notes)
 - NPC movement → [Moving characters: patrols and walks](EN-Create-Moving-Characters)
-- npm publish → [Install from npm, once published](EN-Install-From-NPM)
+- npm publish → [Install from npm](EN-Install-From-NPM)
 - npm run audio says Furnace not found → [Audio toolchain: ffmpeg, fluidsynth, Furnace, uv](EN-Install-Audio-Toolchain)
 - OB2 → [Open Badges connector](EN-Bridge-Connector-Open-Badges)
 - OB3 → [Open Badges connector](EN-Bridge-Connector-Open-Badges)
@@ -746,7 +746,7 @@
 - Why does my agent get a 401 on /mcp? → [Remote MCP](EN-Team-Remote-MCP)
 - Why does my field report not check against the new candidate? → [Field passes](EN-Contribute-Field-Passes)
 - Why does my release fail on a placeholder asset? → [Asset provenance](EN-Create-Asset-Provenance)
-- Why does npm install quest-n-click answer 404? → [Install from npm, once published](EN-Install-From-NPM)
+- Why does npm install quest-n-click answer 404? → [Install from npm](EN-Install-From-NPM)
 - Why does npm run wiki -- check fail on my page? → [Writing documentation](EN-Contribute-Writing-Documentation)
 - Why does the CLI login say Offline tokens not allowed? → [Keycloak](EN-Clever-Keycloak)
 - Why does the CLI not work with GitLab? → [Generic OIDC and GitLab](EN-Clever-Generic-OIDC)

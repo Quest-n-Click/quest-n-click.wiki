@@ -1,10 +1,16 @@
 # Conventions
 
-> [English](EN-Contribute-Conventions) · Type : référence · Public : contributeur · Contexte : dépôt du moteur · Statut : prête · S'applique depuis : 4.5.0
+> [English](EN-Contribute-Conventions) · Référence · Publiée, relue par une personne · S'applique depuis : 4.5.0
 
 Les noms, titres et fichiers que suit une contribution au dépôt du moteur, pour que les issues, les branches, les pull
 requests et le CHANGELOG se lisent de la même façon, quel que soit leur auteur. Chaque section est une convention, avec
 ce qui la vérifie.
+
+<details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
+
+> Public : contributeur · Contexte : dépôt du moteur
+
+</details>
 
 <a name="titles"></a>
 
@@ -192,4 +198,4 @@ Tout le reste est relu par les barrières.
 
 ---
 
-[Modifier la source de cette page](https://github.com/wanoo/quest-n-click/edit/main/wiki/fr/contribute.conventions.md) · [Signaler une erreur](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.conventions%20(fr%2C%204.4.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/contribute.conventions.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.conventions%20(fr%2C%204.5.3))

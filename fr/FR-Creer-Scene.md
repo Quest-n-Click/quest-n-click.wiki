@@ -1,11 +1,17 @@
 # La scène : lumières, particules, sols
 
-> [English](EN-Create-Stage) · Type : référence · Public : auteur · Contexte : dépôt du moteur, projet créé · Statut : prête · S'applique depuis : 3.4.0
+> [English](EN-Create-Stage) · Référence · Publiée, relue par une personne · S'applique depuis : 3.4.0
 
 Un lieu peut montrer plus que son décor : des calques devant et derrière les personnages, des éléments qui cachent un
 personnage placé derrière eux, des halos de lumière, de la pluie ou de la poussière, plusieurs sols reliés par des
 escaliers, et une transition à l’entrée du lieu. Cette page est la référence du `stage` d’un lieu et des champs du
 layout qui le placent.
+
+<details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
+
+> Public : auteur · Contexte : dépôt du moteur, projet créé
+
+</details>
 
 <a name="stage"></a>
 
@@ -39,7 +45,7 @@ stage: {
 
 Un ancien lieu est une scène d’un fond (`decor`) et d’une zone de marche (`walk`, nommée `main`) : rien à réécrire.
 
-> **Garantie** · `stage-not-state` · référencée · portée vérifiée par son auteur (IA), pas relue
+> **Garantie** · `stage-not-state` · référencée · exécutée sur `b061c4ae6fbe` · portée relue
 > Des calques, des lumières et une transition sur chaque lieu du jeu d’exemple ne changent rien à ce que rapporte le
 > solveur : le même verdict, le même nombre d’états, le même nombre de blocages.
 
@@ -47,7 +53,7 @@ Un ancien lieu est une scène d’un fond (`decor`) et d’une zone de marche (`
 
 ## Dans le lieu : `stage`
 
-Les types sont dans [src/engine/core/types/stage.ts](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/src/engine/core/types/stage.ts).
+Les types sont dans [src/engine/core/types/stage.ts](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/core/types/stage.ts).
 
 ### `layers`
 
@@ -165,4 +171,4 @@ ancien lieu se lit.
 
 ---
 
-[Modifier la source de cette page](https://github.com/wanoo/quest-n-click/edit/main/wiki/fr/create.stage.md) · [Signaler une erreur](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.stage%20(fr%2C%204.4.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.stage.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.stage%20(fr%2C%204.5.3))

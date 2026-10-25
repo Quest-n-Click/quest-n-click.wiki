@@ -1,10 +1,16 @@
 # Concevoir des énigmes
 
-> [English](EN-Create-Puzzle-Design) · Type : explication · Public : auteur · Contexte : dépôt du moteur, projet créé · Statut : prête · S'applique depuis : 4.2.5
+> [English](EN-Create-Puzzle-Design) · Explication · Publiée, relue par une personne · S'applique depuis : 4.2.5
 
 Un guide pratique et assumé pour un auteur, souvent seul avec un assistant IA : quoi écrire pour que le jeu soit drôle,
 juste et terminé. Le format est dans les pages [Créer un jeu](FR-Creer-Salles), la méthode dans
 [Travailler avec une IA](FR-Creer-Travailler-Avec-Une-IA) ; cette page parle de goût.
+
+<details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
+
+> Public : auteur · Contexte : dépôt du moteur, projet créé
+
+</details>
 
 <a name="overview"></a>
 
@@ -290,7 +296,7 @@ preuve.
 
 ## Décisions et références
 
-- Le jeu d’exemple : [`games/demo/`](../../games/demo/game.ts) (`game.ts`, `rooms/`, `cast.ts`, `rules.ts`,
+- Le jeu d’exemple : [`games/demo/`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/games/demo/game.ts) (`game.ts`, `rooms/`, `cast.ts`, `rules.ts`,
   `storyboard.json`).
 - Tester un jeu comme un joueur, et la liste à cocher avant de partager le lien : [Playtests](FR-Creer-Playtests),
   [Vérifier son jeu](FR-Creer-Verifier-Son-Jeu).
@@ -299,4 +305,4 @@ preuve.
 
 ---
 
-[Modifier la source de cette page](https://github.com/wanoo/quest-n-click/edit/main/wiki/fr/create.puzzle-design.md) · [Signaler une erreur](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.puzzle-design%20(fr%2C%204.4.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.puzzle-design.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.puzzle-design%20(fr%2C%204.5.3))

@@ -1,8 +1,14 @@
 # Play online and try the demo Studio
 
-> [Français](FR-Demarrer-Jouer-En-Ligne) · Type: how-to · Audience: player, author · Context: player's browser, demo Studio · Status: ready · Applies from: 4.2.5
+> [Français](FR-Demarrer-Jouer-En-Ligne) · How-to · Published, partly reviewed by a person · Applies from: 4.2.5
 
 How to play the sample game and open the Studio in your browser, with nothing to install.
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: player, author · Context: player's browser, demo Studio
+
+</details>
 
 <a name="what-you-get"></a>
 
@@ -15,9 +21,11 @@ your browser only.
 
 ## Context and versions
 
-The public site of the project, built by CI from the `main` branch of the engine repository and served by GitHub Pages.
-Its address since 4.2.5 is `wanoo.github.io/quest-n-click`; the old `wanoo.github.io/web-scumm` redirects there. The
-site shows the engine as it is on `main`, which may be ahead of the latest release.
+The project's website, `https://quest-n-click.cleverapps.io` (the repository `Quest-n-Click/quest-n-click-site`, hosted on Clever Cloud):
+the game at `/demo/`, the Studio's demo at `/demo/studio.html`, the latest documentation at `/docs` (`/fr/docs` in French). The demo
+is the latest release's `quest-n-click-v<version>-web.tar.gz`, checked against the release's sums: a released version,
+not `main`. Since 4.5.2; before, the demo was on GitHub Pages, at `wanoo.github.io/quest-n-click` (4.2.5 to 4.5.1) and
+`wanoo.github.io/web-scumm`, which is abandoned.
 
 <a name="prerequisites"></a>
 
@@ -37,7 +45,7 @@ In your browser. No command.
 ## Steps
 
 <!-- step: play -->
-1. **Play**: open [wanoo.github.io/quest-n-click](https://wanoo.github.io/quest-n-click/). On a phone, turn it to
+1. **Play**: open [quest-n-click.cleverapps.io/demo](https://quest-n-click.cleverapps.io/demo/). On a phone, turn it to
    landscape. Tap **New game**. The game is in English; `?lang=fr` in the address, or the settings, switch it to
    French ([Languages](EN-Play-Languages)). How to play: [Controls](EN-Play-Controls).
 
@@ -45,7 +53,7 @@ In your browser. No command.
 2. **Keep it** (optional): install it as an app and play it offline ([Install the game as an app](EN-Play-Install-App)).
 
 <!-- step: studio -->
-3. **Open the Studio**: [wanoo.github.io/quest-n-click/studio.html](https://wanoo.github.io/quest-n-click/studio.html).
+3. **Open the Studio**: [quest-n-click.cleverapps.io/demo/studio.html](https://quest-n-click.cleverapps.io/demo/studio.html).
    It is the demo mode: the same Studio, the same engine view and placement editor as on your machine, running without
    any server. A banner says "Demo: your edits stay in this browser".
 
@@ -105,4 +113,4 @@ then [Your first game](EN-Create-First-Game).
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/start.play-online.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20start.play-online%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/start.play-online.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20start.play-online%20(en%2C%204.5.3))

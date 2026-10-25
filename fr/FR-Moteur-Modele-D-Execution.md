@@ -1,19 +1,25 @@
 # Modèle d'exécution
 
-> [English](EN-Engine-Execution-Model) · Type : explication + référence · Public : auteur, contributeur · Contexte : dépôt du moteur, projet créé · Statut : prête · S'applique depuis : 4.3.0
+> [English](EN-Engine-Execution-Model) · Explication + référence · Publiée, relue par une personne · S'applique depuis : 4.3.0
 
 Ce que fait le moteur entre un toucher et l'image suivante : quelle réaction répond à une action, dans quel ordre les
 règles sont essayées, ce que change chaque commande, quand l'état est sauvegardé, comment le temps est compté, d'où
 vient le hasard, et pourquoi les mêmes entrées retombent toujours sur le même état. Tout ce qui suit est lu dans
 `src/engine/core` ; le fichier est cité à chaque fois, pour que vous puissiez le vérifier sur votre version.
 
+<details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
+
+> Public : auteur, contributeur · Contexte : dépôt du moteur, projet créé
+
+</details>
+
 <a name="why"></a>
 
 ## Pourquoi un seul modèle
 
-La même classe `Engine` ([`engine.ts`](../../src/engine/core/engine.ts)) tourne dans le navigateur, dans les tests
+La même classe `Engine` ([`engine.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/core/engine.ts)) tourne dans le navigateur, dans les tests
 node, dans le solveur et dans l'outil de replay. Elle ne connaît pas la page : tout ce qu'elle montre passe par un
-`Presenter` ([`ports.ts`](../../src/engine/core/ports.ts)), tout ce qu'elle garde passe par un `SaveStore`. Le
+`Presenter` ([`ports.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/core/ports.ts)), tout ce qu'elle garde passe par un `SaveStore`. Le
 navigateur branche les vrais ; le solveur et les tests branchent un presenter muet et un stockage en mémoire. L'ordre
 des effets décrit ici n'est donc pas celui du seul navigateur : c'est ce que le solveur prouve et ce qu'un replay
 reproduit ([Ce que prouve le solveur](FR-Creer-Ce-Que-Prouve-Le-Solveur)).
@@ -23,36 +29,36 @@ reproduit ([Ce que prouve le solveur](FR-Creer-Ce-Que-Prouve-Le-Solveur)).
 ## Cycle d'une action
 
 1. **Entrée.** Le joueur choisit un verbe, puis touche une chose (ou un objet du sac, puis une cible). La couche
-   d'entrée ([`src/engine/dom/input.ts`](../../src/engine/dom/input.ts)) en fait une intention
+   d'entrée ([`src/engine/dom/input.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/dom/input.ts)) en fait une intention
    (`{ kind: 'act', verb, target, item }`) ; le presenter appelle `engine.act({ verb, a, b })` (depuis 4.1.11). Un
    double tap choisit le verbe que le joueur veut sans doute dire
-   ([`default-verb.ts`](../../src/engine/core/default-verb.ts)).
+   ([`default-verb.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/core/default-verb.ts)).
 2. **Moteur occupé ?** `Engine.act` rend `null` et ne fait rien tant que le moteur est occupé (une action, une
    cinématique, une conversation, un pas de script en cours). Pendant une étape de tutoriel (`{ guide }`), seul le
    verbe attendu sur la cible attendue est accepté ; toute autre action fait répéter la consigne au héros et répond
    `'guide'`.
 3. **Entrée de session.** L'action ouvre une entrée de la session (`{ act }`,
-   [`session-runtime.ts`](../../src/engine/core/session-runtime.ts)) : un pas logique de l'horloge du run.
+   [`session-runtime.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/core/session-runtime.ts)) : un pas logique de l'horloge du run.
 4. **Approche.** Quand la cible est dans la scène (pas dans le sac), le héros marche jusqu'à son point d'approche (tiré
    du layout) et les deux se tournent l'un vers l'autre. Une marche que le joueur interrompt marque l'entrée `aborted` :
    rien d'autre ne se passe, et le replay de cette entrée ne fait rien non plus.
-5. **Résolution.** `resolve` ([`interactions.ts`](../../src/engine/core/interactions.ts)) trouve la réaction qui
+5. **Résolution.** `resolve` ([`interactions.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/core/interactions.ts)) trouve la réaction qui
    répond (section suivante) et exécute ses commandes.
 6. **Commandes.** Les commandes s'exécutent une à une par `exec`
-   ([`command-runtime.ts`](../../src/engine/core/command-runtime.ts)) ; chacune change `engine.state` et appelle le
+   ([`command-runtime.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/core/command-runtime.ts)) ; chacune change `engine.state` et appelle le
    presenter (dire, marcher, changer un accessoire, jouer un son…).
 7. **Sauvegarde.** Quand l'exécution la plus extérieure se termine (`Engine.run`, le compteur d'occupation revenu à
    zéro), le moteur sauvegarde : les objectifs sont vérifiés, puis l'état part au `SaveStore`. Dans le navigateur,
-   c'est `IndexedDbSaveStore` ([`save-store.ts`](../../src/engine/dom/save-store.ts)), qui écrit une enveloppe
-   versionnée ([`save.ts`](../../src/engine/core/save.ts)) et la relit avant de dire qu'elle est sauvegardée ; les
+   c'est `IndexedDbSaveStore` ([`save-store.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/dom/save-store.ts)), qui écrit une enveloppe
+   versionnée ([`save.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/core/save.ts)) et la relit avant de dire qu'elle est sauvegardée ; les
    emplacements manuels vivent dans la même base, en enveloppes, vérifiés aussi ; `localStorage` est le repli de
    compatibilité. Tout l'état est du JSON simple, un `GameState`
-   ([`types/state.ts`](../../src/engine/core/types/state.ts)) : lieu, sac, drapeaux, accessoires, compteurs, ce qui a
+   ([`types/state.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/core/types/state.ts)) : lieu, sac, drapeaux, accessoires, compteurs, ce qui a
    été vu. Le format du fichier est dans [Formats de fichiers](FR-Moteur-Formats-De-Fichiers#save).
-8. **Rendu.** `App` ([`app.ts`](../../src/engine/dom/app.ts)) est le presenter du navigateur : la vue du lieu
-   ([`room.ts`](../../src/engine/dom/room.ts), peinte par le DOM ou, à la demande, par Canvas), la parole
-   ([`speech.ts`](../../src/engine/dom/speech.ts)), le sac, la musique
-   ([`director.ts`](../../src/engine/dom/director.ts), [`audio.ts`](../../src/engine/dom/audio.ts)). Voir
+8. **Rendu.** `App` ([`app.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/dom/app.ts)) est le presenter du navigateur : la vue du lieu
+   ([`room.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/dom/room.ts), peinte par le DOM ou, à la demande, par Canvas), la parole
+   ([`speech.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/dom/speech.ts)), le sac, la musique
+   ([`director.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/dom/director.ts), [`audio.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/dom/audio.ts)). Voir
    [Comment fonctionne le moteur](FR-Moteur-Fonctionnement#scene-frame).
 
 **Conversations.** Une conversation est une seule action jusqu'à « Au revoir ». Depuis 4.3.0 (#218), elle est aussi
@@ -63,7 +69,7 @@ ou dans un sujet, est sauvegardée à la fin de l'action, jamais avec la moitié
 contient pas de conversation ouverte : chargée, elle reprend dans le lieu, les sujets vus marqués.
 
 **Entrer dans un lieu sauvegarde aussi.** L'entrée dans un lieu (`enter`,
-[`movement.ts`](../../src/engine/core/movement.ts)) pose le lieu, émet `roomEntered`, place le héros (à l'entrée
+[`movement.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/core/movement.ts)) pose le lieu, émet `roomEntered`, place le héros (à l'entrée
 demandée, sinon là où il se tenait, sinon à l'entrée `default` du layout, sinon en `[320, 360]`), compte la visite,
 **sauvegarde**, puis affiche le lieu, le sac et la musique du lieu, et seulement ensuite exécute le `onEnter` du lieu
 et lance ses scripts (quand l'entrée vient d'un `goto` ou de la carte).
@@ -98,7 +104,7 @@ Comment une règle correspond (`findRule`) :
   dans chaque liste, la première qui correspond gagne. Il n'y a pas d'autre priorité : ni score de spécificité, ni
   poids.
 - **Les sorties passent après les règles écrites de leur lieu.** Une sortie déclarée devient un hotspot de sorte
-  `exit` et des règles ajoutées à la fin de `room.on` ([`define.ts`](../../src/engine/core/define.ts)
+  `exit` et des règles ajoutées à la fin de `room.on` ([`define.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/core/define.ts)
   `normalizeExits`) : « verbe sur la sortie → `goto` » quand sa condition est vraie, puis sa réplique `locked`. Une
   règle écrite sur la même sortie gagne donc.
 - **`a` et `b`.** Une règle sans `b` ne répond qu'à une action sans second objet ; une règle avec `b` ne répond qu'à
@@ -120,8 +126,8 @@ moteur a été détruit (`Engine.destroy`, un aperçu du Studio fermé), ou le j
 chaîne dans une liste est une réplique du héros.
 
 **Chaque commande, par une seule table.** `step` cherche la clé de la commande dans
-[`command-handlers.ts`](../../src/engine/core/command-handlers.ts). Le catalogue des clés est
-[`cmds.ts`](../../src/engine/core/cmds.ts) (`CMD_KEYS`) ; une vérification de types refuse une commande déclarée à un
+[`command-handlers.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/core/command-handlers.ts). Le catalogue des clés est
+[`cmds.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/core/cmds.ts) (`CMD_KEYS`) ; une vérification de types refuse une commande déclarée à un
 endroit et pas à l'autre. Avant qu'une commande s'exécute, l'horloge du run reçoit sa durée logique
 ([Temps](#time-and-randomness)).
 
@@ -156,7 +162,7 @@ la même d'affilée quand il y en a plusieurs ; `choice` propose les options don
 à la fois et attend qu'elles finissent, leurs effets s'entremêlent donc ; `cutscene` exécute sa liste comme passable.
 
 **Les clés de `once`, `nth`, `cycle`, `random`.** `compileGame` donne une clé à chaque bloc : son `id` si vous en avez
-écrit un, sinon sa position (`<lieu>:on<i>.<j>`, `game:intro.<i>`… ; [`define.ts`](../../src/engine/core/define.ts)
+écrit un, sinon sa position (`<lieu>:on<i>.<j>`, `game:intro.<i>`… ; [`define.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/core/define.ts)
 `assignKeys`). Le compteur est sauvegardé sous cette clé. Réordonnez le contenu au-dessus d'un bloc sans nom et sa clé
 change : une sauvegarde faite avant le recompte depuis zéro. Donnez un `id` à un bloc dont la mémoire compte
 ([État et sauvegardes](FR-Creer-Etat-Et-Sauvegardes)).
@@ -176,7 +182,7 @@ passe au même endroit.
 
 ## Événements et scripts
 
-**Un `emit`** ([`event-runtime.ts`](../../src/engine/core/event-runtime.ts)) fait trois choses, dans cet ordre :
+**Un `emit`** ([`event-runtime.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/core/event-runtime.ts)) fait trois choses, dans cet ordre :
 
 1. Chaque script du jeu et de chaque lieu (pas seulement du lieu courant) en pause sur `waitEvent` pour cet événement
    passe à la suite.
@@ -186,8 +192,8 @@ passe au même endroit.
 
 Les écouteurs tournent à l'intérieur de l'action qui a émis : l'action est sauvegardée une fois qu'ils ont fini.
 
-**Les scripts** ([`script-runtime.ts`](../../src/engine/core/script-runtime.ts),
-[`scheduler.ts`](../../src/engine/core/scheduler.ts)). Dans le navigateur, les scripts tournent tout seuls
+**Les scripts** ([`script-runtime.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/core/script-runtime.ts),
+[`scheduler.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/core/scheduler.ts)). Dans le navigateur, les scripts tournent tout seuls
 (`autoScripts`) : ceux du lieu courant démarrent à chaque entrée dans le lieu, ceux du jeu à chaque nouvelle session ;
 chaque boucle appelle `advance`, et attend 250 ms chaque fois que rien n'a tourné. Dans node (tests, solveur), ils
 n'avancent que quand on les fait avancer. Un `advance` :
@@ -220,14 +226,14 @@ ADR 0016 et décision D24 (4.1.14). Trois horloges coexistent, et aucune ne fait
   le `t` de chaque entrée. Le solveur et les tests n'en posent pas : leurs sessions sont identiques à l'octet d'une
   exécution à l'autre. Le champ `started` de l'état vient aussi d'elle (sinon de `Date.now()`) ; il n'entre pas dans
   l'empreinte de l'état.
-- **L'horloge du run** ([`run-clock.ts`](../../src/engine/core/run-clock.ts), `EngineRunClock`, `Engine.runClock` ;
+- **L'horloge du run** ([`run-clock.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/core/run-clock.ts), `EngineRunClock`, `Engine.runClock` ;
   `Engine.clock` garde son sens, l'horloge du run est un nouveau nom) : ce qui chronomètre un speedrun. Le cœur
   l'informe de chaque entrée de session (un pas logique), de chaque commande avant qu'elle s'exécute, de chaque
   réplique dite, de chaque marche d'approche arrivée, de chaque entrée dans un lieu en un point et de chaque
   cinématique ouverte et fermée. Elle tient ses propres compteurs (des microticks en `bigint`, 1 ms = 1 000) et
   **n'écrit jamais l'état** ; rien de ce que fait le contenu ne peut en dépendre. `monotonicNow()` est le temps réel
   (RTA), jamais une autorité.
-- **Les durées logiques** ([`timing.ts`](../../src/engine/core/timing.ts), `TIMING_VERSION = 1` ; un run note la
+- **Les durées logiques** ([`timing.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/core/timing.ts), `TIMING_VERSION = 1` ; un run note la
   version et un vérificateur en refuse une autre) :
 
 | Quoi | Coût logique |
@@ -245,7 +251,7 @@ Ce qui tourne dans une cinématique compte dans le temps de jeu (IGT) mais pas d
 réplique dure `max(2 200, 70 ms par caractère) / vitesse du texte` ; ce temps de présentation n'est jamais compté.
 Catégories, splits et vérification : [Speedrun pour les auteurs](FR-Creer-Speedrun).
 
-**Le générateur à graine** ([`prng.ts`](../../src/engine/core/prng.ts)) : xoshiro128** sur des entiers de 32 bits
+**Le générateur à graine** ([`prng.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/core/prng.ts)) : xoshiro128** sur des entiers de 32 bits
 (`PRNG_VERSION = 1`), écrit avec `Math.imul` et des décalages non signés seulement : Node, Chromium, WebKit et Firefox
 tirent les mêmes nombres de la même graine (`tests/fixtures/prng-vectors.json`). Une graine est une chaîne ;
 `derive(seed, stream)` donne des flux indépendants : `logic`, `cosmetic`, `minigame:<id>`, `copy-protection`. Un tirage
@@ -266,18 +272,18 @@ cosmétique ne déplace jamais la suite de la logique.
 - `rnd[]` reste la trace : un vérificateur rejoue **sans** la lui donner et exige que les tirages de la graine
   l'égalent.
 
-**Le journal du run.** [`run-tape.ts`](../../src/engine/core/run-tape.ts) fait de chaque entrée un maillon (l'entrée,
+**Le journal du run.** [`run-tape.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/core/run-tape.ts) fait de chaque entrée un maillon (l'entrée,
 les événements sémantiques de son début au début de la suivante, l'horloge du run après elle) ;
-[`journal-chunks.ts`](../../src/engine/core/journal-chunks.ts) chaîne les maillons par SHA-256 en chunks de
+[`journal-chunks.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/core/journal-chunks.ts) chaîne les maillons par SHA-256 en chunks de
 `SESSION_MAX` = 500 entrées (aussi le renouvellement de la session), chacun écrit en une transaction
-([`run-store.ts`](../../src/engine/dom/run-store.ts), IndexedDB `web-scumm-runs`) et relu vérifié. Le speedrun
+([`run-store.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/dom/run-store.ts), IndexedDB `web-scumm-runs`) et relu vérifié. Le speedrun
 lui-même (catégories, splits, le `.wsrun`, le vérificateur) est dans `tools/speedrun/` : voir
 [Speedrun pour les auteurs](FR-Creer-Speedrun) et [Formats de fichiers](FR-Moteur-Formats-De-Fichiers).
 
-> **Garantie** · `prng-same-seed-same-draws` · référencée · portée vérifiée par son auteur (IA), pas relue
+> **Garantie** · `prng-same-seed-same-draws` · référencée · exécutée sur `b061c4ae6fbe` · portée relue
 > La même graine donne les mêmes tirages, et la session nomme la graine qu'on lui a donnée.
 
-> **Garantie** · `run-clock-never-writes` · référencée · portée vérifiée par son auteur (IA), pas relue
+> **Garantie** · `run-clock-never-writes` · référencée · exécutée sur `b061c4ae6fbe` · portée relue
 > L'horloge du run observe et n'écrit jamais : l'état est le même qu'on relève ses mesures ou non.
 
 <a name="determinism"></a>
@@ -290,23 +296,23 @@ les réponses rencontrées en chemin : les choix (`picks`), les lieux choisis su
 (`rnd`), les résultats des mini-jeux (`mg`, depuis 4.1.16) et leurs transcriptions (`mgt`, depuis 4.1.17), le point de
 passage d'une cinématique (`skipAt`), ce qui a répondu (`ran` : les ids des règles, sujets, écouteurs, pas de script),
 et dans le navigateur une empreinte de l'état après elle. L'empreinte couvre l'état logique (`logicalState`,
-[`diff.ts`](../../src/engine/core/diff.ts)) : positions, caméra et horodatages en sont exclus. Une session contient au
+[`diff.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/core/diff.ts)) : positions, caméra et horodatages en sont exclus. Une session contient au
 plus 500 entrées (`SESSION_MAX`) ; l'entrée suivante en commence une nouvelle à partir de l'état courant.
 
-**Le replay.** `replay()` ([`src/engine/tools/replay.ts`](../../src/engine/tools/replay.ts), `npm run replay`)
+**Le replay.** `replay()` ([`src/engine/tools/replay.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/tools/replay.ts), `npm run replay`)
 exécute une session sur un moteur muet tout neuf et redonne les réponses enregistrées au lieu de les demander ; les
 scripts avancent exactement quand ils avaient avancé. Il retombe sur le même état, et dit à quelle entrée il diverge
 quand ce n'est pas le cas. Par défaut, les tirages enregistrés sont redonnés (un tirage manquant vaut 0) ; avec une
 graine, il écarte les tirages enregistrés et les refait depuis le flux de la graine. Un mini-jeu n'est jamais rejoué :
 son résultat enregistré sert, et une transcription enregistrée qui ne donne pas ce résultat arrête le replay.
 
-**Le solveur** ([`src/engine/tools/solve`](../../src/engine/tools/solve/expansion.ts)) fait tourner le même moteur
+**Le solveur** ([`src/engine/tools/solve`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/tools/solve/expansion.ts)) fait tourner le même moteur
 avec sa propre source de hasard : pour chaque tirage rencontré, il essaie une valeur représentative par branche de
 chaque bloc `random` du jeu, si bien que chaque branche est explorée. Il laisse hors de l'état ce qui ne peut pas
 changer l'issue (un drapeau que seul son poseur lit, un script d'horloge que personne ne lit, un promeneur que personne
 n'attend) : un monde décoratif ne lui coûte rien. Il note ce que chaque action a lu (`Engine.reads`) et ce qui a répondu
 (`SessionEntry.ran`) : le profil (`--profile`) dit de quoi les états sont faits, et la réduction d'ordre partiel
-(`--por`, [`por.ts`](../../src/engine/tools/por.ts)) saute les ordres d'actions qui commutent. Sa solution est une
+(`--por`, [`por.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/tools/por.ts)) saute les ordres d'actions qui commutent. Sa solution est une
 session (`SolveResult.steps`), qui se rejoue comme toute autre. Les options sont dans
 [Options du solveur](FR-Creer-Options-Du-Solveur).
 
@@ -353,15 +359,15 @@ texte, particules, renderer) ne remonte jamais dans l'état :
 
 ## Décisions et ADR
 
-- [ADR 0002, contenu déclaratif](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0002-declarative-content.md)
-- [ADR 0003, le solveur fait tourner le moteur](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0003-solver-runs-the-engine.md)
-- [ADR 0004, la session comme unité de reproduction](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0004-session-unit-of-reproduction.md)
-- [ADR 0005, IndexedDB relu](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0005-indexeddb-read-back.md)
-- [ADR 0011, trame de scène, intentions, journal](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0011-scene-frame-intents-journal.md)
-- [ADR 0016, horloge du run et enveloppe](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0016-run-clock-and-envelope.md) (D24)
-- [ADR 0020, transcriptions des mini-jeux](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0020-minigame-transcripts.md)
-- [Décisions](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/DECISIONS.md)
+- [ADR 0002, contenu déclaratif](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0002-declarative-content.md)
+- [ADR 0003, le solveur fait tourner le moteur](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0003-solver-runs-the-engine.md)
+- [ADR 0004, la session comme unité de reproduction](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0004-session-unit-of-reproduction.md)
+- [ADR 0005, IndexedDB relu](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0005-indexeddb-read-back.md)
+- [ADR 0011, trame de scène, intentions, journal](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0011-scene-frame-intents-journal.md)
+- [ADR 0016, horloge du run et enveloppe](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0016-run-clock-and-envelope.md) (D24)
+- [ADR 0020, transcriptions des mini-jeux](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0020-minigame-transcripts.md)
+- [Décisions](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/DECISIONS.md)
 
 ---
 
-[Modifier la source de cette page](https://github.com/wanoo/quest-n-click/edit/main/wiki/fr/engine.execution-model.md) · [Signaler une erreur](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20engine.execution-model%20(fr%2C%204.4.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/engine.execution-model.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20engine.execution-model%20(fr%2C%204.5.3))

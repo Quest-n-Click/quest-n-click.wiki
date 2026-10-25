@@ -1,6 +1,6 @@
 # Notes de mise à jour : 4.3
 
-> [English](EN-Install-Upgrade-Notes-4-3) · Type : référence · Public : auteur · Contexte : projet créé · Statut : prête · S'applique depuis : 4.3.0
+> [English](EN-Install-Upgrade-Notes-4-3) · Référence · Publiée, relue par une personne · S'applique depuis : 4.3.0
 
 Ce que la 4.3.0 « Hero Choice » et la 4.3.1 ont changé, conservé tel quel. La 4.3.0 est la seule mineure à avoir
 retiré quelque chose : les anciens noms `web-scumm…`, alias pendant toute la 4.2.x (D47). Un jeu qui dit encore
@@ -11,6 +11,12 @@ opérateur de Bridge, les `limits` de chaque `config.json`.
 
 La mise à jour elle-même est [Mettre à jour](FR-Installer-Mise-A-Jour). Les numéros de section sont ceux de l'ancien
 `docs/fr/UPGRADING.md` : « §39 » retrouve donc sa section.
+
+<details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
+
+> Public : auteur · Contexte : projet créé
+
+</details>
 
 <a name="from-4-2-5-to-4-3-0"></a>
 
@@ -51,7 +57,7 @@ anciens imports ne se résolvent plus. Un jeu passé aux nouveaux noms (§38) n'
 
 ```bash
 npm uninstall web-scumm
-npm install https://github.com/wanoo/quest-n-click/releases/download/v4.3.0/quest-n-click-4.3.0.tgz
+npm install https://github.com/Quest-n-Click/quest-n-click/releases/download/v4.3.0/quest-n-click-4.3.0.tgz
 npx quest-n-click migrate
 ```
 
@@ -132,4 +138,4 @@ référence et runs de référence). Le moteur s'installe depuis `releases/downl
 
 ---
 
-[Modifier la source de cette page](https://github.com/wanoo/quest-n-click/edit/main/wiki/fr/install.upgrade-notes-4-3.md) · [Signaler une erreur](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.upgrade-notes-4-3%20(fr%2C%204.4.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/install.upgrade-notes-4-3.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.upgrade-notes-4-3%20(fr%2C%204.5.3))

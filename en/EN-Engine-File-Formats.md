@@ -1,6 +1,6 @@
 # File formats
 
-> [Français](FR-Moteur-Formats-De-Fichiers) · Type: reference · Audience: author, contributor · Context: engine repository, created project · Status: ready · Applies from: 4.4.0
+> [Français](FR-Moteur-Formats-De-Fichiers) · Reference · Published, reviewed by a person · Applies from: 4.4.0
 
 The files the engine and its tools write and read: a save, a session, a speedrun proof (`.wsrun`), the storyboard,
 the map's groupings, the notes, and the manifests a build writes. For each: its schema, a minimal example, what is
@@ -11,6 +11,12 @@ Several formats still carry the identifier of the project's former name, `web-sc
 `web-scumm-session`, `web-scumm-speedrun`, `web-scumm-reality-manifest`). It is kept on purpose so existing saves,
 sessions and runs keep loading after the rename (decision D47): it is not a sign of an old file.
 
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: author, contributor · Context: engine repository, created project
+
+</details>
+
 <a name="save"></a>
 
 
@@ -20,8 +26,8 @@ sessions and runs keep loading after the rename (decision D47): it is not a sign
 
 What a save holds: the game's state, wrapped in an envelope that says which game, which save version and which world
 it belongs to. The autosave, the manual slots and the exported file all hold the same envelope. Source:
-[`src/engine/core/save.ts`](../../src/engine/core/save.ts), migrations in
-[`src/engine/core/migrate.ts`](../../src/engine/core/migrate.ts).
+[`src/engine/core/save.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/core/save.ts), migrations in
+[`src/engine/core/migrate.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/core/migrate.ts).
 
 **Schema (envelope schema 4, written since 4.1.15).**
 
@@ -42,7 +48,7 @@ booleans, numbers or strings), `props`, `actors`, `hero` (the hero's position pe
 [Reality signals in the session and the save](#session-reality)).
 
 **Minimal example** (a save of the `demo` game, story world; abridged from
-[`tests/fixtures/saves/demo-4.2.0.json`](../../tests/fixtures/saves/demo-4.2.0.json), where the `hash` and
+[`tests/fixtures/saves/demo-4.2.0.json`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tests/fixtures/saves/demo-4.2.0.json), where the `hash` and
 `manifestHash` are real):
 
 ```json
@@ -104,15 +110,15 @@ booleans, numbers or strings), `props`, `actors`, `hero` (the hero's position pe
   into a game running another world, it raises `SaveWorldMismatch` with the story world.
 - A bare state with no envelope (the v2 format) is read too, through the same checks.
 - One save per release, from 3.0.0 to 4.4.0, is kept in
-  [`tests/fixtures/saves/`](../../tests/fixtures/saves/) (`demo-<version>.json`). The test
-  [`tests/save-v3.test.ts`](../../tests/save-v3.test.ts) loads each on the current engine, migrates it, and plays it to
+  [`tests/fixtures/saves/`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tests/fixtures/saves) (`demo-<version>.json`). The test
+  [`tests/save-v3.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tests/save-v3.test.ts) loads each on the current engine, migrates it, and plays it to
   the ending.
 
 **Unknown fields.** The envelope is strict: a field it does not know refuses the whole save. The state is not: a field
 it does not know is accepted and left in the state, so a save from a newer engine can still be imported. The
 `reality` part of the state is strict again (`playerId`, `cursor`, `applied` only).
 
-> **Guarantee** · `save-foreign-game-refused` · referenced · scope self-checked by the author (AI), not reviewed
+> **Guarantee** · `save-foreign-game-refused` · referenced · executed on `b061c4ae6fbe` · scope reviewed
 > A save of another game, a state of the wrong shape, or a state whose current room does not exist is refused, and
 > the game being played is left as it was. The test covers these three cases; the other refusals above are read from
 > the code.
@@ -124,7 +130,7 @@ it does not know is accepted and left in the state, so a save from a newer engin
 
 > *feature since 3.0.0*
 
-Source: [`src/engine/dom/save-store.ts`](../../src/engine/dom/save-store.ts).
+Source: [`src/engine/dom/save-store.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/dom/save-store.ts).
 
 - **In the browser.** IndexedDB database `web-scumm-saves`, object store `slots`. The autosave is the key
   `<gameId>:auto` (the envelope). A manual slot is the key `<gameId>:slot:<n>`, holding a record
@@ -146,7 +152,7 @@ Source: [`src/engine/dom/save-store.ts`](../../src/engine/dom/save-store.ts).
   lose it.
 
 How this is tested: refused writes and deletions with a fake IndexedDB
-([`tests/save-store.test.ts`](../../tests/save-store.test.ts)); the golden saves above; and in a real browser,
+([`tests/save-store.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tests/save-store.test.ts)); the golden saves above; and in a real browser,
 `npm run e2e -- --save` (a manual save survives a reload) and `npm run e2e -- --save --no-indexeddb` (the fallback
 does too), in the engine repository. The upgrade of an older save by the real build runs in Chromium and WebKit
 (`npm run e2e:a11y`, its storage part, a CI gate since 3.3): the v2 localStorage autosave and slot are copied into
@@ -166,8 +172,8 @@ For what a player or an author does with saves (slots, renaming an id, migration
 A session is every input of a game, in order, with the answers given while it ran (dialogue choices, map picks,
 random draws, minigame results) and a digest of the state after each. `replay` plays it again on the real engine
 without a display and names the first entry whose state differs: a tester's bug report is a session file. Sources:
-[`src/engine/tools/replay.ts`](../../src/engine/tools/replay.ts) (`sessionFile`, `parseSessionFile`),
-[`src/engine/core/types/session.ts`](../../src/engine/core/types/session.ts).
+[`src/engine/tools/replay.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/tools/replay.ts) (`sessionFile`, `parseSessionFile`),
+[`src/engine/core/types/session.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/core/types/session.ts).
 
 **Where it comes from.** The save menu's "Export session" (`<gameId>-session.json`), "Share session" (a playtest,
 `<gameId>-<date>.session.json`, for `games/<id>/playtests/`), the Studio's Play tab and the dev panel.
@@ -192,7 +198,7 @@ Each entry of `log` is one input: `act` (a verb on a target, `aborted` if the wa
 `maps`, `rnd` (the random draws), `mg` and `mgt` (minigame results and, since 4.1.17, their transcripts), `skipAt`,
 `ran`, `digest` and `t` (ms since the start; playtests read it, `replay` ignores it).
 
-**Minimal example** (abridged from [`tests/fixtures/formats/session.json`](../../tests/fixtures/formats/session.json)):
+**Minimal example** (abridged from [`tests/fixtures/formats/session.json`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tests/fixtures/formats/session.json)):
 
 ```json
 {
@@ -233,7 +239,7 @@ npm run replay -- demo-session.json
 It prints the journal and the final state, and exits 1 where the replay stops matching the recording. A created
 project has no `replay` script.
 
-> **Guarantee** · `session-replays` · referenced · scope self-checked by the author (AI), not reviewed
+> **Guarantee** · `session-replays` · referenced · executed on `b061c4ae6fbe` · scope reviewed
 > The session file format of 4.1.7 is frozen in a fixture: its keys are checked, and it replays to the digest it
 > recorded. A change of the format is a change of that test.
 
@@ -278,8 +284,8 @@ The Bridge's side of these guarantees: [Bridge guarantees](EN-Bridge-Guarantees#
 > *feature since 4.1.14*
 
 The proof of one speedrun: the run's entries, chained by hashes, and the summary a leaderboard shows. Sources:
-[`src/engine/tools/speedrun/envelope.ts`](../../src/engine/tools/speedrun/envelope.ts) (written),
-[`src/engine/tools/speedrun/verify.ts`](../../src/engine/tools/speedrun/verify.ts) (read). ADRs 0016, 0017, 0019.
+[`src/engine/tools/speedrun/envelope.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/tools/speedrun/envelope.ts) (written),
+[`src/engine/tools/speedrun/verify.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/tools/speedrun/verify.ts) (read). ADRs 0016, 0017, 0019.
 
 **Schema 2 (written since 4.1.16, `SpeedrunEnvelopeV2`).**
 
@@ -344,7 +350,7 @@ run. Offered to a Remix category it is refused (`legacy-world-missing`), never r
 **Unknown fields.** Refused: "unknown field(s) in the envelope: …", code `envelope-shape`, verdict `invalid-replay`.
 A schema 1 field in a schema 2 envelope (`seed`) is unknown too.
 
-> **Guarantee** · `wsrun-unknown-field-refused` · referenced · scope self-checked by the author (AI), not reviewed
+> **Guarantee** · `wsrun-unknown-field-refused` · referenced · executed on `b061c4ae6fbe` · scope reviewed
 > A `.wsrun` file with a field the verifier does not know is refused with `envelope-shape`, naming the fields; a
 > schema 1 field in a schema 2 envelope counts as unknown.
 
@@ -365,8 +371,8 @@ npx quest-n-click speedrun verify run.wsrun
 > *feature since 4.1.0*
 
 The script of a game, in `games/<id>/storyboard.json`: the source of truth for every text, the rooms are written
-from it. Sources: [`tools/pages/storyboard-data.ts`](../../tools/pages/storyboard-data.ts) (normalisation and
-checks), [`tools/pages/storyboard-schema.md`](../../tools/pages/storyboard-schema.md) (the schema, commented).
+from it. Sources: [`tools/pages/storyboard-data.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/pages/storyboard-data.ts) (normalisation and
+checks), [`tools/pages/storyboard-schema.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/pages/storyboard-schema.md) (the schema, commented).
 
 **Schema.** `{ title?, intro?, boards: Board[] }`. A board: `id`, `title`, and optionally `room` (a room id: its
 decor is shown), `goal`, `music`, `arrival` (lines), `panels` (in play order: `{ id, title, action?, lines?, sfx? }`,
@@ -421,7 +427,7 @@ How to write a storyboard: [The storyboard](EN-Create-Storyboard).
 The groupings a team declares for the scenario map (a character, a puzzle, a chapter), in `games/<id>/groupings.json`.
 A grouping only lists references to what the game already names; it never writes them. The map itself is never
 stored: it is derived from the IR and this file. Source:
-[`tools/studio/scenario-map.ts`](../../tools/studio/scenario-map.ts).
+[`tools/studio/scenario-map.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/studio/scenario-map.ts).
 
 **Schema.** `{ "groupings": [{ id, kind, title, refs }] }`.
 
@@ -447,7 +453,7 @@ unknown" for an extra field of a grouping; nothing is written. On read, a file e
 merge) is not refused as a whole: the well-formed groupings are used (the first of a repeated id), the others are
 left out with the reason, and the Map tab says what it skipped. Saving from the Studio then writes the readable ones.
 
-> **Guarantee** · `groupings-unknown-refused` · referenced · scope self-checked by the author (AI), not reviewed
+> **Guarantee** · `groupings-unknown-refused` · referenced · executed on `b061c4ae6fbe` · scope reviewed
 > The groupings check names an unknown field of the file or of a grouping with the sentences above. It also names, one
 > sentence each, a problem of shape, count, id, title or references.
 
@@ -459,8 +465,8 @@ On a hosted Studio, `groupings.json` is a span of its own. See [The map](EN-Stud
 
 The shared log between the author and an AI assistant, in `games/<id>/notes.json`, shown in the Studio's Notes tab
 and read by the MCP's `get_notes` and `add_note`. Sources:
-[`tools/studio/types.ts`](../../tools/studio/types.ts) (`Note`, `NotesFile`),
-[`studio-server/src/ops/core.ts`](../../studio-server/src/ops/core.ts) (read and write).
+[`tools/studio/types.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/studio/types.ts) (`Note`, `NotesFile`),
+[`studio-server/src/ops/core.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/ops/core.ts) (read and write).
 
 **Schema.** `{ "entries": [{ id, about, author, text, at, edited?, task? }] }`: `id` is given by the Studio (`n`
 followed by a time-based suffix); `about` is a panel id, a room id, `room.entity` or free text; `author` is the
@@ -492,8 +498,8 @@ kept. Any other top-level field is dropped at the next write, which rewrites `{ 
 > *feature since 4.1.12*
 
 `npm run build`, in the engine repository or in a created project, writes, next to the game in `dist/`, the files
-that describe the build. Sources: [`tools/vite/plugins.ts`](../../tools/vite/plugins.ts) (`sealBuild`),
-[`tools/dist.ts`](../../tools/dist.ts), [`src/engine/tools/inventory.ts`](../../src/engine/tools/inventory.ts).
+that describe the build. Sources: [`tools/vite/plugins.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/vite/plugins.ts) (`sealBuild`),
+[`tools/dist.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/dist.ts), [`src/engine/tools/inventory.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/tools/inventory.ts).
 
 **`dist/site.json`** (since 4.1.12): the game's own `games/<id>/site.json` (its title, short name, description,
 theme colour, language…) with two fields added: `trustedExtensions` (the hash of the game's code beside its content,
@@ -525,8 +531,8 @@ For the build itself and its checks: [Build and release a game](EN-Create-Build-
 > *feature since 4.1.1*
 
 The signals a game declares, with no secret, built from its content: what the Bridge checks proposals against.
-Source: [`src/engine/reality/manifest.ts`](../../src/engine/reality/manifest.ts); read by
-[`bridge/src/cli.ts`](../../bridge/src/cli.ts) and [`bridge/src/bridge.ts`](../../bridge/src/bridge.ts).
+Source: [`src/engine/reality/manifest.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/reality/manifest.ts); read by
+[`bridge/src/cli.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/bridge/src/cli.ts) and [`bridge/src/bridge.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/bridge/src/bridge.ts).
 
 **Schema 1.**
 
@@ -564,11 +570,11 @@ The signals themselves: [Signals and the manifest](EN-Bridge-Signals-And-Manifes
 
 > *feature since 4.1.12*
 
-ADR 0013. [`src/engine/core/ir.ts`](../../src/engine/core/ir.ts) `compileIR` makes the game's intermediate
+ADR 0013. [`src/engine/core/ir.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/core/ir.ts) `compileIR` makes the game's intermediate
 representation from the compiled game: its logic as plain data (rooms, entities, rules, scripts, objectives, Reality
 policies, the world, the trusted extensions by name, the variant slot of 4.1.15), with the `file:line` of each id
 when the sources are given (`provenanceOf`, from the object keys of the sources,
-[`src/engine/core/source-keys.ts`](../../src/engine/core/source-keys.ts)).
+[`src/engine/core/source-keys.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/core/source-keys.ts)).
 
 **The IR as a file.** It is not stored: `npm run ir -- --json` prints it, the same text for the same sources (engine
 repository; `--game <id>` for another game; without `--json`, a readable outline). Its top level is `schema` (1 since
@@ -583,7 +589,7 @@ npm run ir -- --json > demo-ir.json
 The runtime, the solver and the replay keep reading `CompiledGame`: the IR is a projection of it. The ADR measured
 the alternative: making the runtime read the IR would rewrite 641 reads and carry the presentation the IR leaves out.
 
-**How each field counts.** [`src/engine/core/ir-fields.ts`](../../src/engine/core/ir-fields.ts) classifies every
+**How each field counts.** [`src/engine/core/ir-fields.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/core/ir-fields.ts) classifies every
 field of a game, a room and an entity, checked by the compiler (a field added without a class does not compile):
 `logic` is in the IR and the fingerprint's `logic`; `presentation` in its `presentation`; `both` splits (the IR keeps
 the logic part, the presentation the whole); `meta` is for the tools only.
@@ -608,9 +614,9 @@ A room (`RoomDef`):
 
 The field-by-field DSL reference: [DSL reference](EN-Create-DSL-Reference#field-counts).
 
-**The fingerprint.** [`src/engine/core/canonical.ts`](../../src/engine/core/canonical.ts) `canonicalJson` writes one
+**The fingerprint.** [`src/engine/core/canonical.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/core/canonical.ts) `canonicalJson` writes one
 text per value in every runtime (NFC, sorted keys, no `-0`, big integers as strings).
-[`src/engine/core/fingerprint.ts`](../../src/engine/core/fingerprint.ts) hashes it with WebCrypto (SHA-256) into four
+[`src/engine/core/fingerprint.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/core/fingerprint.ts) hashes it with WebCrypto (SHA-256) into four
 components:
 
 - `logic`: the IR without its provenance;
@@ -623,7 +629,7 @@ The fingerprint is not a file of its own: a `.wsrun` carries it, and a save slot
 fingerprint it was made in. The pause menu's fingerprint row (`ui.fingerprint`, "Build" by default) computes it on
 demand, on the game as written (before a translation), and shows the first eight digits of each component. The
 objectives row (`ui.objectives`) opens the quest journal
-([`src/engine/dom/objectives-menu.ts`](../../src/engine/dom/objectives-menu.ts)).
+([`src/engine/dom/objectives-menu.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/dom/objectives-menu.ts)).
 
 <a name="related"></a>
 
@@ -637,4 +643,4 @@ objectives row (`ui.objectives`) opens the quest journal
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/engine.file-formats.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20engine.file-formats%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/engine.file-formats.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20engine.file-formats%20(en%2C%204.5.3))

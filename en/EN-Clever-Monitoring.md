@@ -1,11 +1,17 @@
 # Monitoring
 
-> [Français](FR-Clever-Supervision) · Type: how-to + reference · Audience: admin · Context: hosted Studio · Status: ready · Applies from: 4.2.3
->
-> **The Studio Server (hosted team Studio)** · contract: experimental · verified by CI (support matrix of 4.4.0, 2026-10-23): Postgres, S3 and Keycloak in CI; Chromium and Firefox (job studio-hosted); WebKit on macOS, by hand only · automated checks: jobs `studio-hosted`, `studio-install-smoke`; CI plan `studioHosted`; 3 test files · people's passes: `studio-hosted` not run ([#149](https://github.com/wanoo/quest-n-click/issues/149)), `studio-collab` not run ([#150](https://github.com/wanoo/quest-n-click/issues/150)), `studio-preview` not run ([#166](https://github.com/wanoo/quest-n-click/issues/166)), `studio-assets-hosted` not run ([#167](https://github.com/wanoo/quest-n-click/issues/167)), `studio-mcp-remote` not run ([#196](https://github.com/wanoo/quest-n-click/issues/196)), `studio-oidc-generic` not run ([#197](https://github.com/wanoo/quest-n-click/issues/197)) · known limits: none listed on this page
+> [Français](FR-Clever-Supervision) · How-to + reference · Published, reviewed by a person · Applies from: 4.2.3
 
 What to watch on a hosted Studio, and how: the probes, the Prometheus metrics behind a token, the logs, and the alerts
 that should reach a person.
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: admin · Context: hosted Studio
+>
+> **The Studio Server (hosted team Studio)** · contract: experimental · verified by CI (support matrix of 4.4.0, 2026-10-23): Postgres, S3 and Keycloak in CI; Chromium and Firefox (job studio-hosted); WebKit on macOS, by hand only · automated checks: jobs `studio-hosted`, `studio-install-smoke`; CI plan `studioHosted`; 3 test files · people's passes: `studio-hosted` not run ([#149](https://github.com/Quest-n-Click/quest-n-click/issues/149)), `studio-collab` not run ([#150](https://github.com/Quest-n-Click/quest-n-click/issues/150)), `studio-preview` not run ([#166](https://github.com/Quest-n-Click/quest-n-click/issues/166)), `studio-assets-hosted` not run ([#167](https://github.com/Quest-n-Click/quest-n-click/issues/167)), `studio-mcp-remote` not run ([#196](https://github.com/Quest-n-Click/quest-n-click/issues/196)), `studio-oidc-generic` not run ([#197](https://github.com/Quest-n-Click/quest-n-click/issues/197)) · known limits: none listed on this page
+
+</details>
 
 <a name="what-you-get"></a>
 
@@ -58,7 +64,7 @@ scraper: on a machine of yours that reaches `https://studio.example.fr`.
    where any request without the game's session is refused before its path is read (401, "open the game from the
    Studio").
 
-> **Guarantee** · `metrics-token-required` · referenced · scope self-checked by the author (AI), not reviewed
+> **Guarantee** · `metrics-token-required` · referenced · executed on `b061c4ae6fbe` · scope reviewed
 > `/metrics` answers only to `Authorization: Bearer <STUDIO_METRICS_TOKEN>`: without the token or with another, a
 > 401, the token compared in constant time.
 
@@ -176,13 +182,13 @@ OpenTelemetry is not supported (it was left for later in 4.2.3, and 4.4.0 did no
 
 ## References
 
-- [`studio-server/src/server/metrics.ts`](../../studio-server/src/server/metrics.ts),
-  [`studio-server/src/server/http.ts`](../../studio-server/src/server/http.ts); the test:
-  [`tests/studio-metrics.test.ts`](../../tests/studio-metrics.test.ts).
-- [`STUDIO_METRICS_TOKEN`](reference.environment-variables.md#studio-metrics-token); for members:
+- [`studio-server/src/server/metrics.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/server/metrics.ts),
+  [`studio-server/src/server/http.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/server/http.ts); the test:
+  [`tests/studio-metrics.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tests/studio-metrics.test.ts).
+- [`STUDIO_METRICS_TOKEN`](EN-Reference-Environment-Variables#studio-metrics-token); for members:
   [Health and metrics routes](EN-Team-Health-And-Metrics).
-- [`docs/dev/QUALIF-4.2.3-REFERENCE.md`](../../docs/dev/QUALIF-4.2.3-REFERENCE.md) §2.
+- [`docs/dev/QUALIF-4.2.3-REFERENCE.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/QUALIF-4.2.3-REFERENCE.md) §2.
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/clever.monitoring.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20clever.monitoring%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/clever.monitoring.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20clever.monitoring%20(en%2C%204.5.3))

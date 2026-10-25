@@ -1,12 +1,18 @@
 # Stability and support
 
-> [Français](FR-Demarrer-Stabilite) · Type: reference · Audience: author, admin, contributor · Context: engine repository, created project, hosted Studio, Reality Bridge · Status: ready · Applies from: 4.4.0
+> [Français](FR-Demarrer-Stabilite) · Reference · Published, partly reviewed by a person · Applies from: 4.4.0
 
 What quest'n'click promises, surface by surface, how far each promise is proven, how versions change it, and how long a
 version is supported. As of 4.4.0 (22 October 2026). The single sources are
-[`docs/dev/contracts.json`](../../docs/dev/contracts.json) (the registry of statuses),
+[`docs/dev/contracts.json`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/contracts.json) (the registry of statuses),
 this page (the policy: the registry quotes its surface table, and `tests/contracts.test.ts` checks the quotes) and the
-release's sheet of people's passes, [`docs/dev/passes/4.4.0.md`](../../docs/dev/passes/4.4.0.md).
+release's sheet of people's passes, [`docs/dev/passes/4.4.0.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/passes/4.4.0.md).
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: author, admin, contributor · Context: engine repository, created project, hosted Studio, Reality Bridge
+
+</details>
 
 <a name="overview"></a>
 
@@ -29,7 +35,7 @@ and a person has not confirmed it on real devices yet.
 
 ## What is stable
 
-**The public API** ([Public API](EN-Engine-Public-API)): the entries `quest-n-click/content`, `/player`, `/minigames`,
+**The public API** ([Public API](EN-Engine-Public-API)): the entries `@quest-n-click/engine/content`, `/player`, `/minigames`,
 `/testing` and, since 4.1.1, `/reality`; the authoring schema (`schemaVersion: 3`); the save envelope; the Studio and
 MCP tools' schemas; and the `quest-n-click` command. Everything else under `src/engine` is internal: it may change in
 any release, and a game that reaches it through the `@engine/*` alias takes that risk.
@@ -37,7 +43,7 @@ any release, and a game that reaches it through the `@engine/*` alias takes that
 **The DSL** ([DSL reference](EN-Create-DSL-Reference#stability)): since 4.1.12 its names and meanings are stable (D22); a change
 to one is a break that ships with its migration of the bundled games and the saves. What could still grow until
 4.1.15, what is frozen since, and why each proposed primitive was admitted or refused is in
-[`docs/dev/DSL-STABILITY.md`](../../docs/dev/DSL-STABILITY.md). A new primitive enters with a short decision record and
+[`docs/dev/DSL-STABILITY.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/DSL-STABILITY.md). A new primitive enters with a short decision record and
 reaches the runtime, the validator, the solver, the replay, the Studio, the MCP and the DSL reference
 (`tests/propagation.test.ts` checks it).
 
@@ -67,7 +73,7 @@ Contract status and checks from `docs/dev/contracts.json` (as of 4.4.0, 23 Octob
 
 The rows of the support matrix behind the "Verified by CI" column, with what people check on each:
 [Support matrix](EN-Reference-Support-Matrix). Each pass is an open issue labelled
-[`field-pass`](https://github.com/wanoo/quest-n-click/issues?q=label%3Afield-pass), closed by the maintainer once
+[`field-pass`](https://github.com/Quest-n-Click/quest-n-click/issues?q=label%3Afield-pass), closed by the maintainer once
 tested; only a pass made on the very candidate a release names qualifies a surface ([Field passes](EN-Contribute-Field-Passes)).
 
 > **Limit** · `no-pass-run-at-440`
@@ -85,9 +91,18 @@ Semantic versioning on the public API:
 - a **major** (5.0) may remove what a minor deprecated, and says how to move in the upgrade notes
   ([Upgrade](EN-Install-Upgrade)).
 
-**Support window.** The current major's last minor gets fixes; the previous minor gets security fixes for three months
-after the next one. By that rule, at 4.4.0 (22 October 2026) the 4.3 line gets security fixes until 22 January 2027;
-4.2.5 gets them until 21 January 2027, on a branch from `v4.2.5` (SUPPORT, written at 4.3.0). The 3.x line ended with
+**Support window.** The current major's last minor gets every fix; each earlier minor gets security fixes for three
+months after the minor that followed it. What that gives at 4.5.0 (23 October 2026), the same table as the
+[security policy](EN-Contribute-Security-Policy#supported-versions):
+
+| Line | Fixes | Until |
+| --- | --- | --- |
+| 4.5 | every fix | the next minor, then three months of security fixes |
+| 4.4 | security fixes | 23 January 2027 |
+| 4.3 | security fixes | 22 January 2027 |
+| 4.2.5 | security fixes, on a branch from `v4.2.5` (SUPPORT, written at 4.3.0) | 21 January 2027 |
+
+The 3.x line ended with
 3.9; its games move to 4.0 with `quest-n-click migrate` (nothing to rewrite for a game already on schema 3).
 
 **History of the policy.** Each line below said what it changed; the newest first.
@@ -161,7 +176,7 @@ stayed, and what came after is experimental. At the end of 4.2.x:
   them.
 - **Operations**: the metrics, the daily backup to the bucket and the runbook were run once on Clever Cloud's test
   organisation, not under a production load; their figures are in
-  [`docs/dev/QUALIF-4.2.3-REFERENCE.md`](../../docs/dev/QUALIF-4.2.3-REFERENCE.md) (on the smallest plans: a restore
+  [`docs/dev/QUALIF-4.2.3-REFERENCE.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/QUALIF-4.2.3-REFERENCE.md) (on the smallest plans: a restore
   with its replay in about a minute, nothing lost; a preview's p95 of 44 s, not the 5 s aimed at; writes refused 10 to
   16 s at a redeploy, about 2.5 min at the first one onto 4.2.3). The mutation set `studio-workshop` is gated since
   4.2.3.
@@ -208,7 +223,7 @@ its tools, the player on desktop Chromium and its PWA, and the Bridge's `local` 
 player on phones and screen readers, the Safari PWA, Firefox (the PWA only), speedrun and Remix, voices and music, the
 four package archives installed by a person. **Experimental**: the Canvas painter, the `distributed` profile, the four
 connectors. **Partial**: the Studio on Windows. Each changes only with its pass made on a candidate
-([GO / NO-GO 4.2](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/GO-NO-GO-4.2.md)). The public API's SemVer promise is not affected. 4.2.0 restored
+([GO / NO-GO 4.2](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/GO-NO-GO-4.2.md)). The public API's SemVer promise is not affected. 4.2.0 restored
 **strict SemVer**: from it on, a minor adds and a major removes.
 
 <a name="v41x"></a>
@@ -216,7 +231,7 @@ connectors. **Partial**: the Studio on Windows. Each changes only with its pass 
 ### The 4.1.x line (D14, D18)
 
 From 4.1.1 the project stayed on 4.1.x until 4.2. Through **4.1.7**, a 4.1.x release could *add* an optional entry,
-field, route, command, hook or sub-object (4.1.1's `quest-n-click/reality`, 4.1.2's Bridge options, 4.1.4's `destroy`
+field, route, command, hook or sub-object (4.1.1's `@quest-n-click/engine/reality`, 4.1.2's Bridge options, 4.1.4's `destroy`
 and hooks, 4.1.5's `sessions`, `camera` and `walker`, 4.1.6's two commands), never change or remove a public name or a
 format: a game written against any of them runs on every later one up to 4.1.7. **From 4.1.8 to 4.1.15 the line was
 an incubation line** (D18, 7 October 2026): no production game depended on the engine (the maintainer's own game stays
@@ -252,13 +267,13 @@ author: [State and saves](EN-Create-State-And-Saves).
 ## Releases
 
 Each release is built from the commit its candidate tested, carries its licences inside the archive, and attaches an
-assets manifest, five CycloneDX SBOMs (the engine, `create-quest-n-click`, the Bridge, the connectors and the Bridge's
+assets manifest, five CycloneDX SBOMs (the engine, `@quest-n-click/create`, the Bridge, the connectors and the Bridge's
 image, since 4.1.19), SHA-256 sums and a provenance attestation. Since 4.2.0 tags are signed and releases immutable:
 never replaced once published. What only people and real devices can check is reported in its notes. How a release is
 made: [Releasing](EN-Contribute-Releasing).
 
 > **Limit** · `not-on-npm`
-> As of 4.4.0 the packages are not published on npm: the engine installs from a release's archive
+> No release has published the packages on npm so far: the engine installs from a release's archive
 > ([Install from the release archive](EN-Install-From-Archive)).
 
 <a name="references"></a>
@@ -266,10 +281,10 @@ made: [Releasing](EN-Contribute-Releasing).
 ## References
 
 - [Support matrix](EN-Reference-Support-Matrix), [Roadmap](EN-Start-Roadmap), [Field passes](EN-Contribute-Field-Passes).
-- [`docs/dev/contracts.json`](../../docs/dev/contracts.json), [`docs/dev/surfaces.json`](../../docs/dev/surfaces.json),
-  [`docs/dev/passes/4.4.0.md`](../../docs/dev/passes/4.4.0.md), [`docs/dev/DECISIONS.md`](../../docs/dev/DECISIONS.md)
+- [`docs/dev/contracts.json`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/contracts.json), [`docs/dev/surfaces.json`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/surfaces.json),
+  [`docs/dev/passes/4.4.0.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/passes/4.4.0.md), [`docs/dev/DECISIONS.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/DECISIONS.md)
   (D14, D18, D22, D38, D40, D46, D47, D48).
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/start.stability.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20start.stability%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/start.stability.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20start.stability%20(en%2C%204.5.3))

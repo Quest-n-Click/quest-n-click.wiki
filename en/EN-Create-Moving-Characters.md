@@ -1,10 +1,16 @@
 # Moving characters: patrols and walks
 
-> [Français](FR-Creer-Deplacer-Personnages) · Type: how-to · Audience: author · Context: engine repository, created project · Status: ready · Applies from: 4.3.0
+> [Français](FR-Creer-Deplacer-Personnages) · How-to · Published, reviewed by a person · Applies from: 4.3.0
 
 Make a character walk on its own: a guard who patrols a room, a nurse who goes from room to room and catches the hero,
 Grandpa who goes home once the key is found. Everything here is the DSL as it is: a script, `walk`, `moveActor`,
 an event, and conditions.
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: author · Context: engine repository, created project
+
+</details>
 
 <a name="what-you-get"></a>
 
@@ -145,7 +151,7 @@ kept in the save.
    ```
 
    The dungeon has a loose brick back to the hall. The whole game is a test fixture,
-   [`tests/fixtures/classics.ts`](../../tests/fixtures/classics.ts) (`mansion`), and the mechanic is described on
+   [`tests/fixtures/classics.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tests/fixtures/classics.ts) (`mansion`), and the mechanic is described on
    [classic mechanics](EN-Create-Classic-Mechanics#nurse-on-patrol).
 
 <!-- step: checkpoints -->
@@ -166,7 +172,7 @@ kept in the save.
 > No condition reads where a character stands inside a room, nor its line of sight. Model "the guard is at the door"
 > with a flag the script sets, and "the guard is in this room" with `{ actorIn }`.
 
-> **Guarantee** · `patrol-turn-by-turn` · referenced · scope self-checked by the author (AI), not reviewed
+> **Guarantee** · `patrol-turn-by-turn` · referenced · executed on `b061c4ae6fbe` · scope reviewed
 > A patrolling character moved by a script catches the hero turn by turn: when the hero enters her room, or when she
 > enters his.
 
@@ -180,7 +186,7 @@ kept in the save.
 - `npm run solve` finishes, and its path shows the script's turns as steps (`Script edna_patrols`): the solver waits
   for the patrol to move, then acts.
 
-> **Guarantee** · `patrol-solved` · referenced · scope self-checked by the author (AI), not reviewed
+> **Guarantee** · `patrol-solved` · referenced · executed on `b061c4ae6fbe` · scope reviewed
 > The solver proves the patrolling nurse's game: it lets her script run and waits for her to leave.
 
 <a name="common-errors"></a>
@@ -218,10 +224,10 @@ Removing a script or renaming its steps changes what an old save holds: add a mi
 
 - [Scripts and events](EN-Create-Scripts-Events), [flags, variables and events](EN-Create-Flags-Variables-Events),
   [conditions](EN-Create-Conditions), [classic mechanics](EN-Create-Classic-Mechanics).
-- [`src/engine/core/movement.ts`](../../src/engine/core/movement.ts),
-  [`src/engine/core/script-runtime.ts`](../../src/engine/core/script-runtime.ts),
-  [`tests/classics.test.ts`](../../tests/classics.test.ts).
+- [`src/engine/core/movement.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/core/movement.ts),
+  [`src/engine/core/script-runtime.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/core/script-runtime.ts),
+  [`tests/classics.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tests/classics.test.ts).
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/create.moving-characters.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.moving-characters%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.moving-characters.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.moving-characters%20(en%2C%204.5.3))

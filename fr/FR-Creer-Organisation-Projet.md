@@ -1,6 +1,6 @@
 # Organisation d'un projet créé et du dépôt du moteur
 
-> [English](EN-Create-Project-Layout) · Type : référence · Public : auteur, contributeur · Contexte : dépôt du moteur, projet créé · Statut : prête · S'applique depuis : 4.3.0
+> [English](EN-Create-Project-Layout) · Référence · Publiée, relue en partie par une personne · S'applique depuis : 4.3.0
 
 Un jeu vit à l'un de deux endroits, et les commandes ne sont pas les mêmes. Cette page dit ce que contient chacun, où
 sont les fichiers du jeu, et quels scripts `npm run` existent où. Quand une page dit « dans le projet créé » ou « dans
@@ -8,26 +8,32 @@ le dépôt du moteur », c'est de cette différence qu'il s'agit.
 
 | | Un projet créé | Le dépôt du moteur |
 |---|---|---|
-| Fait par | `npx create-quest-n-click my-game "My Game"` ou `npx quest-n-click create …` | `git clone` de `wanoo/quest-n-click` |
+| Fait par | `npm init @quest-n-click my-game "My Game"` ou `npx quest-n-click create …` | `git clone` de `Quest-n-Click/quest-n-click` |
 | Dossier du jeu | `game/` | `games/<id>/` (plusieurs jeux côte à côte) |
-| Le moteur | `node_modules/quest-n-click/` (installé, jamais modifié) | `src/engine/` (vous pouvez le modifier) |
+| Le moteur | `node_modules/@quest-n-click/engine/` (installé, jamais modifié) | `src/engine/` (vous pouvez le modifier) |
 | Quel jeu | toujours `game/` | `GAME`, sinon `.cache/game`, sinon `config.game` dans `package.json`, sinon `demo` ([choisir le jeu](FR-Creer-Boucle-De-Travail#choosing-the-game)) |
 | Scripts `npm run` | huit (ci-dessous) | environ 150, toute la boîte à outils |
+
+<details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
+
+> Public : auteur, contributeur · Contexte : dépôt du moteur, projet créé
+
+</details>
 
 <a name="created-project"></a>
 
 ## Un projet créé
 
-`quest-n-click create <dossier> ["Titre"] [--engine=<spec npm>]` ([`cli/create.mjs`](../../cli/create.mjs)) refuse un
+`quest-n-click create <dossier> ["Titre"] [--engine=<spec npm>]` ([`cli/create.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/cli/create.mjs)) refuse un
 dossier qui existe et n'est pas vide, puis écrit :
 
 | Chemin | Contenu |
 |---|---|
-| `game/` | le jeu modèle ([`games/_template`](../../games/_template)), `__ID__` et `__TITLE__` remplacés ; le `tests/` du modèle n'est pas copié |
+| `game/` | le jeu modèle ([`games/_template`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/games/_template)), `__ID__` et `__TITLE__` remplacés ; le `tests/` du modèle n'est pas copié |
 | `game/provenance.json` | une entrée qui déclare chaque image comme provisoire, dessinée à partir de formes : une release la refuse tant que chaque fichier n'est pas remplacé et relu (`npx quest-n-click provenance --lock`) |
 | `public/` | les icônes de la page, son image d'aperçu (`og.png`) et la police complète sur laquelle le moteur se replie ; `public/assets/` est écrit par `npm run assets`, jamais commité |
 | `package.json` | `"config": { "game": "<id>" }`, la dépendance au moteur (`^<version>`, ou `--engine`), et les scripts ci-dessous |
-| `tsconfig.json` | `@engine/*` pointe dans `node_modules/quest-n-click/src/engine`, `quest-n-click/*` dans son API publique, `@game` vers `game/index.ts` |
+| `tsconfig.json` | `@engine/*` pointe dans `node_modules/@quest-n-click/engine/src/engine`, `@quest-n-click/engine/*` dans son API publique, `@game` vers `game/index.ts` |
 | `.gitignore` | `node_modules`, `dist`, `.cache`, `public/assets` |
 | `README.md` | les cinq commandes ci-dessous, en aide-mémoire |
 
@@ -84,6 +90,11 @@ les `minigames` du jeu, ses `extraImages` (images à préparer même si aucun co
 ```
 
 - `title`, `description` et `themeColor` vont dans `index.html` et dans le manifeste de la PWA.
+- `url` (facultatif) est l'adresse publique du jeu, `"https://example.org/mon-jeu/"`. La page donne alors aux aperçus
+  de liens une image de partage absolue (`og:image`, `<url>og.png`) et sa propre adresse (`og:url`) : LinkedIn,
+  Facebook et X ont besoin des deux, alors qu'un `og.png` relatif n'affiche souvent aucune image. Une adresse qui
+  n'est pas une URL `http(s)` absolue, ou qui porte une requête, un fragment ou des
+  identifiants, est ignorée.
 - `artStyle` vaut `"cel"` (par défaut : dessin animé peint) ou `"pixel"` (pixel art rétro). Il change les prompts
   d'images (`npm run prompts`), le découpeur (`tools/cut-sheet.py`) et `npm run assets` (WebP sans perte,
   redimensionnement au plus proche voisin). Pour `pixel`, posez aussi `skin: { pixelArt: true }` dans `game.ts`.
@@ -96,7 +107,7 @@ les `minigames` du jeu, ses `extraImages` (images à préparer même si aucun co
 ## Quels scripts existent où
 
 Le `package.json` d'un projet créé a huit scripts. Chacun appelle la commande du moteur, `quest-n-click`, avec le
-dossier du projet comme dossier de travail ([`cli/quest-n-click.mjs`](../../cli/quest-n-click.mjs)) :
+dossier du projet comme dossier de travail ([`cli/quest-n-click.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/cli/quest-n-click.mjs)) :
 
 | Dans le projet créé | Lance | Dans le dépôt du moteur |
 |---|---|---|
@@ -191,10 +202,10 @@ Les ids de verbes sont libres (les `verbs` du jeu) ; quatre ont un sens pour le 
 
 ## Identifiants liés
 
-- `quest-n-click create`, `create-quest-n-click`, `npm run new-game` ([votre premier jeu](FR-Creer-Premier-Jeu)).
+- `quest-n-click create`, `npm init @quest-n-click`, `npm run new-game` ([votre premier jeu](FR-Creer-Premier-Jeu)).
 - `GAME`, `GAME_DIR`, `config.game` ([la boucle de travail](FR-Creer-Boucle-De-Travail#choosing-the-game)).
 - Les CLI, avec chaque sous-commande : [référence des CLI](FR-Reference-CLI).
 
 ---
 
-[Modifier la source de cette page](https://github.com/wanoo/quest-n-click/edit/main/wiki/fr/create.project-layout.md) · [Signaler une erreur](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.project-layout%20(fr%2C%204.4.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.project-layout.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.project-layout%20(fr%2C%204.5.3))

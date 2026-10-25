@@ -1,11 +1,17 @@
 # Installer le jeu comme une application
 
-> [English](EN-Play-Install-App) · Type : procédure · Public : joueur · Contexte : navigateur du joueur · Statut : prête · S'applique depuis : 4.1.8
->
-> **Le jeu installé (PWA) et hors ligne** · contrat : stable · vérifié par la CI (matrice de support de la 4.4.0, 2026-10-23) : Chromium, WebKit et Firefox : installée, mise à jour après une sauvegarde durable, réinstallée ; Hors ligne dans Chromium et Firefox · vérifications automatiques : jobs `e2e`, `pwa-firefox` ; plan de CI `e2e`, `pwaFirefox` ; 1 fichier de tests · passes humaines : `safari-ios-offline-update` pas faite ([#86](https://github.com/wanoo/quest-n-click/issues/86)), `firefox-real-offline` pas faite ([#80](https://github.com/wanoo/quest-n-click/issues/80)) · limites connues : `safari-not-tried-on-device`
+> [English](EN-Play-Install-App) · Procédure · Publiée, relue par une personne · S'applique depuis : 4.1.8
 
 Un jeu quest'n'click est une page web qui s’installe comme une application (une PWA, application web progressive) et
 se joue ensuite sans réseau. Cette page s’adresse aux joueurs : téléphones et ordinateurs, navigateur par navigateur.
+
+<details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
+
+> Public : joueur · Contexte : navigateur du joueur
+>
+> **Le jeu installé (PWA) et hors ligne** · contrat : stable · vérifié par la CI (matrice de support de la 4.4.0, 2026-10-23) : Chromium, WebKit et Firefox : installée, mise à jour après une sauvegarde durable, réinstallée ; Hors ligne dans Chromium et Firefox · vérifications automatiques : jobs `e2e`, `pwa-firefox` ; plan de CI `e2e`, `pwaFirefox` ; 1 fichier de tests · passes humaines : `safari-ios-offline-update` pas faite ([#86](https://github.com/Quest-n-Click/quest-n-click/issues/86)), `firefox-real-offline` pas faite ([#80](https://github.com/Quest-n-Click/quest-n-click/issues/80)) · limites connues : `safari-not-tried-on-device`
+
+</details>
 
 <a name="what-you-get"></a>
 
@@ -20,7 +26,7 @@ restent sur l’appareil.
 ## Contexte et versions
 
 Tout jeu construit avec quest'n'click et servi en HTTPS (le jeu d’exemple est sur
-[wanoo.github.io/quest-n-click](https://wanoo.github.io/quest-n-click/)). Ce que dit cette page vaut depuis la 4.1.8,
+[quest-n-click.cleverapps.io/demo](https://quest-n-click.cleverapps.io/demo/)). Ce que dit cette page vaut depuis la 4.1.8,
 quand l’installation, la mise à jour et la réinstallation ont été prouvées dans Chromium, WebKit et Firefox en CI ; la
 copie hors ligne du jeu entier existe depuis la 3.1. L’auteur d’un jeu peut choisir de ne garder en cache que les
 salles proches (`offline: 'nearby'`) : le menu de pause n’a alors pas de ligne hors ligne, et une salle jamais visitée
@@ -71,7 +77,7 @@ Sur l’appareil où vous jouerez, dans son navigateur. Rien à taper dans un te
 4. **Vérifiez** : passez en mode avion, fermez complètement le jeu, rouvrez-le. L’écran titre s’affiche,
    **Continuer** reprend votre sauvegarde, et une salle jamais visitée montre ses images et ses sons.
 
-> **Garantie** · `offline-complete-means-cached` · référencée · portée vérifiée par son auteur (IA), pas relue
+> **Garantie** · `offline-complete-means-cached` · référencée · exécutée sur `b061c4ae6fbe` · portée relue
 > Quand chaque fichier du plan hors ligne du jeu est en cache, l’état hors ligne est complet, et la ligne du menu de
 > pause le dit.
 
@@ -79,10 +85,11 @@ Un fichier en échec, un lot sauté ou un manque de place le laisse partiel, ave
 
 > **Limite** · `safari-not-tried-on-device`
 > Personne n’a encore installé un jeu depuis Safari sur un vrai iPhone, joué hors ligne et fait sa mise à jour : la
-> passe `safari-ios-offline-update` est ouverte ([#86](https://github.com/wanoo/quest-n-click/issues/86)) à la 4.4.0.
+> passe `safari-ios-offline-update` est ouverte ([#86](https://github.com/Quest-n-Click/quest-n-click/issues/86)) à la 4.4.0.
 > La CI ne sait pas naviguer hors ligne dans WebKit : sous Safari, le jeu n’est vérifié que pour l’installation et la
-> mise à jour. Safari peut aussi effacer les données d’un site que vous n’avez pas ouvert depuis sept jours : ouvrez
-> le jeu de temps en temps.
+> mise à jour. La règle de Safari qui efface les données d’un site après sept jours d’utilisation sans visite vaut
+> pour un onglet Safari, pas pour un jeu ajouté à l’écran d’accueil ([WebKit](https://webkit.org/tracking-prevention/)) ; un iPhone à court de place peut quand même
+> les évincer. Exportez les sauvegardes qui comptent.
 
 <a name="expected-result"></a>
 
@@ -130,10 +137,10 @@ les données du site dans les réglages du navigateur. Exportez d’abord une sa
 - [Dépannage pour les joueurs](FR-Jouer-Depannage), [Sauvegardes](FR-Jouer-Sauvegardes),
   [Stabilité et support](FR-Demarrer-Stabilite).
 - Pour les auteurs : [Sous-chemin, cache et service worker](FR-Creer-Sous-Chemin-Et-Cache).
-- Le code : [`src/engine/dom/offline.ts`](../../src/engine/dom/offline.ts) (le plan et son état),
-  [`src/engine/dom/update.ts`](../../src/engine/dom/update.ts) (le préchargement et la mise à jour).
-- La liste que suivent les personnes pour Safari : [`docs/dev/SAFARI-OFFLINE.md`](../../docs/dev/SAFARI-OFFLINE.md).
+- Le code : [`src/engine/dom/offline.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/dom/offline.ts) (le plan et son état),
+  [`src/engine/dom/update.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/dom/update.ts) (le préchargement et la mise à jour).
+- La liste que suivent les personnes pour Safari : [`docs/dev/SAFARI-OFFLINE.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/SAFARI-OFFLINE.md).
 
 ---
 
-[Modifier la source de cette page](https://github.com/wanoo/quest-n-click/edit/main/wiki/fr/play.install-app.md) · [Signaler une erreur](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20play.install-app%20(fr%2C%204.4.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/play.install-app.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20play.install-app%20(fr%2C%204.5.3))

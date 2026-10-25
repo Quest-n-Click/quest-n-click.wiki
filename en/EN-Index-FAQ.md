@@ -1,15 +1,21 @@
 # FAQ by audience
 
-> [Français](FR-Index-FAQ) · Type: index · Audience: player, admin, author, contributor · Context: player's browser, engine repository, created project, local Studio, hosted Studio, Reality Bridge · Status: ready · Applies from: 4.4.0
+> [Français](FR-Index-FAQ) · Index · Published, partly reviewed by a person · Applies from: 4.4.0
 
 The questions people ask most, by who asks them, each answered in a line or two with the page that says the rest. The
-answers hold for 4.4.0. Can't find yours? Search this wiki, or see [What quest'n'click does not do](EN-Index-Not-Supported).
+answers hold for the release this documentation belongs to, named at the foot of every page. Can't find yours? Search this wiki, or see [What quest'n'click does not do](EN-Index-Not-Supported).
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: player, admin, author, contributor · Context: player's browser, engine repository, created project, local Studio, hosted Studio, Reality Bridge
+
+</details>
 
 <a name="players"></a>
 
 ## Players
 
-- **Where can I play?** The sample game is at [wanoo.github.io/quest-n-click](https://wanoo.github.io/quest-n-click/),
+- **Where can I play?** The sample game is at [quest-n-click.cleverapps.io/demo](https://quest-n-click.cleverapps.io/demo/),
   on a phone in landscape or a computer ([Play online](EN-Start-Play-Online)).
 - **How do I play?** Tap a verb, then a thing; a double tap acts without a verb; the whole game plays at the keyboard
   too ([Controls](EN-Play-Controls)).
@@ -33,8 +39,8 @@ answers hold for 4.4.0. Can't find yours? Search this wiki, or see [What quest'n
 
 - **How do I start my own game?** Install the engine from a release's archive into its own folder, then follow the
   first-game tutorial ([Install from the release archive](EN-Install-From-Archive), [Your first game](EN-Create-First-Game)).
-- **Can I `npm install quest-n-click`?** Not yet: the packages are not on npm as of 4.4.0
-  ([Stability and support](EN-Start-Stability#releases)).
+- **Can I `npm install @quest-n-click/engine`?** Not yet: no release has published the packages on npm; each release attaches
+  them as archives ([Stability and support](EN-Start-Stability#releases)).
 - **Where do I run this command?** Each command in this wiki says first its folder and context: the engine repository
   or a created project, with different scripts ([Project layout](EN-Create-Project-Layout),
   [npm scripts](EN-Reference-NPM-Scripts)).
@@ -84,7 +90,7 @@ answers hold for 4.4.0. Can't find yours? Search this wiki, or see [What quest'n
 - **I have an old link to `docs/en/CONTENT_GUIDE.md` (or another `docs/` page).** Since the switch-over to this wiki
   (4.5.0), each old page is a transition page that keeps every old anchor and links to its new pages, with a fallback
   to the 4.4.0 text:
-  [`blob/v4.4.0/docs/en/CONTENT_GUIDE.md`](https://github.com/wanoo/quest-n-click/blob/v4.4.0/docs/en/CONTENT_GUIDE.md).
+  [`blob/v4.4.0/docs/en/CONTENT_GUIDE.md`](https://github.com/Quest-n-Click/quest-n-click/blob/v4.4.0/docs/en/CONTENT_GUIDE.md).
   The MCP call `read_doc {name: "CONTENT_GUIDE"}` keeps working.
 - **What was web-scumm?** This project's former name, until 4.2.5 ([What quest'n'click is](EN-Start-What-It-Is#history),
   [Coming from web-scumm](EN-Install-From-Web-Scumm)).
@@ -99,18 +105,25 @@ keeps the two in step (the same sections, links, steps and blocks): the first-ro
 ([The working loop](EN-Create-Working-Loop)), every command ([npm scripts](EN-Reference-NPM-Scripts)), moving to a new
 version ([Upgrade](EN-Install-Upgrade)), and where the project comes from ([Roadmap](EN-Start-Roadmap)). What changed
 in each release is in the [changelog](EN-Reference-Changelog). The development documentation (decisions, ADRs, plans,
-each release's passes) stays in [`docs/dev`](../../docs/dev/DECISIONS.md), in English: public, written for maintainers.
+each release's passes) stays in [`docs/dev`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/DECISIONS.md), in English: public, written for maintainers.
 
 <a name="current-release"></a>
 
 ## What is in the current release
 
-[v4.4.0 "Author's Desk"](https://github.com/wanoo/quest-n-click/releases/tag/v4.4.0) (22 October 2026): a playable
-example of choosing the hero in two languages (`games/heroes`), the Studio's hero × language matrix, before/after
-captures in the semantic diff (on a local Studio), a faster hosted preview, a hotspot that acts on a single tap and a
-map pin with several places (from Horacio, LostInBrittany), the phone's column on a short landscape screen.
+The current release is the one at the foot of this page, and the newest on
+<https://github.com/Quest-n-Click/quest-n-click/releases/latest>; [Stability and support](EN-Start-Stability#releases) lists
+the lines and how long each is supported. This answer does not name it, so it does not go stale at the next release.
+The recent ones, newest first:
 
-Before it: **4.3.1** gave a translation's own text switches their voices through the whole chain, and says
+**4.5.0 "Wiki"** (23 October 2026): this documentation, in English and in French, published as the GitHub wiki and on
+Pages from the release's own archive; `search_docs`, `list_docs` and `read_doc {id, section}` for an assistant.
+**4.4.0 "Author's Desk"** (22 October 2026): a playable example of choosing the hero in two languages
+(`games/heroes`), the Studio's hero × language matrix, before/after captures in the semantic diff (on a local Studio),
+a faster hosted preview, a hotspot that acts on a single tap and a map pin with several places (from Horacio,
+LostInBrittany), the phone's column on a short landscape screen.
+
+Before them: **4.3.1** gave a translation's own text switches their voices through the whole chain, and says
 `npm run solve` finds one winning path (`--prove` proves every hero). **4.3.0 "Hero Choice"**: the player chooses the
 hero at New Game, a key per verb, a proportional pixel font for the interface, most of it from an outside contributor;
 the former `web-scumm` names are gone (`npx quest-n-click migrate`). **4.2.5**: the new name. **4.2.4**: an exit gone
@@ -122,4 +135,4 @@ passes: only its stable surfaces are promised ([Stability and support](EN-Start-
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/index.faq.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20index.faq%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/index.faq.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20index.faq%20(en%2C%204.5.3))

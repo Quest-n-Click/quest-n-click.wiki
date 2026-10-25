@@ -1,11 +1,17 @@
 # Configuration
 
-> [Français](FR-Clever-Configuration) · Type: how-to + reference · Audience: admin · Context: hosted Studio · Status: ready · Applies from: 4.2.3
->
-> **The Studio Server (hosted team Studio)** · contract: experimental · verified by CI (support matrix of 4.4.0, 2026-10-23): Postgres, S3 and Keycloak in CI; Chromium and Firefox (job studio-hosted); WebKit on macOS, by hand only · automated checks: jobs `studio-hosted`, `studio-install-smoke`; CI plan `studioHosted`; 3 test files · people's passes: `studio-hosted` not run ([#149](https://github.com/wanoo/quest-n-click/issues/149)), `studio-collab` not run ([#150](https://github.com/wanoo/quest-n-click/issues/150)), `studio-preview` not run ([#166](https://github.com/wanoo/quest-n-click/issues/166)), `studio-assets-hosted` not run ([#167](https://github.com/wanoo/quest-n-click/issues/167)), `studio-mcp-remote` not run ([#196](https://github.com/wanoo/quest-n-click/issues/196)), `studio-oidc-generic` not run ([#197](https://github.com/wanoo/quest-n-click/issues/197)) · known limits: `clever-env-prints-values`
+> [Français](FR-Clever-Configuration) · How-to + reference · Published, partly reviewed by a person · Applies from: 4.2.3
 
 The Studio Server reads a JSON configuration, which holds no secret, and a few secrets, each from a variable or a
 file. This page sets both on the two Clever Cloud apps, and is the reference of `STUDIO_CONFIG_JSON`, field by field.
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: admin · Context: hosted Studio
+>
+> **The Studio Server (hosted team Studio)** · contract: experimental · verified by CI (support matrix of 4.4.0, 2026-10-23): Postgres, S3 and Keycloak in CI; Chromium and Firefox (job studio-hosted); WebKit on macOS, by hand only · automated checks: jobs `studio-hosted`, `studio-install-smoke`; CI plan `studioHosted`; 3 test files · people's passes: `studio-hosted` not run ([#149](https://github.com/Quest-n-Click/quest-n-click/issues/149)), `studio-collab` not run ([#150](https://github.com/Quest-n-Click/quest-n-click/issues/150)), `studio-preview` not run ([#166](https://github.com/Quest-n-Click/quest-n-click/issues/166)), `studio-assets-hosted` not run ([#167](https://github.com/Quest-n-Click/quest-n-click/issues/167)), `studio-mcp-remote` not run ([#196](https://github.com/Quest-n-Click/quest-n-click/issues/196)), `studio-oidc-generic` not run ([#197](https://github.com/Quest-n-Click/quest-n-click/issues/197)) · known limits: `clever-env-prints-values`
+
+</details>
 
 <a name="what-you-get"></a>
 
@@ -118,7 +124,7 @@ On your machine, in the engine repository where both apps are linked under their
    clever env set --alias my-game-studio STUDIO_CONFIG_JSON "$(node -p 'JSON.stringify(JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")))' ~/secrets/my-game/studio.config.json)"
    ```
 
-   The repository's [`ops/studio/studio.config.example.json`](../../ops/studio/studio.config.example.json) is the same
+   The repository's [`ops/studio/studio.config.example.json`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/ops/studio/studio.config.example.json) is the same
    example. The configuration holds no secret.
 
 <!-- step: worker-vars -->
@@ -128,12 +134,13 @@ On your machine, in the engine repository where both apps are linked under their
    # on your machine, in the engine repository
    clever env set --alias my-game-worker CC_NODE_DEV_DEPENDENCIES install
    clever env set --alias my-game-worker CC_RUN_COMMAND "npm run studio-worker"
-   clever env set --alias my-game-worker CC_POST_BUILD_HOOK "python3 -m pip install --target .python --require-hashes --only-binary=:all: -r ops/studio/worker-requirements.lock"
+   clever env set --alias my-game-worker CC_POST_BUILD_HOOK "python3 -m pip install --target .python --require-hashes --only-binary=:all: -r requirements.txt"
    clever env set --alias my-game-worker WORKER_INSTANCE my-game-studio
    clever env set --alias my-game-worker -- WORKER_PUBLIC_KEY "$(cat ~/secrets/my-game/studio-worker.pub)"
    ```
 
-   The hook installs the asset tools' Python packages (Pillow, NumPy, SciPy), every hash checked, wheels only.
+   The hook installs the asset tools' Python packages (Pillow, NumPy, SciPy) from `requirements.txt`, every hash
+   checked, wheels only. Before 4.5.2 it named `ops/studio/worker-requirements.lock`, which is gone: change the hook.
 
 > **Measure** · `worker-hook`
 > The worker's install, run by hand on the worker app: 7.0 s, 226 MB installed, no compilation. Not measured during a
@@ -142,7 +149,7 @@ On your machine, in the engine repository where both apps are linked under their
 > - version: 4.2.1
 > - volume: Pillow 12.3.0, NumPy 2.4.6, SciPy 1.18.1 (one run, pip cache empty)
 > - conditions: worker app of spike S, Clever Cloud test organisation, region par, size XS; installed into a tmpfs folder over SSH
-> - source: [QUALIF-4.2.2-ASSETS.md §2](https://github.com/wanoo/quest-n-click/blob/de8d5b897b1d32c6230c64ab8962d5698952c439/docs/dev/QUALIF-4.2.2-ASSETS.md)
+> - source: [QUALIF-4.2.2-ASSETS.md §2](https://github.com/Quest-n-Click/quest-n-click/blob/de8d5b897b1d32c6230c64ab8962d5698952c439/docs/dev/QUALIF-4.2.2-ASSETS.md)
 
 <a name="expected-result"></a>
 
@@ -252,13 +259,13 @@ per-address rate limits.
 
 ## References
 
-- The loader: [`studio-server/src/server/config.ts`](../../studio-server/src/server/config.ts); the example:
-  [`ops/studio/studio.config.example.json`](../../ops/studio/studio.config.example.json); the commands:
-  [`studio-server/src/server/main.ts`](../../studio-server/src/server/main.ts).
+- The loader: [`studio-server/src/server/config.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/server/config.ts); the example:
+  [`ops/studio/studio.config.example.json`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/ops/studio/studio.config.example.json); the commands:
+  [`studio-server/src/server/main.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/server/main.ts).
 - [Environment variables](EN-Reference-Environment-Variables#studio-config-json);
-  [ADR 0027](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0027-studio-oidc-sessions-tokens.md) (secrets in variables on Clever).
+  [ADR 0027](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0027-studio-oidc-sessions-tokens.md) (secrets in variables on Clever).
 - Next: [First deployment](EN-Clever-First-Deployment).
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/clever.configuration.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20clever.configuration%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/clever.configuration.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20clever.configuration%20(en%2C%204.5.3))

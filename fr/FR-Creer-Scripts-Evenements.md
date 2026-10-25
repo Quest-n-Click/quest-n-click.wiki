@@ -1,11 +1,17 @@
 # Scripts et événements
 
-> [English](EN-Create-Scripts-Events) · Type : référence · Public : auteur · Contexte : dépôt du moteur, projet créé · Statut : prête · S'applique depuis : 4.3.0
+> [English](EN-Create-Scripts-Events) · Référence · Publiée, relue par une personne · S'applique depuis : 4.3.0
 
 Tout le reste d'un jeu réagit au joueur : un tap, une règle, ses commandes. Trois primitives laissent le monde agir
 tout seul : les **scripts** (ce qui se passe sans tap), les **événements** (il vient de se passer quelque chose) et les
 [personnages mobiles](FR-Creer-Deplacer-Personnages). Ce sont des données comme le reste : `validate`, `solve` et la
 sauvegarde les comprennent.
+
+<details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
+
+> Public : auteur · Contexte : dépôt du moteur, projet créé
+
+</details>
 
 <a name="overview"></a>
 
@@ -56,7 +62,7 @@ s'intercalent entre les actions du joueur à l'échelle d'une commande entière,
 solveur laisse tourner les scripts, une étape à la fois, comme un de ses choix
 ([ce que prouve le solveur](FR-Creer-Ce-Que-Prouve-Le-Solveur)).
 
-> **Garantie** · `scripts-between-actions` · référencée · portée vérifiée par son auteur (IA), pas relue
+> **Garantie** · `scripts-between-actions` · référencée · exécutée sur `b061c4ae6fbe` · portée relue
 > Un script n'exécute jamais une commande pendant que le moteur est occupé par une action, et un script dont le
 > `while` devient faux revient à sa première commande.
 
@@ -72,7 +78,7 @@ Un drapeau est un état (la porte *est* ouverte). Un événement est un moment (
 `{ emit: 'bell_rang' }` exécute, sur-le-champ et dans l'ordre : d'abord, il fait avancer chaque script en pause sur
 `{ waitEvent: 'bell_rang' }`, où qu'il soit ; puis il lance les écouteurs de la salle courante (`events` dans la
 salle), puis ceux du jeu (`events` dans `game.ts`)
-([`src/engine/core/event-runtime.ts`](../../src/engine/core/event-runtime.ts)).
+([`src/engine/core/event-runtime.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/core/event-runtime.ts)).
 
 ```ts
 // market.ts, dans une règle :  { gain: 'key' }, { emit: 'key_found' }
@@ -94,7 +100,7 @@ events: [
 posez un drapeau dans l'écouteur et testez-le dans `onEnter`. `validate` prévient d'un événement déclenché que rien
 n'écoute, d'un écouteur d'un événement jamais déclenché, et d'un script qui attend un événement jamais déclenché.
 
-> **Garantie** · `emit-order` · référencée · portée vérifiée par son auteur (IA), pas relue
+> **Garantie** · `emit-order` · référencée · exécutée sur `b061c4ae6fbe` · portée relue
 > `emit` lance les écouteurs de la salle courante et ceux du jeu ; un écouteur `once` ne s'exécute qu'une fois.
 
 Les écouteurs de la salle passent d'abord, puis ceux du jeu.
@@ -145,11 +151,11 @@ Un chat qui s'étire, un gong qui appelle la cuisinière, un écouteur qui réag
 
 ## Identifiants liés
 
-- `ScriptDef`, `EventRule` dans [`src/engine/core/types/content.ts`](../../src/engine/core/types/content.ts) ;
-  [`src/engine/core/script-runtime.ts`](../../src/engine/core/script-runtime.ts).
+- `ScriptDef`, `EventRule` dans [`src/engine/core/types/content.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/core/types/content.ts) ;
+  [`src/engine/core/script-runtime.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/core/script-runtime.ts).
 - `emit`, `waitUntil`, `waitEvent`, `startScript`, `stopScript` ([commandes](FR-Creer-Commandes-Du-Jeu#world)).
 - [Faire bouger les personnages](FR-Creer-Deplacer-Personnages), [drapeaux, variables et événements](FR-Creer-Drapeaux-Variables-Evenements), [le modèle d'exécution](FR-Moteur-Modele-D-Execution).
 
 ---
 
-[Modifier la source de cette page](https://github.com/wanoo/quest-n-click/edit/main/wiki/fr/create.scripts-events.md) · [Signaler une erreur](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.scripts-events%20(fr%2C%204.4.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.scripts-events.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.scripts-events%20(fr%2C%204.5.3))

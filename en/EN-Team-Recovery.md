@@ -1,12 +1,18 @@
 # Recovering after a lost lease, a disconnection or a stale preview
 
-> [Français](FR-Equipe-Reprise) · Type: troubleshooting · Audience: author · Context: hosted Studio · Status: ready · Applies from: 4.2.3
->
-> **The Studio Server (hosted team Studio)** · contract: experimental · verified by CI (support matrix of 4.4.0, 2026-10-23): Postgres, S3 and Keycloak in CI; Chromium and Firefox (job studio-hosted); WebKit on macOS, by hand only · automated checks: jobs `studio-hosted`, `studio-install-smoke`; CI plan `studioHosted`; 3 test files · people's passes: `studio-hosted` not run ([#149](https://github.com/wanoo/quest-n-click/issues/149)), `studio-collab` not run ([#150](https://github.com/wanoo/quest-n-click/issues/150)), `studio-preview` not run ([#166](https://github.com/wanoo/quest-n-click/issues/166)), `studio-assets-hosted` not run ([#167](https://github.com/wanoo/quest-n-click/issues/167)), `studio-mcp-remote` not run ([#196](https://github.com/wanoo/quest-n-click/issues/196)), `studio-oidc-generic` not run ([#197](https://github.com/wanoo/quest-n-click/issues/197)) · known limits: `no-offline-editing`
+> [Français](FR-Equipe-Reprise) · Troubleshooting · Published, reviewed by a person · Applies from: 4.2.3
 
 On a team Studio, something interrupted your work: a room you held went to someone else, the connection dropped, your
 writes are waiting, you were sent to the login page, or the game you see is not the latest. This page tells these
 cases apart and says how to get back to work. Nothing confirmed is lost in any of them.
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: author · Context: hosted Studio
+>
+> **The Studio Server (hosted team Studio)** · contract: experimental · verified by CI (support matrix of 4.4.0, 2026-10-23): Postgres, S3 and Keycloak in CI; Chromium and Firefox (job studio-hosted); WebKit on macOS, by hand only · automated checks: jobs `studio-hosted`, `studio-install-smoke`; CI plan `studioHosted`; 3 test files · people's passes: `studio-hosted` not run ([#149](https://github.com/Quest-n-Click/quest-n-click/issues/149)), `studio-collab` not run ([#150](https://github.com/Quest-n-Click/quest-n-click/issues/150)), `studio-preview` not run ([#166](https://github.com/Quest-n-Click/quest-n-click/issues/166)), `studio-assets-hosted` not run ([#167](https://github.com/Quest-n-Click/quest-n-click/issues/167)), `studio-mcp-remote` not run ([#196](https://github.com/Quest-n-Click/quest-n-click/issues/196)), `studio-oidc-generic` not run ([#197](https://github.com/Quest-n-Click/quest-n-click/issues/197)) · known limits: `no-offline-editing`
+
+</details>
 
 <a name="symptom"></a>
 
@@ -122,7 +128,7 @@ ends. If the instance restarts during a job, the job's state is lost; its lease 
    whose code imports a stylesheet or an image cannot be previewed.
 5. **A save made in another content** asks before resuming: **Resume here** (it may play oddly if this revision
    removed what the save refers to), **Restart**, or **Stay in revision N** (the save's own revision); Escape cancels
-   ([ADR 0026](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0026-saves-across-revisions.md)).
+   ([ADR 0026](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0026-saves-across-revisions.md)).
 6. **The Check tab** marks its results stale once the head has moved on: run the check again.
 
 > **Limit** · `no-offline-editing`
@@ -151,4 +157,4 @@ as yours; the preview label says "preview of revision N" with N the head.
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/team.recovery.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20team.recovery%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/team.recovery.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20team.recovery%20(en%2C%204.5.3))

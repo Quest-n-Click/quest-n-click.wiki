@@ -1,17 +1,23 @@
 # The connector SDK
 
-> [Français](FR-Bridge-SDK-Des-Connecteurs) · Type: reference · Audience: contributor · Context: Reality Bridge · Status: ready · Applies from: 4.2.5
->
-> **The connectors (email, Telnet, SSH, Open Badges)** · contract: experimental · verified by CI (support matrix of 4.4.0, 2026-10-23): Node 22 on Ubuntu (Telnet and SSH not on Windows) · automated checks: jobs `connectors`, `connector-archive-e2e`; CI plan `reality`; 3 test files · people's passes: `connectors-real-security` not run ([#79](https://github.com/wanoo/quest-n-click/issues/79)) · known limits: `bridge-sdk-not-a-package-api`
+> [Français](FR-Bridge-SDK-Des-Connecteurs) · Reference · Published, reviewed by a person · Applies from: 4.2.5
 
 What every connector shares (`connectors/src/sdk.ts`, ADR 0008): the interface a connector implements, the context
 it is given, the vocabulary of refusals, the limits, the helpers, and how the connectors are tested without a network.
 For contributors who change a connector or add one; operators read [Connectors overview](EN-Bridge-Connectors).
 
 > **Limit** · `bridge-sdk-not-a-package-api`
-> The SDK is not a public API of a package: `quest-n-click-connectors` exports its command only (`./run`), and the
+> The SDK is not a public API of a package: `@quest-n-click/connectors` exports its command only (`./run`), and the
 > four connectors are listed by id in `connectors/src/registry.ts`. A new connector is a change to the engine
 > repository, with its threat model and its tests, not a plugin loaded from outside.
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: contributor · Context: Reality Bridge
+>
+> **The connectors (email, Telnet, SSH, Open Badges)** · contract: experimental · verified by CI (support matrix of 4.4.0, 2026-10-23): Node 22 on Ubuntu (Telnet and SSH not on Windows) · automated checks: jobs `connectors`, `connector-archive-e2e`; CI plan `reality`; 3 test files · people's passes: `connectors-real-security` not run ([#79](https://github.com/Quest-n-Click/quest-n-click/issues/79)) · known limits: `bridge-sdk-not-a-package-api`
+
+</details>
 
 <a name="realityconnector"></a>
 
@@ -276,7 +282,7 @@ npm run fuzz:connectors -- --cases=200 --seconds=30 --seed=1
   `npm run solve:reality`.
 - `npm run connector-archive-e2e` plays the four from their release archive against a Bridge from its own (Linux).
 
-> **Guarantee** · `bridge-sdk-same-key-one-effect` · referenced · scope self-checked by the author (AI), not reviewed
+> **Guarantee** · `bridge-sdk-same-key-one-effect` · referenced · executed on `b061c4ae6fbe` · scope reviewed
 > Two connectors sending the same key three times each make one sequence and one logical effect.
 
 <a name="related"></a>
@@ -290,4 +296,4 @@ npm run fuzz:connectors -- --cases=200 --seconds=30 --seed=1
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/bridge.connector-sdk.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20bridge.connector-sdk%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/bridge.connector-sdk.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20bridge.connector-sdk%20(en%2C%204.5.3))

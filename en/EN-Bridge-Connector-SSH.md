@@ -1,13 +1,19 @@
 # SSH connector
 
-> [Français](FR-Bridge-Connecteur-SSH) · Type: how-to + reference · Audience: admin · Context: Reality Bridge · Status: ready · Applies from: 4.2.5
->
-> **The connectors (email, Telnet, SSH, Open Badges)** · contract: experimental · verified by CI (support matrix of 4.4.0, 2026-10-23): Node 22 on Ubuntu (Telnet and SSH not on Windows) · automated checks: jobs `connectors`, `connector-archive-e2e`; CI plan `reality`; 3 test files · people's passes: `connectors-real-security` not run ([#79](https://github.com/wanoo/quest-n-click/issues/79)) · known limits: none listed on this page
+> [Français](FR-Bridge-Connecteur-SSH) · How-to + reference · Published, reviewed by a person · Applies from: 4.2.5
 
 The SSH connector opens a virtual terminal over SSH: a player logs in with the pairing code their game shows as the
 password (or with a public key the operator declared for them), then types the commands the game declares, and reads
 the files of the game's virtual disk with `ls`, `cd` and `cat`. Nothing typed is ever run: there is no shell behind
 it. It is experimental, like every connector ([Connectors overview](EN-Bridge-Connectors)).
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: admin · Context: Reality Bridge
+>
+> **The connectors (email, Telnet, SSH, Open Badges)** · contract: experimental · verified by CI (support matrix of 4.4.0, 2026-10-23): Node 22 on Ubuntu (Telnet and SSH not on Windows) · automated checks: jobs `connectors`, `connector-archive-e2e`; CI plan `reality`; 3 test files · people's passes: `connectors-real-security` not run ([#79](https://github.com/Quest-n-Click/quest-n-click/issues/79)) · known limits: none listed on this page
+
+</details>
 
 <a name="what-you-get"></a>
 
@@ -154,7 +160,7 @@ SSH clients will warn that the host key changed).
   in 10 minutes), each overridable in `limits` by its name ([Telnet](EN-Bridge-Connector-Telnet#behaviour)).
 - Each line typed is a new fact: its key is `sha256('ssh:' + session + ':' + line number)`.
 
-> **Guarantee** · `bridge-ssh-terminal-only` · referenced · scope self-checked by the author (AI), not reviewed
+> **Guarantee** · `bridge-ssh-terminal-only` · referenced · executed on `b061c4ae6fbe` · scope reviewed
 > The SSH connector refuses `exec`, `sftp` and forwarding; only its virtual terminal opens.
 
 <a name="privacy"></a>
@@ -170,11 +176,11 @@ address is used for the connection and counted in memory for the limits; the con
 
 ## References
 
-- The code: [`connectors/src/ssh/connector.ts`](../../connectors/src/ssh/connector.ts),
-  [`connectors/src/terminal/`](../../connectors/src/terminal/guard.ts).
-- The threat model: [`docs/dev/threat-models/ssh.md`](../../docs/dev/threat-models/ssh.md).
-- Tested by [`tests/connectors-ssh.test.ts`](../../tests/connectors-ssh.test.ts).
+- The code: [`connectors/src/ssh/connector.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/connectors/src/ssh/connector.ts),
+  [`connectors/src/terminal/`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/connectors/src/terminal/guard.ts).
+- The threat model: [`docs/dev/threat-models/ssh.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/threat-models/ssh.md).
+- Tested by [`tests/connectors-ssh.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tests/connectors-ssh.test.ts).
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/bridge.connector-ssh.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20bridge.connector-ssh%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/bridge.connector-ssh.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20bridge.connector-ssh%20(en%2C%204.5.3))

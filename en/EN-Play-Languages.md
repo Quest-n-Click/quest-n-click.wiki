@@ -1,9 +1,15 @@
 # Languages
 
-> [Français](FR-Jouer-Langues) · Type: reference · Audience: player · Context: player's browser · Status: ready · Applies from: 4.4.0
+> [Français](FR-Jouer-Langues) · Reference · Published, reviewed by a person · Applies from: 4.4.0
 
 Which language a quest'n'click game shows, how to change it, and what happens to voices and missing translations.
 True from 4.4.0, when a translation's own voice clips started shipping with the game; the rest is older.
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: player · Context: player's browser
+
+</details>
 
 <a name="which-language"></a>
 
@@ -61,9 +67,9 @@ rows, the update banner) that a game does not translate are shown in English. Au
 
 - [Settings](EN-Play-Settings#language), [Player troubleshooting](EN-Play-Troubleshooting#no-sound).
 - For authors: [Translations](EN-Create-Translations), [Voices](EN-Create-Voices).
-- The code: [`src/engine/boot.ts`](../../src/engine/boot.ts) (`pickLanguage`, the voices of the chosen language),
-  [`src/engine/core/voice-key.ts`](../../src/engine/core/voice-key.ts).
+- The code: [`src/engine/boot.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/boot.ts) (`pickLanguage`, the voices of the chosen language),
+  [`src/engine/core/voice-key.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/core/voice-key.ts).
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/play.languages.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20play.languages%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/play.languages.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20play.languages%20(en%2C%204.5.3))

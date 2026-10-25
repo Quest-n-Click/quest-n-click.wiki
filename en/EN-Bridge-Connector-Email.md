@@ -1,12 +1,18 @@
 # Email connector
 
-> [Français](FR-Bridge-Connecteur-Email) · Type: how-to + reference · Audience: admin · Context: Reality Bridge · Status: ready · Applies from: 4.2.5
->
-> **The connectors (email, Telnet, SSH, Open Badges)** · contract: experimental · verified by CI (support matrix of 4.4.0, 2026-10-23): Node 22 on Ubuntu (Telnet and SSH not on Windows) · automated checks: jobs `connectors`, `connector-archive-e2e`; CI plan `reality`; 3 test files · people's passes: `connectors-real-security` not run ([#79](https://github.com/wanoo/quest-n-click/issues/79)) · known limits: none listed on this page
+> [Français](FR-Bridge-Connecteur-Email) · How-to + reference · Published, reviewed by a person · Applies from: 4.2.5
 
 The email connector turns a letter into a signal: a player answers the game by email, and the words of the answer
 propose the signal the game declares for them. It reads messages from a provider's signed webhook or from a mailbox it
 polls over IMAP, and sends no reply. It is experimental, like every connector ([Connectors overview](EN-Bridge-Connectors)).
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: admin · Context: Reality Bridge
+>
+> **The connectors (email, Telnet, SSH, Open Badges)** · contract: experimental · verified by CI (support matrix of 4.4.0, 2026-10-23): Node 22 on Ubuntu (Telnet and SSH not on Windows) · automated checks: jobs `connectors`, `connector-archive-e2e`; CI plan `reality`; 3 test files · people's passes: `connectors-real-security` not run ([#79](https://github.com/Quest-n-Click/quest-n-click/issues/79)) · known limits: none listed on this page
+
+</details>
 
 <a name="what-you-get"></a>
 
@@ -159,7 +165,7 @@ repository, `npx quest-n-click-connector email …` with the package `quest-n-cl
   (`\Flagged`) and kept for the operator. A message refused for a reason that may pass (the Bridge away or busy, a
   quota) stays unseen and is read again at the next poll.
 
-> **Guarantee** · `bridge-email-unseen-when-away` · referenced · scope self-checked by the author (AI), not reviewed
+> **Guarantee** · `bridge-email-unseen-when-away` · referenced · executed on `b061c4ae6fbe` · scope reviewed
 > A message whose signal could not reach the Bridge (the Bridge away) stays unseen and is read again by a later poll;
 > one refused for good is flagged.
 
@@ -222,11 +228,11 @@ The `email` section:
 
 ## References
 
-- The code: [`connectors/src/email/connector.ts`](../../connectors/src/email/connector.ts),
-  [`imap.ts`](../../connectors/src/email/imap.ts), [`mime.ts`](../../connectors/src/email/mime.ts).
-- The threat model: [`docs/dev/threat-models/email.md`](../../docs/dev/threat-models/email.md).
-- Tested by [`tests/connectors-email.test.ts`](../../tests/connectors-email.test.ts).
+- The code: [`connectors/src/email/connector.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/connectors/src/email/connector.ts),
+  [`imap.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/connectors/src/email/imap.ts), [`mime.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/connectors/src/email/mime.ts).
+- The threat model: [`docs/dev/threat-models/email.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/threat-models/email.md).
+- Tested by [`tests/connectors-email.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tests/connectors-email.test.ts).
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/bridge.connector-email.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20bridge.connector-email%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/bridge.connector-email.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20bridge.connector-email%20(en%2C%204.5.3))

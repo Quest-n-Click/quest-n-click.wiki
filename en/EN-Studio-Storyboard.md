@@ -1,11 +1,17 @@
 # Storyboard
 
-> [Français](FR-Studio-Storyboard) · Type: how-to · Audience: author · Context: local Studio · Status: ready · Applies from: 4.2.1
->
-> **The local Studio** · contract: stable · verified by CI (support matrix of 4.4.0, 2026-10-23): Chromium end to end (the Studio's checks); Windows: the unit suite only · automated checks: jobs `e2e`, `windows`; CI plan `e2e`, `windows`; 2 test files · people's passes: `studio-hero-matrix` not run ([#238](https://github.com/wanoo/quest-n-click/issues/238)) · known limits: `whole-document-save`
+> [Français](FR-Studio-Storyboard) · How-to · Published, reviewed by a person · Applies from: 4.2.1
 
 The Storyboard tab edits `storyboard.json`, the script of the game, board by board and panel by panel, shows each
 panel the way the game would stage it, and says what of it the game already does.
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: author · Context: local Studio
+>
+> **The local Studio** · contract: stable · verified by CI (support matrix of 4.4.0, 2026-10-23): Chromium end to end (the Studio's checks); Windows: the unit suite only · automated checks: jobs `e2e`, `windows`; CI plan `e2e`, `windows`; 2 test files · people's passes: `studio-hero-matrix` not run ([#238](https://github.com/Quest-n-Click/quest-n-click/issues/238)) · known limits: `whole-document-save`
+
+</details>
 
 <a name="what-you-get"></a>
 
@@ -28,7 +34,7 @@ True from 4.2.1. Why the storyboard is the source of truth, and how it relates t
 
 - The Studio running ([overview](EN-Studio-Overview)).
 - No `storyboard.json` yet is fine: the tab starts from `{ boards: [] }`. The schema is
-  [`tools/pages/storyboard-schema.md`](../../tools/pages/storyboard-schema.md).
+  [`tools/pages/storyboard-schema.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/pages/storyboard-schema.md).
 
 <a name="where-to-run"></a>
 
@@ -66,7 +72,7 @@ In the browser, on the Studio's Storyboard tab. The optional command line export
 
 <!-- step: coverage -->
 5. **Read the coverage.** After every load and save, the saved storyboard is checked against the content
-   ([`src/engine/tools/coverage.ts`](../../src/engine/tools/coverage.ts)): a badge on each board and panel, **✓**
+   ([`src/engine/tools/coverage.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/tools/coverage.ts)): a badge on each board and panel, **✓**
    everything is in the game, **~** partly, **✗** something is missing, **?** prose. Under a panel, the list of what
    is not there yet: an action no rule answers, a line the game does not say, a sound not in `audio.sfx`. The bar shows
    the overall score. The same check is in the Check tab ("Storyboard coverage") and is the `storyboard_coverage` MCP
@@ -120,11 +126,11 @@ one. Go back with git: `git checkout -- games/<id>/storyboard.json`.
 
 ## References
 
-- [`src/studio/storyboard.ts`](../../src/studio/storyboard.ts), [`src/studio/storyboard-model.ts`](../../src/studio/storyboard-model.ts),
-  [`tools/pages/storyboard-data.ts`](../../tools/pages/storyboard-data.ts) (schema, normalisation and Markdown export,
+- [`src/studio/storyboard.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/studio/storyboard.ts), [`src/studio/storyboard-model.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/studio/storyboard-model.ts),
+  [`tools/pages/storyboard-data.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/pages/storyboard-data.ts) (schema, normalisation and Markdown export,
   shared by the page generator, the core and the UI).
 - [The storyboard, source of truth](EN-Create-Storyboard), [Check](EN-Studio-Check).
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/studio.storyboard.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.storyboard%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/studio.storyboard.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.storyboard%20(en%2C%204.5.3))

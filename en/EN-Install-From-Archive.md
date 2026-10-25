@@ -1,16 +1,22 @@
 # Install from the release archive
 
-> [Français](FR-Installer-Depuis-Archive) · Type: how-to · Audience: author · Context: created project · Status: ready · Applies from: 4.2.5
+> [Français](FR-Installer-Depuis-Archive) · How-to · Published, partly reviewed by a person · Applies from: 4.2.5
 
-The engine is not on npm yet ([Install from npm, once published](EN-Install-From-NPM)). Each GitHub release attaches
-it as an archive, `quest-n-click-<version>.tgz`, and that archive is how you create and run a game today.
+The engine is on npm from 4.5.2 ([Install from npm](EN-Install-From-NPM)). Each GitHub release also attaches it as an
+archive, `quest-n-click-<version>.tgz`, and that archive creates and runs a game the same way, without the registry.
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: author · Context: created project
+
+</details>
 
 <a name="what-you-get"></a>
 
 ## What you get
 
 A game project of your own, outside the engine repository: one room, a hero and placeholder art, the engine installed
-from the release archive under `node_modules/quest-n-click`, playing in your browser with `npm run dev`.
+from the release archive under `node_modules/@quest-n-click/engine`, playing in your browser with `npm run dev`.
 
 <a name="context-and-versions"></a>
 
@@ -30,7 +36,8 @@ from the release archive under `node_modules/quest-n-click`, playing in your bro
 - Node.js 22.12 or newer; 22.13 if you will use the local Studio ([Requirements](EN-Install-Requirements#node)).
 - Python 3, to prepare the art with `npm run assets` ([Requirements](EN-Install-Requirements#python)).
 - ffmpeg is optional: it converts sounds and videos ([Requirements](EN-Install-Requirements#ffmpeg)).
-- A release version. The latest is on <https://github.com/wanoo/quest-n-click/releases/latest>; this page uses 4.4.0.
+- A release version: take the latest, on <https://github.com/Quest-n-Click/quest-n-click/releases/latest>. This page's commands
+  and outputs were run with 4.4.0, a past release: put the latest version in their place.
 
 <a name="where-to-run"></a>
 
@@ -45,11 +52,11 @@ folder itself). Every command after `cd my-game` runs inside the created project
 
 <!-- step: set-archive-url -->
 1. Name the archive of the release you want. The URL pattern is
-   `https://github.com/wanoo/quest-n-click/releases/download/v<version>/quest-n-click-<version>.tgz`:
+   `https://github.com/Quest-n-Click/quest-n-click/releases/download/v<version>/quest-n-click-<version>.tgz`:
 
    ```bash
    # in the folder that will contain the project
-   T=https://github.com/wanoo/quest-n-click/releases/download/v4.4.0/quest-n-click-4.4.0.tgz
+   T=https://github.com/Quest-n-Click/quest-n-click/releases/download/v4.4.0/quest-n-click-4.4.0.tgz
    ```
 
 <!-- step: create-project -->
@@ -77,7 +84,7 @@ folder itself). Every command after `cd my-game` runs inside the created project
 
    ```bash
    # in the created project
-   python3 -m pip install -r node_modules/quest-n-click/requirements.txt
+   python3 -m pip install --require-hashes -r node_modules/@quest-n-click/engine/requirements.txt
    ```
 
 <!-- step: assets-and-dev -->
@@ -107,7 +114,7 @@ To check the archive before you run it, download it with the release's sums and 
 
 ```bash
 # in the folder that will contain the project
-gh release download v4.4.0 --repo wanoo/quest-n-click -p 'quest-n-click-4.4.0.tgz' -p 'quest-n-click-v4.4.0-SHA256SUMS'
+gh release download v4.4.0 --repo Quest-n-Click/quest-n-click -p 'quest-n-click-4.4.0.tgz' -p 'quest-n-click-v4.4.0-SHA256SUMS'
 shasum -a 256 -c --ignore-missing quest-n-click-v4.4.0-SHA256SUMS
 npx --package=./quest-n-click-4.4.0.tgz quest-n-click create my-game "My Game" --engine=file:../quest-n-click-4.4.0.tgz
 ```
@@ -126,7 +133,7 @@ The `file:` path is read from the project's folder, hence the `../`. `shasum` pr
 `create` ends with:
 
 ```text
-my-game: "My Game" created (quest-n-click https://github.com/wanoo/quest-n-click/releases/download/v4.4.0/quest-n-click-4.4.0.tgz).
+my-game: "My Game" created (quest-n-click https://github.com/Quest-n-Click/quest-n-click/releases/download/v4.4.0/quest-n-click-4.4.0.tgz).
 Next:
   cd my-game
   npm install
@@ -162,7 +169,7 @@ without an error (validate, solve, translations status, lint, playtests).
 | `public/` | the page's icons, its preview image, the full font; `public/assets` is written by `npm run assets` (not committed) |
 | `dist/` | the build, with `licenses/` (`npm run build`) |
 | `package.json` | the scripts `dev`, `studio`, `assets`, `verify`, `build`, `release`, `preview`, each calling `quest-n-click`, and the engine as its one dependency |
-| `tsconfig.json` | `@engine/*` points into `node_modules/quest-n-click/src/engine`, `quest-n-click/*` into its public API |
+| `tsconfig.json` | `@engine/*` points into `node_modules/@quest-n-click/engine/src/engine`, `@quest-n-click/engine/*` into its public API |
 | `.gitignore`, `README.md` | `node_modules`, `dist`, `.cache`, `public/assets` ignored; the commands above |
 
 The template's art is a placeholder drawn from shapes (`tools/placeholder-art.py`): `game/provenance.json` says so, and
@@ -171,7 +178,7 @@ whole layout of a project is on [Project layout](EN-Create-Project-Layout).
 
 `npm install` adds `node_modules/` and `package-lock.json`; `npm run assets` writes `public/assets/` and `.cache/`,
 and updates `game/assets.gen.json` (the pixel sizes of the prepared images). The commands run with the project as their working folder
-([`WEB_SCUMM_PROJECT`](reference.environment-variables.md#web-scumm-project)): the engine in `node_modules/quest-n-click`
+([`WEB_SCUMM_PROJECT`](EN-Reference-Environment-Variables#web-scumm-project)): the engine in `node_modules/@quest-n-click/engine`
 is read, never written. Outside the project, only npm's cache and the Python modules of step 4 change.
 
 <a name="recovery"></a>
@@ -189,7 +196,7 @@ Delete the project's folder: nothing else was written for it. To change the engi
 > *Applies from 4.2.5 · feature since 4.2.1*
 
 A release attaches five npm archives, all at the same version (v4.4.0's list, read on 23 Oct 2026):
-`quest-n-click-<version>.tgz` (the engine), `create-quest-n-click-<version>.tgz` (`npx create-quest-n-click`, once
+`quest-n-click-<version>.tgz` (the engine), `create-quest-n-click-<version>.tgz` (`npm init @quest-n-click`, once
 on npm), `quest-n-click-bridge-<version>.tgz` (the reference Reality Bridge, [Install and run the Bridge](EN-Bridge-Install-And-Run)), `quest-n-click-connectors-<version>.tgz` (the connectors, an operator's, never a
 game's) and, from 4.2.1, `quest-n-click-studio-server-<version>.tgz`. What each holds is on
 [Package reference](EN-Install-Package).
@@ -208,13 +215,13 @@ npx quest-n-click-studio-server serve --config studio.config.json
 npx quest-n-click-studio-worker          # on the worker's machine, with WORKER_PUBLIC_KEY and WORKER_INSTANCE
 ```
 
-A worker installed from the archives prepares assets too (since 4.2.3): its build hook installs the lock the engine's
-package carries, from the worker's folder, where the worker looks for the packages
-([`WORKER_PYTHON_PATH`](reference.environment-variables.md#worker-python-path) to put them elsewhere):
+A worker installed from the archives prepares assets too (since 4.2.3): its build hook installs the hashed
+`requirements.txt` the engine's package carries, from the worker's folder, where the worker looks for the packages
+([`WORKER_PYTHON_PATH`](EN-Reference-Environment-Variables#worker-python-path) to put them elsewhere):
 `CC_POST_BUILD_HOOK=python3 -m pip install --target .python --require-hashes --only-binary=:all: -r
-node_modules/quest-n-click/ops/studio/worker-requirements.lock`. The lock is for CPython 3.13 on Linux x86_64 with
-glibc 2.28 or newer (Clever Cloud's native runtime); another platform makes it again (its header says how). In 4.2.2
-this needed a worker deployed from the repository.
+node_modules/@quest-n-click/engine/requirements.txt`. Its hashes cover the wheels of every platform PyPI
+publishes, Clever Cloud's native runtime (CPython 3.13, Linux x86_64) among them; before 4.5.2 the hook named
+`ops/studio/worker-requirements.lock`, which is gone. In 4.2.2 this needed a worker deployed from the repository.
 
 The engine's archive brings Vite and tsx, which the worker needs to run the game's code and build its previews (the
 Studio itself no longer runs Vite, since 4.2.2). Set `publicDir` to your game's prepared assets (`public/` of your
@@ -228,9 +235,9 @@ archives in an empty folder and serves a game from them, its dependencies found 
 
 - [Requirements](EN-Install-Requirements), [Package reference](EN-Install-Package), [Upgrade](EN-Install-Upgrade)
 - [Your first game](EN-Create-First-Game), [Play online](EN-Start-Play-Online)
-- [`cli/create.mjs`](../../cli/create.mjs) (what `create` writes), [`scripts/readme-quickstart.mjs`](../../scripts/readme-quickstart.mjs)
+- [`cli/create.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/cli/create.mjs) (what `create` writes), [`scripts/readme-quickstart.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/scripts/readme-quickstart.mjs)
   (the quick start replayed by each candidate)
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/install.from-archive.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.from-archive%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/install.from-archive.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.from-archive%20(en%2C%204.5.3))

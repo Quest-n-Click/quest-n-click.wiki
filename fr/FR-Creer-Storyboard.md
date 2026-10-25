@@ -1,11 +1,17 @@
 # Le storyboard, source de vérité
 
-> [English](EN-Create-Storyboard) · Type : explication + procédure · Public : auteur · Contexte : dépôt du moteur, projet créé · Statut : prête · S'applique depuis : 4.2.5
+> [English](EN-Create-Storyboard) · Explication + procédure · Publiée, relue par une personne · S'applique depuis : 4.2.5
 
 `storyboard.json` contient le script d’un jeu : un tableau par lieu, une case par temps fort, qui dit quoi, l’action du
 joueur qui déclenche chaque temps fort, les sons et les indices. La méthode fait du storyboard la source de vérité de
 tous les textes, et les lieux s’écrivent à partir de lui. Pourtant le moteur ne le lit jamais. Cette page explique ce
 que ce choix apporte, où le storyboard et le jeu peuvent diverger, et comment les garder alignés.
+
+<details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
+
+> Public : auteur · Contexte : dépôt du moteur, projet créé
+
+</details>
 
 <a name="story-first"></a>
 
@@ -62,7 +68,7 @@ alimente les badges du Studio sur chaque tableau et chaque case (« ✓ » tout 
 manquant), le panneau **Storyboard coverage** de l’onglet Check, l’outil MCP `storyboard_coverage`, et
 `npm run page:storyboard`.
 
-> **Garantie** · `storyboard-coverage-reports-missing` · référencée · portée vérifiée par son auteur (IA), pas relue
+> **Garantie** · `storyboard-coverage-reports-missing` · référencée · exécutée sur `b061c4ae6fbe` · portée relue
 > Une case dont le lieu, un personnage, une réplique ou un son manque au jeu est signalée manquante, pas marquée comme
 > présente dans le jeu.
 
@@ -76,7 +82,7 @@ manquant), le panneau **Storyboard coverage** de l’onglet Check, l’outil MCP
 
 ## L’écrire comme un storyboard
 
-Le schéma est [`tools/pages/storyboard-schema.md`](../../tools/pages/storyboard-schema.md). Les habitudes qui le
+Le schéma est [`tools/pages/storyboard-schema.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/pages/storyboard-schema.md). Les habitudes qui le
 rendent utile :
 
 - **Un tableau par lieu**, dans l’ordre du jeu, avec son `goal`. Le jeu d’exemple a `opening`, `house`, `garden`,
@@ -154,15 +160,15 @@ personnes, plusieurs langues ou des voix entrent en jeu.
 
 ## Décisions et références
 
-- [`tools/pages/storyboard-schema.md`](../../tools/pages/storyboard-schema.md),
-  [`tools/pages/storyboard-data.ts`](../../tools/pages/storyboard-data.ts) (normalisation et `storyboardProblems`),
-  [`src/engine/tools/coverage.ts`](../../src/engine/tools/coverage.ts) (couverture),
-  [`tests/coverage.test.ts`](../../tests/coverage.test.ts),
-  [`tests/diagnostics-parity.test.ts`](../../tests/diagnostics-parity.test.ts).
-- Une seule normalisation et un seul diagnostic pour tous les lecteurs depuis 4.1.0 ([`CHANGELOG.md`](../../CHANGELOG.md)).
+- [`tools/pages/storyboard-schema.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/pages/storyboard-schema.md),
+  [`tools/pages/storyboard-data.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/pages/storyboard-data.ts) (normalisation et `storyboardProblems`),
+  [`src/engine/tools/coverage.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/tools/coverage.ts) (couverture),
+  [`tests/coverage.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tests/coverage.test.ts),
+  [`tests/diagnostics-parity.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tests/diagnostics-parity.test.ts).
+- Une seule normalisation et un seul diagnostic pour tous les lecteurs depuis 4.1.0 ([`CHANGELOG.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/CHANGELOG.md)).
 - [Le storyboard dans le Studio](FR-Studio-Storyboard) · [Pages de relecture](FR-Creer-Pages-De-Relecture) ·
   [Concevoir des énigmes](FR-Creer-Concevoir-Des-Enigmes) · [Travailler avec une IA](FR-Creer-Travailler-Avec-Une-IA).
 
 ---
 
-[Modifier la source de cette page](https://github.com/wanoo/quest-n-click/edit/main/wiki/fr/create.storyboard.md) · [Signaler une erreur](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.storyboard%20(fr%2C%204.4.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.storyboard.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.storyboard%20(fr%2C%204.5.3))

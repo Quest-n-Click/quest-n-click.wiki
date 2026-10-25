@@ -1,11 +1,17 @@
 # Semantic diff
 
-> [Français](FR-Studio-Diff-Semantique) · Type: how-to · Audience: author · Context: local Studio · Status: ready · Applies from: 4.2.3
->
-> **The local Studio** · contract: stable · verified by CI (support matrix of 4.4.0, 2026-10-23): Chromium end to end (the Studio's checks); Windows: the unit suite only · automated checks: jobs `e2e`, `windows`; CI plan `e2e`, `windows`; 2 test files · people's passes: `studio-hero-matrix` not run ([#238](https://github.com/wanoo/quest-n-click/issues/238)) · known limits: `local-revision-numbers`
+> [Français](FR-Studio-Diff-Semantique) · How-to · Published, reviewed by a person · Applies from: 4.2.3
 
 "Changes between revisions", in the Check tab, says what changed between two revisions of the game by what the game
 names: the rules, rooms, lines and values added, removed or changed, file by file, rather than a text diff.
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: author · Context: local Studio
+>
+> **The local Studio** · contract: stable · verified by CI (support matrix of 4.4.0, 2026-10-23): Chromium end to end (the Studio's checks); Windows: the unit suite only · automated checks: jobs `e2e`, `windows`; CI plan `e2e`, `windows`; 2 test files · people's passes: `studio-hero-matrix` not run ([#238](https://github.com/Quest-n-Click/quest-n-click/issues/238)) · known limits: `local-revision-numbers`
+
+</details>
 
 <a name="what-you-get"></a>
 
@@ -95,10 +101,10 @@ None: the diff only reads the journal. The game's `private/` folder is left out 
 
 ## References
 
-- [`tools/studio/semantic-diff.ts`](../../tools/studio/semantic-diff.ts), [`src/studio/diff-panel.ts`](../../src/studio/diff-panel.ts),
-  the `diff` operation of [`studio-server/src/ops/core.ts`](../../studio-server/src/ops/core.ts).
+- [`tools/studio/semantic-diff.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/studio/semantic-diff.ts), [`src/studio/diff-panel.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/studio/diff-panel.ts),
+  the `diff` operation of [`studio-server/src/ops/core.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/ops/core.ts).
 - The route `GET diff/<from>..<to>`: [Studio API](EN-Studio-API).
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/studio.semantic-diff.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.semantic-diff%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/studio.semantic-diff.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.semantic-diff%20(en%2C%204.5.3))

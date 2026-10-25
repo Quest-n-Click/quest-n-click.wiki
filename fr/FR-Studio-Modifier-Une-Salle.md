@@ -1,11 +1,17 @@
 # Modifier une salle
 
-> [English](EN-Studio-Edit-A-Room) · Type : procédure · Public : auteur · Contexte : Studio local · Statut : prête · S'applique depuis : 4.2.1
->
-> **Le Studio local** · contrat : stable · vérifié par la CI (matrice de support de la 4.4.0, 2026-10-23) : Chromium de bout en bout (les vérifications du Studio) ; Windows : la suite unitaire seulement · vérifications automatiques : jobs `e2e`, `windows` ; plan de CI `e2e`, `windows` ; 2 fichiers de tests · passes humaines : `studio-hero-matrix` pas faite ([#238](https://github.com/wanoo/quest-n-click/issues/238)) · limites connues : `texts-only-literals`
+> [English](EN-Studio-Edit-A-Room) · Procédure · Publiée, relue par une personne · S'applique depuis : 4.2.1
 
 L'onglet Rooms modifie les textes, réactions, sujets de conversation et la scène d'un lieu sans ouvrir son fichier
 TypeScript, et réécrit le changement dans ce fichier sous forme de code lisible.
+
+<details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
+
+> Public : auteur · Contexte : Studio local
+>
+> **Le Studio local** · contrat : stable · vérifié par la CI (matrice de support de la 4.4.0, 2026-10-23) : Chromium de bout en bout (les vérifications du Studio) ; Windows : la suite unitaire seulement · vérifications automatiques : jobs `e2e`, `windows` ; plan de CI `e2e`, `windows` ; 2 fichiers de tests · passes humaines : `studio-hero-matrix` pas faite ([#238](https://github.com/Quest-n-Click/quest-n-click/issues/238)) · limites connues : `texts-only-literals`
+
+</details>
 
 <a name="what-you-get"></a>
 
@@ -87,10 +93,10 @@ celle qui lance le Studio, dans le dépôt du moteur ou le projet créé.
   formulaire), et la liste finit par **+ Reaction**. La fiche du lieu a **Stage…** (calques avec leur image, leur
   rôle et leur condition ; lumières ; émetteurs de particules ; la transition ; la logique des liens de marche) et le
   **peintre** (celui du jeu, DOM ou canvas). Les formulaires viennent d'une seule table de toutes les conditions et
-  commandes, [`src/studio/schema.ts`](../../src/studio/schema.ts), vérifiée contre les types du moteur à la
+  commandes, [`src/studio/schema.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/studio/schema.ts), vérifiée contre les types du moteur à la
   compilation : une nouvelle commande sans formulaire ne compile pas. Ce qui n'a pas de champ simple (les paramètres
   d'un mini-jeu, les événements d'image d'une animation) est une case JSON.
-- **Calques, masques, zones.** Sous la fiche du lieu, l'éditeur de scène ([`src/studio/rooms-stage.ts`](../../src/studio/rooms-stage.ts))
+- **Calques, masques, zones.** Sous la fiche du lieu, l'éditeur de scène ([`src/studio/rooms-stage.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/studio/rooms-stage.ts))
   dessine le fond avec les masques d'occlusion (rouges), les zones de marche (vertes) et les liens entre zones ; la
   géométrie elle-même est décrite dans [Placement et scène](FR-Studio-Placement#stage-editor).
 - **Aperçu, puis application.** « Preview the change » montre le diff que le serveur écrirait, sans rien écrire ;
@@ -168,12 +174,12 @@ a été changé depuis par quelqu'un d'autre (une IA, un éditeur, git) : passez
 
 ## Références
 
-- [`src/studio/rooms.ts`](../../src/studio/rooms.ts), [`src/studio/rooms-sheet.ts`](../../src/studio/rooms-sheet.ts),
-  [`src/studio/structured.ts`](../../src/studio/structured.ts), [`studio-server/src/ops/core.ts`](../../studio-server/src/ops/core.ts).
+- [`src/studio/rooms.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/studio/rooms.ts), [`src/studio/rooms-sheet.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/studio/rooms-sheet.ts),
+  [`src/studio/structured.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/studio/structured.ts), [`studio-server/src/ops/core.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/ops/core.ts).
 - `npm run e2e:studio -- <url du Studio>` (bloquant en CI) crée une scène par le formulaire, vérifie le diff,
-  l'applique, la voit dans le jeu et l'annule ([`scripts/e2e-studio.mjs`](../../scripts/e2e-studio.mjs)).
+  l'applique, la voit dans le jeu et l'annule ([`scripts/e2e-studio.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/scripts/e2e-studio.mjs)).
 - [Lieux](FR-Creer-Salles), [Réactions](FR-Creer-Reactions), [Dialogues](FR-Creer-Dialogues).
 
 ---
 
-[Modifier la source de cette page](https://github.com/wanoo/quest-n-click/edit/main/wiki/fr/studio.edit-room.md) · [Signaler une erreur](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.edit-room%20(fr%2C%204.4.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/studio.edit-room.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.edit-room%20(fr%2C%204.5.3))

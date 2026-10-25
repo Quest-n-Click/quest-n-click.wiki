@@ -1,6 +1,6 @@
 # Notes de mise à jour : v3
 
-> [English](EN-Install-Upgrade-Notes-V3) · Type : référence · Public : auteur · Contexte : projet créé · Statut : prête · S'applique depuis : 3.1.0
+> [English](EN-Install-Upgrade-Notes-V3) · Référence · Publiée, relue par une personne · S'applique depuis : 3.1.0
 
 Les notes de la ligne 3.x, conservées telles quelles : un jeu qui embarque le moteur (3.1), les ids de lignes (3.2),
 les lignes de listes (3.3), la scène (3.4), puis le passage de la 3.x à la 4.0. Les numéros de section sont ceux de
@@ -12,6 +12,12 @@ Lisez-les avec les noms d'aujourd'hui : `web-scumm/content`, `npx web-scumm …`
 `quest-n-click/content`, `npx quest-n-click …` et `create-quest-n-click` depuis la 4.2.5, et les anciens noms ne
 marchent plus depuis la 4.3.0 ([Venir de web-scumm](FR-Installer-Depuis-Web-Scumm)). La procédure complète de mise à jour
 est [Mettre à jour](FR-Installer-Mise-A-Jour).
+
+<details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
+
+> Public : auteur · Contexte : projet créé
+
+</details>
 
 <a name="embedded-engine"></a>
 
@@ -118,4 +124,4 @@ sauvegarde 3.x se charge. Ce qui change, c'est ce qui est promis ([Stabilité et
 
 ---
 
-[Modifier la source de cette page](https://github.com/wanoo/quest-n-click/edit/main/wiki/fr/install.upgrade-notes-v3.md) · [Signaler une erreur](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.upgrade-notes-v3%20(fr%2C%204.4.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/install.upgrade-notes-v3.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.upgrade-notes-v3%20(fr%2C%204.5.3))

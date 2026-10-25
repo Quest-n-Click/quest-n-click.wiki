@@ -1,9 +1,15 @@
 # Conventions
 
-> [Français](FR-Contribuer-Conventions) · Type: reference · Audience: contributor · Context: engine repository · Status: ready · Applies from: 4.5.0
+> [Français](FR-Contribuer-Conventions) · Reference · Published, reviewed by a person · Applies from: 4.5.0
 
 The names, titles and files a contribution to the engine repository follows, so that issues, branches, pull requests
 and the CHANGELOG read the same way whoever wrote them. Each section is one convention, with what checks it.
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: contributor · Context: engine repository
+
+</details>
 
 <a name="titles"></a>
 
@@ -186,4 +192,4 @@ else is reviewed by the gates.
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/contribute.conventions.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.conventions%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/contribute.conventions.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.conventions%20(en%2C%204.5.3))

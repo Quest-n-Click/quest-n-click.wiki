@@ -1,11 +1,17 @@
 # La référence de qualité
 
-> [English](EN-Contribute-Quality-Baseline) · Type : procédure · Public : contributeur · Contexte : dépôt du moteur · Statut : prête · S'applique depuis : 4.4.0
+> [English](EN-Contribute-Quality-Baseline) · Procédure · Publiée, relue par une personne · S'applique depuis : 4.4.0
 
 `tests/quality-baseline.json` fige ce que fait le moteur : sur un ensemble de jeux, le témoin que trouve le solveur et
 l'empreinte de l'état après chaque entrée, le verdict de la preuve et son nombre d'états, chaque sauvegarde de référence
 jouée jusqu'au bout, la surface publique, le nombre de tests et le JavaScript de la première visite. Une refonte la
 laisse identique ; un changement de comportement la réécrit volontairement et le dit.
+
+<details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
+
+> Public : contributeur · Contexte : dépôt du moteur
+
+</details>
 
 <a name="what-you-get"></a>
 
@@ -22,7 +28,7 @@ Le dépôt du moteur. La référence date de la 4.1.0 « Clarity » (figée avan
 rapport « ratcheted » de la 4.1.3 ; les chiffres des README de la 4.1.8 ; la section d'installation du README de la
 4.1.20 ; `heroes` parmi les jeux mesurés de la 4.4.0.
 
-Ce qu'elle mesure, en 4.4.0 ([`tools/quality-baseline.ts`](../../tools/quality-baseline.ts)) :
+Ce qu'elle mesure, en 4.4.0 ([`tools/quality-baseline.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/quality-baseline.ts)) :
 
 | Partie | Ce qui est figé | Règle |
 |---|---|---|
@@ -135,10 +141,10 @@ n golden saves, n test declarations, first visit n KB` et le code de sortie 0.
 
 ## Références
 
-- [`tools/quality-baseline.ts`](../../tools/quality-baseline.ts), [`tests/quality-baseline.json`](../../tests/quality-baseline.json).
+- [`tools/quality-baseline.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/quality-baseline.ts), [`tests/quality-baseline.json`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tests/quality-baseline.json).
 - [Avant une pull request](FR-Contribuer-Avant-Une-Pull-Request#steps), [La boucle de développement](FR-Contribuer-Boucle-De-Developpement),
   [Mesures de performance](FR-Contribuer-Mesures-De-Performance).
 
 ---
 
-[Modifier la source de cette page](https://github.com/wanoo/quest-n-click/edit/main/wiki/fr/contribute.quality-baseline.md) · [Signaler une erreur](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.quality-baseline%20(fr%2C%204.4.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/contribute.quality-baseline.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.quality-baseline%20(fr%2C%204.5.3))

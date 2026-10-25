@@ -1,26 +1,32 @@
 # Install and run the Bridge
 
-> [Français](FR-Bridge-Installer-Et-Lancer) · Type: how-to · Audience: admin · Context: Reality Bridge · Status: ready · Applies from: 4.3.0
->
-> **The Reality Bridge, `local` profile (SQLite)** · contract: stable · verified by CI (support matrix of 4.4.0, 2026-10-23): Node 22.13+ with node:sqlite, on Ubuntu; Chromium and WebKit end to end · automated checks: jobs `reality`, `reality-xcheck`; CI plan `reality`; 2 test files · people's passes: none · known limits: `bridge-init-force`, `bridge-sql-no-retention`, `bridge-worker-not-a-sandbox`
->
-> **The Reality Bridge, `distributed` profile (Postgres)** · contract: experimental · verified by CI (support matrix of 4.4.0, 2026-10-23): Postgres 16 in CI; The qualification profile: HTTPS, three instances (ops/qualify/) · automated checks: jobs `bridge-postgres`, `deployment-smoke`; CI plan `reality`; 1 test file · people's passes: `bridge-postgres-https` not run ([#77](https://github.com/wanoo/quest-n-click/issues/77)) · known limits: `bridge-init-force`, `bridge-sql-no-retention`, `bridge-worker-not-a-sandbox`
+> [Français](FR-Bridge-Installer-Et-Lancer) · How-to · Published, partly reviewed by a person · Applies from: 4.3.0
 
 This page takes you from nothing to a Bridge your players reach over HTTPS, then describes the player's routes, the
 stores, retention, the reference deployment and the speedrun leaderboards it can also serve. Every command and option:
 [The Bridge's command line](EN-Bridge-CLI).
 
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: admin · Context: Reality Bridge
+>
+> **The Reality Bridge, `local` profile (SQLite)** · contract: stable · verified by CI (support matrix of 4.4.0, 2026-10-23): Node 22.13+ with node:sqlite, on Ubuntu; Chromium and WebKit end to end · automated checks: jobs `reality`, `reality-xcheck`; CI plan `reality`; 2 test files · people's passes: none · known limits: `bridge-init-force`, `bridge-sql-no-retention`, `bridge-worker-not-a-sandbox`
+>
+> **The Reality Bridge, `distributed` profile (Postgres)** · contract: experimental · verified by CI (support matrix of 4.4.0, 2026-10-23): Postgres 16 in CI; The qualification profile: HTTPS, three instances (ops/qualify/) · automated checks: jobs `bridge-postgres`, `deployment-smoke`; CI plan `reality`; 1 test file · people's passes: `bridge-postgres-https` not run ([#77](https://github.com/Quest-n-Click/quest-n-click/issues/77)) · known limits: `bridge-init-force`, `bridge-sql-no-retention`, `bridge-worker-not-a-sandbox`
+
+</details>
+
 <a name="overview"></a>
 
 ## Overview
 
-The reference Reality Bridge (`bridge/src/`, the package `quest-n-click-bridge`) serves one game. It is a small Node
+The reference Reality Bridge (`bridge/src/`, the package `@quest-n-click/bridge`) serves one game. It is a small Node
 service: pairing, connectors under Biscuit capabilities, a demonstration webhook, signed events, Server-Sent Events.
 Since 4.1.10 it keeps its state in a store (the 4.1.9 JSON-lines journal, SQLite, or Postgres), and one deployment
 may run several instances and serve several tenants. What a Bridge is, for authors:
 [The Reality Bridge: what it is](EN-Bridge-What-It-Is) and [Signals and the manifest](EN-Bridge-Signals-And-Manifest).
-Why it is built this way: [`docs/dev/THREAT-MODEL.md`](../../docs/dev/THREAT-MODEL.md) and
-[`docs/dev/threat-models/constellation.md`](../../docs/dev/threat-models/constellation.md).
+Why it is built this way: [`docs/dev/THREAT-MODEL.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/THREAT-MODEL.md) and
+[`docs/dev/threat-models/constellation.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/threat-models/constellation.md).
 
 <a name="what-you-get"></a>
 
@@ -63,10 +69,10 @@ On the machine that runs the Bridge, in one of three places:
 | Where | The command | The game's manifest comes from |
 |---|---|---|
 | The engine repository | `npm run bridge -- <command>` (with `GAME=<id>` for a game other than the current one) | the game's content |
-| A created project | `npx quest-n-click bridge <command>`, once `quest-n-click-bridge` is installed beside the engine | the game's content |
+| A created project | `npx quest-n-click bridge <command>`, once `@quest-n-click/bridge` is installed beside the engine | the game's content |
 | The standalone package, on a server | `npx quest-n-click-bridge <command>` | `init --manifest=<game>/dist/reality-manifest.json` |
 
-The package `quest-n-click-bridge` is the `quest-n-click-bridge-<version>.tgz` archive a release attaches: one
+The package `@quest-n-click/bridge` is the `quest-n-click-bridge-<version>.tgz` archive a release attaches: one
 JavaScript module, its Datalog policies and its SQL schema. It needs Biscuit's WebAssembly and zod; `pg` only for
 Postgres, `@opentelemetry/api` only for the measures. The examples below use the engine repository's form.
 
@@ -178,7 +184,7 @@ it hands out, and uses up, the player's capability.
 | `journal in use by process <pid> (…lock): one Bridge per journal` | Another Bridge (or `compact`) holds the journal | Stop it; if that process id now belongs to an unrelated process after a crash, look, then delete the lock |
 | `✖  … : not serving` | A restore or a migration down holds the store (a maintenance lease) | Wait for it to end |
 | `✖  the leaderboards and the daily challenge keep their records in SQL: …` | A `runs` or `daily` section on the journal | Move to SQLite ([Stores](#stores)) |
-| `✖  the Reality Bridge is a separate package: npm install quest-n-click-bridge` | In a created project, the package is missing | Install it beside the engine |
+| `✖  the Reality Bridge is a separate package: npm install @quest-n-click/bridge` | In a created project, the package is missing | Install it beside the engine |
 
 <a name="files-changed"></a>
 
@@ -235,8 +241,8 @@ The connectors' routes (`POST /v1/signals`, `POST /v1/pairings/<code>/confirm`, 
 | `distributed` (experimental) | Postgres (`pg`) | several instances behind a load balancer |
 
 - `init --store=sqlite` writes `"store": "sqlite:bridge.sqlite"` in `config.json`. A database URL is never written in
-  the file: `serve --store=postgres://…`, or the variable [`BRIDGE_STORE`](reference.environment-variables.md#bridge-store),
-  or [`BRIDGE_STORE_FILE`](reference.environment-variables.md#bridge-store-file) naming a file that holds it (a secret
+  the file: `serve --store=postgres://…`, or the variable [`BRIDGE_STORE`](EN-Reference-Environment-Variables#bridge-store),
+  or [`BRIDGE_STORE_FILE`](EN-Reference-Environment-Variables#bridge-store-file) naming a file that holds it (a secret
   file, so the password is not in an environment a process listing shows). `--store=` wins over `BRIDGE_STORE`, which
   wins over `BRIDGE_STORE_FILE`, which wins over the file.
 - The schema is versioned (`bridge/migrations/`, five steps): a SQL store brings it up when it opens;
@@ -299,7 +305,7 @@ from the `quest-n-click-bridge` archive, one Postgres, two tenants, every image 
 and unprivileged, the database password and URL as secret files (`BRIDGE_STORE_FILE`), Postgres never published.
 `npm run ops:qualify` (in the engine repository, with Docker) brings it up, kills an instance during proposals, holds a
 stream on another, checks the tenants apart, then backs up, destroys the topology with its database and restores it
-([`ops/qualify/README.md`](../../ops/qualify/README.md)). The `distributed` profile stays experimental until a
+([`ops/qualify/README.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/ops/qualify/README.md)). The `distributed` profile stays experimental until a
 person's pass behind a real domain (24 to 48 hours) has passed.
 
 <a name="leaderboards"></a>
@@ -401,15 +407,15 @@ and `/healthz` counts moderations accepted and refused.
 
 ## References
 
-- The commands: [`bridge/src/cli.ts`](../../bridge/src/cli.ts), [`bridge/src/cli-store.ts`](../../bridge/src/cli-store.ts);
-  the routes: [`bridge/src/server.ts`](../../bridge/src/server.ts); the limits:
-  [`bridge/src/config.ts`](../../bridge/src/config.ts).
+- The commands: [`bridge/src/cli.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/bridge/src/cli.ts), [`bridge/src/cli-store.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/bridge/src/cli-store.ts);
+  the routes: [`bridge/src/server.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/bridge/src/server.ts); the limits:
+  [`bridge/src/config.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/bridge/src/config.ts).
 - [The Bridge's command line](EN-Bridge-CLI) · [Backup and restore](EN-Bridge-Backup-And-Restore) ·
   [Several tenants](EN-Bridge-Multi-Tenant) · [Security](EN-Bridge-Security) ·
   [Troubleshooting](EN-Bridge-Troubleshooting).
-- The design: [ADR 0009](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0009-reality-store.md); the threat model of several instances:
-  [`docs/dev/threat-models/constellation.md`](../../docs/dev/threat-models/constellation.md).
+- The design: [ADR 0009](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0009-reality-store.md); the threat model of several instances:
+  [`docs/dev/threat-models/constellation.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/threat-models/constellation.md).
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/bridge.install-run.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20bridge.install-run%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/bridge.install-run.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20bridge.install-run%20(en%2C%204.5.3))

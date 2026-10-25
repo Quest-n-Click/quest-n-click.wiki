@@ -1,8 +1,6 @@
 # Signals and the manifest
 
-> [Français](FR-Bridge-Signaux-Et-Manifeste) · Type: reference · Audience: author · Context: Reality Bridge · Status: ready · Applies from: 4.2.5
->
-> **The Reality Bridge, `local` profile (SQLite)** · contract: stable · verified by CI (support matrix of 4.4.0, 2026-10-23): Node 22.13+ with node:sqlite, on Ubuntu; Chromium and WebKit end to end · automated checks: jobs `reality`, `reality-xcheck`; CI plan `reality`; 2 test files · people's passes: none · known limits: none listed on this page
+> [Français](FR-Bridge-Signaux-Et-Manifeste) · Reference · Published, partly reviewed by a person · Applies from: 4.2.5
 
 What a game declares to receive signals from the world outside (`reality` in its definition), what the build makes of
 it (the Reality manifest the Bridge checks), and what a signed signal holds. For authors; the reference of every field.
@@ -26,6 +24,14 @@ events: [
   { id: 'mail-opens-gate', on: 'mail.answer.correct', do: [{ set: 'gate_open' }, 'A letter: "Yes."'] },
 ],
 ```
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: author · Context: Reality Bridge
+>
+> **The Reality Bridge, `local` profile (SQLite)** · contract: stable · verified by CI (support matrix of 4.4.0, 2026-10-23): Node 22.13+ with node:sqlite, on Ubuntu; Chromium and WebKit end to end · automated checks: jobs `reality`, `reality-xcheck`; CI plan `reality`; 2 test files · people's passes: none · known limits: none listed on this page
+
+</details>
 
 <a name="reality-bridge"></a>
 
@@ -310,7 +316,7 @@ V1 4.1.1; V2 4.1.10 (ADR 0010).
 
 ## Related identifiers
 
-- The module `quest-n-click/reality` (`verifySignal`, `RealityClient`, `httpPort`, `SignalSimulator`,
+- The module `@quest-n-click/engine/reality` (`verifySignal`, `RealityClient`, `httpPort`, `SignalSimulator`,
   `realityManifest`, `manifestHash`, `verifyDayToken`…), for a game with its own transport (`WorldSignalPort`):
   [Public API](EN-Engine-Public-API#reality).
 - The interface texts of the World link (`realityLink`…): [Quick start](EN-Bridge-Quick-Start#player).
@@ -319,4 +325,4 @@ V1 4.1.1; V2 4.1.10 (ADR 0010).
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/bridge.signals-manifest.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20bridge.signals-manifest%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/bridge.signals-manifest.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20bridge.signals-manifest%20(en%2C%204.5.3))

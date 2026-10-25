@@ -1,13 +1,19 @@
 # Plusieurs tenants
 
-> [English](EN-Bridge-Multi-Tenant) · Type : procédure · Public : administrateur · Contexte : Reality Bridge · Statut : prête · S'applique depuis : 4.2.5
->
-> **Le Reality Bridge, profil `distributed` (Postgres)** · contrat : expérimental · vérifié par la CI (matrice de support de la 4.4.0, 2026-10-23) : Postgres 16 en CI ; Le profil de qualification : HTTPS, trois instances (ops/qualify/) · vérifications automatiques : jobs `bridge-postgres`, `deployment-smoke` ; plan de CI `reality` ; 1 fichier de tests · passes humaines : `bridge-postgres-https` pas faite ([#77](https://github.com/wanoo/quest-n-click/issues/77)) · limites connues : `bridge-tenants-demo-webhooks`, `bridge-tenants-shared-process`
+> [English](EN-Bridge-Multi-Tenant) · Procédure · Publiée, relue par une personne · S'applique depuis : 4.2.5
 
 Comment servir plusieurs jeux, ou un même jeu dans plusieurs environnements, depuis un seul déploiement du Bridge, et
 comment faire tourner plusieurs instances sur un même stockage. Un **tenant** est le jeu d’un opérateur dans un
 environnement : son propre dossier, sa propre racine Biscuit, sa clé d’événements, son jeton d’opérateur, ses quotas,
 sa rotation et ses révocations. Ce qui les isole, et où cela s’arrête : [Garanties](FR-Bridge-Garanties#tenant-isolation).
+
+<details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
+
+> Public : administrateur · Contexte : Reality Bridge
+>
+> **Le Reality Bridge, profil `distributed` (Postgres)** · contrat : expérimental · vérifié par la CI (matrice de support de la 4.4.0, 2026-10-23) : Postgres 16 en CI ; Le profil de qualification : HTTPS, trois instances (ops/qualify/) · vérifications automatiques : jobs `bridge-postgres`, `deployment-smoke` ; plan de CI `reality` ; 1 fichier de tests · passes humaines : `bridge-postgres-https` pas faite ([#77](https://github.com/Quest-n-Click/quest-n-click/issues/77)) · limites connues : `bridge-tenants-demo-webhooks`, `bridge-tenants-shared-process`
+
+</details>
 
 <a name="what-you-get"></a>
 
@@ -155,14 +161,14 @@ tenant.
 
 ## Références
 
-- Le routage : [`bridge/src/server.ts`](../../bridge/src/server.ts) ; la configuration d’un tenant :
-  [`bridge/src/config.ts`](../../bridge/src/config.ts) ; les stockages :
-  [`bridge/src/store-async.ts`](../../bridge/src/store-async.ts).
-- [ADR 0009](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0009-reality-store.md), [ADR 0010](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0010-signal-v2.md), le modèle de
-  menace [`docs/dev/threat-models/constellation.md`](../../docs/dev/threat-models/constellation.md).
-- Testé par [`tests/bridge-tenancy.test.ts`](../../tests/bridge-tenancy.test.ts) et
-  [`tests/bridge-fanout.test.ts`](../../tests/bridge-fanout.test.ts).
+- Le routage : [`bridge/src/server.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/bridge/src/server.ts) ; la configuration d’un tenant :
+  [`bridge/src/config.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/bridge/src/config.ts) ; les stockages :
+  [`bridge/src/store-async.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/bridge/src/store-async.ts).
+- [ADR 0009](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0009-reality-store.md), [ADR 0010](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0010-signal-v2.md), le modèle de
+  menace [`docs/dev/threat-models/constellation.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/threat-models/constellation.md).
+- Testé par [`tests/bridge-tenancy.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tests/bridge-tenancy.test.ts) et
+  [`tests/bridge-fanout.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tests/bridge-fanout.test.ts).
 
 ---
 
-[Modifier la source de cette page](https://github.com/wanoo/quest-n-click/edit/main/wiki/fr/bridge.multi-tenant.md) · [Signaler une erreur](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20bridge.multi-tenant%20(fr%2C%204.4.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/bridge.multi-tenant.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20bridge.multi-tenant%20(fr%2C%204.5.3))

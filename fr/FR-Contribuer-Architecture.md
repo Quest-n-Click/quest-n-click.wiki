@@ -1,11 +1,17 @@
 # Architecture
 
-> [English](EN-Contribute-Architecture) · Type : explication · Public : contributeur · Contexte : dépôt du moteur · Statut : prête · S'applique depuis : 4.1.15
+> [English](EN-Contribute-Architecture) · Explication · Publiée, relue en partie par une personne · S'applique depuis : 4.1.15
 
 Comment quest'n'click est construit, pour qui lit son code pour la première fois. La [Visite du code](FR-Contribuer-Visite-Du-Code)
 parcourt la même carte dans l'ordre, en une demi-heure avec le code ouvert ;
-[`docs/dev/adr/`](../../docs/dev/adr/README.md) explique les décisions qui semblent surprenantes sans leur contexte
+[`docs/dev/adr/`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/README.md) explique les décisions qui semblent surprenantes sans leur contexte
 ([Décisions et ADR](FR-Contribuer-Decisions)).
+
+<details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
+
+> Public : contributeur · Contexte : dépôt du moteur
+
+</details>
 
 <a name="overview"></a>
 
@@ -32,7 +38,7 @@ src/engine/dom/      le joueur : App, le Presenter, la vue du lieu, l'audio, les
 src/studio/, tools/  le Studio (interface, son serveur et le MCP), la ligne de commande
 ```
 
-Ce que chaque dossier peut importer est écrit dans [`src/engine/BOUNDARIES.md`](../../src/engine/BOUNDARIES.md) et
+Ce que chaque dossier peut importer est écrit dans [`src/engine/BOUNDARIES.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/BOUNDARIES.md) et
 vérifié par `tests/boundaries.test.ts` : le cœur n'importe ni le DOM ni les outils ; le joueur n'importe jamais
 statiquement le solveur, le validateur ni le Studio ; les outils n'importent jamais le DOM ; aucun cycle d'imports
 statiques. Le tableau complet est dans [Frontières d'import](FR-Contribuer-Frontieres-D-Import).
@@ -94,7 +100,7 @@ sans verbe choisi prend `use`).
 
 ## Un jeu est une donnée
 
-Un jeu est un `GameDef` ([`src/engine/core/types.ts`](../../src/engine/core/types.ts), découpé par sujet dans
+Un jeu est un `GameDef` ([`src/engine/core/types.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/core/types.ts), découpé par sujet dans
 `src/engine/core/types/`) : lieux, verbes, objets, personnages, règles (`{ verb, a, b, if, do }`), scripts, écouteurs,
 dialogues, une carte, une fin. Il ne contient aucune fonction : on peut donc le valider (`src/engine/tools/validate.ts`),
 le sauvegarder, le comparer et le résoudre. Le code dont un jeu a besoin (une commande personnalisée, un mini-jeu) est
@@ -181,9 +187,9 @@ port (`WorldSignalPort`), et un jeu sans `reality` ne charge rien de ce code.
 
 ## Public et interne
 
-Public : `quest-n-click/content` (les types et `defineGame`), `quest-n-click/player` (le démarrage),
-`quest-n-click/minigames`, `quest-n-click/testing` (`Engine`, les doublures, l'enveloppe de sauvegarde, `solve`),
-`quest-n-click/reality` (depuis la 4.1.1), le format du contenu, l'enveloppe de sauvegarde et les outils MCP, tenus par
+Public : `@quest-n-click/engine/content` (les types et `defineGame`), `@quest-n-click/engine/player` (le démarrage),
+`@quest-n-click/engine/minigames`, `@quest-n-click/engine/testing` (`Engine`, les doublures, l'enveloppe de sauvegarde, `solve`),
+`@quest-n-click/engine/reality` (depuis la 4.1.1), le format du contenu, l'enveloppe de sauvegarde et les outils MCP, tenus par
 `tests/api-surface.json` et la politique de support ([Stabilité et support](FR-Demarrer-Stabilite),
 [API publique](FR-Moteur-API-Publique)). Interne : les modules derrière les façades `Engine` et `App` (leurs membres marqués
 `@internal`), les modules du solveur, le code des outils. Le code interne peut bouger d'une version mineure à l'autre.
@@ -192,14 +198,14 @@ Public : `quest-n-click/content` (les types et `defineGame`), `quest-n-click/pla
 
 ## Décisions et ADR
 
-- [ADR 0002](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0002-declarative-content.md) le contenu déclaratif ;
-  [ADR 0003](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0003-solver-runs-the-engine.md) le solveur fait tourner le moteur ;
-  [ADR 0004](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0004-session-unit-of-reproduction.md) la session, unité de reproduction ;
-  [ADR 0005](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0005-indexeddb-read-back.md) IndexedDB relu ;
-  [ADR 0007](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0007-biscuit-and-signed-events.md) Biscuit et événements signés ;
-  [ADR 0011](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0011-scene-frame-intents-journal.md) trame de scène, intentions, journal.
+- [ADR 0002](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0002-declarative-content.md) le contenu déclaratif ;
+  [ADR 0003](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0003-solver-runs-the-engine.md) le solveur fait tourner le moteur ;
+  [ADR 0004](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0004-session-unit-of-reproduction.md) la session, unité de reproduction ;
+  [ADR 0005](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0005-indexeddb-read-back.md) IndexedDB relu ;
+  [ADR 0007](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0007-biscuit-and-signed-events.md) Biscuit et événements signés ;
+  [ADR 0011](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0011-scene-frame-intents-journal.md) trame de scène, intentions, journal.
 - L'index complet : [Décisions et ADR](FR-Contribuer-Decisions).
 
 ---
 
-[Modifier la source de cette page](https://github.com/wanoo/quest-n-click/edit/main/wiki/fr/contribute.architecture.md) · [Signaler une erreur](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.architecture%20(fr%2C%204.4.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/contribute.architecture.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.architecture%20(fr%2C%204.5.3))

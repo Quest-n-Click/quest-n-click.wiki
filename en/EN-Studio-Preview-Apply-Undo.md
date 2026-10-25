@@ -1,11 +1,17 @@
 # Preview, apply, undo
 
-> [Français](FR-Studio-Apercu-Application-Annulation) · Type: explanation · Audience: author · Context: local Studio · Status: ready · Applies from: 4.2.1
->
-> **The local Studio** · contract: stable · verified by CI (support matrix of 4.4.0, 2026-10-23): Chromium end to end (the Studio's checks); Windows: the unit suite only · automated checks: jobs `e2e`, `windows`; CI plan `e2e`, `windows`; 2 test files · people's passes: `studio-hero-matrix` not run ([#238](https://github.com/wanoo/quest-n-click/issues/238)) · known limits: `undo-session-only`
+> [Français](FR-Studio-Apercu-Application-Annulation) · Explanation · Published, reviewed by a person · Applies from: 4.2.1
 
 Every edit the local Studio makes goes the same way: shown as a diff first when you ask, judged on the game as it
 would be, written whole or not at all, and undoable. This page says why it works that way and where it stops.
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: author · Context: local Studio
+>
+> **The local Studio** · contract: stable · verified by CI (support matrix of 4.4.0, 2026-10-23): Chromium end to end (the Studio's checks); Windows: the unit suite only · automated checks: jobs `e2e`, `windows`; CI plan `e2e`, `windows`; 2 test files · people's passes: `studio-hero-matrix` not run ([#238](https://github.com/Quest-n-Click/quest-n-click/issues/238)) · known limits: `undo-session-only`
+
+</details>
 
 <a name="why"></a>
 
@@ -22,7 +28,7 @@ files without breaking them and without hiding what it changes. So:
   If it adds a validation error (or the game would no longer load), it is refused with 422 and the errors, and
   nothing is written. Texts are guarded too. An edit that would break the file's syntax is refused (500) before that.
 - **One operation, all or nothing.** Each write is one operation of the game's journal
-  ([`studio-server/src/ops/journal.ts`](../../studio-server/src/ops/journal.ts), kept in `.cache/studio-journal/`):
+  ([`studio-server/src/ops/journal.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/ops/journal.ts), kept in `.cache/studio-journal/`):
   every file it touches is written at once or not at all, durably (fsync); an operation a crash interrupted is
   finished when the Studio opens again. Adding a prop writes the room and its layout as one operation, undone in one
   step. Writes are serialised.
@@ -33,10 +39,10 @@ files without breaking them and without hiding what it changes. So:
   values, layouts, voices. An undo is itself a new operation (each file back to its content before), never a rewrite
   of history. It refuses (409) when the file changed since.
 
-> **Guarantee** · `dry-run-writes-nothing` · referenced · scope self-checked by the author (AI), not reviewed
+> **Guarantee** · `dry-run-writes-nothing` · referenced · executed on `b061c4ae6fbe` · scope reviewed
 > A preview writes nothing; an applied write lands in the Undo history, and can be undone and redone.
 
-> **Guarantee** · `edit-taken-back` · referenced · scope self-checked by the author (AI), not reviewed
+> **Guarantee** · `edit-taken-back` · referenced · executed on `b061c4ae6fbe` · scope reviewed
 > An edit that would add a validation error is refused (422) with nothing written, and an undo refuses a file that
 > changed since the write.
 
@@ -73,10 +79,10 @@ files without breaking them and without hiding what it changes. So:
 
 - The journal and the guard came with 4.2.1 (`CHANGELOG.md`, 4.2.1); the hosted Studio uses the same journal with
   per-member undo ([Concepts](EN-Team-Concepts)).
-- Sources: [`studio-server/src/ops/core.ts`](../../studio-server/src/ops/core.ts),
-  [`studio-server/src/ops/undo.ts`](../../studio-server/src/ops/undo.ts), [`src/studio/structured.ts`](../../src/studio/structured.ts).
+- Sources: [`studio-server/src/ops/core.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/ops/core.ts),
+  [`studio-server/src/ops/undo.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/ops/undo.ts), [`src/studio/structured.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/studio/structured.ts).
 - Where it is used: [Edit a room](EN-Studio-Edit-A-Room), [Language and objectives](EN-Studio-Language-And-Objectives).
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/studio.preview-apply.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.preview-apply%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/studio.preview-apply.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.preview-apply%20(en%2C%204.5.3))

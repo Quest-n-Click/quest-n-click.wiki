@@ -1,12 +1,18 @@
 # Connecteur e-mail
 
-> [English](EN-Bridge-Connector-Email) · Type : procédure + référence · Public : administrateur · Contexte : Reality Bridge · Statut : prête · S'applique depuis : 4.2.5
->
-> **Les connecteurs (email, Telnet, SSH, Open Badges)** · contrat : expérimental · vérifié par la CI (matrice de support de la 4.4.0, 2026-10-23) : Node 22 sous Ubuntu (Telnet et SSH pas sous Windows) · vérifications automatiques : jobs `connectors`, `connector-archive-e2e` ; plan de CI `reality` ; 3 fichiers de tests · passes humaines : `connectors-real-security` pas faite ([#79](https://github.com/wanoo/quest-n-click/issues/79)) · limites connues : aucune listée sur cette page
+> [English](EN-Bridge-Connector-Email) · Procédure + référence · Publiée, relue par une personne · S'applique depuis : 4.2.5
 
 Le connecteur e-mail transforme une lettre en signal : un joueur répond au jeu par e-mail, et les mots de sa réponse
 proposent le signal que le jeu leur associe. Il lit les messages depuis le webhook signé d’un fournisseur ou depuis une
 boîte qu’il relève en IMAP, et n’envoie aucune réponse. Il est expérimental, comme tous les connecteurs ([Vue d’ensemble des connecteurs](FR-Bridge-Connecteurs)).
+
+<details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
+
+> Public : administrateur · Contexte : Reality Bridge
+>
+> **Les connecteurs (email, Telnet, SSH, Open Badges)** · contrat : expérimental · vérifié par la CI (matrice de support de la 4.4.0, 2026-10-23) : Node 22 sous Ubuntu (Telnet et SSH pas sous Windows) · vérifications automatiques : jobs `connectors`, `connector-archive-e2e` ; plan de CI `reality` ; 3 fichiers de tests · passes humaines : `connectors-real-security` pas faite ([#79](https://github.com/Quest-n-Click/quest-n-click/issues/79)) · limites connues : aucune listée sur cette page
+
+</details>
 
 <a name="what-you-get"></a>
 
@@ -161,7 +167,7 @@ dépôt du moteur, `npx quest-n-click-connector email …` avec le paquet `quest
   signalé (`\Flagged`) et gardé pour l’opérateur. Un message refusé pour une raison passagère (le Bridge absent ou
   occupé, un quota) reste non lu et est relu au relevé suivant.
 
-> **Garantie** · `bridge-email-unseen-when-away` · référencée · portée vérifiée par son auteur (IA), pas relue
+> **Garantie** · `bridge-email-unseen-when-away` · référencée · exécutée sur `b061c4ae6fbe` · portée relue
 > Un message dont le signal n’a pas pu atteindre le Bridge (Bridge absent) reste non lu et est relu par un relevé
 > suivant ; un message refusé pour de bon est signalé.
 
@@ -227,11 +233,11 @@ La section `email` :
 
 ## Références
 
-- Le code : [`connectors/src/email/connector.ts`](../../connectors/src/email/connector.ts),
-  [`imap.ts`](../../connectors/src/email/imap.ts), [`mime.ts`](../../connectors/src/email/mime.ts).
-- Le modèle de menace : [`docs/dev/threat-models/email.md`](../../docs/dev/threat-models/email.md).
-- Testé par [`tests/connectors-email.test.ts`](../../tests/connectors-email.test.ts).
+- Le code : [`connectors/src/email/connector.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/connectors/src/email/connector.ts),
+  [`imap.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/connectors/src/email/imap.ts), [`mime.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/connectors/src/email/mime.ts).
+- Le modèle de menace : [`docs/dev/threat-models/email.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/threat-models/email.md).
+- Testé par [`tests/connectors-email.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tests/connectors-email.test.ts).
 
 ---
 
-[Modifier la source de cette page](https://github.com/wanoo/quest-n-click/edit/main/wiki/fr/bridge.connector-email.md) · [Signaler une erreur](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20bridge.connector-email%20(fr%2C%204.4.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/bridge.connector-email.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20bridge.connector-email%20(fr%2C%204.5.3))

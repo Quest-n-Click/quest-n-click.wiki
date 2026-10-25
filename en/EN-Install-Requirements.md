@@ -1,10 +1,10 @@
 # Requirements
 
-> [Français](FR-Installer-Prerequis) · Type: reference · Audience: author, contributor · Context: engine repository, created project · Status: ready · Applies from: 4.2.1
+> [Français](FR-Installer-Prerequis) · Reference · Published, partly reviewed by a person · Applies from: 4.2.1
 
 What a machine needs to make a game with quest'n'click, or to work on the engine. Two contexts recur on this page: a
-**created project** (a game made with `quest-n-click create`, the engine installed under `node_modules/quest-n-click`)
-and the **engine repository** (a clone of `wanoo/quest-n-click`). Only Node.js is needed for everything; the rest
+**created project** (a game made with `quest-n-click create`, the engine installed under `node_modules/@quest-n-click/engine`)
+and the **engine repository** (a clone of `Quest-n-Click/quest-n-click`). Only Node.js is needed for everything; the rest
 depends on what you do.
 
 | Tool | Needed for | Created project | Engine repository |
@@ -19,13 +19,19 @@ depends on what you do.
 
 `doctor` checks most of this for you: [doctor: checking your machine](EN-Install-Doctor).
 
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: author, contributor · Context: engine repository, created project
+
+</details>
+
 <a name="node"></a>
 
 ## Node.js
 
 ### Version
 
-**22.12 or newer.** The engine's `package.json` says `"engines": { "node": ">=22.12" }`, and the `quest-n-click`
+**22.12 or newer.** The engine's `package.json` says `"engines": { "node": ">=22.12" }`, and the `@quest-n-click/engine`
 package carries the same field: Vite 8 and Vitest 5 need it (4.1.8). The repository's `.nvmrc` says `22`, so
 `nvm use` takes the newest 22 you have installed.
 
@@ -58,23 +64,24 @@ prepared, and `doctor` calls Python optional.
 
 ### Version
 
-`requirements.txt` pins the modules: Pillow 13.0.0, NumPy 2.4.6, SciPy 1.18.1 (Pillow moved to 13.0.0 in 4.3.0). CI
-uses Python 3.12. No other Python version is checked.
+`requirements.txt` pins the modules: Pillow 13.0.0, NumPy 2.5.4, SciPy 1.18.1 (Pillow moved to 13.0.0 in 4.3.0),
+each with the sha256 of every file PyPI publishes for it, so pip checks what it downloads (since 4.5.2). CI uses
+Python 3.12. No other Python version is checked.
 
 ### Install
 
 ```sh
 # in the engine repository
-python3 -m pip install -r requirements.txt
+python3 -m pip install --require-hashes -r requirements.txt
 ```
 
 ```sh
 # in a created project: the file comes with the engine package
-python3 -m pip install -r node_modules/quest-n-click/requirements.txt
+python3 -m pip install --require-hashes -r node_modules/@quest-n-click/engine/requirements.txt
 ```
 
 In a created project, `npx quest-n-click assets` runs `python3`, or the interpreter the variable
-[`PYTHON`](reference.environment-variables.md#python) names (a virtual environment's, for instance). In the engine
+[`PYTHON`](EN-Reference-Environment-Variables#python) names (a virtual environment's, for instance). In the engine
 repository, `npm run assets` always calls `python3`.
 
 > **Limit** · `opencv-not-pinned`
@@ -134,7 +141,7 @@ with a Python 3.11 virtual environment. They serve the engine repository's `npm 
 - **Windows**: CI runs a `windows-latest` job (since 4.1.8): `doctor`, the type checks, the unit suite except six test
   files that assume POSIX (file modes, `/` in paths; named in `ci.yml`), without the Telnet and SSH tests and the
   Studio Server's worker, then `build` and the production server answering. Each release candidate installs the archives on Windows, creates and builds a game,
-  and plays it to its ending through `quest-n-click/testing` (no browser). Nobody has
+  and plays it to its ending through `@quest-n-click/engine/testing` (no browser). Nobody has
   checked `npm run dev` and the Studio on Windows yet. Run the shell blocks of these pages in Git Bash, the shell CI
   uses there.
 - The audio pipeline does not download Furnace on Windows: install it yourself
@@ -154,4 +161,4 @@ The support matrix, with what people have and have not checked, is [Support matr
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/install.requirements.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.requirements%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/install.requirements.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.requirements%20(en%2C%204.5.3))

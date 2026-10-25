@@ -1,11 +1,17 @@
 # Modèle de production
 
-> [English](EN-Create-Production-Template) · Type : référence · Public : auteur · Contexte : dépôt du moteur, projet créé · Statut : prête · S'applique depuis : 4.0.0
+> [English](EN-Create-Production-Template) · Référence · Publiée, relue par une personne · S'applique depuis : 4.0.0
 
 Le plan de production est un document qu'on écrit pour un jeu, à transmettre tel quel à un orchestrateur qui lance des
 sous-agents en parallèle : chaque lot de travail (WP) est autonome, possède ses fichiers et se vérifie lui-même. Cette
 page donne le modèle, partie par partie, puis en entier à copier. C'est le plan qui a servi au premier jeu construit
 avec ce moteur ([Travailler avec une IA](FR-Creer-Travailler-Avec-Une-IA#sub-agents)).
+
+<details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
+
+> Public : auteur · Contexte : dépôt du moteur, projet créé
+
+</details>
 
 <a name="use"></a>
 
@@ -214,4 +220,4 @@ Partie complète en e2e avec captures d'écran, corrections, build, déploiement
 
 ---
 
-[Modifier la source de cette page](https://github.com/wanoo/quest-n-click/edit/main/wiki/fr/create.production-template.md) · [Signaler une erreur](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.production-template%20(fr%2C%204.4.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.production-template.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.production-template%20(fr%2C%204.5.3))

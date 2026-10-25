@@ -1,12 +1,18 @@
 # Domaines et TLS
 
-> [English](EN-Clever-Domains-And-TLS) · Type : procédure · Public : administrateur · Contexte : Studio hébergé · Statut : prête · S'applique depuis : 4.2.3
->
-> **Le Studio Server (Studio d'équipe hébergé)** · contrat : expérimental · vérifié par la CI (matrice de support de la 4.4.0, 2026-10-23) : Postgres, S3 et Keycloak en CI ; Chromium et Firefox (job studio-hosted) ; WebKit sous macOS, à la main seulement · vérifications automatiques : jobs `studio-hosted`, `studio-install-smoke` ; plan de CI `studioHosted` ; 3 fichiers de tests · passes humaines : `studio-hosted` pas faite ([#149](https://github.com/wanoo/quest-n-click/issues/149)), `studio-collab` pas faite ([#150](https://github.com/wanoo/quest-n-click/issues/150)), `studio-preview` pas faite ([#166](https://github.com/wanoo/quest-n-click/issues/166)), `studio-assets-hosted` pas faite ([#167](https://github.com/wanoo/quest-n-click/issues/167)), `studio-mcp-remote` pas faite ([#196](https://github.com/wanoo/quest-n-click/issues/196)), `studio-oidc-generic` pas faite ([#197](https://github.com/wanoo/quest-n-click/issues/197)) · limites connues : `never-cleverapps`
+> [English](EN-Clever-Domains-And-TLS) · Procédure · Publiée, relue en partie par une personne · S'applique depuis : 4.2.3
 
 Le Studio et son jeu ont besoin de deux origines, et ce doivent être deux sous-domaines d’un domaine à vous. Cette
 page les donne à l’application studio, donne son propre nom au worker, et dit pourquoi des noms en `*.cleverapps.io`
 ne suffisent pas.
+
+<details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
+
+> Public : administrateur · Contexte : Studio hébergé
+>
+> **Le Studio Server (Studio d'équipe hébergé)** · contrat : expérimental · vérifié par la CI (matrice de support de la 4.4.0, 2026-10-23) : Postgres, S3 et Keycloak en CI ; Chromium et Firefox (job studio-hosted) ; WebKit sous macOS, à la main seulement · vérifications automatiques : jobs `studio-hosted`, `studio-install-smoke` ; plan de CI `studioHosted` ; 3 fichiers de tests · passes humaines : `studio-hosted` pas faite ([#149](https://github.com/Quest-n-Click/quest-n-click/issues/149)), `studio-collab` pas faite ([#150](https://github.com/Quest-n-Click/quest-n-click/issues/150)), `studio-preview` pas faite ([#166](https://github.com/Quest-n-Click/quest-n-click/issues/166)), `studio-assets-hosted` pas faite ([#167](https://github.com/Quest-n-Click/quest-n-click/issues/167)), `studio-mcp-remote` pas faite ([#196](https://github.com/Quest-n-Click/quest-n-click/issues/196)), `studio-oidc-generic` pas faite ([#197](https://github.com/Quest-n-Click/quest-n-click/issues/197)) · limites connues : `never-cleverapps`
+
+</details>
 
 <a name="what-you-get"></a>
 
@@ -71,7 +77,10 @@ enregistrements DNS : chez votre fournisseur DNS.
 
 Le jeu tourne dans un cadre du Studio, sur `playUrl`, derrière son propre cookie de session
 (`Secure; HttpOnly; SameSite=None; Partitioned`). Avec deux sous-domaines de votre domaine, le Studio et le jeu sont un
-seul **site**, et le cadre garde son cookie dans tous les navigateurs.
+seul **site**. Là où cela a été vérifié, le cadre garde son cookie : l’e2e hébergé le montre dans Chromium, Firefox et
+WebKit sous macOS. Pas partout : WebKit sous Linux (GNOME Web) ne garde aucun cookie posé par un cadre d’un autre hôte,
+même sur un seul site, et un vrai Safari sous macOS et iOS n’a pas encore été vérifié (la passe `studio-hosted`). Un
+seul domaine est l’architecture à choisir ; ce n’est pas une preuve sur chaque navigateur.
 
 `cleverapps.io` figure dans la Public Suffix List (une entrée privée, celle de Clever Cloud) : `studio-x.cleverapps.io`
 et `play-x.cleverapps.io` sont **deux sites**. Le cookie du jeu ne vit alors dans un cadre d’un autre site que parce
@@ -84,7 +93,7 @@ qu’il est partitionné (CHIPS) :
 > - version: 4.2.1
 > - volume: une page `/iframe-test`, trois authentifications par navigateur
 > - conditions: spike S, organisation Clever Cloud de test, région par ; navigateurs pilotés par Playwright ; vrai Safari sous macOS et iOS non mesuré
-> - source: [SPIKE-4.2.1-CLEVER.md §7](https://github.com/wanoo/quest-n-click/blob/e7132fe6cdc4b5c0d9d9b9496aa2fda7965fa405/docs/dev/SPIKE-4.2.1-CLEVER.md)
+> - source: [SPIKE-4.2.1-CLEVER.md §7](https://github.com/Quest-n-Click/quest-n-click/blob/e7132fe6cdc4b5c0d9d9b9496aa2fda7965fa405/docs/dev/SPIKE-4.2.1-CLEVER.md)
 
 > **Limite** · `never-cleverapps`
 > N’utilisez jamais deux noms en `*.cleverapps.io` pour `publicUrl` et `playUrl` dans un déploiement dont on se sert.
@@ -131,11 +140,11 @@ avec eux.
 
 ## Références
 
-- Le cookie de l’origine du jeu : [`studio-server/src/server/play.ts`](../../studio-server/src/server/play.ts) ; les
-  origines vérifiées : [`studio-server/src/server/config.ts`](../../studio-server/src/server/config.ts).
-- Le spike S, §7 et §9 : [`docs/dev/SPIKE-4.2.1-CLEVER.md`](../../docs/dev/SPIKE-4.2.1-CLEVER.md).
+- Le cookie de l’origine du jeu : [`studio-server/src/server/play.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/server/play.ts) ; les
+  origines vérifiées : [`studio-server/src/server/config.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/server/config.ts).
+- Le spike S, §7 et §9 : [`docs/dev/SPIKE-4.2.1-CLEVER.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/SPIKE-4.2.1-CLEVER.md).
 - [Sécurité](FR-Clever-Securite), pour les politiques de cookie.
 
 ---
 
-[Modifier la source de cette page](https://github.com/wanoo/quest-n-click/edit/main/wiki/fr/clever.domains-tls.md) · [Signaler une erreur](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20clever.domains-tls%20(fr%2C%204.4.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/clever.domains-tls.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20clever.domains-tls%20(fr%2C%204.5.3))

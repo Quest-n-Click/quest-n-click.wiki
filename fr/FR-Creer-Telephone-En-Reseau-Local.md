@@ -1,10 +1,16 @@
 # Tester sur un téléphone en réseau local
 
-> [English](EN-Create-Phone-On-The-Lan) · Type : procédure · Public : auteur · Contexte : dépôt du moteur, projet créé · Statut : prête · S'applique depuis : 4.1.2
+> [English](EN-Create-Phone-On-The-Lan) · Procédure · Publiée, relue en partie par une personne · S'applique depuis : 4.1.2
 
 Un jeu se joue sur un téléphone tenu en paysage. Cette page lance le serveur de développement pour qu'un téléphone
 branché sur le même Wi-Fi ouvre le jeu en cours d'écriture, rechargé à chaque modification, et dit ce qui reste
 protégé pendant ce temps.
+
+<details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
+
+> Public : auteur · Contexte : dépôt du moteur, projet créé
+
+</details>
 
 <a name="what-you-get"></a>
 
@@ -20,7 +26,7 @@ seulement avec un jeton valable pour la session, que la commande affiche.
 
 - **Dépôt du moteur** : `npm run dev:lan` (et `npm run studio:lan` pour le Studio). La commande existe depuis 3.0.0 ;
   depuis 4.1.2, les routes d'écriture du Studio vérifient aussi le `Host` envoyé par le navigateur (plus bas).
-- **Projet créé** (avec `npx create-quest-n-click <dossier>` ou `quest-n-click create <dossier>`) : pas de script
+- **Projet créé** (avec `npm init @quest-n-click <dossier>` ou `quest-n-click create <dossier>`) : pas de script
   `dev:lan`. Son `dev` transmet les options supplémentaires à Vite, donc `npm run dev -- --host` sert le jeu sur le
   réseau. Ce mode ne donne pas de jeton : le téléphone joue, mais le Studio et l'éditeur de placement refusent toute
   écriture qui ne vient pas de cette machine (voir [Ce qui reste protégé](#limits)).
@@ -110,7 +116,7 @@ Rien ne tourne sur le téléphone : il ouvre seulement une URL.
   pas de jeton : le téléphone joue, et toute écriture faite depuis le téléphone via le Studio ou l'éditeur est refusée
   avec un 403. Modifiez sur la machine elle-même.
 
-> **Garantie** · `lan-writes-need-token` · référencée · portée vérifiée par son auteur (IA), pas relue
+> **Garantie** · `lan-writes-need-token` · référencée · exécutée sur `b061c4ae6fbe` · portée relue
 > En mode réseau local, le Studio répond 401 à une requête sans le jeton, et 403 à une écriture dont l'`Origin` est
 > un autre site même avec le jeton. Le test fait tourner la garde sur un serveur HTTP local ; il ne lance pas Vite.
 
@@ -158,11 +164,11 @@ Arrêtez le serveur avec `Ctrl+C` : le jeton disparaît avec lui, et `npm run de
 
 ## Références
 
-- [`tools/serve.ts`](../../tools/serve.ts) et [`tools/serve-args.ts`](../../tools/serve-args.ts) : ce que lancent
+- [`tools/serve.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/serve.ts) et [`tools/serve-args.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/serve-args.ts) : ce que lancent
   `dev:lan` et `studio:lan`, le jeton et le bandeau.
-- [`tools/studio/security.ts`](../../tools/studio/security.ts) : le jeton, les noms et l'origine vérifiés à chaque
+- [`tools/studio/security.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/studio/security.ts) : le jeton, les noms et l'origine vérifiés à chaque
   écriture.
-- [`vite.config.ts`](../../vite.config.ts) : `server.host`, `127.0.0.1` sauf si `WEB_SCUMM_LAN=1`.
+- [`vite.config.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/vite.config.ts) : `server.host`, `127.0.0.1` sauf si `WEB_SCUMM_LAN=1`.
 - [Votre premier jeu](FR-Creer-Premier-Jeu), [La boucle de travail](FR-Creer-Boucle-De-Travail),
   [Sécurité locale et réseau local](FR-Studio-Securite).
 - Ensuite : [Référence du DSL](FR-Creer-Reference-DSL) pour chaque champ, [Mécaniques classiques](FR-Creer-Mecaniques-Classiques) pour des
@@ -171,4 +177,4 @@ Arrêtez le serveur avec `Ctrl+C` : le jeton disparaît avec lui, et `npm run de
 
 ---
 
-[Modifier la source de cette page](https://github.com/wanoo/quest-n-click/edit/main/wiki/fr/create.lan-testing.md) · [Signaler une erreur](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.lan-testing%20(fr%2C%204.4.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.lan-testing.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.lan-testing%20(fr%2C%204.5.3))

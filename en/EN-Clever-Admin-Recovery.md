@@ -1,12 +1,18 @@
 # Recovering admin access
 
-> [Français](FR-Clever-Recuperer-Acces-Admin) · Type: how-to · Audience: admin · Context: hosted Studio · Status: ready · Applies from: 4.2.3
->
-> **The Studio Server (hosted team Studio)** · contract: experimental · verified by CI (support matrix of 4.4.0, 2026-10-23): Postgres, S3 and Keycloak in CI; Chromium and Firefox (job studio-hosted); WebKit on macOS, by hand only · automated checks: jobs `studio-hosted`, `studio-install-smoke`; CI plan `studioHosted`; 3 test files · people's passes: `studio-hosted` not run ([#149](https://github.com/wanoo/quest-n-click/issues/149)), `studio-collab` not run ([#150](https://github.com/wanoo/quest-n-click/issues/150)), `studio-preview` not run ([#166](https://github.com/wanoo/quest-n-click/issues/166)), `studio-assets-hosted` not run ([#167](https://github.com/wanoo/quest-n-click/issues/167)), `studio-mcp-remote` not run ([#196](https://github.com/wanoo/quest-n-click/issues/196)), `studio-oidc-generic` not run ([#197](https://github.com/wanoo/quest-n-click/issues/197)) · known limits: `operator-is-root`
+> [Français](FR-Clever-Recuperer-Acces-Admin) · How-to · Published, reviewed by a person · Applies from: 4.2.3
 
 What to do when nobody can act as owner of the Studio any more, or when the provider's own administration is lost.
 The Studio never leaves a project without an owner by itself; losing access comes from outside it (an account lost at
 the provider, a person gone).
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: admin · Context: hosted Studio
+>
+> **The Studio Server (hosted team Studio)** · contract: experimental · verified by CI (support matrix of 4.4.0, 2026-10-23): Postgres, S3 and Keycloak in CI; Chromium and Firefox (job studio-hosted); WebKit on macOS, by hand only · automated checks: jobs `studio-hosted`, `studio-install-smoke`; CI plan `studioHosted`; 3 test files · people's passes: `studio-hosted` not run ([#149](https://github.com/Quest-n-Click/quest-n-click/issues/149)), `studio-collab` not run ([#150](https://github.com/Quest-n-Click/quest-n-click/issues/150)), `studio-preview` not run ([#166](https://github.com/Quest-n-Click/quest-n-click/issues/166)), `studio-assets-hosted` not run ([#167](https://github.com/Quest-n-Click/quest-n-click/issues/167)), `studio-mcp-remote` not run ([#196](https://github.com/Quest-n-Click/quest-n-click/issues/196)), `studio-oidc-generic` not run ([#197](https://github.com/Quest-n-Click/quest-n-click/issues/197)) · known limits: `operator-is-root`
+
+</details>
 
 <a name="what-you-get"></a>
 
@@ -24,7 +30,7 @@ if needed; or, for Keycloak, its administration back.
 - **Verified on: not verified on a live installation.** The invitation command itself ran on the reference deployment
   (19 October 2026) to make the first owner; this recovery was not exercised.
 
-> **Guarantee** · `last-owner-stays` · referenced · scope self-checked by the author (AI), not reviewed
+> **Guarantee** · `last-owner-stays` · referenced · executed on `b061c4ae6fbe` · scope reviewed
 > The last owner cannot be demoted (409), not even by accepting an invitation of a lower role for their own email.
 
 Removing the last owner goes through the same check in the code (409 "the last owner stays an owner"), so a project
@@ -125,11 +131,11 @@ An unused invitation expires in 7 days. A wrong owner is demoted or removed by a
 
 ## References
 
-- [`studio-server/src/server/auth/store.ts`](../../studio-server/src/server/auth/store.ts) (invitations, the last
-  owner), [`studio-server/src/server/main.ts`](../../studio-server/src/server/main.ts) (`invite`).
-- The test behind the guarantee: [`tests/studio-auth.test.ts`](../../tests/studio-auth.test.ts).
+- [`studio-server/src/server/auth/store.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/server/auth/store.ts) (invitations, the last
+  owner), [`studio-server/src/server/main.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/server/main.ts) (`invite`).
+- The test behind the guarantee: [`tests/studio-auth.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tests/studio-auth.test.ts).
 - [Invitations](EN-Team-Invitations), [Managing members](EN-Team-Members), [Roles](EN-Team-Roles).
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/clever.admin-recovery.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20clever.admin-recovery%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/clever.admin-recovery.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20clever.admin-recovery%20(en%2C%204.5.3))

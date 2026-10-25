@@ -1,14 +1,20 @@
 # API du Studio
 
-> [English](EN-Studio-API) · Type : référence · Public : auteur, contributeur · Contexte : Studio local · Statut : prête · S'applique depuis : 4.4.0
->
-> **Le Studio local** · contrat : stable · vérifié par la CI (matrice de support de la 4.4.0, 2026-10-23) : Chromium de bout en bout (les vérifications du Studio) ; Windows : la suite unitaire seulement · vérifications automatiques : jobs `e2e`, `windows` ; plan de CI `e2e`, `windows` ; 2 fichiers de tests · passes humaines : `studio-hero-matrix` pas faite ([#238](https://github.com/wanoo/quest-n-click/issues/238)) · limites connues : `hosted-only-routes`
->
-> **Le Studio Server (Studio d'équipe hébergé)** · contrat : expérimental · vérifié par la CI (matrice de support de la 4.4.0, 2026-10-23) : Postgres, S3 et Keycloak en CI ; Chromium et Firefox (job studio-hosted) ; WebKit sous macOS, à la main seulement · vérifications automatiques : jobs `studio-hosted`, `studio-install-smoke` ; plan de CI `studioHosted` ; 3 fichiers de tests · passes humaines : `studio-hosted` pas faite ([#149](https://github.com/wanoo/quest-n-click/issues/149)), `studio-collab` pas faite ([#150](https://github.com/wanoo/quest-n-click/issues/150)), `studio-preview` pas faite ([#166](https://github.com/wanoo/quest-n-click/issues/166)), `studio-assets-hosted` pas faite ([#167](https://github.com/wanoo/quest-n-click/issues/167)), `studio-mcp-remote` pas faite ([#196](https://github.com/wanoo/quest-n-click/issues/196)), `studio-oidc-generic` pas faite ([#197](https://github.com/wanoo/quest-n-click/issues/197)) · limites connues : `hosted-only-routes`
+> [English](EN-Studio-API) · Référence · Publiée, relue par une personne · S'applique depuis : 4.4.0
 
 L'API JSON à laquelle parle la page du Studio : lire le jeu, modifier un lieu, lancer les vérifications. Chaque route
 ci-dessous a sa propre section ; on y renvoie par `studio.api.md#put-room-id-layout` (la méthode et le chemin en
 minuscules, `-` entre les mots).
+
+<details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
+
+> Public : auteur, contributeur · Contexte : Studio local
+>
+> **Le Studio local** · contrat : stable · vérifié par la CI (matrice de support de la 4.4.0, 2026-10-23) : Chromium de bout en bout (les vérifications du Studio) ; Windows : la suite unitaire seulement · vérifications automatiques : jobs `e2e`, `windows` ; plan de CI `e2e`, `windows` ; 2 fichiers de tests · passes humaines : `studio-hero-matrix` pas faite ([#238](https://github.com/Quest-n-Click/quest-n-click/issues/238)) · limites connues : `hosted-only-routes`
+>
+> **Le Studio Server (Studio d'équipe hébergé)** · contrat : expérimental · vérifié par la CI (matrice de support de la 4.4.0, 2026-10-23) : Postgres, S3 et Keycloak en CI ; Chromium et Firefox (job studio-hosted) ; WebKit sous macOS, à la main seulement · vérifications automatiques : jobs `studio-hosted`, `studio-install-smoke` ; plan de CI `studioHosted` ; 3 fichiers de tests · passes humaines : `studio-hosted` pas faite ([#149](https://github.com/Quest-n-Click/quest-n-click/issues/149)), `studio-collab` pas faite ([#150](https://github.com/Quest-n-Click/quest-n-click/issues/150)), `studio-preview` pas faite ([#166](https://github.com/Quest-n-Click/quest-n-click/issues/166)), `studio-assets-hosted` pas faite ([#167](https://github.com/Quest-n-Click/quest-n-click/issues/167)), `studio-mcp-remote` pas faite ([#196](https://github.com/Quest-n-Click/quest-n-click/issues/196)), `studio-oidc-generic` pas faite ([#197](https://github.com/Quest-n-Click/quest-n-click/issues/197)) · limites connues : `hosted-only-routes`
+
+</details>
 
 <a name="overview"></a>
 
@@ -17,9 +23,9 @@ minuscules, `-` entre les mots).
 - **Où elle se trouve.** Le serveur de dev (`npm run dev` ou `npm run studio`, dans le dépôt du moteur ou dans un
   projet créé) la sert sous `/__studio/api/`. Le Studio Server (4.2.1) sert la même table de routes sous `/api/`, et
   indique cette base dans une balise meta de la page qu'il sert
-  ([`src/studio/api-base.ts`](../../src/studio/api-base.ts),
-  [`studio-server/src/server/http.ts`](../../studio-server/src/server/http.ts)). Une seule table,
-  [`studio-server/src/ops/routes.ts`](../../studio-server/src/ops/routes.ts), donc les deux répondent de la même
+  ([`src/studio/api-base.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/studio/api-base.ts),
+  [`studio-server/src/server/http.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/server/http.ts)). Une seule table,
+  [`studio-server/src/ops/routes.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/ops/routes.ts), donc les deux répondent de la même
   façon ; les routes marquées « serveur de dev seulement » ci-dessous n'existent que sur le serveur de dev.
 - **Par rapport à quoi.** Chaque chemin est relatif au jeu courant (`GAME`, voir les
   [variables d'environnement](FR-Reference-Variables-D-Environnement)).
@@ -43,7 +49,7 @@ minuscules, `-` entre les mots).
 ### Les mêmes opérations en fonctions
 
 Les routes appellent les simples fonctions de
-[`studio-server/src/ops/core.ts`](../../studio-server/src/ops/core.ts), qu'utilisent aussi le plugin Vite, les tests
+[`studio-server/src/ops/core.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/ops/core.ts), qu'utilisent aussi le plugin Vite, les tests
 et le serveur MCP : `gameInfo()`, `getRoom(id)`, `setLayout(id, layout)`, `setText(id, path, value)`,
 `addEntity(id, e)`, `getStoryboard()`, `setStoryboard(sb)`, `exportStoryboardMarkdown()`, `getNotes()`, `addNote(n)`,
 `editNote(id, { text, about? })`, `deleteNote(id)`, `validate()`, `solve(from?)`,
@@ -55,7 +61,7 @@ pour n'importe quel autre dossier de jeu.
   ciblé de tsx (rapide, dans le même processus) ; `importInChild` (un processus enfant `node` + tsx) est le repli là
   où les imports dans le processus sont mis en cache, dans Vitest par exemple.
 - Les écritures sont sérialisées. Depuis 4.2.1 chaque écriture est une opération du journal du jeu
-  ([`studio-server/src/ops/journal.ts`](../../studio-server/src/ops/journal.ts), rangé dans `.cache/studio-journal/`) :
+  ([`studio-server/src/ops/journal.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/ops/journal.ts), rangé dans `.cache/studio-journal/`) :
   tous les fichiers qu'elle touche sont écrits ensemble ou pas du tout, durablement (fsync), et une opération qu'un
   crash a interrompue est terminée à la réouverture du Studio.
 - Toute écriture sur des fichiers que lit le validateur est gardée sur le jeu tel qu'il serait après elle : 422
@@ -64,8 +70,8 @@ pour n'importe quel autre dossier de jeu.
   en une fois.
 - Un changement fait hors du Studio (un éditeur, un agent, git) est enregistré avant que la prochaine écriture touche
   ce fichier ; un fichier qu'un autre processus a réécrit pendant la préparation d'une modification donne un 409.
-- Les types partagés sont dans [`tools/studio/types.ts`](../../tools/studio/types.ts) ; le schéma du storyboard, sa
-  normalisation et l'export Markdown sont dans [`tools/pages/storyboard-data.ts`](../../tools/pages/storyboard-data.ts)
+- Les types partagés sont dans [`tools/studio/types.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/studio/types.ts) ; le schéma du storyboard, sa
+  normalisation et l'export Markdown sont dans [`tools/pages/storyboard-data.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/pages/storyboard-data.ts)
   (pur, partagé par le générateur de pages, le core et la page).
 
 > **Limite** · `hosted-only-routes`
@@ -116,14 +122,14 @@ Lire le jeu, lire un lieu, et écrire le layout, les textes, les entités et les
 ### `GET /game`
 
 - Réponse : `{ id, title, hero, rooms: [{ id, name, decor }], characters: { id: { name, color, portrait } }, items: { id: { name, icon } }, verbs, checkpoints, images, sfx }`, lu depuis le module du jeu (avec ses `objectives` depuis 4.1.12). `images` est le manifeste des assets, id → `[w, h]`, vignettes à `/assets/img/<id>.webp` ; `sfx` les ids de `audio.sfx`.
-- Servie par : le serveur de dev et le Studio Server (la table commune, [`studio-server/src/ops/routes.ts`](../../studio-server/src/ops/routes.ts)).
+- Servie par : le serveur de dev et le Studio Server (la table commune, [`studio-server/src/ops/routes.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/ops/routes.ts)).
 
 <a name="get-room-id"></a>
 
 ### `GET /room/:id`
 
 - Réponse : `{ def: RoomDef, layout: Layout, texts: TextRef[], file }`, avec `TextRef = { path, value, file, line, kind, who? }` pour chaque littéral de texte du fichier du lieu (voir [Textes](#texts)). 404 pour un lieu inconnu.
-- Servie par : le serveur de dev et le Studio Server (la table commune, [`studio-server/src/ops/routes.ts`](../../studio-server/src/ops/routes.ts)).
+- Servie par : le serveur de dev et le Studio Server (la table commune, [`studio-server/src/ops/routes.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/ops/routes.ts)).
 
 <a name="put-room-id-layout"></a>
 
@@ -131,7 +137,7 @@ Lire le jeu, lire un lieu, et écrire le layout, les textes, les entités et les
 
 - Corps : l'objet `Layout` entier.
 - Réponse : `{ ok }` : `layout/<id>.json` écrit.
-- Servie par : le serveur de dev et le Studio Server (la table commune, [`studio-server/src/ops/routes.ts`](../../studio-server/src/ops/routes.ts)).
+- Servie par : le serveur de dev et le Studio Server (la table commune, [`studio-server/src/ops/routes.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/ops/routes.ts)).
 
 <a name="put-room-id-text"></a>
 
@@ -139,7 +145,7 @@ Lire le jeu, lire un lieu, et écrire le layout, les textes, les entités et les
 
 - Corps : `{ path, value }`, `value` une chaîne ou `null`.
 - Réponse : `{ ok, line, changed }` : le littéral de chaîne à `path` remplacé dans `rooms/<id>.ts` ; `changed: false` quand la valeur était déjà là (rien n'est écrit). `value: null` supprime une ligne de liste (ou tout un `look.<id>`) ; un chemin finissant par `[+]` ajoute une ligne (`look.piano[+]`, `hints[2].lines[+]`, `on[3].do[+]`). Un chemin qui n'est pas un texte (un id, une image, un drapeau, une condition) est refusé ; une `value` ni chaîne ni null donne un 400. Gardée depuis 4.2.1 : 422 quand la modification ajouterait des erreurs de validation.
-- Servie par : le serveur de dev et le Studio Server (la table commune, [`studio-server/src/ops/routes.ts`](../../studio-server/src/ops/routes.ts)).
+- Servie par : le serveur de dev et le Studio Server (la table commune, [`studio-server/src/ops/routes.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/ops/routes.ts)).
 
 <a name="post-room-id-add"></a>
 
@@ -147,7 +153,7 @@ Lire le jeu, lire un lieu, et écrire le layout, les textes, les entités et les
 
 - Corps : `{ kind: 'prop' | 'hotspot' | 'actor', id, name?, img?, char?, at: [x, y], look? }`.
 - Réponse : `{ ok, line, changed }` : l'entrée insérée dans le fichier du lieu (sa section créée si absente), la première ligne de Regarder facultative, et une place dans le layout (accessoire : pied à `at`, hauteur 60 ; zone cliquable : une boîte 60 × 60 centrée sur `at` ; acteur : pieds à `at`), en une seule opération annulée en une fois. `name` est obligatoire pour les accessoires et les zones cliquables ; 409 quand l'id existe ; `kind`, `id` et `at` sont vérifiés d'abord (`` `kind` must be prop, hotspot or actor ``, `` `at` must be [x, y] ``).
-- Servie par : le serveur de dev et le Studio Server (la table commune, [`studio-server/src/ops/routes.ts`](../../studio-server/src/ops/routes.ts)).
+- Servie par : le serveur de dev et le Studio Server (la table commune, [`studio-server/src/ops/routes.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/ops/routes.ts)).
 
 <a name="put-room-id-value"></a>
 
@@ -155,7 +161,7 @@ Lire le jeu, lire un lieu, et écrire le layout, les textes, les entités et les
 
 - Corps : `{ path, value?, dry? }`.
 - Réponse : `{ ok, line, changed, diff, dry? }` : une valeur structurée (une réaction `on[3]` ou `on[<longueur>]` pour en ajouter une, une condition `on[3].if`, une liste de commandes `on[3].do` ou `onEnter`, le `stage` ou le `renderer` du lieu) écrite en code à `path` dans le style du fichier ; `value` absente retire le chemin ; `dry: true` ne renvoie que le diff. 422 `{ error, errors, diff }` quand l'écriture ajouterait des erreurs de validation : depuis 4.2.1 rien n'est écrit, la garde juge le jeu tel qu'il serait.
-- Servie par : le serveur de dev et le Studio Server (la table commune, [`studio-server/src/ops/routes.ts`](../../studio-server/src/ops/routes.ts)).
+- Servie par : le serveur de dev et le Studio Server (la table commune, [`studio-server/src/ops/routes.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/ops/routes.ts)).
 - Depuis : 3.4.
 
 <a name="put-room-game-value"></a>
@@ -164,7 +170,7 @@ Lire le jeu, lire un lieu, et écrire le layout, les textes, les entités et les
 
 - Corps : `{ path, value?, dry? }`.
 - Réponse : La même chose pour le `defineGame({...})` du fichier du jeu, objectifs seulement : `objectives`, `objectives.<id>` (`{ title, done, optional?, parent? }`) ou un de ses champs ; tout autre chemin est un 400. Validée de la même façon : un objectif dont le `done` ne peut jamais être vrai est refusé.
-- Servie par : le serveur de dev et le Studio Server (la table commune, [`studio-server/src/ops/routes.ts`](../../studio-server/src/ops/routes.ts)).
+- Servie par : le serveur de dev et le Studio Server (la table commune, [`studio-server/src/ops/routes.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/ops/routes.ts)).
 - Depuis : 4.1.12.
 
 <a name="history"></a>
@@ -178,7 +184,7 @@ Ce qui a changé entre deux révisions du journal, les lieux qu'il nomme dessin�
 ### `GET /diff/:from..:to`
 
 - Réponse : Ce qui a changé entre deux révisions du journal, par ce que le jeu nomme : `{ files: [{ path, change: added|removed|changed, ids?: { added, removed, changed: [{ id, fields }] }, values?: { added, removed, changed }, opaque?, cut? }] }` ; 2 000 révisions au plus. « Changes between revisions » dans l'onglet Check. Chaque révision fait 1 à 12 chiffres.
-- Servie par : le serveur de dev et le Studio Server (la table commune, [`studio-server/src/ops/routes.ts`](../../studio-server/src/ops/routes.ts)).
+- Servie par : le serveur de dev et le Studio Server (la table commune, [`studio-server/src/ops/routes.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/ops/routes.ts)).
 - Depuis : 4.2.3.
 
 <a name="get-diff-from-to-captures"></a>
@@ -186,7 +192,7 @@ Ce qui a changé entre deux révisions du journal, les lieux qu'il nomme dessin�
 ### `GET /diff/:from..:to/captures`
 
 - Réponse : Studio local seulement : chaque lieu que le diff nomme, dessiné aux deux révisions : `{ from, to, size: [960, 600], rooms: [{ room, why, before, after, box?, same? }], cut?, ms }`. Un côté est `{ file, url }` (une data URL PNG et son fichier sous `.cache/studio/`) ou `{ missing }` (pourquoi il n'est pas dessiné : la révision ne se construit pas, le lieu n'y est pas) ; `box` `[x, y, l, h]` où ils diffèrent, `same` quand nulle part. 501 `{ unavailable, reason }` sur un Studio hébergé ou sans Playwright.
-- Servie par : le serveur de dev et le Studio Server (la table commune, [`studio-server/src/ops/routes.ts`](../../studio-server/src/ops/routes.ts)).
+- Servie par : le serveur de dev et le Studio Server (la table commune, [`studio-server/src/ops/routes.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/ops/routes.ts)).
 - Depuis : 4.4.0.
 
 <a name="post-undo"></a>
@@ -194,7 +200,7 @@ Ce qui a changé entre deux révisions du journal, les lieux qu'il nomme dessin�
 ### `POST /undo`
 
 - Réponse : `{ ok, file, what }`, ou `{ ok: false, reason }` quand il n'y a rien à annuler ; 409 quand un des fichiers de l'opération a changé depuis (une IA, un éditeur, git, un autre auteur). Elle-même une opération du journal. Sur un Studio partagé (4.2.2) chaque membre annule sa propre dernière opération, et une portée tenue par un autre membre donne un 423.
-- Servie par : le serveur de dev et le Studio Server (la table commune, [`studio-server/src/ops/routes.ts`](../../studio-server/src/ops/routes.ts)).
+- Servie par : le serveur de dev et le Studio Server (la table commune, [`studio-server/src/ops/routes.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/ops/routes.ts)).
 - Depuis : 3.4.
 
 <a name="post-redo"></a>
@@ -202,7 +208,7 @@ Ce qui a changé entre deux révisions du journal, les lieux qu'il nomme dessin�
 ### `POST /redo`
 
 - Réponse : `{ ok, file, what }`, ou `{ ok: false, reason }` quand il n'y a rien à rétablir ; 409 quand un des fichiers de l'opération a changé depuis (une IA, un éditeur, git, un autre auteur). Elle-même une opération du journal. Sur un Studio partagé (4.2.2) chaque membre rétablit sa propre dernière opération, et une portée tenue par un autre membre donne un 423.
-- Servie par : le serveur de dev et le Studio Server (la table commune, [`studio-server/src/ops/routes.ts`](../../studio-server/src/ops/routes.ts)).
+- Servie par : le serveur de dev et le Studio Server (la table commune, [`studio-server/src/ops/routes.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/ops/routes.ts)).
 - Depuis : 3.4.
 
 <a name="get-history"></a>
@@ -210,7 +216,7 @@ Ce qui a changé entre deux révisions du journal, les lieux qu'il nomme dessin�
 ### `GET /history`
 
 - Réponse : `{ undo: [what], redo: [what] }` : ce qu'une annulation et un rétablissement reprendraient, le plus récent en dernier.
-- Servie par : le serveur de dev et le Studio Server (la table commune, [`studio-server/src/ops/routes.ts`](../../studio-server/src/ops/routes.ts)).
+- Servie par : le serveur de dev et le Studio Server (la table commune, [`studio-server/src/ops/routes.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/ops/routes.ts)).
 - Depuis : 3.4.
 
 <a name="story"></a>
@@ -224,7 +230,7 @@ Le storyboard (`storyboard.json`), les regroupements de la carte du scénario (`
 ### `GET /storyboard`
 
 - Réponse : `storyboard.json`, `{ boards: [] }` s'il est absent.
-- Servie par : le serveur de dev et le Studio Server (la table commune, [`studio-server/src/ops/routes.ts`](../../studio-server/src/ops/routes.ts)).
+- Servie par : le serveur de dev et le Studio Server (la table commune, [`studio-server/src/ops/routes.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/ops/routes.ts)).
 
 <a name="put-storyboard"></a>
 
@@ -232,21 +238,21 @@ Le storyboard (`storyboard.json`), les regroupements de la carte du scénario (`
 
 - Corps : `{ boards: [...] }`.
 - Réponse : `{ ok, changed }` : un storyboard inchangé n'est pas réécrit, un storyboard modifié est écrit de façon compacte (ce qui tient sur 120 colonnes reste sur une ligne).
-- Servie par : le serveur de dev et le Studio Server (la table commune, [`studio-server/src/ops/routes.ts`](../../studio-server/src/ops/routes.ts)).
+- Servie par : le serveur de dev et le Studio Server (la table commune, [`studio-server/src/ops/routes.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/ops/routes.ts)).
 
 <a name="post-storyboard-markdown"></a>
 
 ### `POST /storyboard/markdown`
 
 - Réponse : `{ ok, file, bytes, boards, panels }` : `games/<id>/storyboard.md` écrit à partir du `storyboard.json` enregistré (le même texte que `npm run page:storyboard -- --md`) ; 404 sans `storyboard.json`.
-- Servie par : le serveur de dev et le Studio Server (la table commune, [`studio-server/src/ops/routes.ts`](../../studio-server/src/ops/routes.ts)).
+- Servie par : le serveur de dev et le Studio Server (la table commune, [`studio-server/src/ops/routes.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/ops/routes.ts)).
 
 <a name="get-groupings"></a>
 
 ### `GET /groupings`
 
 - Réponse : Le fichier des regroupements, `{ groupings: [{ id, kind: chapter|puzzle|character, title, refs }] }`.
-- Servie par : le serveur de dev et le Studio Server (la table commune, [`studio-server/src/ops/routes.ts`](../../studio-server/src/ops/routes.ts)).
+- Servie par : le serveur de dev et le Studio Server (la table commune, [`studio-server/src/ops/routes.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/ops/routes.ts)).
 - Depuis : 4.2.3.
 
 <a name="put-groupings"></a>
@@ -255,7 +261,7 @@ Le storyboard (`storyboard.json`), les regroupements de la carte du scénario (`
 
 - Corps : `{ groupings: [...] }`.
 - Réponse : Écrit le fichier des regroupements, vérifié : ids uniques et en minuscules, sortes connues, références sans espace, 500 au plus de chaque.
-- Servie par : le serveur de dev et le Studio Server (la table commune, [`studio-server/src/ops/routes.ts`](../../studio-server/src/ops/routes.ts)).
+- Servie par : le serveur de dev et le Studio Server (la table commune, [`studio-server/src/ops/routes.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/ops/routes.ts)).
 - Depuis : 4.2.3.
 
 <a name="get-map"></a>
@@ -263,7 +269,7 @@ Le storyboard (`storyboard.json`), les regroupements de la carte du scénario (`
 ### `GET /map`
 
 - Réponse : La carte du scénario dérivée des regroupements et de l'IR : `{ groupings: [{ …, refs: [{ ref, kind, at? }] }], ungrouped: { <sorte>: [refs] } }`.
-- Servie par : le serveur de dev et le Studio Server (la table commune, [`studio-server/src/ops/routes.ts`](../../studio-server/src/ops/routes.ts)).
+- Servie par : le serveur de dev et le Studio Server (la table commune, [`studio-server/src/ops/routes.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/ops/routes.ts)).
 - Depuis : 4.2.3.
 
 <a name="get-notes"></a>
@@ -271,7 +277,7 @@ Le storyboard (`storyboard.json`), les regroupements de la carte du scénario (`
 ### `GET /notes`
 
 - Réponse : `{ entries: Note[] }`, avec `Note = { id, about, author, text, at, edited? }`.
-- Servie par : le serveur de dev et le Studio Server (la table commune, [`studio-server/src/ops/routes.ts`](../../studio-server/src/ops/routes.ts)).
+- Servie par : le serveur de dev et le Studio Server (la table commune, [`studio-server/src/ops/routes.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/ops/routes.ts)).
 
 <a name="post-notes"></a>
 
@@ -279,7 +285,7 @@ Le storyboard (`storyboard.json`), les regroupements de la carte du scénario (`
 
 - Corps : `{ about?, author?, text, task? }`.
 - Réponse : La nouvelle `Note`, ajoutée à `notes.json` (créé à la première écriture) ; `author` vaut `you` par défaut, `at` est une date ISO. `task: true` marque une demande pour un agent connecté en MCP.
-- Servie par : le serveur de dev et le Studio Server (la table commune, [`studio-server/src/ops/routes.ts`](../../studio-server/src/ops/routes.ts)).
+- Servie par : le serveur de dev et le Studio Server (la table commune, [`studio-server/src/ops/routes.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/ops/routes.ts)).
 
 <a name="put-notes-id"></a>
 
@@ -287,14 +293,14 @@ Le storyboard (`storyboard.json`), les regroupements de la carte du scénario (`
 
 - Corps : `{ text, about? }`.
 - Réponse : La `Note` mise à jour : texte débarrassé des espaces superflus, `edited` réglé à maintenant ; `at`, `author` et l'ordre inchangés. 400 pour un texte vide (ou un `about` qui n'est pas une chaîne), 404 pour un id inconnu.
-- Servie par : le serveur de dev et le Studio Server (la table commune, [`studio-server/src/ops/routes.ts`](../../studio-server/src/ops/routes.ts)).
+- Servie par : le serveur de dev et le Studio Server (la table commune, [`studio-server/src/ops/routes.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/ops/routes.ts)).
 
 <a name="delete-notes-id"></a>
 
 ### `DELETE /notes/:id`
 
 - Réponse : `{ ok }` : la note retirée de `notes.json` ; 404 pour un id inconnu.
-- Servie par : le serveur de dev et le Studio Server (la table commune, [`studio-server/src/ops/routes.ts`](../../studio-server/src/ops/routes.ts)).
+- Servie par : le serveur de dev et le Studio Server (la table commune, [`studio-server/src/ops/routes.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/ops/routes.ts)).
 
 <a name="checks"></a>
 
@@ -307,21 +313,21 @@ Le validateur, le solveur, le lint, les playtests, la couverture du storyboard, 
 ### `POST /validate`
 
 - Réponse : `{ ok, errors: string[], warnings: string[], ms }`.
-- Servie par : le serveur de dev et le Studio Server (la table commune, [`studio-server/src/ops/routes.ts`](../../studio-server/src/ops/routes.ts)).
+- Servie par : le serveur de dev et le Studio Server (la table commune, [`studio-server/src/ops/routes.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/ops/routes.ts)).
 
 <a name="post-report"></a>
 
 ### `POST /report`
 
 - Réponse : Le profileur de contenu : `{ report, markdown, ms }`, ce que représente chaque lieu, objet et personnage et ce qui est maigre (`src/engine/tools/report.ts`, l'outil MCP `content_report`).
-- Servie par : le serveur de dev et le Studio Server (la table commune, [`studio-server/src/ops/routes.ts`](../../studio-server/src/ops/routes.ts)).
+- Servie par : le serveur de dev et le Studio Server (la table commune, [`studio-server/src/ops/routes.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/ops/routes.ts)).
 
 <a name="get-graph"></a>
 
 ### `GET /graph`
 
 - Réponse : La carte du monde : `{ graph, svg, dot }`, les lieux et les passages entre eux (`src/engine/tools/graph.ts`, l'outil MCP `world_graph`).
-- Servie par : le serveur de dev et le Studio Server (la table commune, [`studio-server/src/ops/routes.ts`](../../studio-server/src/ops/routes.ts)).
+- Servie par : le serveur de dev et le Studio Server (la table commune, [`studio-server/src/ops/routes.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/ops/routes.ts)).
 
 <a name="post-puzzle"></a>
 
@@ -329,21 +335,21 @@ Le validateur, le solveur, le lint, les playtests, la couverture du storyboard, 
 
 - Corps : `{ id? }`.
 - Réponse : Le graphe des énigmes : `{ graph, svg, dot, markdown, classes, id? }`, ce dont chaque règle a besoin et ce qu'elle change ; `markdown` est la vue d'ensemble, ou avec `id` la fiche de cet objet, drapeau ou accessoire ; `classes` dit pourquoi le solveur garde chaque nœud (critical, world, visible ou dead). L'outil MCP `puzzle_graph`.
-- Servie par : le serveur de dev et le Studio Server (la table commune, [`studio-server/src/ops/routes.ts`](../../studio-server/src/ops/routes.ts)).
+- Servie par : le serveur de dev et le Studio Server (la table commune, [`studio-server/src/ops/routes.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/ops/routes.ts)).
 
 <a name="post-coverage"></a>
 
 ### `POST /coverage`
 
 - Réponse : `{ coverage, markdown, ms }` : le storyboard enregistré confronté au contenu (`src/engine/tools/coverage.ts` : par board et par case, chaque lieu, locuteur, réplique, sujet, son et action ok / partial / missing / unknown).
-- Servie par : le serveur de dev et le Studio Server (la table commune, [`studio-server/src/ops/routes.ts`](../../studio-server/src/ops/routes.ts)).
+- Servie par : le serveur de dev et le Studio Server (la table commune, [`studio-server/src/ops/routes.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/ops/routes.ts)).
 
 <a name="post-playtests"></a>
 
 ### `POST /playtests`
 
 - Réponse : `{ report, markdown, files, ms }` : les playtests de `games/<id>/playtests/` rejoués et cumulés (`src/engine/tools/playtests.ts`).
-- Servie par : le serveur de dev et le Studio Server (la table commune, [`studio-server/src/ops/routes.ts`](../../studio-server/src/ops/routes.ts)).
+- Servie par : le serveur de dev et le Studio Server (la table commune, [`studio-server/src/ops/routes.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/ops/routes.ts)).
 
 <a name="post-lint"></a>
 
@@ -351,7 +357,7 @@ Le validateur, le solveur, le lint, les playtests, la couverture du storyboard, 
 
 - Corps : `{ prove? }`.
 - Réponse : `{ lint, markdown, mode, ms }` : le lint de contenu après une passe du solveur (`src/engine/tools/lint.ts` ; `prove` : la recherche exhaustive d'abord).
-- Servie par : le serveur de dev et le Studio Server (la table commune, [`studio-server/src/ops/routes.ts`](../../studio-server/src/ops/routes.ts)).
+- Servie par : le serveur de dev et le Studio Server (la table commune, [`studio-server/src/ops/routes.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/ops/routes.ts)).
 
 <a name="post-solve"></a>
 
@@ -359,14 +365,14 @@ Le validateur, le solveur, le lint, les playtests, la couverture du storyboard, 
 
 - Corps : `{ from?: checkpoint, prove? }`.
 - Réponse : `{ finished, states, truncated, path, roomsReached, unlockedReached, flagsReached, itemsNeverUsed, unusedItems, deadEnds: [{ room, inventory, path }], errors, from, ms, profile }` ; `profile` est le `SolveProfile` de `src/engine/tools/solve.ts`. 400 pour un checkpoint inconnu. 20 000 états au plus ; `prove` lance la recherche exhaustive au lieu du témoin. Sur le Studio Server il tourne sur l'application de traitement, sous une limite de temps.
-- Servie par : le serveur de dev et le Studio Server (la table commune, [`studio-server/src/ops/routes.ts`](../../studio-server/src/ops/routes.ts)).
+- Servie par : le serveur de dev et le Studio Server (la table commune, [`studio-server/src/ops/routes.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/ops/routes.ts)).
 
 <a name="get-ir"></a>
 
 ### `GET /ir`
 
 - Réponse : L'IR du jeu ([référence du DSL](FR-Creer-Reference-DSL#game-as-data)) : sa logique en données avec le `fichier:ligne` de chaque id (`provenance`) et l'empreinte des extensions de confiance ; le même JSON que `npm run ir -- --json`.
-- Servie par : le serveur de dev et le Studio Server (la table commune, [`studio-server/src/ops/routes.ts`](../../studio-server/src/ops/routes.ts)).
+- Servie par : le serveur de dev et le Studio Server (la table commune, [`studio-server/src/ops/routes.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/ops/routes.ts)).
 - Depuis : 4.1.12.
 
 <a name="voices"></a>
@@ -380,7 +386,7 @@ La table des voix de chaque langue (`voices.json`) et la matrice héros × langu
 ### `GET /voices[/:lang]`
 
 - Réponse : La table des voix d'une langue (celle du jeu par défaut ; une langue inconnue y revient) : `{ lang, langs, statuses, rows }`.
-- Servie par : le serveur de dev et le Studio Server (la table commune, [`studio-server/src/ops/routes.ts`](../../studio-server/src/ops/routes.ts)).
+- Servie par : le serveur de dev et le Studio Server (la table commune, [`studio-server/src/ops/routes.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/ops/routes.ts)).
 - Depuis : 3.4.
 
 <a name="put-voices-lang-id"></a>
@@ -389,7 +395,7 @@ La table des voix de chaque langue (`voices.json`) et la matrice héros × langu
 
 - Corps : `{ status?, note?, actor? }` (`null` compte comme absent).
 - Réponse : `{ ok }`, la ligne écrite dans `voices.json` (statut `draft`, note et acteur vides par défaut). L'id est celui de la réplique, encodé dans l'URL par le client : un clip d'une réplique à aiguillages a pour clé `<id>~<flag>=<value>` (4.3.0, `=` envoyé en `%3D`) ; 404 quand le jeu n'a pas cette réplique ; un champ qui n'est pas une chaîne donne un 400.
-- Servie par : le serveur de dev et le Studio Server (la table commune, [`studio-server/src/ops/routes.ts`](../../studio-server/src/ops/routes.ts)).
+- Servie par : le serveur de dev et le Studio Server (la table commune, [`studio-server/src/ops/routes.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/ops/routes.ts)).
 - Depuis : 3.4.
 
 <a name="get-voices-lang-csv"></a>
@@ -397,7 +403,7 @@ La table des voix de chaque langue (`voices.json`) et la matrice héros × langu
 ### `GET /voices/:lang/csv`
 
 - Réponse : `{ lang, csv }` : la table des voix en CSV.
-- Servie par : le serveur de dev et le Studio Server (la table commune, [`studio-server/src/ops/routes.ts`](../../studio-server/src/ops/routes.ts)).
+- Servie par : le serveur de dev et le Studio Server (la table commune, [`studio-server/src/ops/routes.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/ops/routes.ts)).
 - Depuis : 3.4.
 
 <a name="get-hero-matrix"></a>
@@ -405,7 +411,7 @@ La table des voix de chaque langue (`voices.json`) et la matrice héros × langu
 ### `GET /hero-matrix`
 
 - Réponse : La matrice héros × langue (`src/engine/tools/hero-matrix.ts`), en lecture seule : `{ langs, flags, columns, rows, truncated? }`, les `cells[colonne][langue]` de chaque ligne `{ text, want, clip?, file?, fallback?, missing?, borrowed?, unlisted? }` et ses `untranslated`, `agreement`, `problem`.
-- Servie par : le serveur de dev et le Studio Server (la table commune, [`studio-server/src/ops/routes.ts`](../../studio-server/src/ops/routes.ts)).
+- Servie par : le serveur de dev et le Studio Server (la table commune, [`studio-server/src/ops/routes.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/ops/routes.ts)).
 - Depuis : 4.4.0.
 
 <a name="feed"></a>
@@ -420,21 +426,21 @@ Les évènements envoyés par le serveur de dev et les captures de lieux qu'il r
 
 - Corps : `{ room, checkpoint? }`.
 - Réponse : `{ file, url }` : un PNG du lieu (les surcouches de l'éditeur masquées) sous `.cache/studio/<game>-<room>[-<checkpoint>].png`, servi à `url` (`GET screenshots/<name>.png`). 400 sans `room` ; 501 `{ unavailable: true, reason, error }` si Playwright ou son Chromium manque.
-- Servie par : le serveur de dev et le Studio Server (la table commune, [`studio-server/src/ops/routes.ts`](../../studio-server/src/ops/routes.ts)).
+- Servie par : le serveur de dev et le Studio Server (la table commune, [`studio-server/src/ops/routes.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/ops/routes.ts)).
 
 <a name="get-screenshots-name"></a>
 
 ### `GET /screenshots/:name`
 
 - Réponse : Le PNG qu'une capture a écrit (`image/png`, sans cache) ; 404 `no such screenshot`. `name` est fait de lettres, chiffres, `.`, `_` et `-`, et finit par `.png`.
-- Servie par : le serveur de dev seulement ([`tools/studio/plugin.ts`](../../tools/studio/plugin.ts)).
+- Servie par : le serveur de dev seulement ([`tools/studio/plugin.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/studio/plugin.ts)).
 
 <a name="get-events"></a>
 
 ### `GET /events`
 
 - Réponse : Évènements envoyés par le serveur (SSE) : `{ type: 'hello', game }` à la connexion, puis `{ type: 'changed', file }` quand un fichier du dossier du jeu change sur le disque (`file` relatif à ce dossier, par exemple `rooms/house.ts` ; les dotfiles, les sauvegardes d'éditeur et `private/` sont ignorés ; anti-rebond de 150 ms par fichier) ; un commentaire `: ping` toutes les 25 s.
-- Servie par : le serveur de dev seulement ([`tools/studio/plugin.ts`](../../tools/studio/plugin.ts)).
+- Servie par : le serveur de dev seulement ([`tools/studio/plugin.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/studio/plugin.ts)).
 
 <a name="assets"></a>
 
@@ -447,21 +453,21 @@ Chaque image et chaque son du jeu avec l'endroit où il sert, les prompts d'imag
 ### `GET /assets`
 
 - Réponse : `{ sheets: [{ id, kind: 'sprites' | 'furniture' | 'talk', character?, grid, promptKind?, cells: [{ id, file, w, h, used, ids, prepared, asset?, backups, mtime, missing? }] }], decors: [{ name, rooms, …cell }], sounds: { music, sfx: [{ id, kind, file, used, prepared, asset?, backups }] }, missing, unprepared, prompts: { sheets: [{ id, kind, markdown, missingMarkdown? }], style } }`.
-- Servie par : le serveur de dev seulement ([`tools/studio/assets.ts`](../../tools/studio/assets.ts)).
+- Servie par : le serveur de dev seulement ([`tools/studio/assets.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/studio/assets.ts)).
 
 <a name="get-assets-file-path"></a>
 
 ### `GET /assets/file/:path`
 
 - Réponse : Un fichier source de `art/` ou `audio/`, son chemin relatif au dossier du jeu ; tout autre chemin est un 404 `no such file`.
-- Servie par : le serveur de dev seulement ([`tools/studio/assets.ts`](../../tools/studio/assets.ts)).
+- Servie par : le serveur de dev seulement ([`tools/studio/assets.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/studio/assets.ts)).
 
 <a name="get-assets-prompts"></a>
 
 ### `GET /assets/prompts`
 
 - Réponse : `{ markdown }` : tout le document de `npm run prompts` ; `?missing=1` donne celui de `npm run prompts -- --missing`.
-- Servie par : le serveur de dev seulement ([`tools/studio/assets.ts`](../../tools/studio/assets.ts)).
+- Servie par : le serveur de dev seulement ([`tools/studio/assets.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/studio/assets.ts)).
 
 <a name="post-assets-sheet"></a>
 
@@ -469,7 +475,7 @@ Chaque image et chaque son du jeu avec l'endroit où il sert, les prompts d'imag
 
 - Corps : `{ sheetId, grid?: '6x4', cells?: 'r1c1,r2c3', data }`, `data` en base64 ou en data URL.
 - Réponse : `{ ok, file, output, written, backups, cells }` : la planche enregistrée en `private/sheets/<sheetId>-<heure>.<ext>` et découpée par `tools/cut-sheet.py` dans `art/<sheetId>/`. 409 `{ conflicts }` quand des cases de cette planche existent et que `cells` ne les nomme pas ; une case nommée qui existe est d'abord gardée en `<case>_v<N>.png`.
-- Servie par : le serveur de dev seulement ([`tools/studio/assets.ts`](../../tools/studio/assets.ts)).
+- Servie par : le serveur de dev seulement ([`tools/studio/assets.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/studio/assets.ts)).
 
 <a name="post-assets-cell"></a>
 
@@ -477,7 +483,7 @@ Chaque image et chaque son du jeu avec l'endroit où il sert, les prompts d'imag
 
 - Corps : `{ sheetId, cell, data, key?: 'auto' | 'always' | 'never' }`.
 - Réponse : `{ ok, file, backup?, keyed: 'keyed' | 'kept' | 'opaque', cell }` : `art/<sheetId>/<case>.png` remplacé (ou ajouté), l'ancien fichier gardé en `<case>_v<N>.png` ; un fond uni est détouré avec la règle du découpeur.
-- Servie par : le serveur de dev seulement ([`tools/studio/assets.ts`](../../tools/studio/assets.ts)).
+- Servie par : le serveur de dev seulement ([`tools/studio/assets.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/studio/assets.ts)).
 
 <a name="post-assets-sound"></a>
 
@@ -485,7 +491,7 @@ Chaque image et chaque son du jeu avec l'endroit où il sert, les prompts d'imag
 
 - Corps : `{ kind: 'music' | 'sfx', file, data }`.
 - Réponse : `{ ok, file, backup? }` : écrit dans `audio/<kind>/<file>` (tout format que lit ffmpeg), l'ancien fichier gardé en sauvegarde.
-- Servie par : le serveur de dev seulement ([`tools/studio/assets.ts`](../../tools/studio/assets.ts)).
+- Servie par : le serveur de dev seulement ([`tools/studio/assets.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/studio/assets.ts)).
 
 <a name="post-assets-decor"></a>
 
@@ -493,14 +499,14 @@ Chaque image et chaque son du jeu avec l'endroit où il sert, les prompts d'imag
 
 - Corps : `{ name, data }`, un PNG ou un JPEG.
 - Réponse : `{ ok, file, backup? }` : écrit dans `art/decor/<name>.<ext>`, l'ancienne image gardée en `<name>_v<N>.<ext>`.
-- Servie par : le serveur de dev seulement ([`tools/studio/assets.ts`](../../tools/studio/assets.ts)).
+- Servie par : le serveur de dev seulement ([`tools/studio/assets.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/studio/assets.ts)).
 
 <a name="post-assets-prepare"></a>
 
 ### `POST /assets/prepare`
 
 - Réponse : Lance `npm run assets` : `{ ok, code, output }`. Avec `?stream=1`, la sortie en texte brut pendant l'exécution, terminée par `[exit <code>]`.
-- Servie par : le serveur de dev seulement ([`tools/studio/assets.ts`](../../tools/studio/assets.ts)).
+- Servie par : le serveur de dev seulement ([`tools/studio/assets.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/studio/assets.ts)).
 
 <a name="assistant"></a>
 
@@ -514,7 +520,7 @@ L'Assistant du Studio sur le serveur de dev : une conversation relayée vers un 
 
 - Corps : `{ provider: { kind, baseUrl, model, apiKey? }, messages: [{ role: 'user' | 'assistant', content }], context? }`.
 - Réponse : Évènements envoyés par le serveur pour la conversation : `{ type: 'text', delta }`, `{ type: 'tool_call', id, name, args }`, `{ type: 'tool_result', id, name, result, isError? }`, `{ type: 'done', usage?, wrote?, stopped? }`, `{ type: 'error', message }`. Les appels d'outils du modèle s'exécutent sur le jeu par le registre des outils MCP ([outils MCP](FR-Studio-Outils-MCP)). La clé d'API arrive avec chaque requête et ne vit en mémoire que le temps de celle-ci, jamais sur disque ni dans un journal. 400 pour un fournisseur ou une conversation invalide : `kind` vaut `openai`, `anthropic` ou `ollama` ; `baseUrl` est une URL http(s) sans identifiants, l'origine d'un fournisseur connu ou un Ollama sur la boucle locale, sinon refusée sauf `WEB_SCUMM_ALLOW_CUSTOM_PROVIDER=1`, et alors en HTTPS vers un hôte public seulement ; `model` obligatoire ; le dernier message est celui de l'utilisateur.
-- Servie par : le serveur de dev seulement ([`tools/studio/assistant.ts`](../../tools/studio/assistant.ts)).
+- Servie par : le serveur de dev seulement ([`tools/studio/assistant.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/studio/assistant.ts)).
 
 <a name="post-assistant-task"></a>
 
@@ -522,10 +528,10 @@ L'Assistant du Studio sur le serveur de dev : une conversation relayée vers un 
 
 - Corps : `{ text, about? }`.
 - Réponse : La nouvelle note, marquée `task: true`, auteur `you` : une demande pour un agent connecté en MCP, sans clé. 400 sans `text`.
-- Servie par : le serveur de dev seulement ([`tools/studio/assistant.ts`](../../tools/studio/assistant.ts)).
+- Servie par : le serveur de dev seulement ([`tools/studio/assistant.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/studio/assistant.ts)).
 
 <!-- generated:end -->
 
 ---
 
-[Modifier la source de cette page](https://github.com/wanoo/quest-n-click/edit/main/wiki/fr/studio.api.md) · [Signaler une erreur](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.api%20(fr%2C%204.4.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/studio.api.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.api%20(fr%2C%204.5.3))

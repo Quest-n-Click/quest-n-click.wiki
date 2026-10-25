@@ -1,11 +1,17 @@
 # Images : prompts, découpe des planches, transparence, échelle
 
-> [English](EN-Create-Images) · Type : procédure + référence + dépannage · Public : auteur · Contexte : dépôt du moteur, projet créé · Statut : prête · S'applique depuis : 4.2.5
+> [English](EN-Create-Images) · Procédure + référence + dépannage · Publiée, relue en partie par une personne · S'applique depuis : 4.2.5
 
 Les images d’un jeu se génèrent en planches (une grille de figures sur un fond uni ou transparent), se découpent en un
 fichier par case, puis se préparent pour le navigateur. Cette page mène d’une description de personnage à une image
 affichée par le jeu, et dit quoi faire quand une nouvelle image n’apparaît pas. Elle sert aussi de référence : comment
 une image est nommée, les modèles de prompts, et les règles qui gardent les images cohérentes.
+
+<details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
+
+> Public : auteur · Contexte : dépôt du moteur, projet créé
+
+</details>
 
 <a name="what-you-get"></a>
 
@@ -24,7 +30,7 @@ Les deux contextes, avec des noms de commande différents :
 - **Dépôt du moteur** : le jeu est `games/<id>/` ; les commandes sont des scripts npm (`npm run prompts`,
   `npm run assets`) et les outils Python de `tools/`.
 - **Projet créé** (avec `quest-n-click create`) : le jeu est `game/` ; les commandes passent par la commande du moteur,
-  `npx quest-n-click prompts` et `npm run assets` ; les outils Python sont dans `node_modules/quest-n-click/tools/`.
+  `npx quest-n-click prompts` et `npm run assets` ; les outils Python sont dans `node_modules/@quest-n-click/engine/tools/`.
 
 Ce que dit cette page est vrai à partir de 4.2.5 (le nom de commande `quest-n-click` ; le choix du fond des planches
 date de 4.2.4). L’onglet **Assets** du Studio fait la même découpe depuis le navigateur : voir
@@ -105,7 +111,7 @@ Sur votre machine, à la racine du dépôt du moteur ou du projet créé. Chaque
 
    ```bash
    # dans le projet créé
-   python3 node_modules/quest-n-click/tools/cut-sheet.py <sheet.png> <sheet-id> --out game/art
+   python3 node_modules/@quest-n-click/engine/tools/cut-sheet.py <sheet.png> <sheet-id> --out game/art
    ```
 
    Ne découpez que la nouvelle planche. Le découpeur écrase sans demander une case qui existe déjà : donnez `--cells`
@@ -691,14 +697,14 @@ Les raisons de conception derrière ces règles sont dans [Concevoir des énigme
 
 ## Références
 
-- [`tools/prompts.ts`](../../tools/prompts.ts), [`tools/cut-sheet.py`](../../tools/cut-sheet.py),
-  [`tools/check-alpha.py`](../../tools/check-alpha.py), [`tools/pick-bg.py`](../../tools/pick-bg.py),
-  [`tools/refs.ts`](../../tools/refs.ts), [`tools/assets.py`](../../tools/assets.py),
-  [`src/engine/dom/assets.ts`](../../src/engine/dom/assets.ts) (la version `?v=` des URL d’assets).
+- [`tools/prompts.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/prompts.ts), [`tools/cut-sheet.py`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/cut-sheet.py),
+  [`tools/check-alpha.py`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/check-alpha.py), [`tools/pick-bg.py`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/pick-bg.py),
+  [`tools/refs.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/refs.ts), [`tools/assets.py`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/assets.py),
+  [`src/engine/dom/assets.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/dom/assets.ts) (la version `?v=` des URL d’assets).
 - [Outils d’image](FR-Installer-Outils-Images) · [Assets et découpe dans le Studio](FR-Studio-Assets) ·
   [Provenance des assets](FR-Creer-Provenance-Des-Assets) · [Pages de relecture](FR-Creer-Pages-De-Relecture) ·
   [Bruitages](FR-Creer-Bruitages).
 
 ---
 
-[Modifier la source de cette page](https://github.com/wanoo/quest-n-click/edit/main/wiki/fr/create.images.md) · [Signaler une erreur](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.images%20(fr%2C%204.4.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.images.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.images%20(fr%2C%204.5.3))

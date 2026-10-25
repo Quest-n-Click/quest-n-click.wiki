@@ -1,13 +1,19 @@
 # MCP local : configurer chaque client
 
-> [English](EN-Studio-MCP-Setup) · Type : procédure · Public : auteur · Contexte : Studio local · Statut : prête · S'applique depuis : 4.2.5
->
-> **Le Studio local** · contrat : stable · vérifié par la CI (matrice de support de la 4.4.0, 2026-10-23) : Chromium de bout en bout (les vérifications du Studio) ; Windows : la suite unitaire seulement · vérifications automatiques : jobs `e2e`, `windows` ; plan de CI `e2e`, `windows` ; 2 fichiers de tests · passes humaines : `studio-hero-matrix` pas faite ([#238](https://github.com/wanoo/quest-n-click/issues/238)) · limites connues : `no-docs-remote`
+> [English](EN-Studio-MCP-Setup) · Procédure · Publiée, relue en partie par une personne · S'applique depuis : 4.2.5
 
 `npm run mcp` lance un serveur Model Context Protocol en stdio qui donne à n'importe quel assistant IA les opérations
 du Studio comme des outils : Claude Code, Claude Desktop, Cursor, Codex CLI, Gemini CLI ou un agent maison lisent et
 modifient alors un jeu comme le fait le Studio, et vous voyez le résultat en direct dans `npm run studio`. Cette page
 branche chaque client.
+
+<details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
+
+> Public : auteur · Contexte : Studio local
+>
+> **Le Studio local** · contrat : stable · vérifié par la CI (matrice de support de la 4.4.0, 2026-10-23) : Chromium de bout en bout (les vérifications du Studio) ; Windows : la suite unitaire seulement · vérifications automatiques : jobs `e2e`, `windows` ; plan de CI `e2e`, `windows` ; 2 fichiers de tests · passes humaines : `studio-hero-matrix` pas faite ([#238](https://github.com/Quest-n-Click/quest-n-click/issues/238)) · limites connues : `no-docs-remote`
+
+</details>
 
 <a name="what-you-get"></a>
 
@@ -20,9 +26,9 @@ Votre client IA liste un serveur `quest-n-click` avec des outils comme `list_roo
 
 ## Le serveur
 
-- **Lancé par** `npm run mcp` dans le dépôt du moteur ([`tools/mcp/server.ts`](../../tools/mcp/server.ts), SDK
+- **Lancé par** `npm run mcp` dans le dépôt du moteur ([`tools/mcp/server.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/mcp/server.ts), SDK
   `@modelcontextprotocol/sdk` 1.x). Il s'appelle `quest-n-click` et annonce la version du moteur.
-- **Les outils** sont définis une seule fois dans [`tools/studio/tools.ts`](../../tools/studio/tools.ts), partagés
+- **Les outils** sont définis une seule fois dans [`tools/studio/tools.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/studio/tools.ts), partagés
   avec l'Assistant du Studio ; la liste : [Outils MCP](FR-Studio-Outils-MCP). Deux ressources : `webscumm://game`
   (= `list_rooms`) et `webscumm://room/<id>` (= `get_room`), en JSON.
 - **Le jeu** se choisit comme pour chaque outil : `GAME=<id>` (ou `GAME_DIR=<dossier>`), sinon le dernier jeu choisi
@@ -172,7 +178,7 @@ client.
 
 > *S'applique depuis la 4.5.0*
 
-Depuis la 4.5.0, trois outils lisent ce wiki ([`tools/studio/tools.ts`](../../tools/studio/tools.ts)) :
+Depuis la 4.5.0, trois outils lisent ce wiki ([`tools/studio/tools.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/studio/tools.ts)) :
 
 - `search_docs { query, lang?, audience?, context?, version?, type?, includeArchived?, limit?, cursor? }` : des mots ou
   une question en français ou en anglais ; chaque résultat est `id#section` avec son titre, son type, son contexte, ses
@@ -184,8 +190,8 @@ Depuis la 4.5.0, trois outils lisent ce wiki ([`tools/studio/tools.ts`](../../to
   suite.
 
 `read_doc { name }` répond toujours comme en 4.4.0 : une des huit pages historiques (`CONTENT_GUIDE`, `ENGINE`,
-`TOOLS`, `STUDIO`, `WORKFLOW`, `AUDIO`, `UPGRADING`, `CLASSICS`), entière, en un seul bloc de texte ; les autres
-arguments sont alors ignorés. Depuis la 4.5.0, cette page est reconstruite à partir des sections du wiki dans l'ordre
+`TOOLS`, `STUDIO`, `WORKFLOW`, `AUDIO`, `UPGRADING`, `CLASSICS`), en un seul bloc de texte, peut-être abrégée
+(ci-dessous) ; les autres arguments sont alors ignorés. Depuis la 4.5.0, cette page est reconstruite à partir des sections du wiki dans l'ordre
 de l'ancienne page (`wiki/legacy.json`), dans la limite de 1,5 fois sa taille en 4.4.0 : quand les sections en disent
 plus, les plus longues donnent leur titre, leur premier paragraphe et le `read_doc { id, section }` qui renvoie la
 suite. Donner à la fois `name` et `id`, ou aucun des deux, est une erreur d'outil :
@@ -241,10 +247,10 @@ fichiers du jeu quand un outil écrit, comme le ferait le Studio.
 
 ## Références
 
-- [`tools/mcp/server.ts`](../../tools/mcp/server.ts), [`tools/mcp/tools-server.ts`](../../tools/mcp/tools-server.ts),
-  [`.mcp.json`](../../.mcp.json), [`.cursor/mcp.json`](../../.cursor/mcp.json).
+- [`tools/mcp/server.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/mcp/server.ts), [`tools/mcp/tools-server.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/mcp/tools-server.ts),
+  [`.mcp.json`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/.mcp.json), [`.cursor/mcp.json`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/.cursor/mcp.json).
 - [Outils MCP](FR-Studio-Outils-MCP), [MCP distant](FR-Equipe-MCP-Distant), [Travailler avec une IA](FR-Creer-Travailler-Avec-Une-IA).
 
 ---
 
-[Modifier la source de cette page](https://github.com/wanoo/quest-n-click/edit/main/wiki/fr/studio.mcp-setup.md) · [Signaler une erreur](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.mcp-setup%20(fr%2C%204.4.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/studio.mcp-setup.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.mcp-setup%20(fr%2C%204.5.3))

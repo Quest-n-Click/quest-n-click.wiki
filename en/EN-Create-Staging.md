@@ -1,11 +1,17 @@
 # Staging: wide rooms and animations
 
-> [Français](FR-Creer-Mise-En-Scene) · Type: reference · Audience: author · Context: engine repository, created project · Status: ready · Applies from: 4.3.0
+> [Français](FR-Creer-Mise-En-Scene) · Reference · Published, reviewed by a person · Applies from: 4.3.0
 
 How a room moves: a room wider than the screen with a camera that follows the hero, prop animations whose frames
 trigger sounds and effects, and the player's settings that change how all of it plays (reduced motion, text speed,
 volumes). This page is the reference of `layout.width`, the `camera` command, `PropDef.anims`, `play`, `stopAnim`,
 frame events and `settings`.
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: author · Context: engine repository, created project
+
+</details>
 
 <a name="overview"></a>
 
@@ -86,7 +92,7 @@ props: {
 on: [{ verb: 'open', a: 'pantry', do: [{ play: ['pantry', 'rattle'] }, 'Locked.'] }],
 ```
 
-An animation (`PropAnim`, [src/engine/core/types/content.ts](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/src/engine/core/types/content.ts)) has:
+An animation (`PropAnim`, [src/engine/core/types/content.ts](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/core/types/content.ts)) has:
 
 | Field | Meaning |
 |---|---|
@@ -177,4 +183,4 @@ and [Accessibility](EN-Play-Accessibility).
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/create.staging.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.staging%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.staging.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.staging%20(en%2C%204.5.3))

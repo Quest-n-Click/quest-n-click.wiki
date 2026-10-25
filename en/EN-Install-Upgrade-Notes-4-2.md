@@ -1,6 +1,6 @@
 # Upgrade notes: 4.2
 
-> [Français](FR-Installer-Notes-Mise-A-Jour-4-2) · Type: reference · Audience: author · Context: created project · Status: ready · Applies from: 4.2.0
+> [Français](FR-Installer-Notes-Mise-A-Jour-4-2) · Reference · Published, partly reviewed by a person · Applies from: 4.2.0
 
 What each release of the 4.2 line changed, from 4.1.20 to 4.2.5, kept unchanged. From 4.2.0 the project follows
 strict SemVer: a 4.2.x only fixes, a minor only adds. None of these releases asks a game to change: the public API,
@@ -10,6 +10,12 @@ the content format and the save envelope are 4.2.0's (D40). Most notes are for t
 The upgrade itself is [Upgrade](EN-Install-Upgrade). The section numbers are those of the former
 `docs/en/UPGRADING.md`, so "§38" still finds its section. Where a note names `STUDIO-SERVER` or `CONTENT_GUIDE`, the
 same content is now in the Team, Clever and Create pages of this wiki.
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: author · Context: created project
+
+</details>
 
 <a name="from-4-1-20-to-4-2-0"></a>
 
@@ -139,9 +145,9 @@ toward the hero. If a scene relied on the old facing, write `{ face: 'right', wh
 
 **web-scumm becomes quest'n'click** (D47). Nothing to change: a game made for 4.2.4 installs, builds, plays and saves
 as before, under its old names. The engine installs from `releases/download/v4.2.5/…`, where the repository is now
-`github.com/wanoo/quest-n-click` (the old `github.com/wanoo/web-scumm` links redirect, release downloads included).
-The sample game and the Studio's demo moved to `https://wanoo.github.io/quest-n-click/`: the old address redirects
-there, but update a bookmark or a link to `wanoo.github.io/quest-n-click`.
+`github.com/Quest-n-Click/quest-n-click` (the old `github.com/wanoo/web-scumm` links redirect, release downloads included).
+The sample game and the Studio's demo are now at `https://quest-n-click.cleverapps.io/demo/` (since 4.5.2, D52; the
+GitHub Pages addresses they had before are abandoned): update a bookmark or a link to it.
 
 **The new names**, from 4.2.5:
 
@@ -181,11 +187,12 @@ signal is still `web-scumm-world-signal`, a reality manifest `web-scumm-reality-
 IndexedDB databases (`web-scumm-saves`, `web-scumm-runs`) and its `web-scumm.…` storage keys, so a player's saves and
 runs are found where they were; the Bridge's `X-Web-Scumm-*` headers, the signatures' contexts, the environment
 variables `WEB_SCUMM_*` and the Studio Server's tables are unchanged. Releases up to v4.2.4 keep their files' names and
-their attestations, which name the repository `wanoo/web-scumm`; from v4.2.5 the attestations name
-`wanoo/quest-n-click` (`ship verify` asks for the one each release was signed under). The sample game's and the
+their attestations, which name the repository `wanoo/web-scumm`; from v4.2.5 to v4.5.1 the attestations name
+`wanoo/quest-n-click` (from v4.5.2, `Quest-n-Click/quest-n-click`; `ship verify` asks for the one each release was
+signed under). The sample game's and the
 reference chapter's credits now say quest'n'click: their presentation fingerprint moved, so their reference run is
 recorded again; a game's own fingerprint moves only if its own text changes.
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/install.upgrade-notes-4-2.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.upgrade-notes-4-2%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/install.upgrade-notes-4-2.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.upgrade-notes-4-2%20(en%2C%204.5.3))

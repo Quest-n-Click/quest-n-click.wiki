@@ -1,12 +1,18 @@
 # Pages de relecture : valider depuis un téléphone
 
-> [English](EN-Create-Review-Pages) · Type : référence · Public : auteur · Contexte : dépôt du moteur, projet créé · Statut : prête · S'applique depuis : 4.2.5
+> [English](EN-Create-Review-Pages) · Référence · Publiée, relue par une personne · S'applique depuis : 4.2.5
 
 Cinq pages HTML générées permettent à l’auteur de vérifier le jeu loin de l’ordinateur. Trois reçoivent des
 annotations : le **storyboard**, la **relecture des sprites** et la page de **placement**. Deux sont des images en
 lecture seule : le **monde** et les **puzzles**. Chaque page est un seul fichier autonome (images intégrées, sans
 serveur), fait pour être publié comme artifact claude.ai : l’auteur annote sur son téléphone, l’IA relit les
 annotations et agit.
+
+<details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
+
+> Public : auteur · Contexte : dépôt du moteur, projet créé
+
+</details>
 
 <a name="commands"></a>
 
@@ -45,7 +51,7 @@ au-dessus.
 
 ### Storyboard
 
-`tools/pages/storyboard.ts`, schéma dans [`tools/pages/storyboard-schema.md`](../../tools/pages/storyboard-schema.md).
+`tools/pages/storyboard.ts`, schéma dans [`tools/pages/storyboard-schema.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/pages/storyboard-schema.md).
 Une section par tableau : le décor du lieu, le but, puis chaque case avec son action, ses répliques (portrait, nom,
 texte), ses sons, et une zone de notes. Les sujets de conversation, les réactions facultatives et les indices suivent.
 Les notes vont dans la collection `notes` (id du document = id de la case ; aussi `general`,
@@ -184,19 +190,19 @@ main ou dans l’éditeur en jeu. La commande affiche chaque changement (`+` ajo
 `<n> room(s) updated in …` (`would change` avec `--dry`). Lancez ensuite `npm run validate` et regardez le lieu
 (`?dev&at=<checkpoint>`).
 
-> **Garantie** · `import-layout-merges` · référencée · portée vérifiée par son auteur (IA), pas relue
+> **Garantie** · `import-layout-merges` · référencée · exécutée sur `b061c4ae6fbe` · portée relue
 > `import-layout` remplace les entités exportées, et garde les autres entités et les clés que l’export ne portait pas.
 
 <a name="related"></a>
 
 ## Voir aussi
 
-- Sources : [`tools/pages/`](../../tools/pages/storyboard.ts) (`storyboard.ts`, `review.ts`, `placement.ts`,
-  `world.ts`, `puzzles.ts`, `import-layout.ts`, `lib.ts`), [`tests/pages.test.ts`](../../tests/pages.test.ts).
+- Sources : [`tools/pages/`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/pages/storyboard.ts) (`storyboard.ts`, `review.ts`, `placement.ts`,
+  `world.ts`, `puzzles.ts`, `import-layout.ts`, `lib.ts`), [`tests/pages.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tests/pages.test.ts).
 - [Le storyboard, source de vérité](FR-Creer-Storyboard) · [Images](FR-Creer-Images) ·
   [Placement et scène](FR-Studio-Placement) · [Vérifier dans le Studio](FR-Studio-Verifier) ·
   [Travailler avec une IA](FR-Creer-Travailler-Avec-Une-IA).
 
 ---
 
-[Modifier la source de cette page](https://github.com/wanoo/quest-n-click/edit/main/wiki/fr/create.review-pages.md) · [Signaler une erreur](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.review-pages%20(fr%2C%204.4.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.review-pages.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.review-pages%20(fr%2C%204.5.3))

@@ -1,16 +1,22 @@
 # Remix
 
-> [Français](FR-Creer-Remix) · Type: tutorial + reference · Audience: author · Context: engine repository, created project · Status: ready · Applies from: 4.1.17
+> [Français](FR-Creer-Remix) · Tutorial + reference · Published, partly reviewed by a person · Applies from: 4.1.17
 
 Remix lets one game produce several games that really differ: where an item is, where a character starts and which
 round he walks, a code and its hint, the order of two groups of puzzles, a line said another way. It never turns the
 story into random content. Every variation is declared by the author, finite, deterministic from a seed, and
 understood by the validator, the solver, the saves, the replay, the Studio and the speedrun tools. The design is
-[ADR 0018](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0018-variation-manifest-and-world-variant.md); the decisions are D25 to D28
-([`docs/dev/DECISIONS.md`](../../docs/dev/DECISIONS.md)). Remix arrived in 4.1.15.
+[ADR 0018](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0018-variation-manifest-and-world-variant.md); the decisions are D25 to D28
+([`docs/dev/DECISIONS.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/DECISIONS.md)). Remix arrived in 4.1.15.
 
 The first half of this page is a tutorial (move one key between three hiding places), the second a reference of the
 manifest, the seeds, the tools and what the player sees.
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: author · Context: engine repository, created project
+
+</details>
 
 <a name="what-you-will-build"></a>
 
@@ -21,8 +27,8 @@ market depending on the world: on the stall, under the oranges, inside the lante
 names one world; the same seed gives the same world on every machine and browser. At the end, `npm run remix` prints
 the world a seed makes and `npm run verify:variants` proves every world can be finished.
 
-The whole example is in the repository: [`games/demo/game.ts`](../../games/demo/game.ts) (the manifest) and
-[`games/demo/rooms/market.ts`](../../games/demo/rooms/market.ts) (the anchors and the branches).
+The whole example is in the repository: [`games/demo/game.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/games/demo/game.ts) (the manifest) and
+[`games/demo/rooms/market.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/games/demo/rooms/market.ts) (the anchors and the branches).
 
 <a name="what-you-need"></a>
 
@@ -172,7 +178,7 @@ group's position). Read them with `{ flag: 'remix.key-spot', eq: 'market.oranges
 `<room>.<anchor>`.
 
 **Unknown fields.** The manifest is checked against a strict schema
-([`src/engine/core/remix/manifest.ts`](../../src/engine/core/remix/manifest.ts)): an unknown key, a missing field or a
+([`src/engine/core/remix/manifest.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/core/remix/manifest.ts)): an unknown key, a missing field or a
 wrong literal is refused, with the path of what is wrong. A manifest that cannot produce a world (a domain emptied by
 its constraints, for instance) is a build error that lists every reason.
 
@@ -204,10 +210,10 @@ with the item placed there. Three constraints tie the dimensions:
 - `actor-start` moves the character's starting room. Each candidate room must declare an actor for him; the solver
   proves the character is where each world needs him.
 - `actor-route` names scripts: each script's `while` reads the flag (in
-  [`games/reference/game.ts`](../../games/reference/game.ts), `seller_rounds` and `seller_rounds_late`).
+  [`games/reference/game.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/games/reference/game.ts), `seller_rounds` and `seller_rounds_late`).
 - `coupled` pairs a hint (a text, or one per language) with an answer. `{code:<id>}` in any text becomes the answer and
   `{hint:<id>}` the hint, in every language at once, after the translation. The content accepts the answer through the
-  flag: see the festival password in [`games/reference/rooms/hall.ts`](../../games/reference/rooms/hall.ts) and
+  flag: see the festival password in [`games/reference/rooms/hall.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/games/reference/rooms/hall.ts) and
   Grandma's riddle in `kitchen.ts`.
 - `puzzle-order` writes each group's position: `remix.festival-order.board` = 0 when the board comes first.
 
@@ -234,7 +240,7 @@ A seed is `story` or a code `WS-XXXX-XXXX`: seven Crockford base32 symbols and a
 `I` and `L` (read as `1`), `O` (read as `0`), spaces and dashes; a wrong symbol is an explicit error, never another
 world.
 
-> **Guarantee** · `seed-typo-caught` · referenced · scope self-checked by the author (AI), not reviewed
+> **Guarantee** · `seed-typo-caught` · referenced · executed on `b061c4ae6fbe` · scope reviewed
 > A code with one of its first four symbols typed wrong is refused by its check symbol: it never opens another world.
 
 The check symbol's weights are odd, so a wrong symbol anywhere in the code changes it too.
@@ -245,7 +251,7 @@ seeded generator only, one stream per dimension; `Math.random` is forbidden in `
 test. That it is the same in Node is tested on every run; `npm run e2e:remix` compares the worlds and code wheels of 50
 seeds (500 in the nightly and the release candidate) in Node, Chromium, WebKit and Firefox, in CI's cross-runtime job.
 A code says nothing about the player
-([`docs/dev/threat-models/remix-seed.md`](../../docs/dev/threat-models/remix-seed.md)): it is a world's name, not a
+([`docs/dev/threat-models/remix-seed.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/threat-models/remix-seed.md)): it is a world's name, not a
 secret.
 
 <a name="strategies"></a>
@@ -268,10 +274,10 @@ The bundled games use catalogues only.
 > - version: 4.1.15
 > - volume: 1 + 3 worlds (`demo`), 1 + 3 × 24 worlds (`reference`)
 > - conditions: `npm run verify:variants -- --prove --max=200000`, exhaustive proof per logical world
-> - source: [docs/en/REMIX.md, "Strategies per mode"](https://github.com/wanoo/quest-n-click/blob/d7ed9c01022306fe34b2da5af666eaff4bd056a5/docs/en/REMIX.md)
+> - source: [docs/en/REMIX.md, "Strategies per mode"](https://github.com/Quest-n-Click/quest-n-click/blob/d7ed9c01022306fe34b2da5af666eaff4bd056a5/docs/en/REMIX.md)
 
 The generator path is exercised by a test fixture
-([`tests/fixtures/remix-extension.ts`](../../tests/fixtures/remix-extension.ts), 527 280 logical worlds): 10 000 seeds
+([`tests/fixtures/remix-extension.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tests/fixtures/remix-extension.ts), 527 280 logical worlds): 10 000 seeds
 give valid worlds (a property test); none is claimed proved.
 
 <a name="tools"></a>
@@ -298,7 +304,7 @@ A game without a `remix` manifest has one world, the story: `npm run remix` says
 A save is the envelope v4 (`SaveEnvelopeV4`): the v3 envelope and the world. A save made before 4.1.15 receives the
 story world. A save is never loaded into another world: `SaveWorldMismatch` names the world to rebuild.
 
-> **Guarantee** · `save-other-world-refused` · referenced · scope self-checked by the author (AI), not reviewed
+> **Guarantee** · `save-other-world-refused` · referenced · executed on `b061c4ae6fbe` · scope reviewed
 > A save of a Remix world carries that world; loading it into another world is refused and names the world to
 > rebuild.
 
@@ -312,7 +318,7 @@ are in [File formats](EN-Engine-File-Formats).
 
 ## The daily challenge and Mystery
 
-The Bridge's daily module ([`bridge/src/daily.ts`](../../bridge/src/daily.ts)) signs the day's seed and rules for 24
+The Bridge's daily module ([`bridge/src/daily.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/bridge/src/daily.ts)) signs the day's seed and rules for 24
 hours (`GET /v1/daily`); the player verifies the token offline with the public key in `remix.daily`. Mystery is a
 commitment: `POST /v1/commit` publishes the signed hash of a seed and a nonce before the run, `GET /v1/reveal/:id` the
 seed afterwards. The day's seed depends on the day alone, and a Mystery seed is fixed before its commitment is signed:
@@ -382,4 +388,4 @@ and plays or exports a world: see [Remix in the Studio](EN-Studio-Remix).
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/create.remix.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.remix%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.remix.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.remix%20(en%2C%204.5.3))

@@ -1,10 +1,16 @@
 # Dialogues
 
-> [Français](FR-Creer-Dialogues) · Type: tutorial + reference · Audience: author · Context: engine repository, created project · Status: ready · Applies from: 4.3.0
+> [Français](FR-Creer-Dialogues) · Tutorial + reference · Published, reviewed by a person · Applies from: 4.3.0
 
 How to write a conversation with a character: talk topics that appear and change, choices, the menu's "Bye", and
 what makes lines read well on a phone. The first part builds one conversation step by step; the second lists the
 fields.
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: author · Context: engine repository, created project
+
+</details>
 
 <a name="overview"></a>
 
@@ -167,4 +173,4 @@ More on dialogue in the design of a whole game: [puzzle design](EN-Create-Puzzle
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/create.dialogues.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.dialogues%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.dialogues.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.dialogues%20(en%2C%204.5.3))

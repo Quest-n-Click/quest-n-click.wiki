@@ -1,9 +1,15 @@
 # Before a pull request
 
-> [Français](FR-Contribuer-Avant-Une-Pull-Request) · Type: how-to · Audience: contributor · Context: engine repository · Status: ready · Applies from: 4.5.0
+> [Français](FR-Contribuer-Avant-Une-Pull-Request) · How-to · Published, partly reviewed by a person · Applies from: 4.5.0
 
 One list of what to run and check before opening a pull request on the engine, so that CI confirms what you already
 know instead of telling you.
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: contributor · Context: engine repository
+
+</details>
 
 <a name="what-you-get"></a>
 
@@ -195,7 +201,7 @@ Every command above ends green. On the pull request, `pr-gate` is green once eve
 | `knip` names an unused export or file | Dead code left by the change | Remove it, or use it |
 | `✖ this branch changes the code and carries no fragment` | No `changes/<slug>.md` | Write it ([Conventions](EN-Contribute-Conventions#changes-fragments)) |
 | `✖ behaviour moved from tests/quality-baseline.json` | A digest, a verdict, a golden save or the API surface moved, or a README figure lags | [The quality baseline](EN-Contribute-Quality-Baseline) |
-| `test:assets` fails at import | Python modules missing | `python3 -m pip install -r requirements.txt` |
+| `test:assets` fails at import | Python modules missing | `python3 -m pip install --require-hashes -r requirements.txt` |
 | CI's coverage job warns "coverage ratchet" | A floor is three points or more below what the tests reach | Not blocking on a pull request; raise it ([The coverage ratchet](EN-Contribute-Coverage-Ratchet)) |
 
 <a name="files-changed"></a>
@@ -220,8 +226,8 @@ can leave Vitest workers running: stop them by their process id (`ps` then `kill
 - [Which tests run when](EN-Contribute-Which-Tests-Run-When), [CI explained](EN-Contribute-CI).
 - [Conventions](EN-Contribute-Conventions), [The quality baseline](EN-Contribute-Quality-Baseline),
   [The coverage ratchet](EN-Contribute-Coverage-Ratchet).
-- [`CONTRIBUTING.md`](../../CONTRIBUTING.md), [`.github/PULL_REQUEST_TEMPLATE.md`](../../.github/PULL_REQUEST_TEMPLATE.md).
+- [`CONTRIBUTING.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/CONTRIBUTING.md), [`.github/PULL_REQUEST_TEMPLATE.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/.github/PULL_REQUEST_TEMPLATE.md).
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/contribute.before-a-pr.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.before-a-pr%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/contribute.before-a-pr.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.before-a-pr%20(en%2C%204.5.3))

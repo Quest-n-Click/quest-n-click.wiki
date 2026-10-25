@@ -1,11 +1,17 @@
 # Production template
 
-> [Français](FR-Creer-Modele-De-Production) · Type: reference · Audience: author · Context: engine repository, created project · Status: ready · Applies from: 4.0.0
+> [Français](FR-Creer-Modele-De-Production) · Reference · Published, reviewed by a person · Applies from: 4.0.0
 
 The production plan is a document you write for one game, to hand as-is to an orchestrator that launches sub-agents
 in parallel: every work package (WP) is autonomous, owns its files, and checks itself. This page is the template,
 part by part, then the whole of it to copy. It is the plan used for the first game built with this engine
 ([Working with an AI](EN-Create-Working-With-An-AI#sub-agents)).
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: author · Context: engine repository, created project
+
+</details>
 
 <a name="use"></a>
 
@@ -212,4 +218,4 @@ Full e2e playthrough with screenshots, fixes, build, deploy, checklist of §6.
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/create.production-template.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.production-template%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.production-template.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.production-template%20(en%2C%204.5.3))

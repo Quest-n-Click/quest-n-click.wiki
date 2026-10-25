@@ -1,11 +1,17 @@
 # Checking your game
 
-> [Français](FR-Creer-Verifier-Son-Jeu) · Type: how-to · Audience: author · Context: engine repository, created project · Status: ready · Applies from: 4.3.0
+> [Français](FR-Creer-Verifier-Son-Jeu) · How-to · Published, reviewed by a person · Applies from: 4.3.0
 
 Four commands tell you most of what is wrong with a game before anyone plays it: `validate` checks the content,
 `solve` finds a way to the ending, `lint` reads the puzzle graph for what a player would trip on, and `solve --prove`
 proves that no player can get stuck. Then the game is played for real: by a scripted walkthrough, in a browser, on a
 phone, and by a person.
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: author · Context: engine repository, created project
+
+</details>
 
 <a name="what-you-get"></a>
 
@@ -227,7 +233,7 @@ equivalent when there is one; "—" means the created project has none.
 | `npm run tsc -- …` | The TypeScript 7 compiler itself; `check` and `quality` call it. |
 | `npm run quality` | Biome formatting and lint, `knip`, `tsconfig.json` and `tsconfig.strictest.json`, then the content lint. |
 | `npm run quality:baseline -- --check [--dist]` | The behaviour of 4.0.0 kept: witnesses, proofs, golden saves, public surface, first visit ([The quality baseline](EN-Contribute-Quality-Baseline)). |
-| `npm run doctor [-- --release]` | Node, Python modules, ffmpeg, Playwright browsers ([`doctor`](install.doctor.md)). |
+| `npm run doctor [-- --release]` | Node, Python modules, ffmpeg, Playwright browsers ([`doctor`](EN-Install-Doctor)). |
 | `npm run release-check` | What CI runs, in one go: `doctor --release`, `quality`, `build`, coverage and its strict ratchet, `verify:release`, `prove:game`, `solve --audit-abstractions`, the Rust cross-check, mutation of the core, the packages with `npm publish --dry-run`, the dependency audits. `release-check:ci` is the same without the mutation sets ([Releasing](EN-Contribute-Releasing)). |
 | `npm run field:init`, `field:check`, `field:report`, `field:bundle`, `field:verify-bundle`, `field:carry` | The Field Kit: the people's passes as JSON reports bound to a candidate run ([Field passes](EN-Contribute-Field-Passes)). |
 
@@ -272,7 +278,7 @@ npm run e2e -- http://localhost:5173/
 `npm run e2e` takes the solver's path (`npm run solve -- --json`, its `steps`) and taps through it. It passes only when
 the solver's run is `solved` (its exit code, status and steps are checked) **and** the engine itself reports the
 ending (`state.done`): a truncated or unsolved game is a failure, never "the best path replayed anyway".
-[`games/demo/e2e.mjs`](../../games/demo/e2e.mjs) is the example of a game-specific e2e script: it starts from the
+[`games/demo/e2e.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/games/demo/e2e.mjs) is the example of a game-specific e2e script: it starts from the
 title screen, plays the pipes and pick minigames and the sealed ending's scratch ticket for real instead of skipping
 them, then checks the final card.
 
@@ -280,10 +286,10 @@ them, then checks the final card.
 > A created project has no `test` or `e2e` command: its checks are `verify`, `build` and `release`. The browser e2e
 > and the visual, accessibility, performance and music checks run in the engine repository.
 
-**In CI** (the engine repository's [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml)): every push to
+**In CI** (the engine repository's [`.github/workflows/ci.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/.github/workflows/ci.yml)): every push to
 `main`, every tag and every pull request runs `npm run build:game` (the game's gates, the bundle, the spoiler and asset
 audits) and `npm run prove:game` on the sample game; the heavier jobs (the production e2e in several browsers, the
-keyboard and French playthroughs, a second game made from the template…) run when [`ci:plan`](contribute.ci.md) says
+keyboard and French playthroughs, a second game made from the template…) run when [`ci:plan`](EN-Contribute-CI) says
 the change needs them. `main` deploys to Pages; a tag releases. The weekly `prove` workflow (Mondays, or by hand) runs
 `prove:game`, the strict playtests and the bench on a generated 100-room game. Dependabot proposes npm and Actions
 updates weekly, pip ones monthly ([Bot PRs](EN-Contribute-Bot-Pull-Requests)).
@@ -356,12 +362,12 @@ Nothing to undo: a check does not change the game. To start from a clean slate, 
 
 ## References
 
-- [`tools/validate.ts`](../../tools/validate.ts), [`tools/solve.ts`](../../tools/solve.ts), [`tools/lint.ts`](../../tools/lint.ts),
-  [`cli/quest-n-click.mjs`](../../cli/quest-n-click.mjs)
+- [`tools/validate.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/validate.ts), [`tools/solve.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/solve.ts), [`tools/lint.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/lint.ts),
+  [`cli/quest-n-click.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/cli/quest-n-click.mjs)
 - [What the solver proves](EN-Create-What-The-Solver-Proves), [Solver options](EN-Create-Solver-Options), [Playtests](EN-Create-Playtests)
 - [The Studio's Check tab](EN-Studio-Check), [MCP tools](EN-Studio-MCP-Tools)
 - [npm scripts](EN-Reference-NPM-Scripts), [CLIs](EN-Reference-CLI)
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/create.checking.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.checking%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.checking.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.checking%20(en%2C%204.5.3))

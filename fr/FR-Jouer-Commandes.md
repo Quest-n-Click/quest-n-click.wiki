@@ -1,12 +1,18 @@
 # Commandes sur téléphone et ordinateur
 
-> [English](EN-Play-Controls) · Type : référence · Public : joueur · Contexte : navigateur du joueur · Statut : prête · S'applique depuis : 4.4.0
->
-> **Le joueur (peintre DOM)** · contrat : stable · vérifié par la CI (matrice de support de la 4.4.0, 2026-10-23) : Chromium de bureau, souris et clavier ; Chromium et WebKit à la taille d'un téléphone, tactile et clavier (émulés) ; axe-core sur chaque écran (pas une conformité WCAG) · vérifications automatiques : jobs `e2e` ; plan de CI `e2e` ; 2 fichiers de tests · passes humaines : `phone-both-renderers` pas faite ([#83](https://github.com/wanoo/quest-n-click/issues/83)), `code-wheel-human` pas faite ([#78](https://github.com/wanoo/quest-n-click/issues/78)), `blind-playtesters` pas faite ([#76](https://github.com/wanoo/quest-n-click/issues/76)) · limites connues : `controls-not-tried-by-people`
+> [English](EN-Play-Controls) · Référence · Publiée, relue par une personne · S'applique depuis : 4.4.0
 
 Comment on joue à un jeu quest'n'click : du doigt sur un téléphone, à la souris ou au clavier sur un ordinateur. Les
 libellés cités sont ceux du moteur par défaut et ceux du jeu d’exemple (*La Clé du garde-manger*) ; un jeu peut nommer
 autrement ses verbes et ses boutons, et en avoir plus ou moins.
+
+<details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
+
+> Public : joueur · Contexte : navigateur du joueur
+>
+> **Le joueur (peintre DOM)** · contrat : stable · vérifié par la CI (matrice de support de la 4.4.0, 2026-10-23) : Chromium de bureau, souris et clavier ; Chromium et WebKit à la taille d'un téléphone, tactile et clavier (émulés) ; axe-core sur chaque écran (pas une conformité WCAG) · vérifications automatiques : jobs `e2e` ; plan de CI `e2e` ; 2 fichiers de tests · passes humaines : `phone-both-renderers` pas faite ([#83](https://github.com/Quest-n-Click/quest-n-click/issues/83)), `code-wheel-human` pas faite ([#78](https://github.com/Quest-n-Click/quest-n-click/issues/78)), `blind-playtesters` pas faite ([#76](https://github.com/Quest-n-Click/quest-n-click/issues/76)) · limites connues : `controls-not-tried-by-people`
+
+</details>
 
 <a name="layouts"></a>
 
@@ -56,7 +62,7 @@ Deux taps sur la même chose en moins de 400 ms agissent sans choisir de verbe (
 
 Un verbe que le jeu n’a pas n’est jamais choisi.
 
-> **Garantie** · `double-tap-verb` · référencée · portée vérifiée par son auteur (IA), pas relue
+> **Garantie** · `double-tap-verb` · référencée · exécutée sur `b061c4ae6fbe` · portée relue
 > Sans objet pris dans le sac, un double tap franchit une sortie, parle à un personnage et regarde tout le reste.
 
 <a name="single-tap-exit"></a>
@@ -109,7 +115,7 @@ droite la tournent, haut et bas choisissent une réponse, A valide. Voir
 > **Limite** · `controls-not-tried-by-people`
 > Les commandes au toucher et au clavier sont vérifiées par des machines (Chromium et WebKit à la taille d’un
 > téléphone, au toucher et au clavier, en CI). Sur un vrai téléphone, personne ne les a encore essayées : la passe
-> `phone-both-renderers` est ouverte ([#83](https://github.com/wanoo/quest-n-click/issues/83)) à la 4.4.0.
+> `phone-both-renderers` est ouverte ([#83](https://github.com/Quest-n-Click/quest-n-click/issues/83)) à la 4.4.0.
 
 <a name="see-also"></a>
 
@@ -118,9 +124,9 @@ droite la tournent, haut et bas choisissent une réponse, A valide. Voir
 - [Accessibilité](FR-Jouer-Accessibilite) : focus, lecteurs d’écran, ce qui est vérifié.
 - [Réglages](FR-Jouer-Reglages) : vitesse et taille du texte, animations réduites, touches des verbes.
 - Pour les auteurs : [Réactions](FR-Creer-Reactions), qui dit comment un jeu nomme le verbe par défaut d’une chose.
-- Le code : [`src/engine/dom/input.ts`](../../src/engine/dom/input.ts),
-  [`src/engine/core/default-verb.ts`](../../src/engine/core/default-verb.ts).
+- Le code : [`src/engine/dom/input.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/dom/input.ts),
+  [`src/engine/core/default-verb.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/core/default-verb.ts).
 
 ---
 
-[Modifier la source de cette page](https://github.com/wanoo/quest-n-click/edit/main/wiki/fr/play.controls.md) · [Signaler une erreur](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20play.controls%20(fr%2C%204.4.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/play.controls.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20play.controls%20(fr%2C%204.5.3))

@@ -1,11 +1,17 @@
 # Notes de mise à jour : 4.4
 
-> [English](EN-Install-Upgrade-Notes-4-4) · Type : référence · Public : auteur · Contexte : projet créé · Statut : prête · S'applique depuis : 4.4.0
+> [English](EN-Install-Upgrade-Notes-4-4) · Référence · Publiée, relue par une personne · S'applique depuis : 4.4.0
 
 Ce que la 4.4.0 « Author's Desk » a changé, conservé tel quel. Rien à changer dans un jeu ; tout ajout est optionnel.
 
 La mise à jour elle-même est [Mettre à jour](FR-Installer-Mise-A-Jour). Le numéro de section est celui de l'ancien
 `docs/fr/UPGRADING.md` (§41).
+
+<details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
+
+> Public : auteur · Contexte : projet créé
+
+</details>
 
 <a name="from-4-3-1-to-4-4-0"></a>
 
@@ -29,4 +35,4 @@ référence). Le moteur s'installe depuis `releases/download/v4.4.0/…`. Nouvea
 
 ---
 
-[Modifier la source de cette page](https://github.com/wanoo/quest-n-click/edit/main/wiki/fr/install.upgrade-notes-4-4.md) · [Signaler une erreur](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.upgrade-notes-4-4%20(fr%2C%204.4.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/install.upgrade-notes-4-4.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.upgrade-notes-4-4%20(fr%2C%204.5.3))

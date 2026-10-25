@@ -1,13 +1,19 @@
 # MCP distant
 
-> [English](EN-Team-Remote-MCP) · Type : procédure + référence · Public : auteur · Contexte : Studio hébergé · Statut : prête · S'applique depuis : 4.2.3
->
-> **Le Studio Server (Studio d'équipe hébergé)** · contrat : expérimental · vérifié par la CI (matrice de support de la 4.4.0, 2026-10-23) : Postgres, S3 et Keycloak en CI ; Chromium et Firefox (job studio-hosted) ; WebKit sous macOS, à la main seulement · vérifications automatiques : jobs `studio-hosted`, `studio-install-smoke` ; plan de CI `studioHosted` ; 3 fichiers de tests · passes humaines : `studio-hosted` pas faite ([#149](https://github.com/wanoo/quest-n-click/issues/149)), `studio-collab` pas faite ([#150](https://github.com/wanoo/quest-n-click/issues/150)), `studio-preview` pas faite ([#166](https://github.com/wanoo/quest-n-click/issues/166)), `studio-assets-hosted` pas faite ([#167](https://github.com/wanoo/quest-n-click/issues/167)), `studio-mcp-remote` pas faite ([#196](https://github.com/wanoo/quest-n-click/issues/196)), `studio-oidc-generic` pas faite ([#197](https://github.com/wanoo/quest-n-click/issues/197)) · limites connues : `mcp-remote-limits`
+> [English](EN-Team-Remote-MCP) · Procédure + référence · Publiée, relue par une personne · S'applique depuis : 4.2.3
 
 Un agent IA (Claude Code, Cursor, n'importe quel client MCP) peut travailler sur un Studio d'équipe comme un membre :
 avec votre rôle, dans les pans que tiennent les autres, ses écritures dans le journal à votre nom. Cette page branche
 un agent sur un Studio hébergé, soit en HTTP sur le `/mcp` du serveur, soit par le serveur MCP local tourné vers le
 Studio, et liste les outils que chacun propose.
+
+<details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
+
+> Public : auteur · Contexte : Studio hébergé
+>
+> **Le Studio Server (Studio d'équipe hébergé)** · contrat : expérimental · vérifié par la CI (matrice de support de la 4.4.0, 2026-10-23) : Postgres, S3 et Keycloak en CI ; Chromium et Firefox (job studio-hosted) ; WebKit sous macOS, à la main seulement · vérifications automatiques : jobs `studio-hosted`, `studio-install-smoke` ; plan de CI `studioHosted` ; 3 fichiers de tests · passes humaines : `studio-hosted` pas faite ([#149](https://github.com/Quest-n-Click/quest-n-click/issues/149)), `studio-collab` pas faite ([#150](https://github.com/Quest-n-Click/quest-n-click/issues/150)), `studio-preview` pas faite ([#166](https://github.com/Quest-n-Click/quest-n-click/issues/166)), `studio-assets-hosted` pas faite ([#167](https://github.com/Quest-n-Click/quest-n-click/issues/167)), `studio-mcp-remote` pas faite ([#196](https://github.com/Quest-n-Click/quest-n-click/issues/196)), `studio-oidc-generic` pas faite ([#197](https://github.com/Quest-n-Click/quest-n-click/issues/197)) · limites connues : `mcp-remote-limits`
+
+</details>
 
 <a name="what-you-get"></a>
 
@@ -20,7 +26,7 @@ du Studio : le contrôle d'accès, le rôle, les pans, le journal, une nouvelle 
 
 ## Contexte et versions
 
-Un Studio hébergé (le Studio Server) avec OIDC, depuis la 4.2.3 ([ADR 0029](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0029-remote-mcp.md)).
+Un Studio hébergé (le Studio Server) avec OIDC, depuis la 4.2.3 ([ADR 0029](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0029-remote-mcp.md)).
 Pour le MCP local sur votre propre dossier de jeu, voir [MCP local : brancher chaque client](FR-Studio-Configurer-MCP) et
 [Les outils MCP](FR-Studio-Outils-MCP).
 
@@ -126,7 +132,7 @@ documentation par le MCP stdio local de la même version du moteur, sans `--serv
   (en HTTP, le serveur ne voit jamais le nom du client MCP).
 - **Retiré, arrêté.** Un membre retiré est refusé à l'appel suivant ; ses jetons sont révoqués avec lui.
 
-> **Garantie** · `mcp-bearer-only` · référencée · portée vérifiée par son auteur (IA), pas relue
+> **Garantie** · `mcp-bearer-only` · référencée · exécutée sur `b061c4ae6fbe` · portée relue
 > `/mcp` demande un jeton Bearer, et refuse un jeton d'une autre audience, le cookie de session, un non-membre et un
 > GET.
 
@@ -176,10 +182,10 @@ sur votre compte refuse tous les jetons émis avant maintenant, mais un serveur 
 
 ## Références
 
-- [ADR 0029](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0029-remote-mcp.md), [`studio-server/src/server/mcp.ts`](../../studio-server/src/server/mcp.ts).
-- [`tools/studio/http-backend.ts`](../../tools/studio/http-backend.ts), [`tools/mcp/tools-server.ts`](../../tools/mcp/tools-server.ts).
+- [ADR 0029](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0029-remote-mcp.md), [`studio-server/src/server/mcp.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/server/mcp.ts).
+- [`tools/studio/http-backend.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/studio/http-backend.ts), [`tools/mcp/tools-server.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/mcp/tools-server.ts).
 - [La ligne de commande du serveur](FR-Equipe-CLI-Du-Serveur#login).
 
 ---
 
-[Modifier la source de cette page](https://github.com/wanoo/quest-n-click/edit/main/wiki/fr/team.remote-mcp.md) · [Signaler une erreur](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20team.remote-mcp%20(fr%2C%204.4.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/team.remote-mcp.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20team.remote-mcp%20(fr%2C%204.5.3))

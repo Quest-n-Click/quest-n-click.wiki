@@ -1,9 +1,15 @@
 # Publish on GitHub Pages
 
-> [Français](FR-Creer-GitHub-Pages) · Type: how-to · Audience: author · Context: created project · Status: ready · Applies from: 4.2.5
+> [Français](FR-Creer-GitHub-Pages) · How-to · Published, partly reviewed by a person · Applies from: 4.2.5
 
 A created project has no CI workflow. This page gives one: on every push to `main`, GitHub builds the game with the
 repository's base path and publishes `dist/` on GitHub Pages, at `https://<user>.github.io/<repo>/`.
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: author · Context: created project
+
+</details>
 
 <a name="what-you-get"></a>
 
@@ -16,13 +22,15 @@ and build, and deploys the result to Pages only when they pass.
 
 ## Context and versions
 
-- A created project (`quest-n-click create`), pushed to a GitHub repository. The engine repository has its own Pages
-  job in `.github/workflows/ci.yml`; this workflow is its game part, without what the engine adds there (the Studio
-  demo and the documentation under `/docs/`).
+- A created project (`quest-n-click create`), pushed to a GitHub repository. The engine repository had its own Pages
+  job in `.github/workflows/ci.yml` up to 4.5.1; this workflow is its game part, without what the engine added there
+  (the Studio demo and the documentation under `/docs/`). Since 4.5.2 the engine deploys no Pages: its demo is on the
+  project's website, `https://quest-n-click.cleverapps.io/demo/`, served from each release's `quest-n-click-v<version>-web.tar.gz` (the same build
+  under `BASE_PATH=/demo/`).
 - From 4.2.5 (the `quest-n-click` command). `BASE_PATH` is read by the engine's Vite configuration
-  ([`tools/vite/plugins.ts`](../../tools/vite/plugins.ts)).
-- **Verified on: not run as written on a created project.** The steps are the engine repository's Pages job (run on
-  every push to `main`) with the created project's commands in place of the repository's. Check the first run's log.
+  ([`tools/vite/plugins.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/vite/plugins.ts)).
+- **Verified on: not run as written on a created project.** The steps are the engine repository's Pages job of 4.5.1
+  (run on every push to `main`) with the created project's commands in place of the repository's. Check the first run's log.
 
 <a name="prerequisites"></a>
 
@@ -77,7 +85,7 @@ runs in the created project, on your machine.
              python-version: '3.12'
          - run: npm ci
          # The asset step (npm run assets, inside build) needs Pillow; the list ships with the engine.
-         - run: pip install -r node_modules/quest-n-click/requirements.txt
+         - run: pip install --require-hashes -r node_modules/@quest-n-click/engine/requirements.txt
          # Only when game/audio or a video holds files to encode: the runner has no ffmpeg.
          - run: command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
          # Assets, verify (validate, solve, translations, lint, playtests), the build, dist/ accounted for.
@@ -104,7 +112,7 @@ runs in the created project, on your machine.
    ```
 
    The actions are pinned to the commits the engine repository uses. To release with the gates
-   ([`npm run release`](create.build-release.md#steps)), put `npm run release` in place of `npm run build`.
+   ([`npm run release`](EN-Create-Build-And-Release#steps)), put `npm run release` in place of `npm run build`.
 
 <!-- step: base-path -->
 3. Choose `BASE_PATH` for your address:
@@ -133,7 +141,7 @@ runs in the created project, on your machine.
 5. Commit and push to `main`. The run appears under **Actions**; the deploy job's summary gives the site's address.
 
 > **Limit** · `no-studio-no-docs`
-> This workflow publishes the game only. The engine repository's Pages also builds the Studio demo (`STUDIO=1`,
+> This workflow publishes the game only. The project's own site also builds the Studio demo (`STUDIO=1`,
 > `VITE_STUDIO_DEMO=1`) and assembles `/docs/`; neither is part of a created project's site.
 
 <a name="expected-result"></a>
@@ -179,13 +187,13 @@ get the older one through the update banner, and saves follow the rules in
 
 ## References
 
-- The engine repository's Pages job: [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml) (`check`, the build
-  with `BASE_PATH`, and `pages`).
-- `BASE_PATH` and the manifest: [`tools/vite/plugins.ts`](../../tools/vite/plugins.ts);
-  [`BASE_PATH`](reference.environment-variables.md#base-path).
-- What `npm run build` and `release` run in a created project: [`cli/quest-n-click.mjs`](../../cli/quest-n-click.mjs);
-  the project's files: [`cli/create.mjs`](../../cli/create.mjs).
+- The engine repository's Pages job, up to 4.5.1: [`.github/workflows/ci.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/.github/workflows/ci.yml), which has
+  none since 4.5.2; [its version of 4.5.1](https://github.com/Quest-n-Click/quest-n-click/blob/v4.5.1/.github/workflows/ci.yml) (`check`, the build with `BASE_PATH`, and `pages`).
+- `BASE_PATH` and the manifest: [`tools/vite/plugins.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/vite/plugins.ts);
+  [`BASE_PATH`](EN-Reference-Environment-Variables#base-path).
+- What `npm run build` and `release` run in a created project: [`cli/quest-n-click.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/cli/quest-n-click.mjs);
+  the project's files: [`cli/create.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/cli/create.mjs).
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/create.github-pages.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.github-pages%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.github-pages.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.github-pages%20(en%2C%204.5.3))

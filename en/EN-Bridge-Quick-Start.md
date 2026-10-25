@@ -1,12 +1,18 @@
 # Quick start
 
-> [Français](FR-Bridge-Demarrage-Rapide) · Type: tutorial · Audience: author, admin · Context: Reality Bridge · Status: ready · Applies from: 4.2.5
->
-> **The Reality Bridge, `local` profile (SQLite)** · contract: stable · verified by CI (support matrix of 4.4.0, 2026-10-23): Node 22.13+ with node:sqlite, on Ubuntu; Chromium and WebKit end to end · automated checks: jobs `reality`, `reality-xcheck`; CI plan `reality`; 2 test files · people's passes: none · known limits: `bridge-quick-start-local`
+> [Français](FR-Bridge-Demarrage-Rapide) · Tutorial · Published, reviewed by a person · Applies from: 4.2.5
 
 In about fifteen minutes, on your own machine, you make the sample game `signals` react to the world outside: first
 with the Studio's simulated Bridge, then with a real Bridge on `127.0.0.1`, a signal sent through its demonstration
 webhook, and the same signal sent twice. Nothing leaves your machine.
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: author, admin · Context: Reality Bridge
+>
+> **The Reality Bridge, `local` profile (SQLite)** · contract: stable · verified by CI (support matrix of 4.4.0, 2026-10-23): Node 22.13+ with node:sqlite, on Ubuntu; Chromium and WebKit end to end · automated checks: jobs `reality`, `reality-xcheck`; CI plan `reality`; 2 test files · people's passes: none · known limits: `bridge-quick-start-local`
+
+</details>
 
 <a name="what-you-will-build"></a>
 
@@ -224,4 +230,4 @@ glows." Each connector is described on its own page: [Telnet](EN-Bridge-Connecto
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/bridge.quick-start.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20bridge.quick-start%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/bridge.quick-start.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20bridge.quick-start%20(en%2C%204.5.3))

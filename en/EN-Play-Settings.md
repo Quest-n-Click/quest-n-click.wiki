@@ -1,10 +1,16 @@
 # Settings
 
-> [Français](FR-Jouer-Reglages) · Type: reference · Audience: player · Context: player's browser · Status: ready · Applies from: 4.3.0
+> [Français](FR-Jouer-Reglages) · Reference · Published, reviewed by a person · Applies from: 4.3.0
 
 The settings a player can change in a quest'n'click game, what each one does, and where they are kept. The menu exists
 only when the game's author turned it on (`settings: true`); the sample game has it. Labels below are the engine's
 English defaults; a game may word them otherwise.
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: player · Context: player's browser
+
+</details>
 
 <a name="where"></a>
 
@@ -97,8 +103,8 @@ keys on or off when a verb has a `key` (4.3.0). Preferences stay in the browser,
 ## Related
 
 - [Accessibility](EN-Play-Accessibility), [Controls](EN-Play-Controls), [Languages](EN-Play-Languages).
-- The code: [`src/engine/dom/settings.ts`](../../src/engine/dom/settings.ts).
+- The code: [`src/engine/dom/settings.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/dom/settings.ts).
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/play.settings.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20play.settings%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/play.settings.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20play.settings%20(en%2C%204.5.3))

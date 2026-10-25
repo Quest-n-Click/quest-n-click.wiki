@@ -1,6 +1,6 @@
 # Layout of a created project and of the engine repository
 
-> [Français](FR-Creer-Organisation-Projet) · Type: reference · Audience: author, contributor · Context: engine repository, created project · Status: ready · Applies from: 4.3.0
+> [Français](FR-Creer-Organisation-Projet) · Reference · Published, partly reviewed by a person · Applies from: 4.3.0
 
 A game lives in one of two places, and the commands differ between them. This page says what each holds, where the
 game's files are, and which `npm run` scripts exist where. When a page says "in the created project" or "in the engine
@@ -8,26 +8,32 @@ repository", this is the difference it means.
 
 | | A created project | The engine repository |
 |---|---|---|
-| Made by | `npx create-quest-n-click my-game "My Game"` or `npx quest-n-click create …` | `git clone` of `wanoo/quest-n-click` |
+| Made by | `npm init @quest-n-click my-game "My Game"` or `npx quest-n-click create …` | `git clone` of `Quest-n-Click/quest-n-click` |
 | The game's folder | `game/` | `games/<id>/` (several games side by side) |
-| The engine | `node_modules/quest-n-click/` (installed, never written) | `src/engine/` (you may change it) |
+| The engine | `node_modules/@quest-n-click/engine/` (installed, never written) | `src/engine/` (you may change it) |
 | Which game | always `game/` | `GAME`, else `.cache/game`, else `config.game` in `package.json`, else `demo` ([choosing the game](EN-Create-Working-Loop#choosing-the-game)) |
 | `npm run` scripts | eight (below) | about 150, the whole toolbox |
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: author, contributor · Context: engine repository, created project
+
+</details>
 
 <a name="created-project"></a>
 
 ## A created project
 
-`quest-n-click create <folder> ["Title"] [--engine=<npm spec>]` ([`cli/create.mjs`](../../cli/create.mjs)) refuses a
+`quest-n-click create <folder> ["Title"] [--engine=<npm spec>]` ([`cli/create.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/cli/create.mjs)) refuses a
 folder that exists and is not empty, then writes:
 
 | Path | What |
 |---|---|
-| `game/` | the template game ([`games/_template`](../../games/_template)), with `__ID__` and `__TITLE__` replaced; the template's own `tests/` is left out |
+| `game/` | the template game ([`games/_template`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/games/_template)), with `__ID__` and `__TITLE__` replaced; the template's own `tests/` is left out |
 | `game/provenance.json` | one entry saying every image is a placeholder drawn from shapes: a release refuses it until each file is replaced and reviewed (`npx quest-n-click provenance --lock`) |
 | `public/` | the page's icons, its preview image (`og.png`) and the full font the engine falls back to; `public/assets/` is written by `npm run assets`, not committed |
 | `package.json` | `"config": { "game": "<id>" }`, the dependency on the engine (`^<version>`, or `--engine`), and the scripts below |
-| `tsconfig.json` | `@engine/*` points into `node_modules/quest-n-click/src/engine`, `quest-n-click/*` into its public API, `@game` into `game/index.ts` |
+| `tsconfig.json` | `@engine/*` points into `node_modules/@quest-n-click/engine/src/engine`, `@quest-n-click/engine/*` into its public API, `@game` into `game/index.ts` |
 | `.gitignore` | `node_modules`, `dist`, `.cache`, `public/assets` |
 | `README.md` | the five commands below, as a reminder |
 
@@ -78,6 +84,10 @@ game's `minigames`, `extraImages` (images to prepare even when no content refere
 ```
 
 - `title`, `description` and `themeColor` go into `index.html` and the PWA manifest.
+- `url` (optional) is the game's public address, `"https://example.org/my-game/"`. The page then gives link previews
+  an absolute share image (`og:image`, `<url>og.png`) and its own address (`og:url`): LinkedIn, Facebook and X need
+  both, where a relative `og.png` often shows no image. An address that is not an absolute `http(s)` URL, or that has a query, a fragment
+  or credentials, is ignored.
 - `artStyle` is `"cel"` (default: painted cartoon) or `"pixel"` (retro pixel art). It changes the art prompts
   (`npm run prompts`), the cutter (`tools/cut-sheet.py`) and `npm run assets` (lossless WebP, nearest-neighbour
   resizing). For `pixel`, also set `skin: { pixelArt: true }` in `game.ts`.
@@ -90,7 +100,7 @@ game's `minigames`, `extraImages` (images to prepare even when no content refere
 ## Which scripts exist where
 
 A created project's `package.json` has eight scripts. Each calls the engine's command, `quest-n-click`, with the
-project's folder as the working folder ([`cli/quest-n-click.mjs`](../../cli/quest-n-click.mjs)):
+project's folder as the working folder ([`cli/quest-n-click.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/cli/quest-n-click.mjs)):
 
 | In the created project | Runs | In the engine repository |
 |---|---|---|
@@ -179,10 +189,10 @@ game. Verb ids are free (the game's `verbs`); four have a meaning for the engine
 
 ## Related identifiers
 
-- `quest-n-click create`, `create-quest-n-click`, `npm run new-game` ([your first game](EN-Create-First-Game)).
+- `quest-n-click create`, `npm init @quest-n-click`, `npm run new-game` ([your first game](EN-Create-First-Game)).
 - `GAME`, `GAME_DIR`, `config.game` ([the working loop](EN-Create-Working-Loop#choosing-the-game)).
 - The CLIs, with every subcommand: [CLI reference](EN-Reference-CLI).
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/create.project-layout.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.project-layout%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.project-layout.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.project-layout%20(en%2C%204.5.3))

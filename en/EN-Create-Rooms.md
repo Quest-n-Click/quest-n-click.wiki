@@ -1,10 +1,16 @@
 # Rooms
 
-> [Français](FR-Creer-Salles) · Type: tutorial + reference · Audience: author · Context: engine repository, created project · Status: ready · Applies from: 4.3.0
+> [Français](FR-Creer-Salles) · Tutorial + reference · Published, partly reviewed by a person · Applies from: 4.3.0
 
 A room is one file, `rooms/<room>.ts`: what it shows, what can be acted on, what happens. This page walks through a
 whole room, then lists its fields one by one. Where things stand is not here: it is the room's layout
 ([geometry](EN-Create-Geometry)).
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: author · Context: engine repository, created project
+
+</details>
 
 <a name="overview"></a>
 
@@ -20,7 +26,7 @@ commands), talk topics, hints, an arrival script, the room's own scripts and lis
 ## A room, step by step
 
 ```ts
-import { defineRoom } from 'quest-n-click/content';
+import { defineRoom } from '@quest-n-click/engine/content';
 
 export default defineRoom({
   id: 'house',
@@ -94,7 +100,7 @@ export default defineRoom({
 
 This is an excerpt of a larger game: the `hook`, the `bucket`, the `rope` item and the `cat` character are declared
 elsewhere. In the engine repository, room files import `defineRoom` from `@engine/core/define` or from
-`quest-n-click/content`; both resolve to the same function, which only types the object.
+`@quest-n-click/engine/content`; both resolve to the same function, which only types the object.
 
 The same kind of room, complete and checked by the validator: a lamp, a stool to pull, Grandma with one topic, a hint,
 and its layout.
@@ -283,4 +289,4 @@ What a proof covers, and what it does not: [what the solver proves](EN-Create-Wh
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/create.rooms.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.rooms%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.rooms.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.rooms%20(en%2C%204.5.3))

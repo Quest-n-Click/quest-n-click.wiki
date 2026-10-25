@@ -1,10 +1,16 @@
 # doctor : vérifier sa machine
 
-> [English](EN-Install-Doctor) · Type : référence + dépannage · Public : auteur, contributeur · Contexte : dépôt du moteur, projet créé · Statut : prête · S'applique depuis : 4.1.8
+> [English](EN-Install-Doctor) · Référence + dépannage · Publiée, relue en partie par une personne · S'applique depuis : 4.1.8
 
 `doctor` dit, une ligne par prérequis, si ce dont quest'n'click a besoin est présent sur la machine, et comment
 installer ce qui manque. Il n'installe jamais rien. Il se lance dans le dépôt du moteur avec `npm run doctor`, et dans
 un projet créé avec `npx quest-n-click doctor` (qui demande aujourd'hui un contournement : [plus bas](#in-created-project)).
+
+<details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
+
+> Public : auteur, contributeur · Contexte : dépôt du moteur, projet créé
+
+</details>
 
 <a name="run"></a>
 
@@ -31,7 +37,7 @@ Les deux lancent le même fichier, `tools/doctor.ts`, dont les vérifications so
 |---|---|---|---|
 | `Node.js` | la version majeure du Node qui tourne vaut 22 ou plus | oui | `Install Node.js 22 or newer.` |
 | `Python` | `python3 -c …` affiche sa version | optionnel (requis avec `--release`) | `Install Python 3 to prepare the assets (npm run assets).` |
-| `Python image modules` | `python3` importe Pillow, NumPy et SciPy | optionnel (requis avec `--release`) | `Run: python3 -m pip install -r requirements.txt` |
+| `Python image modules` | `python3` importe Pillow, NumPy et SciPy | optionnel (requis avec `--release`) | `Run: python3 -m pip install --require-hashes -r requirements.txt` |
 | `ffmpeg` | `ffmpeg -version` réussit | optionnel (requis avec `--release`) | `Install ffmpeg to build audio.` |
 | `Playwright Chromium` | l'exécutable Chromium de Playwright existe | oui | `Run: npx playwright install chromium` |
 | `Playwright Firefox` | son exécutable existe | optionnel | `Run: npx playwright install firefox` |
@@ -43,7 +49,7 @@ passe et dit `Biscuit not installed (only a Bridge needs it)` : un jeu qui ne fa
 besoin.
 
 La correction Python cite `requirements.txt` dans le dossier courant : dans un projet créé, le fichier est
-`node_modules/quest-n-click/requirements.txt`.
+`node_modules/@quest-n-click/engine/requirements.txt`.
 
 <a name="output"></a>
 
@@ -76,7 +82,7 @@ Development, asset and browser-test prerequisites are ready.
 Cet exemple montre une limite de la sonde : Pillow 12.3.0 passe, alors que `requirements.txt` épingle la 13.0.0.
 `doctor` vérifie que les modules s'importent, pas leur version.
 
-> **Garantie** · `doctor-optional-not-fatal` · référencée · portée vérifiée par son auteur (IA), pas relue
+> **Garantie** · `doctor-optional-not-fatal` · référencée · exécutée sur `b061c4ae6fbe` · portée relue
 > Un Python, un module Python, un ffmpeg ou un WebKit absent est signalé avec sa correction et ne fait pas échouer
 > `doctor` ; un Node 22 ou un Chromium absent, si. Avec `--release`, Python, ses modules et ffmpeg deviennent requis, et
 > WebKit reste optionnel. Le test lance les vérifications avec des sondes qu'il injecte, pas sur une vraie machine.
@@ -113,7 +119,7 @@ de côté avec les autres outils de test) : dans un projet neuf, la commande s'a
 soit :
 
 ```text
-Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'playwright' imported from …/my-game/node_modules/quest-n-click/tools/doctor.ts
+Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'playwright' imported from …/my-game/node_modules/@quest-n-click/engine/tools/doctor.ts
 ```
 
 Constaté le 23 octobre 2026 dans un projet créé depuis l'archive de la v4.4.0 ; le code de `main` est le même. Rien
@@ -155,4 +161,4 @@ arrivée avec la 4.1.1, `--release` avec la 4.1.8.
 
 ---
 
-[Modifier la source de cette page](https://github.com/wanoo/quest-n-click/edit/main/wiki/fr/install.doctor.md) · [Signaler une erreur](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.doctor%20(fr%2C%204.4.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/install.doctor.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.doctor%20(fr%2C%204.5.3))

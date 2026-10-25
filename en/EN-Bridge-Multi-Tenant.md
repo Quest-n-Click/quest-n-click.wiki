@@ -1,13 +1,19 @@
 # Several tenants
 
-> [Français](FR-Bridge-Multi-Tenant) · Type: how-to · Audience: admin · Context: Reality Bridge · Status: ready · Applies from: 4.2.5
->
-> **The Reality Bridge, `distributed` profile (Postgres)** · contract: experimental · verified by CI (support matrix of 4.4.0, 2026-10-23): Postgres 16 in CI; The qualification profile: HTTPS, three instances (ops/qualify/) · automated checks: jobs `bridge-postgres`, `deployment-smoke`; CI plan `reality`; 1 test file · people's passes: `bridge-postgres-https` not run ([#77](https://github.com/wanoo/quest-n-click/issues/77)) · known limits: `bridge-tenants-demo-webhooks`, `bridge-tenants-shared-process`
+> [Français](FR-Bridge-Multi-Tenant) · How-to · Published, reviewed by a person · Applies from: 4.2.5
 
 How to serve several games, or one game in several environments, from one Bridge deployment, and how to run several
 instances of it on one store. A **tenant** is one operator's game in one environment: its own folder, its own Biscuit
 root, event key, operator token, quotas, rotation and revocations. What isolates them, and where that stops:
 [Guarantees](EN-Bridge-Guarantees#tenant-isolation).
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: admin · Context: Reality Bridge
+>
+> **The Reality Bridge, `distributed` profile (Postgres)** · contract: experimental · verified by CI (support matrix of 4.4.0, 2026-10-23): Postgres 16 in CI; The qualification profile: HTTPS, three instances (ops/qualify/) · automated checks: jobs `bridge-postgres`, `deployment-smoke`; CI plan `reality`; 1 test file · people's passes: `bridge-postgres-https` not run ([#77](https://github.com/Quest-n-Click/quest-n-click/issues/77)) · known limits: `bridge-tenants-demo-webhooks`, `bridge-tenants-shared-process`
+
+</details>
 
 <a name="what-you-get"></a>
 
@@ -151,14 +157,14 @@ tenant.
 
 ## References
 
-- The routing: [`bridge/src/server.ts`](../../bridge/src/server.ts); one tenant's configuration:
-  [`bridge/src/config.ts`](../../bridge/src/config.ts); the stores:
-  [`bridge/src/store-async.ts`](../../bridge/src/store-async.ts).
-- [ADR 0009](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0009-reality-store.md), [ADR 0010](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0010-signal-v2.md), the threat
-  model [`docs/dev/threat-models/constellation.md`](../../docs/dev/threat-models/constellation.md).
-- Tested by [`tests/bridge-tenancy.test.ts`](../../tests/bridge-tenancy.test.ts) and
-  [`tests/bridge-fanout.test.ts`](../../tests/bridge-fanout.test.ts).
+- The routing: [`bridge/src/server.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/bridge/src/server.ts); one tenant's configuration:
+  [`bridge/src/config.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/bridge/src/config.ts); the stores:
+  [`bridge/src/store-async.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/bridge/src/store-async.ts).
+- [ADR 0009](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0009-reality-store.md), [ADR 0010](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0010-signal-v2.md), the threat
+  model [`docs/dev/threat-models/constellation.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/threat-models/constellation.md).
+- Tested by [`tests/bridge-tenancy.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tests/bridge-tenancy.test.ts) and
+  [`tests/bridge-fanout.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tests/bridge-fanout.test.ts).
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/bridge.multi-tenant.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20bridge.multi-tenant%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/bridge.multi-tenant.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20bridge.multi-tenant%20(en%2C%204.5.3))

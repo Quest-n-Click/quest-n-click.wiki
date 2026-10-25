@@ -1,9 +1,15 @@
 # Something is visible but unreachable
 
-> [Français](FR-Creer-Visible-Mais-Inaccessible) · Type: troubleshooting · Audience: author · Context: engine repository, created project · Status: ready · Applies from: 4.3.0
+> [Français](FR-Creer-Visible-Mais-Inaccessible) · Troubleshooting · Published, reviewed by a person · Applies from: 4.3.0
 
 You can see a thing in the room, but tapping it does nothing, picks something else, or the hero stops short of it.
 This page goes from what you see to the cause, in the geometry (`layout/<room>.json`) or in the room's content.
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: author · Context: engine repository, created project
+
+</details>
 
 <a name="symptom"></a>
 
@@ -160,4 +166,4 @@ save ([geometry](EN-Create-Geometry#placement)).
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/create.unreachable.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.unreachable%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.unreachable.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.unreachable%20(en%2C%204.5.3))

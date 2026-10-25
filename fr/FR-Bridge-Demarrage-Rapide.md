@@ -1,12 +1,18 @@
 # Démarrage rapide
 
-> [English](EN-Bridge-Quick-Start) · Type : tutoriel · Public : auteur, administrateur · Contexte : Reality Bridge · Statut : prête · S'applique depuis : 4.2.5
->
-> **Le Reality Bridge, profil `local` (SQLite)** · contrat : stable · vérifié par la CI (matrice de support de la 4.4.0, 2026-10-23) : Node 22.13+ avec node:sqlite, sous Ubuntu ; Chromium et WebKit de bout en bout · vérifications automatiques : jobs `reality`, `reality-xcheck` ; plan de CI `reality` ; 2 fichiers de tests · passes humaines : aucune · limites connues : `bridge-quick-start-local`
+> [English](EN-Bridge-Quick-Start) · Tutoriel · Publiée, relue par une personne · S'applique depuis : 4.2.5
 
 En un quart d’heure environ, sur votre machine, vous faites réagir le jeu d’exemple `signals` au monde extérieur :
 d’abord avec le Bridge simulé du Studio, puis avec un vrai Bridge sur `127.0.0.1`, un signal envoyé par son webhook de
 démonstration, et le même signal envoyé deux fois. Rien ne sort de votre machine.
+
+<details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
+
+> Public : auteur, administrateur · Contexte : Reality Bridge
+>
+> **Le Reality Bridge, profil `local` (SQLite)** · contrat : stable · vérifié par la CI (matrice de support de la 4.4.0, 2026-10-23) : Node 22.13+ avec node:sqlite, sous Ubuntu ; Chromium et WebKit de bout en bout · vérifications automatiques : jobs `reality`, `reality-xcheck` ; plan de CI `reality` ; 2 fichiers de tests · passes humaines : aucune · limites connues : `bridge-quick-start-local`
+
+</details>
 
 <a name="what-you-will-build"></a>
 
@@ -231,4 +237,4 @@ the garden, a lamp glows. ». Chaque connecteur a sa page : [Telnet](FR-Bridge-C
 
 ---
 
-[Modifier la source de cette page](https://github.com/wanoo/quest-n-click/edit/main/wiki/fr/bridge.quick-start.md) · [Signaler une erreur](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20bridge.quick-start%20(fr%2C%204.4.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/bridge.quick-start.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20bridge.quick-start%20(fr%2C%204.5.3))

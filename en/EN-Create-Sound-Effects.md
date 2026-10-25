@@ -1,10 +1,16 @@
 # Sound effects
 
-> [Français](FR-Creer-Bruitages) · Type: reference · Audience: author · Context: engine repository, created project · Status: ready · Applies from: 4.2.5
+> [Français](FR-Creer-Bruitages) · Reference · Published, reviewed by a person · Applies from: 4.2.5
 
 A game names its sounds by id in `audio.sfx` and plays them with the `sfx` command (`{ sfx: 'door_open' }`). This page
 is the reference of the recipes that synthesise them from the shared Mega Drive palette (`sfx.json`), of how
 `npm run assets` ships them, and of captions for players who cannot hear them.
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: author · Context: engine repository, created project
+
+</details>
 
 <a name="rules"></a>
 
@@ -12,7 +18,7 @@ is the reference of the recipes that synthesise them from the shared Mega Drive 
 
 The sound effects follow the rules of the music ([Music in stems](EN-Create-Music#rules)), the ones that concern them:
 
-- **One palette.** Every effect builds from [`tools/audio/palette.json`](../../tools/audio/palette.json), the same
+- **One palette.** Every effect builds from [`tools/audio/palette.json`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/audio/palette.json), the same
   FM patches, PSG envelopes and noise as the music, so a door and the theme sound like one game. A missing sound is a
   new patch in the palette (with a `desc`), never an ad-hoc patch; a patch shipped sounds rely on is not edited (add
   one, or bump `version`).
@@ -71,7 +77,7 @@ instrument`, `<id>: event at row <r> beyond length <rows>`, `<id>: <ch> row <r>:
 
 ## The sample game's vocabulary
 
-The sample game's [`sfx.json`](../../games/demo/audio/sfx.json) covers the usual vocabulary of an adventure game:
+The sample game's [`sfx.json`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/games/demo/audio/sfx.json) covers the usual vocabulary of an adventure game:
 `click`, `select`, `success`, `error`, `door_open`, `door_close`, `latch`, `coins`, `cloth`, `paper`, `ring`, `drop`,
 `bell`, `glass`, `metal`, `shuffle`, `chips`, `pluck`, `bong`. Copy it into a new game and keep the ids: the sample
 games' content uses them, so rules you copy from them keep their sound.
@@ -126,4 +132,4 @@ The image side of `sources.json` (patterns, `overrides`) is on [Images](EN-Creat
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/create.sound-effects.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.sound-effects%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.sound-effects.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.sound-effects%20(en%2C%204.5.3))

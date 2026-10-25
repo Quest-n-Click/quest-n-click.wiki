@@ -1,13 +1,19 @@
 # Music
 
-> [Français](FR-Studio-Musique) · Type: how-to · Audience: author · Context: local Studio · Status: ready · Applies from: 4.2.1
->
-> **The local Studio** · contract: stable · verified by CI (support matrix of 4.4.0, 2026-10-23): Chromium end to end (the Studio's checks); Windows: the unit suite only · automated checks: jobs `e2e`, `windows`; CI plan `e2e`, `windows`; 2 test files · people's passes: `studio-hero-matrix` not run ([#238](https://github.com/wanoo/quest-n-click/issues/238)) · known limits: `music-read-only`
->
-> **Voices and music** · contract: stable · verified by CI (support matrix of 4.4.0, 2026-10-23): The music director in Chromium and WebKit · automated checks: jobs `e2e`; CI plan `e2e`; 2 test files · people's passes: `voices-listening` not run ([#87](https://github.com/wanoo/quest-n-click/issues/87)) · known limits: `music-read-only`
+> [Français](FR-Studio-Musique) · How-to · Published, reviewed by a person · Applies from: 4.2.1
 
 The Music tab plays the game's scores through the game's own music director: you hear each state's mix as the player
 will, and mute or solo stems, without writing anything.
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: author · Context: local Studio
+>
+> **The local Studio** · contract: stable · verified by CI (support matrix of 4.4.0, 2026-10-23): Chromium end to end (the Studio's checks); Windows: the unit suite only · automated checks: jobs `e2e`, `windows`; CI plan `e2e`, `windows`; 2 test files · people's passes: `studio-hero-matrix` not run ([#238](https://github.com/Quest-n-Click/quest-n-click/issues/238)) · known limits: `music-read-only`
+>
+> **Voices and music** · contract: stable · verified by CI (support matrix of 4.4.0, 2026-10-23): The music director in Chromium and WebKit · automated checks: jobs `e2e`; CI plan `e2e`; 2 test files · people's passes: `voices-listening` not run ([#87](https://github.com/Quest-n-Click/quest-n-click/issues/87)) · known limits: `music-read-only`
+
+</details>
 
 <a name="what-you-get"></a>
 
@@ -85,9 +91,9 @@ None.
 
 ## References
 
-- [`src/studio/music.ts`](../../src/studio/music.ts) (through the game's director, `src/engine/dom/director.ts`).
+- [`src/studio/music.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/studio/music.ts) (through the game's director, `src/engine/dom/director.ts`).
 - [Music in stems](EN-Create-Music#tools), [Audio toolchain](EN-Install-Audio-Toolchain).
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/studio.music.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.music%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/studio.music.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.music%20(en%2C%204.5.3))

@@ -1,9 +1,15 @@
 # Un mini-jeu sur mesure
 
-> [English](EN-Create-Custom-Minigame) · Type : procédure · Public : auteur · Contexte : dépôt du moteur, projet créé · Statut : prête · S'applique depuis : 4.2.5
+> [English](EN-Create-Custom-Minigame) · Procédure · Publiée, relue en partie par une personne · S'applique depuis : 4.2.5
 
 Quand aucun des [mini-jeux intégrés](FR-Creer-Mini-Jeux) ne convient, un jeu écrit le sien en TypeScript et le lance
 avec la même commande `minigame`. Cette page en déroule un, du contrat jusqu’aux vérifications.
+
+<details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
+
+> Public : auteur · Contexte : dépôt du moteur, projet créé
+
+</details>
 
 <a name="overview"></a>
 
@@ -15,7 +21,7 @@ les `minigames` qu’exporte son module (`index.ts`) : un objet `{ run(ctx): Pro
 d’annulation ; `required` nomme les params que le validateur vérifie. `{ minigame: 'duel', params: { … }, then: [ … ] }`
 le joue ensuite comme un mini-jeu intégré. C’est le format des greffons : le même contrat que les mini-jeux intégrés.
 
-Le module public `quest-n-click/minigames` donne ce qu’il faut à un greffon :
+Le module public `@quest-n-click/engine/minigames` donne ce qu’il faut à un greffon :
 
 | Nom | Quoi |
 |---|---|
@@ -25,7 +31,7 @@ Le module public `quest-n-click/minigames` donne ce qu’il faut à un greffon :
 | `MINIGAME_CSS` | leur style commun |
 
 Les signatures complètes sont dans l’[API publique](FR-Moteur-API-Publique#minigames) et dans
-[`src/engine/minigames/types.ts`](../../src/engine/minigames/types.ts).
+[`src/engine/minigames/types.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/minigames/types.ts).
 
 <a name="what-you-get"></a>
 
@@ -40,7 +46,7 @@ comme ceux d’un mini-jeu intégré, et le lecteur l’affiche par-dessus la sc
 ## Contexte et versions
 
 Un projet créé (le module est `game/index.ts`) ou un jeu du dépôt du moteur (`games/<id>/index.ts`). Le contrat est
-public depuis la 4.0 ; le module s’appelle `quest-n-click/minigames` depuis la 4.2.5 (`web-scumm/minigames` avant,
+public depuis la 4.0 ; le module s’appelle `@quest-n-click/engine/minigames` depuis la 4.2.5 (`web-scumm/minigames` avant,
 retiré en 4.3.0 : `quest-n-click migrate` le renomme). `MinigameCtx.random` existe depuis la 4.1.15, le résultat
 qu’un mini-jeu peut signaler depuis la 4.1.16.
 
@@ -75,7 +81,7 @@ dans le dépôt du moteur.
 
    ```ts
    // game/index.ts dans un projet créé (games/<id>/index.ts dans le dépôt du moteur)
-   import type { Minigame } from 'quest-n-click/minigames';
+   import type { Minigame } from '@quest-n-click/engine/minigames';
 
    const swordFight: Minigame = {
      required: ['foe'],
@@ -219,13 +225,13 @@ effet tant que l’histoire ne le lit pas.
 
 ## Références
 
-- [`src/engine/minigames/types.ts`](../../src/engine/minigames/types.ts) : le contrat ; les mini-jeux intégrés à côté
+- [`src/engine/minigames/types.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/minigames/types.ts) : le contrat ; les mini-jeux intégrés à côté
   sont des exemples qui marchent (`src/engine/minigames/util.ts` contient leurs aides, hors de l’API publique).
-- [`src/engine/dom/presenter.ts`](../../src/engine/dom/presenter.ts) : comment le lecteur lance un mini-jeu et lit son
+- [`src/engine/dom/presenter.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/dom/presenter.ts) : comment le lecteur lance un mini-jeu et lit son
   résultat.
 - [Mini-jeux intégrés](FR-Creer-Mini-Jeux), [API publique](FR-Moteur-API-Publique#minigames),
   [Code sur mesure](FR-Creer-Code-Sur-Mesure) pour les commandes sur mesure.
 
 ---
 
-[Modifier la source de cette page](https://github.com/wanoo/quest-n-click/edit/main/wiki/fr/create.custom-minigame.md) · [Signaler une erreur](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.custom-minigame%20(fr%2C%204.4.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.custom-minigame.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.custom-minigame%20(fr%2C%204.5.3))

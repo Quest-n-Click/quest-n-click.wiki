@@ -1,13 +1,19 @@
 # MCP tools
 
-> [Français](FR-Studio-Outils-MCP) · Type: reference · Audience: author, contributor · Context: local Studio · Status: ready · Applies from: 4.5.0
->
-> **The local Studio** · contract: stable · verified by CI (support matrix of 4.4.0, 2026-10-23): Chromium end to end (the Studio's checks); Windows: the unit suite only · automated checks: jobs `e2e`, `windows`; CI plan `e2e`, `windows`; 2 test files · people's passes: `studio-hero-matrix` not run ([#238](https://github.com/wanoo/quest-n-click/issues/238)) · known limits: `demo-writes`
+> [Français](FR-Studio-Outils-MCP) · Reference · Published, reviewed by a person · Applies from: 4.5.0
 
 Every tool an AI assistant can call on a quest-n-click game: the local MCP server, the remote MCP of a hosted Studio
-and the Studio's Assistant all serve the same registry, [`tools/studio/tools.ts`](../../tools/studio/tools.ts). The
+and the Studio's Assistant all serve the same registry, [`tools/studio/tools.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/studio/tools.ts). The
 tool sections below are generated from that registry (`npm run wiki -- generate studio.mcp-tools`): the English text is
 the description an MCP client receives, word for word.
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: author, contributor · Context: local Studio
+>
+> **The local Studio** · contract: stable · verified by CI (support matrix of 4.4.0, 2026-10-23): Chromium end to end (the Studio's checks); Windows: the unit suite only · automated checks: jobs `e2e`, `windows`; CI plan `e2e`, `windows`; 2 test files · people's passes: `studio-hero-matrix` not run ([#238](https://github.com/Quest-n-Click/quest-n-click/issues/238)) · known limits: `demo-writes`
+
+</details>
 
 <a name="overview"></a>
 
@@ -16,11 +22,11 @@ the description an MCP client receives, word for word.
 - **Local MCP server, engine repository.** From the root of the engine repository, `npm run -s mcp` starts the server
   over stdio for the current game (`GAME=<id>`, or `GAME_DIR=<folder>`; by default `package.json` → `config.game`).
   Its server name is `quest-n-click`; it uses the SDK `@modelcontextprotocol/sdk` 1.x
-  ([`tools/mcp/server.ts`](../../tools/mcp/server.ts)). Use `-s` in a client's configuration: without it, npm prints its
+  ([`tools/mcp/server.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/mcp/server.ts)). Use `-s` in a client's configuration: without it, npm prints its
   `> quest-n-click mcp` banner on stdout, and strict clients reject it. Setting up each client:
   [studio.mcp-setup](EN-Studio-MCP-Setup).
 - **Local MCP server, created project.** From the project's folder, `npx quest-n-click mcp` (the
-  [`quest-n-click mcp`](reference.cli.md#quest-n-click-mcp) command) starts the same server for the project's game.
+  [`quest-n-click mcp`](EN-Reference-CLI#quest-n-click-mcp) command) starts the same server for the project's game.
 - **A hosted Studio.** `npm run mcp -- --server <url>` gives the same tools on a Studio Server, through its API with the
   CLI's token (`studio-server login --server <url>` first); the Studio Server also serves them itself at `/mcp`. Every
   write meets the API's checks. See [team.remote-mcp](EN-Team-Remote-MCP).
@@ -47,9 +53,9 @@ broken edit…) is a tool error with its message, never a crash: the server keep
 
 | Backend | Tools left out |
 |---|---|
-| Local server (`npm run mcp`, `quest-n-click mcp`, the dev server's Assistant): [`tools/studio/backend.ts`](../../tools/studio/backend.ts) | none |
-| A hosted Studio (`npm run mcp -- --server <url>`, `/mcp`): [`tools/studio/http-backend.ts`](../../tools/studio/http-backend.ts) | `screenshot`, `search_docs`, `list_docs`, `read_doc`, `run_tests`, `asset_prompts`, `speedrun_verify` |
-| The demo's Assistant, in the browser: [`src/studio/assistant.ts`](../../src/studio/assistant.ts) | every tool that needs an ability, except the documentation tools when the demo's snapshot holds the pages; `set_value` answers that it needs the dev server |
+| Local server (`npm run mcp`, `quest-n-click mcp`, the dev server's Assistant): [`tools/studio/backend.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/studio/backend.ts) | none |
+| A hosted Studio (`npm run mcp -- --server <url>`, `/mcp`): [`tools/studio/http-backend.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/studio/http-backend.ts) | `screenshot`, `search_docs`, `list_docs`, `read_doc`, `run_tests`, `asset_prompts`, `speedrun_verify` |
+| The demo's Assistant, in the browser: [`src/studio/assistant.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/studio/assistant.ts) | every tool that needs an ability, except the documentation tools when the demo's snapshot holds the pages; `set_value` answers that it needs the dev server |
 
 > **Limit** · `demo-writes`
 > In the demo, the tools write to the visitor's copy in the browser only, and `set_value` is refused: structured
@@ -433,7 +439,7 @@ Input:
 
 ### `read_doc`
 
-**Read a documentation page.** Reads the documentation. Recommended: search_docs, then read_doc { id, section } for the section it found (`lang` en or fr, default en; `maxChars` 20000 by default, at most 100000, and a `cursor` for the rest), with where the text comes from (version, commit, doc revision) at its top. `name` instead returns a whole, large historical page in one block, rebuilt from the sections of the documentation: CONTENT_GUIDE (the game format, the DSL of rooms, conditions and commands), ENGINE, TOOLS, STUDIO, WORKFLOW, AUDIO (music and effects), UPGRADING (v2 to v3), CLASSICS (the famous mechanics of the genre, each with its DSL: read it before asking for a new command); with `name`, the other arguments are ignored. Give either `name` or `id`, not both. Read-only.
+**Read a documentation page.** Reads the documentation. Recommended: search_docs, then read_doc { id, section } for the section it found (`lang` en or fr, default en; `maxChars` 20000 by default, at most 100000, and a `cursor` for the rest), with where the text comes from (version, commit, doc revision) at its top. `name` instead returns a large historical page in one block, rebuilt from the sections of the documentation and possibly shortened: a section too long for the page's bound gives its heading, its first paragraph and the read_doc { id, section } that returns the rest. The names: CONTENT_GUIDE (the game format, the DSL of rooms, conditions and commands), ENGINE, TOOLS, STUDIO, WORKFLOW, AUDIO (music and effects), UPGRADING (v2 to v3), CLASSICS (the famous mechanics of the genre, each with its DSL: read it before asking for a new command); with `name`, the other arguments are ignored. Give either `name` or `id`, not both. Read-only.
 
 - Writes: no (read-only).
 - Needs: the backend ability `readDoc`: a backend without it (the demo, a hosted Studio without that route) leaves the tool out.
@@ -443,7 +449,7 @@ Input:
 
 | Field | Type | Required | Means |
 |---|---|---|---|
-| `name` | `"CONTENT_GUIDE" \| "ENGINE" \| "TOOLS" \| "STUDIO" \| "WORKFLOW" \| "AUDIO" \| "UPGRADING" \| "CLASSICS"` | no | One of the eight historical pages, whole (the other arguments are then ignored). |
+| `name` | `"CONTENT_GUIDE" \| "ENGINE" \| "TOOLS" \| "STUDIO" \| "WORKFLOW" \| "AUDIO" \| "UPGRADING" \| "CLASSICS"` | no | One of the eight historical pages, rebuilt and possibly shortened: a long section points to read_doc { id, section } for the rest (the other arguments are then ignored). |
 | `id` | `string` | no | A page id from search_docs or list_docs, e.g. "create.rooms". |
 | `section` | `string` | no | A section id of that page (its `<a name>`), e.g. "walkable-zones". |
 | `lang` | `"en" \| "fr"` | no | The page's language (default en). |
@@ -526,4 +532,4 @@ The local server also gives two resources, as JSON: `webscumm://game` (the same 
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/studio.mcp-tools.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.mcp-tools%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/studio.mcp-tools.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.mcp-tools%20(en%2C%204.5.3))

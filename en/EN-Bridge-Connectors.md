@@ -1,13 +1,19 @@
 # Connectors overview
 
-> [Français](FR-Bridge-Connecteurs) · Type: explanation · Audience: author, admin · Context: Reality Bridge · Status: ready · Applies from: 4.2.5
->
-> **The connectors (email, Telnet, SSH, Open Badges)** · contract: experimental · verified by CI (support matrix of 4.4.0, 2026-10-23): Node 22 on Ubuntu (Telnet and SSH not on Windows) · automated checks: jobs `connectors`, `connector-archive-e2e`; CI plan `reality`; 3 test files · people's passes: `connectors-real-security` not run ([#79](https://github.com/wanoo/quest-n-click/issues/79)) · known limits: none listed on this page
+> [Français](FR-Bridge-Connecteurs) · Explanation · Published, reviewed by a person · Applies from: 4.2.5
 
 A connector turns something that happens outside the game (an email arrives, a command is typed on a terminal, a
 badge is shown) into one of the signals the game declares, and proposes it to the Reality Bridge. Four ship since
-4.1.9, in the package `quest-n-click-connectors`: **email**, **Telnet**, **SSH** and **Open Badges**. This page says
+4.1.9, in the package `@quest-n-click/connectors`: **email**, **Telnet**, **SSH** and **Open Badges**. This page says
 how they are built and run; each has its own page.
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: author, admin · Context: Reality Bridge
+>
+> **The connectors (email, Telnet, SSH, Open Badges)** · contract: experimental · verified by CI (support matrix of 4.4.0, 2026-10-23): Node 22 on Ubuntu (Telnet and SSH not on Windows) · automated checks: jobs `connectors`, `connector-archive-e2e`; CI plan `reality`; 3 test files · people's passes: `connectors-real-security` not run ([#79](https://github.com/Quest-n-Click/quest-n-click/issues/79)) · known limits: none listed on this page
+
+</details>
 
 <a name="overview"></a>
 
@@ -16,7 +22,7 @@ how they are built and run; each has its own page.
 - **A process of its own**, never in the game: the game's build holds nothing of `connectors/` (checked by
   `tools/dist.ts`), the game declares only data, and a game runs without any connector.
 - **Hostile input in, a declared signal out.** What a connector reads is treated as hostile; each one has its threat
-  model in [`docs/dev/threat-models/`](../../docs/dev/threat-models/README.md).
+  model in [`docs/dev/threat-models/`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/threat-models/README.md).
 - **Experimental** (D19): every contract and abuse test runs in CI, but no person has yet run one against a real
   email provider, a real badge or a terminal exposed on a network ([Stability and support](EN-Start-Stability)).
 
@@ -40,12 +46,12 @@ npm run connector -- telnet --config telnet.json
 ```
 
 ```sh
-# on a server, with the package quest-n-click-connectors installed
+# on a server, with the package @quest-n-click/connectors installed
 npx quest-n-click-connector telnet --config telnet.json
 ```
 
 The command is `quest-n-click-connector <email|telnet|ssh|open-badge> --config <file.json>`. Install the package
-without native code: `npm install --omit=optional --ignore-scripts quest-n-click-connectors`. The configuration names
+without native code: `npm install --omit=optional --ignore-scripts @quest-n-click/connectors`. The configuration names
 the Bridge and the file of the connector's token (never the token on the command line), the game, its limits, an
 optional health port, and a section named after the connector:
 
@@ -160,12 +166,12 @@ same limits, the same retry with the same key, the same redacting log, the same 
 
 ## Decisions and ADRs
 
-- [ADR 0008](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0008-connector-sdk.md): a connector is a process of its own, behind one small SDK
+- [ADR 0008](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0008-connector-sdk.md): a connector is a process of its own, behind one small SDK
   (D19).
-- [ADR 0007](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0007-biscuit-and-signed-events.md): Biscuit authorises a connector.
-- The threat models: [email](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/threat-models/email.md), [Telnet](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/threat-models/telnet.md),
-  [SSH](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/threat-models/ssh.md), [Open Badges](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/threat-models/open-badge.md).
+- [ADR 0007](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0007-biscuit-and-signed-events.md): Biscuit authorises a connector.
+- The threat models: [email](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/threat-models/email.md), [Telnet](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/threat-models/telnet.md),
+  [SSH](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/threat-models/ssh.md), [Open Badges](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/threat-models/open-badge.md).
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/bridge.connectors.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20bridge.connectors%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/bridge.connectors.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20bridge.connectors%20(en%2C%204.5.3))

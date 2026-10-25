@@ -36,16 +36,17 @@
 
 </details>
 
-<details><summary>Installer (17)</summary>
+<details><summary>Installer (18)</summary>
 
 - [Prérequis](FR-Installer-Prerequis)
 - [Installer depuis l'archive de la release](FR-Installer-Depuis-Archive)
-- [Installer depuis npm, une fois publié](FR-Installer-Depuis-NPM)
+- [Installer depuis npm](FR-Installer-Depuis-NPM)
 - [Installer depuis le dépôt pour travailler sur le moteur](FR-Installer-Depuis-Depot)
 - [doctor : vérifier sa machine](FR-Installer-Doctor)
 - [Outils pour les images](FR-Installer-Outils-Images)
 - [Outils audio : ffmpeg, fluidsynth, Furnace, uv](FR-Installer-Outils-Audio)
 - [Mettre à jour](FR-Installer-Mise-A-Jour)
+- [Notes de mise à jour : 4.5](FR-Installer-Notes-Mise-A-Jour-4-5)
 - [Notes de mise à jour : 4.4](FR-Installer-Notes-Mise-A-Jour-4-4)
 - [Notes de mise à jour : 4.3](FR-Installer-Notes-Mise-A-Jour-4-3)
 - [Notes de mise à jour : 4.2](FR-Installer-Notes-Mise-A-Jour-4-2)

@@ -1,10 +1,16 @@
 # Flags, variables and events: which to use
 
-> [Français](FR-Creer-Drapeaux-Variables-Evenements) · Type: explanation · Audience: author · Context: engine repository, created project · Status: ready · Applies from: 4.3.0
+> [Français](FR-Creer-Drapeaux-Variables-Evenements) · Explanation · Published, reviewed by a person · Applies from: 4.3.0
 
 A flag is a state: the door *is* open. An event is a moment: the bell *just* rang. quest'n'click has no separate
 "variable": a flag holds a value (a boolean, a number or a string), so a counter or a choice is a flag too. This page
 says what each one is, what the engine keeps of it, and how to choose.
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: author · Context: engine repository, created project
+
+</details>
 
 <a name="why"></a>
 
@@ -100,13 +106,13 @@ onEnter: [{ if: 'bell_rang_once', then: [{ say: ['butler', 'You rang?'] }] }],
 
 ## Decisions and ADRs
 
-- [ADR 0002, content is data](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0002-declarative-content.md): listeners and flags are data the tools
+- [ADR 0002, content is data](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0002-declarative-content.md): listeners and flags are data the tools
   read.
-- [ADR 0003, the solver runs the real engine](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0003-solver-runs-the-engine.md): every flag is part
+- [ADR 0003, the solver runs the real engine](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0003-solver-runs-the-engine.md): every flag is part
   of the state it explores.
 - References: [commands, logic](EN-Create-Game-Commands#logic), [conditions](EN-Create-Conditions),
   [scripts and events](EN-Create-Scripts-Events), the generated [DSL reference](EN-Create-DSL-Reference).
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/create.flags-variables-events.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.flags-variables-events%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.flags-variables-events.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.flags-variables-events%20(en%2C%204.5.3))

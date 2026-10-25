@@ -1,12 +1,6 @@
 # Le Reality Bridge : ce que c’est
 
-> [English](EN-Bridge-What-It-Is) · Type : explication · Public : auteur, administrateur · Contexte : Reality Bridge · Statut : prête · S'applique depuis : 4.2.5
->
-> **Le Reality Bridge, profil `local` (SQLite)** · contrat : stable · vérifié par la CI (matrice de support de la 4.4.0, 2026-10-23) : Node 22.13+ avec node:sqlite, sous Ubuntu ; Chromium et WebKit de bout en bout · vérifications automatiques : jobs `reality`, `reality-xcheck` ; plan de CI `reality` ; 2 fichiers de tests · passes humaines : aucune · limites connues : `bridge-not-a-game-server`, `bridge-experimental-parts`
->
-> **Le Reality Bridge, profil `distributed` (Postgres)** · contrat : expérimental · vérifié par la CI (matrice de support de la 4.4.0, 2026-10-23) : Postgres 16 en CI ; Le profil de qualification : HTTPS, trois instances (ops/qualify/) · vérifications automatiques : jobs `bridge-postgres`, `deployment-smoke` ; plan de CI `reality` ; 1 fichier de tests · passes humaines : `bridge-postgres-https` pas faite ([#77](https://github.com/wanoo/quest-n-click/issues/77)) · limites connues : `bridge-not-a-game-server`, `bridge-experimental-parts`
->
-> **Les connecteurs (email, Telnet, SSH, Open Badges)** · contrat : expérimental · vérifié par la CI (matrice de support de la 4.4.0, 2026-10-23) : Node 22 sous Ubuntu (Telnet et SSH pas sous Windows) · vérifications automatiques : jobs `connectors`, `connector-archive-e2e` ; plan de CI `reality` ; 3 fichiers de tests · passes humaines : `connectors-real-security` pas faite ([#79](https://github.com/wanoo/quest-n-click/issues/79)) · limites connues : `bridge-not-a-game-server`, `bridge-experimental-parts`
+> [English](EN-Bridge-What-It-Is) · Explication · Publiée, relue en partie par une personne · S'applique depuis : 4.2.5
 
 Un jeu quest'n'click peut réagir à un fait du monde extérieur : un e-mail qui répond, un webhook appelé, un badge
 présenté, une commande tapée dans un terminal. Le jeu, lui, ne touche jamais au réseau. Un service à part, le
@@ -14,6 +8,18 @@ présenté, une commande tapée dans un terminal. Le jeu, lui, ne touche jamais 
 une fois, sauvegardé, rejouable hors ligne. Cette page dit quelles sont les pièces et pourquoi elles sont découpées
 ainsi. Pour l’essayer : [Démarrage rapide](FR-Bridge-Demarrage-Rapide) ; pour en faire tourner un :
 [Installer et lancer le Bridge](FR-Bridge-Installer-Et-Lancer).
+
+<details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
+
+> Public : auteur, administrateur · Contexte : Reality Bridge
+>
+> **Le Reality Bridge, profil `local` (SQLite)** · contrat : stable · vérifié par la CI (matrice de support de la 4.4.0, 2026-10-23) : Node 22.13+ avec node:sqlite, sous Ubuntu ; Chromium et WebKit de bout en bout · vérifications automatiques : jobs `reality`, `reality-xcheck` ; plan de CI `reality` ; 2 fichiers de tests · passes humaines : aucune · limites connues : `bridge-not-a-game-server`, `bridge-experimental-parts`
+>
+> **Le Reality Bridge, profil `distributed` (Postgres)** · contrat : expérimental · vérifié par la CI (matrice de support de la 4.4.0, 2026-10-23) : Postgres 16 en CI ; Le profil de qualification : HTTPS, trois instances (ops/qualify/) · vérifications automatiques : jobs `bridge-postgres`, `deployment-smoke` ; plan de CI `reality` ; 1 fichier de tests · passes humaines : `bridge-postgres-https` pas faite ([#77](https://github.com/Quest-n-Click/quest-n-click/issues/77)) · limites connues : `bridge-not-a-game-server`, `bridge-experimental-parts`
+>
+> **Les connecteurs (email, Telnet, SSH, Open Badges)** · contrat : expérimental · vérifié par la CI (matrice de support de la 4.4.0, 2026-10-23) : Node 22 sous Ubuntu (Telnet et SSH pas sous Windows) · vérifications automatiques : jobs `connectors`, `connector-archive-e2e` ; plan de CI `reality` ; 3 fichiers de tests · passes humaines : `connectors-real-security` pas faite ([#79](https://github.com/Quest-n-Click/quest-n-click/issues/79)) · limites connues : `bridge-not-a-game-server`, `bridge-experimental-parts`
+
+</details>
 
 <a name="overview"></a>
 
@@ -24,7 +30,7 @@ Trois mains portent un fait jusqu’au joueur, chacune vérifiant la précédent
 | Pièce | Tourne où | Fait | Détient |
 |---|---|---|---|
 | Un **connecteur** (e-mail, Telnet, SSH, Open Badges, ou le webhook de démonstration du Bridge) | son propre processus, à côté du Bridge | lit l’entrée extérieure comme hostile, la rattache à un joueur, propose un signal déclaré avec une clé de déduplication | son propre jeton Biscuit, ses propres secrets (un mot de passe de boîte mail, une clé d’hôte) |
-| Le **Bridge** (`bridge/src/`, le paquet `quest-n-click-bridge`) | un petit service Node | autorise le connecteur (Biscuit), vérifie le signal contre le manifeste du jeu, déduplique, le numérote par joueur, le signe (Ed25519), le garde jusqu’à l’accusé de réception du joueur | la clé qui signe les événements, les empreintes des capacités des joueurs, les signaux |
+| Le **Bridge** (`bridge/src/`, le paquet `@quest-n-click/bridge`) | un petit service Node | autorise le connecteur (Biscuit), vérifie le signal contre le manifeste du jeu, déduplique, le numérote par joueur, le signe (Ed25519), le garde jusqu’à l’accusé de réception du joueur | la clé qui signe les événements, les empreintes des capacités des joueurs, les signaux |
 | Le **joueur** (le jeu dans le navigateur) | l’appareil du joueur | vérifie la signature avant de lire quoi que ce soit, applique le signal comme un événement, sauvegarde, puis accuse réception | une capacité qui lit et acquitte ses propres signaux, rien d’autre |
 
 Un signal n’est qu’un identifiant pris dans une liste finie que le jeu déclare (`mail.answer.correct`) : aucun texte,
@@ -95,15 +101,15 @@ plusieurs instances) et les connecteurs sont **expérimentaux** ([Stabilité et 
 
 ## Décisions et ADR
 
-- [ADR 0007](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0007-biscuit-and-signed-events.md) : Biscuit autorise un connecteur ; une signature
+- [ADR 0007](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0007-biscuit-and-signed-events.md) : Biscuit autorise un connecteur ; une signature
   atteste un événement.
-- [ADR 0008](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0008-connector-sdk.md) : un connecteur est un processus à part, derrière un petit SDK.
-- [ADR 0009](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0009-reality-store.md) : le Bridge garde son état derrière un stockage asynchrone.
-- [ADR 0010](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0010-signal-v2.md) : un signal signé nomme le contexte pour lequel il a été signé.
-- Les mesures du spike derrière D15 et D16 : [`docs/dev/reality-spike.md`](../../docs/dev/reality-spike.md) ; les
-  modèles de menace : [`docs/dev/THREAT-MODEL.md`](../../docs/dev/THREAT-MODEL.md) et
-  [`docs/dev/threat-models/`](../../docs/dev/threat-models/README.md).
+- [ADR 0008](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0008-connector-sdk.md) : un connecteur est un processus à part, derrière un petit SDK.
+- [ADR 0009](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0009-reality-store.md) : le Bridge garde son état derrière un stockage asynchrone.
+- [ADR 0010](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0010-signal-v2.md) : un signal signé nomme le contexte pour lequel il a été signé.
+- Les mesures du spike derrière D15 et D16 : [`docs/dev/reality-spike.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/reality-spike.md) ; les
+  modèles de menace : [`docs/dev/THREAT-MODEL.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/THREAT-MODEL.md) et
+  [`docs/dev/threat-models/`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/threat-models/README.md).
 
 ---
 
-[Modifier la source de cette page](https://github.com/wanoo/quest-n-click/edit/main/wiki/fr/bridge.what-it-is.md) · [Signaler une erreur](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20bridge.what-it-is%20(fr%2C%204.4.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/bridge.what-it-is.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20bridge.what-it-is%20(fr%2C%204.5.3))

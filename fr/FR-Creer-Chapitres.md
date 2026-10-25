@@ -1,6 +1,6 @@
 # Chapitres et objectifs
 
-> [English](EN-Create-Chapters) · Type : référence + explication · Public : auteur · Contexte : dépôt du moteur, projet créé · Statut : prête · S'applique depuis : 4.1.14
+> [English](EN-Create-Chapters) · Référence + explication · Publiée, relue par une personne · S'applique depuis : 4.1.14
 
 Un long jeu se vérifie, et se joue, mieux par morceaux. Trois déclarations de `game.ts` le découpent : les
 **checkpoints** avec `goals` (les chapitres que le solveur prouve un par un), les **invariants** (ce qui ne doit jamais
@@ -9,6 +9,12 @@ référence, et dit pourquoi ils sont séparés.
 
 Les outils sont écrits par leur nom ci-dessous (`solve`, `validate`). Dans un projet créé, ils se lancent avec
 `npx quest-n-click solve …` ; dans le dépôt du moteur, avec `GAME=<id> npm run solve -- …`.
+
+<details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
+
+> Public : auteur · Contexte : dépôt du moteur, projet créé
+
+</details>
 
 <a name="invariants"></a>
 
@@ -141,7 +147,7 @@ entrées) et la version des règles. `validate` le vérifie ; le guide est
 
 Pourquoi les objectifs sont une primitive à part (un checkpoint est un point de départ, un drapeau dit un fait, aucun
 ne dit qu’un joueur a fini quelque chose) et quand le moteur les accomplit :
-[ADR 0014](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0014-objectives.md).
+[ADR 0014](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0014-objectives.md).
 
 <a name="related"></a>
 
@@ -154,4 +160,4 @@ ne dit qu’un joueur a fini quelque chose) et quand le moteur les accomplit :
 
 ---
 
-[Modifier la source de cette page](https://github.com/wanoo/quest-n-click/edit/main/wiki/fr/create.chapters.md) · [Signaler une erreur](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.chapters%20(fr%2C%204.4.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.chapters.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.chapters%20(fr%2C%204.5.3))

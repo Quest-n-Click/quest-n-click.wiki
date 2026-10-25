@@ -1,9 +1,15 @@
 # The static game on Clever Cloud
 
-> [Français](FR-Creer-Jeu-Statique-Sur-Clever) · Type: how-to · Audience: author · Context: engine repository, created project · Status: ready · Applies from: 4.2.5
+> [Français](FR-Creer-Jeu-Statique-Sur-Clever) · How-to · Published, partly reviewed by a person · Applies from: 4.2.5
 
 The game is a static site; on Clever Cloud it runs as a small Node application that builds `dist/` at each deploy and
 serves it. This page is for the game alone. Hosting the team Studio is another matter: [Clever Cloud overview](EN-Clever-Overview).
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: author · Context: engine repository, created project
+
+</details>
 
 <a name="what-you-get"></a>
 
@@ -19,7 +25,7 @@ domain. Each deploy builds the game again from the pushed commit.
 Two cases, with different set-ups:
 
 - **The engine repository** (a game in `games/<id>/`): `npm start` serves `dist/` with sirv
-  ([`scripts/start.mjs`](../../scripts/start.mjs)), on every interface, on `$PORT` (8080 when unset), every file with
+  ([`scripts/start.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/scripts/start.mjs)), on every interface, on `$PORT` (8080 when unset), every file with
   `Cache-Control` `max-age=3600`. The launcher exists since 4.1.8. `public/assets` is committed in this repository, so
   the deploy needs Vite only, not Python.
 - **A created project** (`quest-n-click create`): it has no `start` script and no static server (the engine package
@@ -78,7 +84,7 @@ and pushes its Git history. The build itself runs on Clever Cloud.
    # in the created project
    npm install sirv-cli@3
    npm pkg set scripts.start="sirv dist --host 0.0.0.0 --port \$PORT --maxage 3600"
-   clever env set CC_POST_BUILD_HOOK "python3 -m pip install --target .python -r node_modules/quest-n-click/requirements.txt && PYTHONPATH=.python npm run build"
+   clever env set CC_POST_BUILD_HOOK "python3 -m pip install --target .python --require-hashes -r node_modules/@quest-n-click/engine/requirements.txt && PYTHONPATH=.python npm run build"
    git add package.json package-lock.json && git commit -m "Serve dist/ on Clever Cloud"
    ```
 
@@ -146,14 +152,14 @@ version, revert the commit and `clever deploy` again; players' caches and saves 
 
 ## References
 
-- [`scripts/start.mjs`](../../scripts/start.mjs) (`npm start`), [`package.json`](../../package.json) (`build:web`).
-- [`tools/game.ts`](../../tools/game.ts): how `GAME` chooses the game.
-- [`cli/quest-n-click.mjs`](../../cli/quest-n-click.mjs) and [`scripts/pack.mjs`](../../scripts/pack.mjs): a created
+- [`scripts/start.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/scripts/start.mjs) (`npm start`), [`package.json`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/package.json) (`build:web`).
+- [`tools/game.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/game.ts): how `GAME` chooses the game.
+- [`cli/quest-n-click.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/cli/quest-n-click.mjs) and [`scripts/pack.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/scripts/pack.mjs): a created
   project's commands, and the package without `sirv-cli`.
-- The variables: [`CC_POST_BUILD_HOOK`](reference.environment-variables.md#cc-post-build-hook),
-  [`CC_NODE_DEV_DEPENDENCIES`](reference.environment-variables.md#cc-node-dev-dependencies),
-  [`PORT`](reference.environment-variables.md#port), [`GAME`](reference.environment-variables.md#game).
+- The variables: [`CC_POST_BUILD_HOOK`](EN-Reference-Environment-Variables#cc-post-build-hook),
+  [`CC_NODE_DEV_DEPENDENCIES`](EN-Reference-Environment-Variables#cc-node-dev-dependencies),
+  [`PORT`](EN-Reference-Environment-Variables#port), [`GAME`](EN-Reference-Environment-Variables#game).
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/create.clever-static.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.clever-static%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.clever-static.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.clever-static%20(en%2C%204.5.3))

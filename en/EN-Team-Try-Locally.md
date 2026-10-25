@@ -1,12 +1,18 @@
 # Trying it locally with compose.yml
 
-> [Français](FR-Equipe-Essayer-En-Local) · Type: tutorial · Audience: admin · Context: hosted Studio · Status: ready · Applies from: 4.2.3
->
-> **The Studio Server (hosted team Studio)** · contract: experimental · verified by CI (support matrix of 4.4.0, 2026-10-23): Postgres, S3 and Keycloak in CI; Chromium and Firefox (job studio-hosted); WebKit on macOS, by hand only · automated checks: jobs `studio-hosted`, `studio-install-smoke`; CI plan `studioHosted`; 3 test files · people's passes: `studio-hosted` not run ([#149](https://github.com/wanoo/quest-n-click/issues/149)), `studio-collab` not run ([#150](https://github.com/wanoo/quest-n-click/issues/150)), `studio-preview` not run ([#166](https://github.com/wanoo/quest-n-click/issues/166)), `studio-assets-hosted` not run ([#167](https://github.com/wanoo/quest-n-click/issues/167)), `studio-mcp-remote` not run ([#196](https://github.com/wanoo/quest-n-click/issues/196)), `studio-oidc-generic` not run ([#197](https://github.com/wanoo/quest-n-click/issues/197)) · known limits: `no-oidc-mode`, `compose-not-verified`
+> [Français](FR-Equipe-Essayer-En-Local) · Tutorial · Published, reviewed by a person · Applies from: 4.2.3
 
 You want to see the Studio Server work before hosting it. In ten minutes, on your machine, you will run it in its
 simplest mode (no login, SQLite and a folder), import a game, write through its API, watch the journal, and export the
 game back. Then you will see what `ops/studio/compose.yml` adds to try the full team mode.
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: admin · Context: hosted Studio
+>
+> **The Studio Server (hosted team Studio)** · contract: experimental · verified by CI (support matrix of 4.4.0, 2026-10-23): Postgres, S3 and Keycloak in CI; Chromium and Firefox (job studio-hosted); WebKit on macOS, by hand only · automated checks: jobs `studio-hosted`, `studio-install-smoke`; CI plan `studioHosted`; 3 test files · people's passes: `studio-hosted` not run ([#149](https://github.com/Quest-n-Click/quest-n-click/issues/149)), `studio-collab` not run ([#150](https://github.com/Quest-n-Click/quest-n-click/issues/150)), `studio-preview` not run ([#166](https://github.com/Quest-n-Click/quest-n-click/issues/166)), `studio-assets-hosted` not run ([#167](https://github.com/Quest-n-Click/quest-n-click/issues/167)), `studio-mcp-remote` not run ([#196](https://github.com/Quest-n-Click/quest-n-click/issues/196)), `studio-oidc-generic` not run ([#197](https://github.com/Quest-n-Click/quest-n-click/issues/197)) · known limits: `no-oidc-mode`, `compose-not-verified`
+
+</details>
 
 <a name="what-you-will-build"></a>
 
@@ -131,7 +137,7 @@ that game exported at its head. Every step prints something you can check.
 
 ## The full team mode with compose.yml
 
-[`ops/studio/compose.yml`](../../ops/studio/compose.yml) starts, on the loopback only, Postgres (`127.0.0.1:55432`,
+[`ops/studio/compose.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/ops/studio/compose.yml) starts, on the loopback only, Postgres (`127.0.0.1:55432`,
 user `studio`), MinIO, an S3 store (`127.0.0.1:59000`), and Keycloak (`127.0.0.1:58080`) with the test realm
 `web-scumm` and one test user, `lea@example.org`, password `lea-local-only`, email verified:
 
@@ -177,4 +183,4 @@ It is a starting point, not a turnkey setup. On top of it you still need:
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/team.try-locally.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20team.try-locally%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/team.try-locally.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20team.try-locally%20(en%2C%204.5.3))

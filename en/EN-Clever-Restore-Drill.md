@@ -1,12 +1,18 @@
 # Restore the Studio on a fresh installation
 
-> [Français](FR-Clever-Exercice-De-Restauration) · Type: how-to · Audience: admin · Context: hosted Studio · Status: ready · Applies from: 4.2.2
->
-> **The Studio Server (hosted team Studio)** · contract: experimental · verified by CI (support matrix of 4.4.0, 2026-10-23): Postgres, S3 and Keycloak in CI; Chromium and Firefox (job studio-hosted); WebKit on macOS, by hand only · automated checks: jobs `studio-hosted`, `studio-install-smoke`; CI plan `studioHosted`; 3 test files · people's passes: `studio-hosted` not run ([#149](https://github.com/wanoo/quest-n-click/issues/149)), `studio-collab` not run ([#150](https://github.com/wanoo/quest-n-click/issues/150)), `studio-preview` not run ([#166](https://github.com/wanoo/quest-n-click/issues/166)), `studio-assets-hosted` not run ([#167](https://github.com/wanoo/quest-n-click/issues/167)), `studio-mcp-remote` not run ([#196](https://github.com/wanoo/quest-n-click/issues/196)), `studio-oidc-generic` not run ([#197](https://github.com/wanoo/quest-n-click/issues/197)) · known limits: `same-engine-version`, `rpo`, `no-going-back-after-migrations`
+> [Français](FR-Clever-Exercice-De-Restauration) · How-to · Published, partly reviewed by a person · Applies from: 4.2.2
 
 This drill restores a hosted Studio's latest backup into a new, empty PostgreSQL database, replays what was written
 since, and checks the result against production. Production is never touched. Run it before you need it: the day the
 database is really lost, you will already know the commands and how long they take.
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: admin · Context: hosted Studio
+>
+> **The Studio Server (hosted team Studio)** · contract: experimental · verified by CI (support matrix of 4.4.0, 2026-10-23): Postgres, S3 and Keycloak in CI; Chromium and Firefox (job studio-hosted); WebKit on macOS, by hand only · automated checks: jobs `studio-hosted`, `studio-install-smoke`; CI plan `studioHosted`; 3 test files · people's passes: `studio-hosted` not run ([#149](https://github.com/Quest-n-Click/quest-n-click/issues/149)), `studio-collab` not run ([#150](https://github.com/Quest-n-Click/quest-n-click/issues/150)), `studio-preview` not run ([#166](https://github.com/Quest-n-Click/quest-n-click/issues/166)), `studio-assets-hosted` not run ([#167](https://github.com/Quest-n-Click/quest-n-click/issues/167)), `studio-mcp-remote` not run ([#196](https://github.com/Quest-n-Click/quest-n-click/issues/196)), `studio-oidc-generic` not run ([#197](https://github.com/Quest-n-Click/quest-n-click/issues/197)) · known limits: `same-engine-version`, `rpo`, `no-going-back-after-migrations`
+
+</details>
 
 <a name="what-you-get"></a>
 
@@ -33,7 +39,7 @@ get a timing, to write in your own records, and the proof that your backups can 
 
 - A running hosted Studio with at least one backup in its bucket (`backups/<date>-r<revision>.json`). The daily
   backup writes one when the studio app has `STUDIO_BACKUP_CRON=1`
-  ([`STUDIO_BACKUP_CRON`](reference.environment-variables.md#studio-backup-cron)).
+  ([`STUDIO_BACKUP_CRON`](EN-Reference-Environment-Variables#studio-backup-cron)).
 - `clever-tools`, logged in to the organisation that holds the apps.
 - On your machine: the engine at the **same version** as the studio app, with `npm ci` done. A backup restores only
   into the database schema of the version that made it.
@@ -101,12 +107,12 @@ get a timing, to write in your own records, and the proof that your backups can 
    the bucket; writes the rows; then replays the operations shipped since the backup. Its last line gives the rows
    written, the rows `dropped`, the backup's revision, the revision reached, and `stopped` if the replay stopped early.
 
-> **Guarantee** · `restore-empty-db-only` · referenced · scope self-checked by the author (AI), not reviewed
+> **Guarantee** · `restore-empty-db-only` · referenced · executed on `b061c4ae6fbe` · scope reviewed
 > A restore into a database that already holds a project is refused with "the project is not empty". The test proves
 > it on SQLite; the server runs the same code on PostgreSQL.
 
 The check runs inside the restore's transaction, before the first row is written
-([`studio-server/src/ops/backup.ts`](../../studio-server/src/ops/backup.ts)): pointing step 4 at production by mistake
+([`studio-server/src/ops/backup.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/ops/backup.ts)): pointing step 4 at production by mistake
 is refused, and leaves it as it was. Still, never put production's URI in that shell.
 
 > **Limit** · `same-engine-version`
@@ -138,7 +144,7 @@ is refused, and leaves it as it was. Still, never put production's URI in that s
 > - version: 4.2.2
 > - volume: 508 rows (backup at revision 1); then 593 rows and 2 operations replayed (backup at revision 63, head 65)
 > - conditions: Clever Cloud test organisation, region par; PostgreSQL add-on plan DEV, Cellar plan S; restore run from a machine in Paris, `tsx` start-up included; engine at commit 52e68932, then c66fbf56 on main before the 4.2.3 tag (package.json said 4.2.2); one sample each
-> - source: [QUALIF-4.2.3-REFERENCE.md §4](https://github.com/wanoo/quest-n-click/blob/edb8d39a03a3ad6ba9aa8f33e1ab5473d3d7a34e/docs/dev/QUALIF-4.2.3-REFERENCE.md)
+> - source: [QUALIF-4.2.3-REFERENCE.md §4](https://github.com/Quest-n-Click/quest-n-click/blob/edb8d39a03a3ad6ba9aa8f33e1ab5473d3d7a34e/docs/dev/QUALIF-4.2.3-REFERENCE.md)
 
 > **Limit** · `rpo`
 > What a restore can lose is the operations confirmed but not yet shipped to the bucket when the database was lost:
@@ -203,15 +209,15 @@ the head you noted in step 1, or later. Step 5 shows the same files at the same 
 
 ## References
 
-- [`STUDIO_DATABASE_URL`](reference.environment-variables.md#studio-database-url),
-  [`STUDIO_S3_KEY_ID`](reference.environment-variables.md#studio-s3-key-id) and the other variables of the Studio
+- [`STUDIO_DATABASE_URL`](EN-Reference-Environment-Variables#studio-database-url),
+  [`STUDIO_S3_KEY_ID`](EN-Reference-Environment-Variables#studio-s3-key-id) and the other variables of the Studio
   Server: [Environment variables](EN-Reference-Environment-Variables#studio-server).
-- The backup and the restore: [`studio-server/src/ops/backup.ts`](../../studio-server/src/ops/backup.ts); the replay:
-  [`studio-server/src/ops/ship.ts`](../../studio-server/src/ops/ship.ts); the commands:
-  [`studio-server/src/server/main.ts`](../../studio-server/src/server/main.ts).
-- The test behind the guarantee: [`tests/studio-backup.test.ts`](../../tests/studio-backup.test.ts).
-- The design: [ADR 0025](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0025-studio-server.md).
+- The backup and the restore: [`studio-server/src/ops/backup.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/ops/backup.ts); the replay:
+  [`studio-server/src/ops/ship.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/ops/ship.ts); the commands:
+  [`studio-server/src/server/main.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/server/main.ts).
+- The test behind the guarantee: [`tests/studio-backup.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tests/studio-backup.test.ts).
+- The design: [ADR 0025](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0025-studio-server.md).
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/clever.restore-drill.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20clever.restore-drill%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/clever.restore-drill.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20clever.restore-drill%20(en%2C%204.5.3))

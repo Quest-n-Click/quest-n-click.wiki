@@ -27,9 +27,9 @@
 
 ### Vous cherchez quelque chose de précis ?
 
-[FAQ par public](FR-Index-FAQ) · [Index par tâche](FR-Index-Par-Tache) · [Index par symptôme ou erreur](FR-Index-Par-Symptome) · [Glossaire bilingue](FR-Index-Glossaire)
+[FAQ par public](FR-Index-FAQ) · [Index par tâche](FR-Index-Par-Tache) · [Index par symptôme ou erreur](FR-Index-Par-Symptome) · [Index des identifiants](FR-Index-Identifiants) · [Glossaire bilingue](FR-Index-Glossaire)
 
-Ou tapez un mot, un code d'erreur (`423`) ou un nom de variable dans la recherche du wiki, en haut à droite.
+Le champ en haut à droite (« Find a page or section ») ne filtre que les titres des pages et des sections, pas leur texte : un message d'erreur ou une variable se trouve dans l’[index par symptôme ou erreur](FR-Index-Par-Symptome) ou l’[index des identifiants](FR-Index-Identifiants). Pour chercher dans le texte des pages, utilisez la [recherche de code de GitHub](https://github.com/search?q=repo%3AQuest-n-Click%2Fquest-n-click%20path%3Awiki%2Ffr%2F&type=code) (connecté), en ajoutant vos mots.
 
 ---
 
@@ -53,6 +53,6 @@ Ou tapez un mot, un code d'erreur (`423`) ou un nom de variable dans la recherch
 
 ### Looking for something specific?
 
-[FAQ by audience](EN-Index-FAQ) · [Index by task](EN-Index-By-Task) · [Index by symptom or error](EN-Index-By-Symptom) · [Bilingual glossary](EN-Index-Glossary)
+[FAQ by audience](EN-Index-FAQ) · [Index by task](EN-Index-By-Task) · [Index by symptom or error](EN-Index-By-Symptom) · [Index of identifiers](EN-Index-Identifiers) · [Bilingual glossary](EN-Index-Glossary)
 
-Or type a word, an error code (`423`) or a variable name in the wiki search, top right.
+The box at the top right ("Find a page or section") filters page and section titles only, not their text: an error message or a variable is in the [index by symptom or error](EN-Index-By-Symptom) or the [identifiers index](EN-Index-Identifiers). To search the pages' text, use [GitHub's code search](https://github.com/search?q=repo%3AQuest-n-Click%2Fquest-n-click%20path%3Awiki%2Fen%2F&type=code) (signed in), adding your words.

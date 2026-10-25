@@ -1,6 +1,6 @@
 # Example games
 
-> [Français](FR-Creer-Jeux-D-Exemple) · Type: reference · Audience: author, contributor · Context: engine repository, created project · Status: ready · Applies from: 4.4.0
+> [Français](FR-Creer-Jeux-D-Exemple) · Reference · Published, partly reviewed by a person · Applies from: 4.4.0
 
 The engine repository holds five games under `games/`. Each one exists for a reason: a starting point, a sample that
 shows every feature once, a reference chapter the CI proves and plays, a playable example of the hero choice, and the
@@ -13,6 +13,12 @@ sample game of the Reality Bridge. Read the one closest to what you want to writ
 | [`reference`](#reference) | The Night Market | 8 | the reference chapter: two playable cats, staging, Remix, speedrun categories | 3.4.0 |
 | [`heroes`](#heroes) | Who Am I Today? | 1 | choosing the hero, in two languages, voiced per hero | 4.4.0 |
 | [`signals`](#signals) | Signals | 1 | signals from the world outside (Reality Bridge) and the connectors | 4.1.1 |
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: author, contributor · Context: engine repository, created project
+
+</details>
 
 <a name="playing-one"></a>
 
@@ -29,7 +35,7 @@ GAME=reference npm run game           # make it the current game for every later
 ```
 
 A created project holds one game, in `game/`, made from `_template`. The npm package ships `games/_template/` only:
-read the other four in the engine repository ([github.com/wanoo/quest-n-click](https://github.com/wanoo/quest-n-click),
+read the other four in the engine repository ([github.com/Quest-n-Click/quest-n-click](https://github.com/Quest-n-Click/quest-n-click),
 folder `games/`).
 
 <a name="template"></a>
@@ -48,7 +54,7 @@ The copy every new game starts from:
 
 - `npm run new-game <id> ["Title"]` (engine repository) copies it to `games/<id>/`, draws placeholder art, and makes
   it the current game;
-- `quest-n-click create <folder> ["Title"]`, or `npx create-quest-n-click <folder>`, copies it to `<folder>/game/`
+- `quest-n-click create <folder> ["Title"]`, or `npx @quest-n-click/create <folder>`, copies it to `<folder>/game/`
   without its `tests/` (a created project checks its game with `npm run verify`), and writes a `provenance.json` that
   marks the art as a placeholder.
 
@@ -182,4 +188,4 @@ The CI runs `GAME=signals npm run solve:reality` and plays it end to end against
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/create.example-games.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.example-games%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.example-games.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.example-games%20(en%2C%204.5.3))

@@ -1,10 +1,16 @@
 # Autres hébergeurs statiques
 
-> [English](EN-Create-Other-Static-Hosts) · Type : procédure · Public : auteur · Contexte : dépôt du moteur, projet créé · Statut : prête · S'applique depuis : 4.2.5
+> [English](EN-Create-Other-Static-Hosts) · Procédure · Publiée, relue en partie par une personne · S'applique depuis : 4.2.5
 
 `dist/` est un dossier statique : Netlify, Cloudflare Pages, un serveur nginx ou Apache, un bucket de stockage objet
 derrière un frontal web, tout hébergeur qui sert des fichiers peut servir le jeu. Cette page dit ce qu'il faut à un tel
 hébergeur, qu'il construise le jeu lui-même ou que vous téléversiez un `dist/` construit ailleurs.
+
+<details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
+
+> Public : auteur · Contexte : dépôt du moteur, projet créé
+
+</details>
 
 <a name="what-you-get"></a>
 
@@ -21,7 +27,7 @@ qui marche.
 - À partir de la 4.2.5.
 - **Vérifié sur : non vérifié.** Le projet construit et contrôle `dist/` à chaque push, et ne le déploie que sur GitHub
   Pages ; aucun autre hébergeur n'est testé par le projet. Les réglages ci-dessous découlent de ce que produit la
-  construction ([`vite.config.ts`](../../vite.config.ts)), pas d'un essai chez chaque hébergeur.
+  construction ([`vite.config.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/vite.config.ts)), pas d'un essai chez chaque hébergeur.
 
 <a name="prerequisites"></a>
 
@@ -50,7 +56,7 @@ de construction de l'hébergeur. Le téléversement (ou les réglages) passe par
 
    | Réglage | Valeur |
    |---|---|
-   | Commande de construction (projet créé) | `pip install -r node_modules/quest-n-click/requirements.txt && npm run build` |
+   | Commande de construction (projet créé) | `pip install --require-hashes -r node_modules/@quest-n-click/engine/requirements.txt && npm run build` |
    | Commande de construction (dépôt du moteur, `public/assets` commité) | `npm run build:web` après les vérifications, ou `npm run build` |
    | Dossier de sortie | `dist` |
    | Node | 22.12 ou plus récent |
@@ -138,10 +144,10 @@ Les joueurs y passent par le bandeau de mise à jour ; voir [Retour arrière](FR
 
 ## Références
 
-- [`vite.config.ts`](../../vite.config.ts) : le service worker, son précache et ses caches à l'exécution.
-- [`src/engine/dom/assets.ts`](../../src/engine/dom/assets.ts) : les adresses des assets et leur `?v=`.
+- [`vite.config.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/vite.config.ts) : le service worker, son précache et ses caches à l'exécution.
+- [`src/engine/dom/assets.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/dom/assets.ts) : les adresses des assets et leur `?v=`.
 - [Publier sur GitHub Pages](FR-Creer-GitHub-Pages), [Le jeu statique sur Clever Cloud](FR-Creer-Jeu-Statique-Sur-Clever).
 
 ---
 
-[Modifier la source de cette page](https://github.com/wanoo/quest-n-click/edit/main/wiki/fr/create.other-hosts.md) · [Signaler une erreur](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.other-hosts%20(fr%2C%204.4.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.other-hosts.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.other-hosts%20(fr%2C%204.5.3))

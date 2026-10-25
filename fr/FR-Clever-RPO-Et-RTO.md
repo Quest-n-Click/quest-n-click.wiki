@@ -1,14 +1,20 @@
 # RPO et RTO
 
-> [English](EN-Clever-RPO-And-RTO) · Type : explication · Public : administrateur · Contexte : Studio hébergé · Statut : prête · S'applique depuis : 4.2.3
->
-> **Le Studio Server (Studio d'équipe hébergé)** · contrat : expérimental · vérifié par la CI (matrice de support de la 4.4.0, 2026-10-23) : Postgres, S3 et Keycloak en CI ; Chromium et Firefox (job studio-hosted) ; WebKit sous macOS, à la main seulement · vérifications automatiques : jobs `studio-hosted`, `studio-install-smoke` ; plan de CI `studioHosted` ; 3 fichiers de tests · passes humaines : `studio-hosted` pas faite ([#149](https://github.com/wanoo/quest-n-click/issues/149)), `studio-collab` pas faite ([#150](https://github.com/wanoo/quest-n-click/issues/150)), `studio-preview` pas faite ([#166](https://github.com/wanoo/quest-n-click/issues/166)), `studio-assets-hosted` pas faite ([#167](https://github.com/wanoo/quest-n-click/issues/167)), `studio-mcp-remote` pas faite ([#196](https://github.com/wanoo/quest-n-click/issues/196)), `studio-oidc-generic` pas faite ([#197](https://github.com/wanoo/quest-n-click/issues/197)) · limites connues : `bucket-loss`, `rto-not-measured`
+> [English](EN-Clever-RPO-And-RTO) · Explication · Publiée, relue en partie par une personne · S'applique depuis : 4.2.3
 
 Deux chiffres disent ce qu’un Studio hébergé peut perdre et combien de temps il peut rester à l’arrêt : le RPO
 (l’objectif de point de reprise, les modifications qu’une reprise peut perdre) et le RTO (l’objectif de temps de
 reprise, la durée de la reprise). Cette page définit les deux pour le Studio Server, dit comment chacun se mesure sur
 votre installation, et les rattache aux mesures du déploiement de référence. Ce sont des observations, jamais des
 promesses.
+
+<details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
+
+> Public : administrateur · Contexte : Studio hébergé
+>
+> **Le Studio Server (Studio d'équipe hébergé)** · contrat : expérimental · vérifié par la CI (matrice de support de la 4.4.0, 2026-10-23) : Postgres, S3 et Keycloak en CI ; Chromium et Firefox (job studio-hosted) ; WebKit sous macOS, à la main seulement · vérifications automatiques : jobs `studio-hosted`, `studio-install-smoke` ; plan de CI `studioHosted` ; 3 fichiers de tests · passes humaines : `studio-hosted` pas faite ([#149](https://github.com/Quest-n-Click/quest-n-click/issues/149)), `studio-collab` pas faite ([#150](https://github.com/Quest-n-Click/quest-n-click/issues/150)), `studio-preview` pas faite ([#166](https://github.com/Quest-n-Click/quest-n-click/issues/166)), `studio-assets-hosted` pas faite ([#167](https://github.com/Quest-n-Click/quest-n-click/issues/167)), `studio-mcp-remote` pas faite ([#196](https://github.com/Quest-n-Click/quest-n-click/issues/196)), `studio-oidc-generic` pas faite ([#197](https://github.com/Quest-n-Click/quest-n-click/issues/197)) · limites connues : `bucket-loss`, `rto-not-measured`
+
+</details>
 
 <a name="why"></a>
 
@@ -42,7 +48,7 @@ La cible est une minute (D42) : surveillée, avec une alerte au-delà de 60 s pe
 > - version: 4.2.2
 > - volume: une sauvegarde à la révision 63, 2 opérations écrites après elle, tête 65
 > - conditions: phase B du déploiement de référence, moteur au commit c66fbf56 avant le tag 4.2.3 (package.json disait 4.2.2) ; un seul membre qui écrit ; organisation Clever Cloud de test, région par ; PostgreSQL DEV, Cellar S
-> - source: [QUALIF-4.2.3-REFERENCE.md §3 et §4](https://github.com/wanoo/quest-n-click/blob/78d77ff617f7db215f0c556a1768a90265e8ad74/docs/dev/QUALIF-4.2.3-REFERENCE.md)
+> - source: [QUALIF-4.2.3-REFERENCE.md §3 et §4](https://github.com/Quest-n-Click/quest-n-click/blob/78d77ff617f7db215f0c556a1768a90265e8ad74/docs/dev/QUALIF-4.2.3-REFERENCE.md)
 
 > **Limite** · `bucket-loss`
 > Le RPO ci-dessus vaut pour la perte de la base. Si le bucket est perdu aussi, les blobs, le journal et les
@@ -74,7 +80,7 @@ Seule l’étape 3 est mesurée :
 > - version: 4.2.2
 > - volume: 508 lignes ; puis 593 lignes et 2 opérations rejouées
 > - conditions: organisation Clever Cloud de test, région par ; PostgreSQL plan DEV, Cellar plan S ; lancée depuis une machine à Paris, démarrage de `tsx` compris ; moteur aux commits 52e68932 puis c66fbf56 avant le tag 4.2.3 (package.json disait 4.2.2) ; un échantillon chacun
-> - source: [QUALIF-4.2.3-REFERENCE.md §4](https://github.com/wanoo/quest-n-click/blob/78d77ff617f7db215f0c556a1768a90265e8ad74/docs/dev/QUALIF-4.2.3-REFERENCE.md)
+> - source: [QUALIF-4.2.3-REFERENCE.md §4](https://github.com/Quest-n-Click/quest-n-click/blob/78d77ff617f7db215f0c556a1768a90265e8ad74/docs/dev/QUALIF-4.2.3-REFERENCE.md)
 
 > **Limite** · `rto-not-measured`
 > Aucun RTO complet n’a été mesuré : les exercices ont restauré dans une base à côté, sans jamais y basculer la
@@ -114,11 +120,11 @@ Seule l’étape 3 est mesurée :
 
 ## Décisions et ADR
 
-- D42 (la cible de RPO d’une minute, une sauvegarde complète par jour) : [`docs/dev/DECISIONS.md`](../../docs/dev/DECISIONS.md).
-- [ADR 0025, le Studio Server](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0025-studio-server.md) ; les mesures :
-  [`docs/dev/QUALIF-4.2.3-REFERENCE.md`](../../docs/dev/QUALIF-4.2.3-REFERENCE.md).
+- D42 (la cible de RPO d’une minute, une sauvegarde complète par jour) : [`docs/dev/DECISIONS.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/DECISIONS.md).
+- [ADR 0025, le Studio Server](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0025-studio-server.md) ; les mesures :
+  [`docs/dev/QUALIF-4.2.3-REFERENCE.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/QUALIF-4.2.3-REFERENCE.md).
 - Les procédures : [Sauvegardes](FR-Clever-Sauvegardes), [Exercice de restauration](FR-Clever-Exercice-De-Restauration).
 
 ---
 
-[Modifier la source de cette page](https://github.com/wanoo/quest-n-click/edit/main/wiki/fr/clever.rpo-rto.md) · [Signaler une erreur](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20clever.rpo-rto%20(fr%2C%204.4.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/clever.rpo-rto.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20clever.rpo-rto%20(fr%2C%204.5.3))

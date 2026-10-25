@@ -1,11 +1,17 @@
 # Commandes du jeu
 
-> [English](EN-Create-Game-Commands) · Type : référence · Public : auteur · Contexte : dépôt du moteur, projet créé · Statut : prête · S'applique depuis : 4.3.0
+> [English](EN-Create-Game-Commands) · Référence · Publiée, relue par une personne · S'applique depuis : 4.3.0
 
 Les commandes que lance une règle, un sujet de conversation, un script ou un écouteur, rangées par ce qu'elles font.
 Chaque commande est une donnée : une simple chaîne, ou un objet dont la clé nomme la commande. La
 [référence du DSL](FR-Creer-Reference-DSL), générée, donne la forme exacte de chaque commande, champ par champ ; cette page dit
 ce que fait chacune et quand s'en servir.
+
+<details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
+
+> Public : auteur · Contexte : dépôt du moteur, projet créé
+
+</details>
 
 <a name="overview"></a>
 
@@ -13,7 +19,7 @@ ce que fait chacune et quand s'en servir.
 
 Une liste de commandes (`do`, `then`, `onEnter`…) s'exécute dans l'ordre, chaque commande attendant la fin de la
 précédente. Une commande écrite en simple texte fait parler le héros : `'Voilà. Un marchepied.'`. Le catalogue des
-commandes est [`src/engine/core/cmds.ts`](../../src/engine/core/cmds.ts) (`CMD_KEYS`) : il dit quelles commandes
+commandes est [`src/engine/core/cmds.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/core/cmds.ts) (`CMD_KEYS`) : il dit quelles commandes
 changent l'état du jeu (ce qui compte pour le solveur et les sauvegardes) et lesquelles ne font que montrer quelque
 chose. Une clé qu'il ne connaît pas est refusée par le validateur.
 
@@ -134,10 +140,10 @@ sauvegarde sous cet id (`key` est l'ancien nom, de la v2). Retenir quelque chose
 ## Identifiants liés
 
 - La forme exacte de chaque commande : [la référence du DSL](FR-Creer-Reference-DSL). Les types : `Cmd` dans
-  [`src/engine/core/types/content.ts`](../../src/engine/core/types/content.ts).
+  [`src/engine/core/types/content.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/core/types/content.ts).
 - [Réactions](FR-Creer-Reactions), [conditions](FR-Creer-Conditions),
   [scripts et événements](FR-Creer-Scripts-Evenements).
 
 ---
 
-[Modifier la source de cette page](https://github.com/wanoo/quest-n-click/edit/main/wiki/fr/create.commands.md) · [Signaler une erreur](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.commands%20(fr%2C%204.4.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.commands.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.commands%20(fr%2C%204.5.3))

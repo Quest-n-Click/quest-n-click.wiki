@@ -1,10 +1,16 @@
 # Mettre à jour
 
-> [English](EN-Install-Upgrade) · Type : procédure · Public : auteur · Contexte : projet créé · Statut : prête · S'applique depuis : 4.3.0
+> [English](EN-Install-Upgrade) · Procédure · Publiée, relue en partie par une personne · S'applique depuis : 4.3.0
 
 Passer un jeu à un moteur plus récent tient en trois commandes : installer le nouveau moteur, `migrate`, `verify`.
 Cette page les donne avec les vérifications autour, d'abord pour un projet créé, puis pour un jeu à l'intérieur du
 dépôt du moteur et pour un jeu sur un Studio hébergé.
+
+<details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
+
+> Public : auteur · Contexte : projet créé
+
+</details>
 
 <a name="overview"></a>
 
@@ -12,12 +18,12 @@ dépôt du moteur et pour un jeu sur un Studio hébergé.
 
 ```bash
 # dans le projet créé
-npm install https://github.com/wanoo/quest-n-click/releases/download/v<version>/quest-n-click-<version>.tgz
+npm install https://github.com/Quest-n-Click/quest-n-click/releases/download/v<version>/quest-n-click-<version>.tgz
 npx quest-n-click migrate
 npm run verify
 ```
 
-Une fois le moteur sur npm, la première ligne devient `npm install quest-n-click@<version>`. Lisez d'abord les notes de
+Une fois le moteur sur npm, la première ligne devient `npm install @quest-n-click/engine@<version>`. Lisez d'abord les notes de
 mise à jour de chaque version franchie ; le reste de cette page est la même procédure avec ses vérifications.
 
 <a name="what-you-get"></a>
@@ -31,12 +37,12 @@ et les sauvegardes de ses joueurs qui se chargent toujours.
 
 ## Contexte et versions
 
-- Un **projet créé** (le moteur sous `node_modules/quest-n-click`). Un jeu à l'intérieur du dépôt du moteur et un jeu
+- Un **projet créé** (le moteur sous `node_modules/@quest-n-click/engine`). Un jeu à l'intérieur du dépôt du moteur et un jeu
   sur un Studio hébergé ont leur propre section plus bas.
 - Cette procédure vaut pour une cible en 4.3.0 ou après, où `quest-n-click migrate` renomme aussi un projet encore sous
   l'ancien nom `web-scumm`. Si vous venez d'avant la 4.2.5, lisez aussi [Venir de web-scumm](FR-Installer-Depuis-Web-Scumm).
-- Ce que change chaque version est dans les notes de mise à jour : [4.4](FR-Installer-Notes-Mise-A-Jour-4-4),
-  [4.3](FR-Installer-Notes-Mise-A-Jour-4-3), [4.2](FR-Installer-Notes-Mise-A-Jour-4-2), [4.1](FR-Installer-Notes-Mise-A-Jour-4-1),
+- Ce que change chaque version est dans les notes de mise à jour : [4.5](FR-Installer-Notes-Mise-A-Jour-4-5),
+  [4.4](FR-Installer-Notes-Mise-A-Jour-4-4), [4.3](FR-Installer-Notes-Mise-A-Jour-4-3), [4.2](FR-Installer-Notes-Mise-A-Jour-4-2), [4.1](FR-Installer-Notes-Mise-A-Jour-4-1),
   [v3](FR-Installer-Notes-Mise-A-Jour-V3), [v2 vers v3](FR-Installer-Notes-Mise-A-Jour-V2-Vers-V3). Quelles versions sont suivies, et
   combien de temps dure une dépréciation : voir [Stabilité](FR-Demarrer-Stabilite).
 - Chaque mise à jour est vérifiée avant une release : le candidat crée un jeu avec une release plus ancienne, y fait une
@@ -70,15 +76,15 @@ Dans le dossier du projet créé, sur votre machine.
    ```
 
 <!-- step: install-new-engine -->
-2. Installez le nouveau moteur. Aujourd'hui, depuis l'archive de la release (le moteur n'est pas sur npm :
-   [Installer depuis npm, une fois publié](FR-Installer-Depuis-NPM)) :
+2. Installez le nouveau moteur, depuis npm à partir de la 4.5.2 (`npm install @quest-n-click/engine@<version>`,
+   [Installer depuis npm](FR-Installer-Depuis-NPM)) ou depuis l'archive de la release :
 
    ```bash
    # dans le projet créé
-   npm install https://github.com/wanoo/quest-n-click/releases/download/v4.4.0/quest-n-click-4.4.0.tgz
+   npm install https://github.com/Quest-n-Click/quest-n-click/releases/download/v4.4.0/quest-n-click-4.4.0.tgz
    ```
 
-   Une fois le moteur sur npm, cette étape devient `npm install quest-n-click@<version>`.
+   Une fois le moteur sur npm, cette étape devient `npm install @quest-n-click/engine@<version>`.
 
 <!-- step: migrate -->
 3. Amenez les sources au format du moteur installé. `--check` dit d'abord ce qui est dû et n'écrit rien :
@@ -114,7 +120,7 @@ Dans le dossier du projet créé, sur votre machine.
 <!-- step: build -->
 7. Construisez : `npm run build`, puis commitez la mise à jour.
 
-> **Garantie** · `migrate-check-says-due` · référencée · portée vérifiée par son auteur (IA), pas relue
+> **Garantie** · `migrate-check-says-due` · référencée · exécutée sur `b061c4ae6fbe` · portée relue
 > `migrate --check` sur un jeu encore au schéma d'écriture 2 sort avec le code 1 et dit `authoring schema 2: a
 > migration to 3 is due`.
 
@@ -150,7 +156,7 @@ avec 0. `npm run verify` passe. Une ancienne sauvegarde se charge et se joue.
 
 | Symptôme | Cause | Correction |
 |---|---|---|
-| `npm error 404 Not Found - GET https://registry.npmjs.org/quest-n-click` | `npm install quest-n-click@<version>` : pas sur npm | Installez l'URL de l'archive (étape 2) |
+| `npm error 404 Not Found - GET https://registry.npmjs.org/quest-n-click` | `npm install @quest-n-click/engine@<version>` : pas sur npm | Installez l'URL de l'archive (étape 2) |
 | ✖ tsconfig.json has baseUrl, which TypeScript 7 refuses: a migration is due | Un projet fait avant la 4.1.8 | `npx quest-n-click migrate` |
 | `✖  still under the former name web-scumm: …` | Un projet fait avant la 4.2.5 | `npx quest-n-click migrate`, puis `npm install` ([Venir de web-scumm](FR-Installer-Depuis-Web-Scumm)) |
 | `✖  [<id>] authoring schema <n> is newer than this engine's (3): install a newer quest-n-click` | Le jeu a été écrit pour un moteur plus récent | Installez ce moteur-là, pas un plus ancien |
@@ -201,13 +207,13 @@ du serveur lui-même est décrite dans [Mettre à jour le serveur](FR-Clever-Met
 
 ## Références
 
-- Les notes de mise à jour : [4.4](FR-Installer-Notes-Mise-A-Jour-4-4), [4.3](FR-Installer-Notes-Mise-A-Jour-4-3),
+- Les notes de mise à jour : [4.5](FR-Installer-Notes-Mise-A-Jour-4-5), [4.4](FR-Installer-Notes-Mise-A-Jour-4-4), [4.3](FR-Installer-Notes-Mise-A-Jour-4-3),
   [4.2](FR-Installer-Notes-Mise-A-Jour-4-2), [4.1](FR-Installer-Notes-Mise-A-Jour-4-1), [v3](FR-Installer-Notes-Mise-A-Jour-V3),
   [v2 vers v3](FR-Installer-Notes-Mise-A-Jour-V2-Vers-V3)
 - [Stabilité](FR-Demarrer-Stabilite), [État et sauvegardes](FR-Creer-Etat-Et-Sauvegardes), [Journal des versions](FR-Reference-Journal-Des-Modifications)
-- [`tools/migrate.ts`](../../tools/migrate.ts), [`scripts/upgrade-check.mjs`](../../scripts/upgrade-check.mjs),
-  [`tests/save-v3.test.ts`](../../tests/save-v3.test.ts)
+- [`tools/migrate.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/migrate.ts), [`scripts/upgrade-check.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/scripts/upgrade-check.mjs),
+  [`tests/save-v3.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tests/save-v3.test.ts)
 
 ---
 
-[Modifier la source de cette page](https://github.com/wanoo/quest-n-click/edit/main/wiki/fr/install.upgrade.md) · [Signaler une erreur](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.upgrade%20(fr%2C%204.4.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/install.upgrade.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.upgrade%20(fr%2C%204.5.3))

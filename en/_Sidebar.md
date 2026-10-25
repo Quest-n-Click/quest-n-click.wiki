@@ -36,16 +36,17 @@
 
 </details>
 
-<details><summary>Install (17)</summary>
+<details><summary>Install (18)</summary>
 
 - [Requirements](EN-Install-Requirements)
 - [Install from the release archive](EN-Install-From-Archive)
-- [Install from npm, once published](EN-Install-From-NPM)
+- [Install from npm](EN-Install-From-NPM)
 - [Install from the repository to work on the engine](EN-Install-From-Repository)
 - [doctor: checking your machine](EN-Install-Doctor)
 - [Image toolchain](EN-Install-Image-Toolchain)
 - [Audio toolchain: ffmpeg, fluidsynth, Furnace, uv](EN-Install-Audio-Toolchain)
 - [Upgrade](EN-Install-Upgrade)
+- [Upgrade notes: 4.5](EN-Install-Upgrade-Notes-4-5)
 - [Upgrade notes: 4.4](EN-Install-Upgrade-Notes-4-4)
 - [Upgrade notes: 4.3](EN-Install-Upgrade-Notes-4-3)
 - [Upgrade notes: 4.2](EN-Install-Upgrade-Notes-4-2)

@@ -1,12 +1,18 @@
 # Limites du retour arrière
 
-> [English](EN-Clever-Going-Back) · Type : explication + procédure · Public : administrateur · Contexte : Studio hébergé · Statut : prête · S'applique depuis : 4.2.3
->
-> **Le Studio Server (Studio d'équipe hébergé)** · contrat : expérimental · vérifié par la CI (matrice de support de la 4.4.0, 2026-10-23) : Postgres, S3 et Keycloak en CI ; Chromium et Firefox (job studio-hosted) ; WebKit sous macOS, à la main seulement · vérifications automatiques : jobs `studio-hosted`, `studio-install-smoke` ; plan de CI `studioHosted` ; 3 fichiers de tests · passes humaines : `studio-hosted` pas faite ([#149](https://github.com/wanoo/quest-n-click/issues/149)), `studio-collab` pas faite ([#150](https://github.com/wanoo/quest-n-click/issues/150)), `studio-preview` pas faite ([#166](https://github.com/wanoo/quest-n-click/issues/166)), `studio-assets-hosted` pas faite ([#167](https://github.com/wanoo/quest-n-click/issues/167)), `studio-mcp-remote` pas faite ([#196](https://github.com/wanoo/quest-n-click/issues/196)), `studio-oidc-generic` pas faite ([#197](https://github.com/wanoo/quest-n-click/issues/197)) · limites connues : `no-schema-downgrade`
+> [English](EN-Clever-Going-Back) · Explication + procédure · Publiée, relue par une personne · S'applique depuis : 4.2.3
 
 Après une mise à jour, revenir à la version précédente du Studio Server, c’est parfois un simple redéploiement, et
 parfois une restauration qui perd ce qui a été écrit depuis. Cette page dit lequel, pourquoi, et que faire dans chaque
 cas.
+
+<details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
+
+> Public : administrateur · Contexte : Studio hébergé
+>
+> **Le Studio Server (Studio d'équipe hébergé)** · contrat : expérimental · vérifié par la CI (matrice de support de la 4.4.0, 2026-10-23) : Postgres, S3 et Keycloak en CI ; Chromium et Firefox (job studio-hosted) ; WebKit sous macOS, à la main seulement · vérifications automatiques : jobs `studio-hosted`, `studio-install-smoke` ; plan de CI `studioHosted` ; 3 fichiers de tests · passes humaines : `studio-hosted` pas faite ([#149](https://github.com/Quest-n-Click/quest-n-click/issues/149)), `studio-collab` pas faite ([#150](https://github.com/Quest-n-Click/quest-n-click/issues/150)), `studio-preview` pas faite ([#166](https://github.com/Quest-n-Click/quest-n-click/issues/166)), `studio-assets-hosted` pas faite ([#167](https://github.com/Quest-n-Click/quest-n-click/issues/167)), `studio-mcp-remote` pas faite ([#196](https://github.com/Quest-n-Click/quest-n-click/issues/196)), `studio-oidc-generic` pas faite ([#197](https://github.com/Quest-n-Click/quest-n-click/issues/197)) · limites connues : `no-schema-downgrade`
+
+</details>
 
 <a name="why"></a>
 
@@ -18,7 +24,7 @@ connaît : un serveur plus ancien ne peut pas ouvrir une base qu’un plus réce
 aussi un `NNNN.down.sql`, et l’exécuteur partagé sait les appliquer, mais **le Studio Server n’a aucune commande pour
 migrer vers le bas** : redescendre le schéma n’est pas une procédure prise en charge.
 
-> **Garantie** · `newer-schema-refused` · référencée · portée vérifiée par son auteur (IA), pas relue
+> **Garantie** · `newer-schema-refused` · référencée · exécutée sur `b061c4ae6fbe` · portée relue
 > Sur le stockage SQLite du Bridge, migrer une base dont le schéma est plus récent que la dernière migration du Bridge
 > est refusé, avec une erreur qui dit que la base est plus récente que ce que ce Bridge connaît.
 
@@ -112,11 +118,11 @@ sur la nouvelle version, d’abord.
 
 ## Décisions et ADR
 
-- L’exécuteur : [`bridge/src/migrations.ts`](../../bridge/src/migrations.ts) (ADR 0009 pour le schéma du Bridge, repris
-  par le Studio Server) ; les migrations : [`studio-server/migrations/`](../../studio-server/migrations/0012.down.sql).
-- Le test derrière la garantie : [`tests/bridge-reality-store.test.ts`](../../tests/bridge-reality-store.test.ts).
+- L’exécuteur : [`bridge/src/migrations.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/bridge/src/migrations.ts) (ADR 0009 pour le schéma du Bridge, repris
+  par le Studio Server) ; les migrations : [`studio-server/migrations/`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/migrations/0012.down.sql).
+- Le test derrière la garantie : [`tests/bridge-reality-store.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tests/bridge-reality-store.test.ts).
 - [Mettre à jour le serveur](FR-Clever-Mettre-A-Jour-Le-Serveur), [Exercice de restauration](FR-Clever-Exercice-De-Restauration).
 
 ---
 
-[Modifier la source de cette page](https://github.com/wanoo/quest-n-click/edit/main/wiki/fr/clever.going-back.md) · [Signaler une erreur](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20clever.going-back%20(fr%2C%204.4.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/clever.going-back.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20clever.going-back%20(fr%2C%204.5.3))

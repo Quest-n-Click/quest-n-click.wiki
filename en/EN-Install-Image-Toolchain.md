@@ -1,11 +1,17 @@
 # Image toolchain
 
-> [Français](FR-Installer-Outils-Images) · Type: how-to · Audience: author · Context: engine repository, created project · Status: ready · Applies from: 4.3.0
+> [Français](FR-Installer-Outils-Images) · How-to · Published, partly reviewed by a person · Applies from: 4.3.0
 
 The tools that turn generated or drawn sheets into a game's images are Python scripts the engine ships under
 `tools/`: they cut a sheet into sprites, choose its background, and prepare every image a game names for the browser.
 This page installs them and runs each once, in the engine repository and in a created project. What the art should
 look like, and how the prompts are written, is on [Images](EN-Create-Images).
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: author · Context: engine repository, created project
+
+</details>
 
 <a name="what-you-get"></a>
 
@@ -19,7 +25,7 @@ prepared into `public/assets/` by `npm run assets`.
 ## Context and versions
 
 - The **engine repository** (a game under `games/<id>/`) or a **created project** (the game under `game/`, the tools
-  under `node_modules/quest-n-click/tools/`). The commands differ only by the path of the tool and its output.
+  under `node_modules/@quest-n-click/engine/tools/`). The commands differ only by the path of the tool and its output.
 - From 4.3.0 the modules are Pillow 13.0.0, NumPy 2.4.6 and SciPy 1.18.1 (`requirements.txt`); with that upgrade the
   sample game's images came out byte for byte the same ([4.3 notes](EN-Install-Upgrade-Notes-4-3)).
 
@@ -46,12 +52,12 @@ At the root of the engine repository, or at the root of the created project. Eac
 
    ```sh
    # in the engine repository
-   python3 -m pip install -r requirements.txt
+   python3 -m pip install --require-hashes -r requirements.txt
    ```
 
    ```sh
    # in a created project
-   python3 -m pip install -r node_modules/quest-n-click/requirements.txt
+   python3 -m pip install --require-hashes -r node_modules/@quest-n-click/engine/requirements.txt
    ```
 
 <!-- step: prompts -->
@@ -79,7 +85,7 @@ At the root of the engine repository, or at the root of the created project. Eac
 
    ```sh
    # in a created project: name the output folder, the tool's default is the repository's games/<GAME>/art
-   python3 node_modules/quest-n-click/tools/cut-sheet.py hero_sheet.png hero --out game/art
+   python3 node_modules/@quest-n-click/engine/tools/cut-sheet.py hero_sheet.png hero --out game/art
    ```
 
    With `"artStyle": "pixel"` in `site.json` (or `--pixel`), the cutter also scales each cell down 4× (`--scale`),
@@ -90,7 +96,7 @@ At the root of the engine repository, or at the root of the created project. Eac
 4. Choose the sheets' background, once per image tool:
 
    ```sh
-   # in the engine repository (in a created project, prefix the tool with node_modules/quest-n-click/)
+   # in the engine repository (in a created project, prefix the tool with node_modules/@quest-n-click/engine/)
    python3 tools/check-alpha.py test_image.png
    python3 tools/pick-bg.py games/<id>/art/hero/
    ```
@@ -172,10 +178,10 @@ row of a talking sheet match the validated sprite. The last two import OpenCV (`
 
 - [Images](EN-Create-Images) (the pipeline, `sources.json`, the art style), [Sound effects](EN-Create-Sound-Effects)
 - [Requirements](EN-Install-Requirements#python), [Audio toolchain](EN-Install-Audio-Toolchain)
-- [`tools/cut-sheet.py`](../../tools/cut-sheet.py), [`tools/assets.py`](../../tools/assets.py),
-  [`tools/check-alpha.py`](../../tools/check-alpha.py), [`tools/pick-bg.py`](../../tools/pick-bg.py),
-  [`requirements.txt`](../../requirements.txt)
+- [`tools/cut-sheet.py`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/cut-sheet.py), [`tools/assets.py`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/assets.py),
+  [`tools/check-alpha.py`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/check-alpha.py), [`tools/pick-bg.py`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/pick-bg.py),
+  [`requirements.txt`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/requirements.txt)
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/install.image-toolchain.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.image-toolchain%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/install.image-toolchain.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.image-toolchain%20(en%2C%204.5.3))

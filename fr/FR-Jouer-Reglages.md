@@ -1,10 +1,16 @@
 # Réglages
 
-> [English](EN-Play-Settings) · Type : référence · Public : joueur · Contexte : navigateur du joueur · Statut : prête · S'applique depuis : 4.3.0
+> [English](EN-Play-Settings) · Référence · Publiée, relue par une personne · S'applique depuis : 4.3.0
 
 Les réglages qu’un joueur peut changer dans un jeu quest'n'click, ce que fait chacun, et où ils sont gardés. Le menu
 n’existe que si l’auteur du jeu l’a activé (`settings: true`) ; le jeu d’exemple l’a. Les libellés cités sont ceux du
 jeu d’exemple en français ; un autre jeu peut les formuler autrement.
+
+<details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
+
+> Public : joueur · Contexte : navigateur du joueur
+
+</details>
 
 <a name="where"></a>
 
@@ -103,8 +109,8 @@ défaut quand ils manquent). Plus dans [Mise en scène](FR-Creer-Mise-En-Scene#s
 ## Voir aussi
 
 - [Accessibilité](FR-Jouer-Accessibilite), [Commandes](FR-Jouer-Commandes), [Langues](FR-Jouer-Langues).
-- Le code : [`src/engine/dom/settings.ts`](../../src/engine/dom/settings.ts).
+- Le code : [`src/engine/dom/settings.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/dom/settings.ts).
 
 ---
 
-[Modifier la source de cette page](https://github.com/wanoo/quest-n-click/edit/main/wiki/fr/play.settings.md) · [Signaler une erreur](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20play.settings%20(fr%2C%204.4.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/play.settings.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20play.settings%20(fr%2C%204.5.3))

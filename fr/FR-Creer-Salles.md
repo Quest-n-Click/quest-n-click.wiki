@@ -1,10 +1,16 @@
 # Salles
 
-> [English](EN-Create-Rooms) · Type : tutoriel + référence · Public : auteur · Contexte : dépôt du moteur, projet créé · Statut : prête · S'applique depuis : 4.3.0
+> [English](EN-Create-Rooms) · Tutoriel + référence · Publiée, relue en partie par une personne · S'applique depuis : 4.3.0
 
 Une salle est un fichier, `rooms/<salle>.ts` : ce qu'elle montre, ce sur quoi on peut agir, ce qui s'y passe. Cette
 page parcourt une salle entière, puis en liste les champs un à un. L'emplacement des choses n'est pas ici : il est dans
 le layout de la salle ([géométrie](FR-Creer-Geometrie)).
+
+<details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
+
+> Public : auteur · Contexte : dépôt du moteur, projet créé
+
+</details>
 
 <a name="overview"></a>
 
@@ -21,7 +27,7 @@ Claude Code, le skill `/new-room` du dépôt en prépare une.
 ## Une salle, pas à pas
 
 ```ts
-import { defineRoom } from 'quest-n-click/content';
+import { defineRoom } from '@quest-n-click/engine/content';
 
 export default defineRoom({
   id: 'house',
@@ -95,7 +101,7 @@ export default defineRoom({
 
 C'est un extrait d'un jeu plus grand : le crochet `hook`, le seau `bucket`, l'objet `rope` et le personnage `cat`
 sont déclarés ailleurs. Dans le dépôt du moteur, les fichiers de salle importent `defineRoom` depuis
-`@engine/core/define` ou depuis `quest-n-click/content` ; les deux mènent à la même fonction, qui ne fait que typer
+`@engine/core/define` ou depuis `@quest-n-click/engine/content` ; les deux mènent à la même fonction, qui ne fait que typer
 l'objet.
 
 Le même genre de salle, complète et vérifiée par le validateur : une lampe, un tabouret à tirer, Grand-mère avec un sujet,
@@ -291,4 +297,4 @@ Ce que couvre une preuve, et ce qu'elle ne couvre pas : [ce que prouve le solveu
 
 ---
 
-[Modifier la source de cette page](https://github.com/wanoo/quest-n-click/edit/main/wiki/fr/create.rooms.md) · [Signaler une erreur](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.rooms%20(fr%2C%204.4.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.rooms.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.rooms%20(fr%2C%204.5.3))

@@ -1,15 +1,21 @@
 # Developer setup
 
-> [Français](FR-Contribuer-Poste-De-Developpement) · Type: tutorial · Audience: contributor · Context: engine repository · Status: ready · Applies from: 4.4.0
+> [Français](FR-Contribuer-Poste-De-Developpement) · Tutorial · Published, partly reviewed by a person · Applies from: 4.4.0
 
 From an empty folder to an engine repository whose checks run on your machine. About fifteen minutes, most of it
 downloads.
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: contributor · Context: engine repository
+
+</details>
 
 <a name="what-you-will-build"></a>
 
 ## What you will build
 
-A clone of `wanoo/quest-n-click` with its dependencies, the Python image modules, a Playwright Chromium, and a report
+A clone of `Quest-n-Click/quest-n-click` with its dependencies, the Python image modules, a Playwright Chromium, and a report
 from `npm run doctor` with no required item missing. At the end the sample game runs in your browser and the unit suite
 passes.
 
@@ -25,7 +31,7 @@ This page is for working **on the engine**. To make a game with a released engin
 - **Node.js 22.12 or newer** (`package.json` `engines`: `>=22.12`). The repository's `.nvmrc` says `22`, so `nvm use`
   takes the newest 22 you have installed: make sure it is at least 22.12. The Studio, the tools that write a game and
   the Reality Bridge on SQLite need **22.13 or newer** (`node:sqlite`).
-- **Python 3** with the modules of `requirements.txt` (Pillow 13.0.0, NumPy 2.4.6, SciPy 1.18.1): the asset tests and
+- **Python 3** with the modules of `requirements.txt` (Pillow 13.0.0, NumPy 2.5.4, SciPy 1.18.1): the asset tests and
   `npm run assets` use them. CI uses Python 3.12.
 - **ffmpeg** (optional): audio authoring, and `validate --release`, which measures the music stems with `ffprobe`.
 - About 2 GB of disk for `node_modules` and the browsers.
@@ -43,7 +49,7 @@ Every command below runs in a terminal, in the engine repository once it is clon
 
    ```sh
    # in the folder that will hold the clone
-   git clone https://github.com/wanoo/quest-n-click.git
+   git clone https://github.com/Quest-n-Click/quest-n-click.git
    cd quest-n-click
    ```
 
@@ -76,7 +82,7 @@ Every command below runs in a terminal, in the engine repository once it is clon
 
    ```sh
    # in the engine repository
-   python3 -m pip install -r requirements.txt
+   python3 -m pip install --require-hashes -r requirements.txt
    ```
 
    A virtual environment works too; the tools call `python3`, so activate it before running them.
@@ -101,7 +107,8 @@ Every command below runs in a terminal, in the engine repository once it is clon
    ```
 
    Each line is `✔` (present), `○` (optional and missing) or `✖` (required and missing), with the command that fixes
-   it, for instance `Run: python3 -m pip install -r requirements.txt` or `Run: npx playwright install chromium`. It
+   it, for instance `Run: python3 -m pip install --require-hashes -r requirements.txt` or
+   `Run: npx playwright install chromium`. It
    checks Node (major version 22 or more), Python 3, the image modules, ffmpeg, the three Playwright browsers, and
    Ed25519 and Biscuit for the Reality Bridge. Only a required item fails the report: Python, ffmpeg, WebKit and
    Firefox are optional for daily work. `npm run doctor -- --release` makes Python, its modules and ffmpeg required, as
@@ -144,7 +151,7 @@ Every command below runs in a terminal, in the engine repository once it is clon
 ## What you learned
 
 - The repository's tools are npm scripts; [npm scripts](EN-Reference-NPM-Scripts) lists them all.
-- `npm run doctor` says what is missing and how to fix it: [`doctor`](install.doctor.md).
+- `npm run doctor` says what is missing and how to fix it: [`doctor`](EN-Install-Doctor).
 - The current game is chosen by `GAME`, a link, then `package.json`.
 
 <a name="next"></a>
@@ -157,4 +164,4 @@ Every command below runs in a terminal, in the engine repository once it is clon
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/contribute.setup.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.setup%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/contribute.setup.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.setup%20(en%2C%204.5.3))

@@ -1,10 +1,16 @@
 # Ce que quest'n'click ne fait pas
 
-> [English](EN-Index-Not-Supported) · Type : explication · Public : joueur, auteur, contributeur · Contexte : navigateur du joueur, dépôt du moteur, projet créé · Statut : prête · S'applique depuis : 4.4.0
+> [English](EN-Index-Not-Supported) · Explication · Publiée, relue en partie par une personne · S'applique depuis : 4.4.0
 
 La liste franche de ce que le moteur, ses outils et ses serveurs ne font pas, à la 4.4.0, chaque point avec sa raison
 et, quand il y en a une, la chose la plus proche qui existe. Si vous cherchiez une fonction et arrivez ici, elle n’est
 pas dans le produit : aucune autre page ne la décrira.
+
+<details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
+
+> Public : joueur, auteur, contributeur · Contexte : navigateur du joueur, dépôt du moteur, projet créé
+
+</details>
 
 <a name="multiplayer"></a>
 
@@ -135,7 +141,7 @@ table des voix n’existent pas.
 
 ## Pas encore
 
-- **`npm install quest-n-click`** : les packages ne sont pas sur npm ; le moteur s’installe depuis l’archive d’une
+- **`npm install @quest-n-click/engine`** : les packages ne sont pas sur npm ; le moteur s’installe depuis l’archive d’une
   release ([Installer depuis l’archive de la release](FR-Installer-Depuis-Archive)).
 - Le reste de ce qui est prévu ou laissé pour plus tard : [Feuille de route](FR-Demarrer-Feuille-De-Route#open-items).
 
@@ -155,10 +161,10 @@ est laissée dehors plutôt qu’à moitié prise en charge.
 
 - D10 (pas de Phaser, pas de moteur physique général), D18 (le programme 4.1.x), D38 (ce que promet la 4.2.0), D50
   (Clever Cloud seulement pour la documentation du Studio hébergé) :
-  [`docs/dev/DECISIONS.md`](../../docs/dev/DECISIONS.md).
-- [ADR 0012](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0012-canvas-backend.md) : Canvas 2D reste le moteur de rendu complet.
+  [`docs/dev/DECISIONS.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/DECISIONS.md).
+- [ADR 0012](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0012-canvas-backend.md) : Canvas 2D reste le moteur de rendu complet.
 - [Stabilité et support](FR-Demarrer-Stabilite) : ce qui est promis, surface par surface.
 
 ---
 
-[Modifier la source de cette page](https://github.com/wanoo/quest-n-click/edit/main/wiki/fr/index.not-supported.md) · [Signaler une erreur](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20index.not-supported%20(fr%2C%204.4.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/index.not-supported.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20index.not-supported%20(fr%2C%204.5.3))

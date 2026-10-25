@@ -1,13 +1,19 @@
 # Accessibilité
 
-> [English](EN-Play-Accessibility) · Type : référence + explication · Public : joueur · Contexte : navigateur du joueur · Statut : prête · S'applique depuis : 4.3.0
->
-> **Le joueur (peintre DOM)** · contrat : stable · vérifié par la CI (matrice de support de la 4.4.0, 2026-10-23) : Chromium de bureau, souris et clavier ; Chromium et WebKit à la taille d'un téléphone, tactile et clavier (émulés) ; axe-core sur chaque écran (pas une conformité WCAG) · vérifications automatiques : jobs `e2e` ; plan de CI `e2e` ; 2 fichiers de tests · passes humaines : `phone-both-renderers` pas faite ([#83](https://github.com/wanoo/quest-n-click/issues/83)), `code-wheel-human` pas faite ([#78](https://github.com/wanoo/quest-n-click/issues/78)), `blind-playtesters` pas faite ([#76](https://github.com/wanoo/quest-n-click/issues/76)) · limites connues : `no-screen-reader-pass`
+> [English](EN-Play-Accessibility) · Référence + explication · Publiée, relue par une personne · S'applique depuis : 4.3.0
 
 Ce qu’un jeu quest'n'click offre au joueur qui utilise le clavier, un lecteur d’écran, un texte plus grand ou moins
 d’animations ; ce que vérifient les machines, ce que seules des personnes peuvent vérifier, et où en sont ces
 vérifications. Vrai depuis la 4.3.0 (les touches des verbes et leur annonce) ; le reste est plus ancien et dit depuis
 quand.
+
+<details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
+
+> Public : joueur · Contexte : navigateur du joueur
+>
+> **Le joueur (peintre DOM)** · contrat : stable · vérifié par la CI (matrice de support de la 4.4.0, 2026-10-23) : Chromium de bureau, souris et clavier ; Chromium et WebKit à la taille d'un téléphone, tactile et clavier (émulés) ; axe-core sur chaque écran (pas une conformité WCAG) · vérifications automatiques : jobs `e2e` ; plan de CI `e2e` ; 2 fichiers de tests · passes humaines : `phone-both-renderers` pas faite ([#83](https://github.com/Quest-n-Click/quest-n-click/issues/83)), `code-wheel-human` pas faite ([#78](https://github.com/Quest-n-Click/quest-n-click/issues/78)), `blind-playtesters` pas faite ([#76](https://github.com/Quest-n-Click/quest-n-click/issues/76)) · limites connues : `no-screen-reader-pass`
+
+</details>
 
 <a name="engine"></a>
 
@@ -72,13 +78,13 @@ vérifiés ». **Ce n’est pas une conformité WCAG.**
 
 > **Limite** · `no-screen-reader-pass`
 > Personne n’a encore joué à un jeu quest'n'click avec un lecteur d’écran pour une release. La liste de vérification
-> existe ([`docs/dev/SCREEN-READER.md`](../../docs/dev/SCREEN-READER.md) : VoiceOver sur iOS ou TalkBack sur Android,
+> existe ([`docs/dev/SCREEN-READER.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/SCREEN-READER.md) : VoiceOver sur iOS ou TalkBack sur Android,
 > l’écran titre, une salle, une action, un objet, une conversation, la carte, le menu de pause, un mini-jeu, la fin),
 > et la matrice de support range une passe VoiceOver ou NVDA parmi « vérifié par des personnes (pas encore fait) ».
 > À la 4.4.0, les passes humaines qui lisent cette surface, `phone-both-renderers`
-> ([#83](https://github.com/wanoo/quest-n-click/issues/83)), `code-wheel-human`
-> ([#78](https://github.com/wanoo/quest-n-click/issues/78), l’alternative textuelle de la roue à code par une personne
-> qui utilise un lecteur d’écran) et `blind-playtesters` ([#76](https://github.com/wanoo/quest-n-click/issues/76)),
+> ([#83](https://github.com/Quest-n-Click/quest-n-click/issues/83)), `code-wheel-human`
+> ([#78](https://github.com/Quest-n-Click/quest-n-click/issues/78), l’alternative textuelle de la roue à code par une personne
+> qui utilise un lecteur d’écran) et `blind-playtesters` ([#76](https://github.com/Quest-n-Click/quest-n-click/issues/76)),
 > ne sont pas faites.
 
 <a name="fairness"></a>
@@ -97,7 +103,7 @@ Voir [Speedrun pour les joueurs](FR-Jouer-Speedrun) et, pour les auteurs,
 
 ## Signaler un obstacle
 
-Un obstacle est un bug. Ouvrez un ticket sur [le suivi du projet](https://github.com/wanoo/quest-n-click/issues) avec
+Un obstacle est un bug. Ouvrez un ticket sur [le suivi du projet](https://github.com/Quest-n-Click/quest-n-click/issues) avec
 l’écran, votre appareil, votre navigateur et votre aide technique, et ce que vous avez entendu ou n’avez pas pu
 atteindre. Un fichier de session (menu de pause › Sauver › Exporter la session) aide l’auteur à rejouer ce que vous
 avez fait.
@@ -107,11 +113,11 @@ avez fait.
 ## Références
 
 - [Stabilité et support](FR-Demarrer-Stabilite) : les statuts du lecteur de jeu, ses passes.
-- Le code : [`src/engine/dom/a11y.ts`](../../src/engine/dom/a11y.ts) (le piège à focus, la navigation aux flèches),
-  [`src/engine/dom/input.ts`](../../src/engine/dom/input.ts) (les touches),
-  [`tests/dom/minigames-keyboard.test.ts`](../../tests/dom/minigames-keyboard.test.ts) (cinq mini-jeux gagnés par des
+- Le code : [`src/engine/dom/a11y.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/dom/a11y.ts) (le piège à focus, la navigation aux flèches),
+  [`src/engine/dom/input.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/dom/input.ts) (les touches),
+  [`tests/dom/minigames-keyboard.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tests/dom/minigames-keyboard.test.ts) (cinq mini-jeux gagnés par des
   événements clavier).
 
 ---
 
-[Modifier la source de cette page](https://github.com/wanoo/quest-n-click/edit/main/wiki/fr/play.accessibility.md) · [Signaler une erreur](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20play.accessibility%20(fr%2C%204.4.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/play.accessibility.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20play.accessibility%20(fr%2C%204.5.3))

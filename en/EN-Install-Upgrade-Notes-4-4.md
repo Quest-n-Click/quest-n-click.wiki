@@ -1,11 +1,17 @@
 # Upgrade notes: 4.4
 
-> [Français](FR-Installer-Notes-Mise-A-Jour-4-4) · Type: reference · Audience: author · Context: created project · Status: ready · Applies from: 4.4.0
+> [Français](FR-Installer-Notes-Mise-A-Jour-4-4) · Reference · Published, reviewed by a person · Applies from: 4.4.0
 
 What 4.4.0 "Author's Desk" changed, kept unchanged. Nothing to change in a game; every addition is optional.
 
 The upgrade itself is [Upgrade](EN-Install-Upgrade). The section number is that of the former `docs/en/UPGRADING.md`
 (§41).
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: author · Context: created project
+
+</details>
 
 <a name="from-4-3-1-to-4-4-0"></a>
 
@@ -28,4 +34,4 @@ runs). The engine installs from `releases/download/v4.4.0/…`. New, all optiona
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/install.upgrade-notes-4-4.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.upgrade-notes-4-4%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/install.upgrade-notes-4-4.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.upgrade-notes-4-4%20(en%2C%204.5.3))

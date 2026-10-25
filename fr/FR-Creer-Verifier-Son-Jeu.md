@@ -1,11 +1,17 @@
 # Vérifier son jeu
 
-> [English](EN-Create-Checking-Your-Game) · Type : procédure · Public : auteur · Contexte : dépôt du moteur, projet créé · Statut : prête · S'applique depuis : 4.3.0
+> [English](EN-Create-Checking-Your-Game) · Procédure · Publiée, relue par une personne · S'applique depuis : 4.3.0
 
 Quatre commandes disent l'essentiel de ce qui ne va pas dans un jeu avant que quiconque y joue : `validate` vérifie le
 contenu, `solve` trouve un chemin jusqu'à la fin, `lint` lit le graphe de puzzles pour y trouver ce qui ferait
 trébucher un joueur, et `solve --prove` prouve qu'aucun joueur ne peut rester bloqué. Ensuite, le jeu est joué pour de
 vrai : par un parcours scripté, dans un navigateur, sur un téléphone, et par une personne.
+
+<details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
+
+> Public : auteur · Contexte : dépôt du moteur, projet créé
+
+</details>
 
 <a name="what-you-get"></a>
 
@@ -234,7 +240,7 @@ l'équivalent dans un projet créé quand il existe ; « — » veut dire que le
 | `npm run tsc -- …` | Le compilateur TypeScript 7 lui-même ; `check` et `quality` l'appellent. |
 | `npm run quality` | Formatage et lint Biome, `knip`, `tsconfig.json` et `tsconfig.strictest.json`, puis le lint du contenu. |
 | `npm run quality:baseline -- --check [--dist]` | Le comportement de la 4.0.0 conservé : témoins, preuves, sauvegardes de référence, surface publique, première visite ([La base de qualité](FR-Contribuer-Reference-De-Qualite)). |
-| `npm run doctor [-- --release]` | Node, modules Python, ffmpeg, navigateurs Playwright ([`doctor`](install.doctor.md)). |
+| `npm run doctor [-- --release]` | Node, modules Python, ffmpeg, navigateurs Playwright ([`doctor`](FR-Installer-Doctor)). |
 | `npm run release-check` | Ce que lance la CI, d'un coup : `doctor --release`, `quality`, `build`, la couverture et son cliquet strict, `verify:release`, `prove:game`, `solve --audit-abstractions`, la contre-vérification Rust, la mutation du cœur, les paquets avec `npm publish --dry-run`, les audits des dépendances. `release-check:ci` est le même sans les jeux de mutation ([Publier une release](FR-Contribuer-Publier-Une-Release)). |
 | `npm run field:init`, `field:check`, `field:report`, `field:bundle`, `field:verify-bundle`, `field:carry` | Le Field Kit : les passes des personnes en rapports JSON liés à un run candidat ([Passes de terrain](FR-Contribuer-Passes-De-Terrain)). |
 
@@ -280,7 +286,7 @@ npm run e2e -- http://localhost:5173/
 `npm run e2e` prend le chemin du solveur (`npm run solve -- --json`, ses `steps`) et le tapote. Il ne passe que si
 l'exécution du solveur est `solved` (son code de sortie, son statut et ses pas sont vérifiés) **et** que le moteur
 lui-même signale la fin (`state.done`) : un jeu tronqué ou non résolu est un échec, jamais « le meilleur chemin rejoué
-quand même ». [`games/demo/e2e.mjs`](../../games/demo/e2e.mjs) est l'exemple d'un script e2e propre à un jeu : il part
+quand même ». [`games/demo/e2e.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/games/demo/e2e.mjs) est l'exemple d'un script e2e propre à un jeu : il part
 de l'écran titre, joue pour de vrai les mini-jeux des tuyaux et de la cueillette et le ticket à gratter de la fin
 scellée au lieu de les passer, puis vérifie la carte finale.
 
@@ -289,11 +295,11 @@ scellée au lieu de les passer, puis vérifie la carte finale.
 > dans le navigateur et les vérifications visuelles, d'accessibilité, de performance et de musique tournent dans le
 > dépôt du moteur.
 
-**En CI** (le [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml) du dépôt du moteur) : chaque push sur
+**En CI** (le [`.github/workflows/ci.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/.github/workflows/ci.yml) du dépôt du moteur) : chaque push sur
 `main`, chaque tag et chaque pull request lancent `npm run build:game` (les garde-fous du jeu, le bundle, les audits
 des spoilers et des assets) et `npm run prove:game` sur le jeu d'exemple ; les jobs plus lourds (l'e2e de production
 dans plusieurs navigateurs, les parties au clavier et en français, un second jeu fait depuis le modèle…) tournent
-quand [`ci:plan`](contribute.ci.md) dit que le changement en a besoin. `main` se déploie sur Pages ; un tag publie une
+quand [`ci:plan`](FR-Contribuer-CI) dit que le changement en a besoin. `main` se déploie sur Pages ; un tag publie une
 release. Le workflow hebdomadaire `prove` (le lundi, ou à la main) lance `prove:game`, les playtests stricts et le
 bench sur un jeu généré de 100 lieux. Dependabot propose les mises à jour npm et Actions chaque semaine, pip chaque
 mois ([PR des bots](FR-Contribuer-Pull-Requests-Des-Bots)).
@@ -369,12 +375,12 @@ Rien à défaire : une vérification ne change pas le jeu. Pour repartir de zér
 
 ## Références
 
-- [`tools/validate.ts`](../../tools/validate.ts), [`tools/solve.ts`](../../tools/solve.ts), [`tools/lint.ts`](../../tools/lint.ts),
-  [`cli/quest-n-click.mjs`](../../cli/quest-n-click.mjs)
+- [`tools/validate.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/validate.ts), [`tools/solve.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/solve.ts), [`tools/lint.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/lint.ts),
+  [`cli/quest-n-click.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/cli/quest-n-click.mjs)
 - [Ce que prouve le solveur](FR-Creer-Ce-Que-Prouve-Le-Solveur), [Options du solveur](FR-Creer-Options-Du-Solveur), [Playtests](FR-Creer-Playtests)
 - [L'onglet Check du Studio](FR-Studio-Verifier), [Outils MCP](FR-Studio-Outils-MCP)
 - [Scripts npm](FR-Reference-Scripts-NPM), [CLI](FR-Reference-CLI)
 
 ---
 
-[Modifier la source de cette page](https://github.com/wanoo/quest-n-click/edit/main/wiki/fr/create.checking.md) · [Signaler une erreur](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.checking%20(fr%2C%204.4.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.checking.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.checking%20(fr%2C%204.5.3))

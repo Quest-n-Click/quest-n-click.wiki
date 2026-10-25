@@ -1,20 +1,26 @@
 # What the solver proves
 
-> [Français](FR-Creer-Ce-Que-Prouve-Le-Solveur) · Type: explanation · Audience: author · Context: engine repository, created project · Status: ready · Applies from: 4.1.13
+> [Français](FR-Creer-Ce-Que-Prouve-Le-Solveur) · Explanation · Published, reviewed by a person · Applies from: 4.1.13
 
 The solver plays your game on the real engine and tells you whether it can be finished. It gives three different
 answers depending on how you run it: a winning path, an exhaustive proof, or an exhaustive proof with abstractions.
 They do not promise the same thing. This page says what each one lets you conclude, and where each one stops.
 
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: author · Context: engine repository, created project
+
+</details>
+
 <a name="overview"></a>
 
 ## The solver runs the real engine
 
-`solve` ([`src/engine/tools/solve/`](../../src/engine/tools/solve/search.ts)) explores the game from "New game" with
+`solve` ([`src/engine/tools/solve/`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/tools/solve/search.ts)) explores the game from "New game" with
 the same `Engine` the player uses and a silent presenter (`FakePresenter`). There is no second model of the content:
 whatever the solver finds, a player can do, and its paths replay as sessions (`npm run replay` in the engine
 repository). The path from `solve()` to a verdict is described in
-[`src/engine/BOUNDARIES.md`](../../src/engine/BOUNDARIES.md), "Inside the solver". The commands and their options are
+[`src/engine/BOUNDARIES.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/BOUNDARIES.md), "Inside the solver". The commands and their options are
 in [Solver options](EN-Create-Solver-Options); how to fit the solver into your checks is in
 [Checking your game](EN-Create-Checking-Your-Game).
 
@@ -35,12 +41,12 @@ prints `Proof solved: the ending stays reachable from every one of the … reach
 `--prove` is a proof. The witness's own sentence says it: "only --prove checks every state, every answer of a choice
 included".
 
-> **Guarantee** · `witness-not-proof` · referenced · scope self-checked by the author (AI), not reviewed
+> **Guarantee** · `witness-not-proof` · referenced · executed on `b061c4ae6fbe` · scope reviewed
 > A winning path is not a proof: on a game whose last door opens only for one of the heroes the intro offers, the
 > witness search says `solved` and `--prove` says `softlocks`, and only a solved proof says "stays reachable from
 > every one".
 
-> **Guarantee** · `truncated-never-solved` · referenced · scope self-checked by the author (AI), not reviewed
+> **Guarantee** · `truncated-never-solved` · referenced · executed on `b061c4ae6fbe` · scope reviewed
 > A proof (`--prove`) stopped by its budget of states, of time or of memory reports `truncated`, never `solved`.
 
 **A proof with abstractions.** By default `--prove` folds states that differ only in what cannot change the outcome
@@ -75,7 +81,7 @@ rooms and map places reached), not the number of states or the paths: those are 
 ## The one status
 
 A solver run and a proof by chapters carry one status, with its exit code and its sentence
-([`src/engine/tools/status.ts`](../../src/engine/tools/status.ts)). `npm run solve` prints the sentence and exits with
+([`src/engine/tools/status.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/tools/status.ts)). `npm run solve` prints the sentence and exits with
 the code; `--json` carries `status`, `exit` and `headline`; the Studio's Check tab shows the sentence; the `solve` MCP
 tool returns all three. None of them words its own verdict.
 
@@ -111,8 +117,8 @@ one room.
 ## How a state is stored
 
 A state is what the content can still tell apart: the live flags, items, props, counters, scripts and positions (the
-*dimensions*, [`solve/abstractions.ts`](../../src/engine/tools/solve/abstractions.ts)). Since 4.1.13
-([ADR 0015](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0015-compact-state.md)) the search stores each state it has seen as an index into flat
+*dimensions*, [`solve/abstractions.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/tools/solve/abstractions.ts)). Since 4.1.13
+([ADR 0015](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0015-compact-state.md)) the search stores each state it has seen as an index into flat
 columns: its parent, its path length, its last step, its room and bag, each string interned once. Its key is its
 interned (dimension, value) pairs, sorted: two states share a key exactly when their dimensions are equal, so no hash
 collision can merge them. The engine state is kept only while the node waits to be expanded.
@@ -120,7 +126,7 @@ collision can merge them. The engine state is kept only while the node waits to 
 On the open instances of the proof matrix this divides the heap by 16 to 20 (1.6 KB a state on o21 instead of 31.6,
 measured for 4.1.13 on 7 October 2026, [Benchmarks](EN-Contribute-Benchmarks)); the time per state is the engine's and
 does not change. `--representation=objects` keeps the 4.1.8 storage: the reference the differential tests compare
-with ([`tests/solver-oracle.test.ts`](../../tests/solver-oracle.test.ts): the same verdicts, paths and reachable sets).
+with ([`tests/solver-oracle.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tests/solver-oracle.test.ts): the same verdicts, paths and reachable sets).
 
 <a name="abstractions"></a>
 
@@ -142,7 +148,7 @@ A proof folds states that differ only in what cannot matter. Each fold is audite
   twins; it finds none in the bundled games or the matrix.
 
 **Dominance** (a state with no more progress than one already seen) prunes **witnesses only**, with `--dominance`. In a
-proof it would change verdicts on generated games ([`tests/dominance.test.ts`](../../tests/dominance.test.ts)), so it
+proof it would change verdicts on generated games ([`tests/dominance.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tests/dominance.test.ts)), so it
 stays off there and the profile says why. A witness search that finds nothing with dominance is run again without it,
 so `unsolved` is never its doing.
 
@@ -155,7 +161,7 @@ and says so.
 
 The state space of an adventure game is the product of everything that can vary independently. The solver first asks
 the puzzle graph what can still change the outcome (`liveness` in
-[`src/engine/tools/puzzle.ts`](../../src/engine/tools/puzzle.ts)): rooms, map places, players, the ending and the
+[`src/engine/tools/puzzle.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/tools/puzzle.ts)): rooms, map places, players, the ending and the
 chapter goals are live; an action is live when one of its effects reaches something live; a thing (item, flag, prop,
 character position, event) is live when a live action reads it. The rest is left out of the state and out of the
 actions tried: a flag only its own setter reads (a "looked at" marker), a trinket no gate needs, a clock nobody reads,
@@ -210,21 +216,21 @@ Declare the action the witness plays, or make the declared one the way through. 
 
 ## The proof matrix
 
-[`docs/dev/PROOF-MATRIX.md`](../../docs/dev/PROOF-MATRIX.md) is the class of games the solver is measured on since
+[`docs/dev/PROOF-MATRIX.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/PROOF-MATRIX.md) is the class of games the solver is measured on since
 4.1.13: twelve generated games of 20 to 40 rooms and three playable characters, six constrained (walls between the
 characters' zones) and six open, with transferable items, crossed puzzles, dialogues, scripts, events and destructive
 actions. `npm run prove:matrix` (engine repository) proves each one in its own process under the published budgets
 (10 000 000 states, 10 minutes on the maintainer's Mac, 20 on the CI runner, 4 GB of heap) and fails on a false
 verdict. It runs every night, never on a pull request. An instance that does not finish is `unknown`, never `proved`:
 the matrix's gap report says which budget stopped it and which dimension grew.
-[`docs/dev/PROOF-PROFILE.md`](../../docs/dev/PROOF-PROFILE.md) is the profile of each instance.
+[`docs/dev/PROOF-PROFILE.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/PROOF-PROFILE.md) is the profile of each instance.
 
 <a name="why"></a>
 
 ## Why
 
 A model of the game written for the solver would drift from the engine, and a proof would then prove the model, not
-the game ([ADR 0003](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0003-solver-runs-the-engine.md)). Running the real engine means every path the
+the game ([ADR 0003](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0003-solver-runs-the-engine.md)). Running the real engine means every path the
 solver prints is a path a player can play, and replays as a session.
 
 <a name="alternatives"></a>
@@ -249,11 +255,11 @@ they do not answer an explosion of states.
 
 ## Decisions and ADRs
 
-- [ADR 0003, the solver runs the real engine](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0003-solver-runs-the-engine.md)
-- [ADR 0015, the compact state](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0015-compact-state.md)
-- [ADR 0014, objectives](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0014-objectives.md) (`--goal=100%`)
+- [ADR 0003, the solver runs the real engine](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0003-solver-runs-the-engine.md)
+- [ADR 0015, the compact state](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0015-compact-state.md)
+- [ADR 0014, objectives](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0014-objectives.md) (`--goal=100%`)
 - [Benchmarks](EN-Contribute-Benchmarks), [Architecture](EN-Contribute-Architecture#solver)
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/create.solver-proofs.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.solver-proofs%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.solver-proofs.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.solver-proofs%20(en%2C%204.5.3))

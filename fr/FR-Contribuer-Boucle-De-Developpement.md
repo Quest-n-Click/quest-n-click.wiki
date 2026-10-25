@@ -1,9 +1,15 @@
 # La boucle de développement
 
-> [English](EN-Contribute-Dev-Loop) · Type : procédure · Public : contributeur · Contexte : dépôt du moteur · Statut : prête · S'applique depuis : 4.1.11
+> [English](EN-Contribute-Dev-Loop) · Procédure · Publiée, relue par une personne · S'applique depuis : 4.1.11
 
 Comment modifier le moteur par petits pas, et comment faire suivre un changement partout où il est lu. Le cas traité
 est le plus difficile des cas courants : ajouter ou modifier une commande du DSL.
+
+<details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
+
+> Public : contributeur · Contexte : dépôt du moteur
+
+</details>
 
 <a name="what-you-get"></a>
 
@@ -87,31 +93,31 @@ Dans le dépôt du moteur, sur votre machine. `GAME=<id>` choisit un autre jeu q
    graphe d'énigmes, les textes, le Studio et le MCP. Touchez chacun dans cet ordre ; la vérification de types ou un
    test refuse ce que vous oubliez :
 
-   1. **Type.** Sa variante de `Cmd` dans [`src/engine/core/types/content.ts`](../../src/engine/core/types/content.ts),
+   1. **Type.** Sa variante de `Cmd` dans [`src/engine/core/types/content.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/core/types/content.ts),
       avec un commentaire de documentation.
-   2. **Catalogue.** Sa clé dans `CMD_KEYS` ([`src/engine/core/cmds.ts`](../../src/engine/core/cmds.ts)) : une
+   2. **Catalogue.** Sa clé dans `CMD_KEYS` ([`src/engine/core/cmds.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/core/cmds.ts)) : une
       variante qui n'y est pas, ou une clé qu'aucune variante n'a, ne compile pas. Ajoutez-la à `CHANGES` si elle
       change l'état (le solveur et la mémoire des no-ops lisent cet ensemble), à `CONTAINERS` et `subLists` si elle
       contient des listes de commandes.
    3. **Moteur.** Son gestionnaire dans `HANDLERS`
-      ([`src/engine/core/command-handlers.ts`](../../src/engine/core/command-handlers.ts)), que `step`
-      ([`src/engine/core/command-runtime.ts`](../../src/engine/core/command-runtime.ts)) cherche par clé ; le type de
+      ([`src/engine/core/command-handlers.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/core/command-handlers.ts)), que `step`
+      ([`src/engine/core/command-runtime.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/core/command-runtime.ts)) cherche par clé ; le type de
       la table refuse un gestionnaire manquant. L'écran passe par une méthode du `Presenter`
-      ([`src/engine/core/ports.ts`](../../src/engine/core/ports.ts)), implémentée par `DomPresenter`
-      ([`src/engine/dom/presenter.ts`](../../src/engine/dom/presenter.ts)) et par `FakePresenter`. Si elle touche
+      ([`src/engine/core/ports.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/core/ports.ts)), implémentée par `DomPresenter`
+      ([`src/engine/dom/presenter.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/dom/presenter.ts)) et par `FakePresenter`. Si elle touche
       l'état, ce qu'elle lit et écrit est enregistré (`Engine.reads` et `Engine.writes`).
    4. **Validateur.** Ses références et ses valeurs vérifiées dans
-      [`src/engine/tools/validate.ts`](../../src/engine/tools/validate.ts).
+      [`src/engine/tools/validate.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/tools/validate.ts).
    5. **Solveur et graphe d'énigmes.** Rien à faire si le catalogue est juste ; une commande qui bifurque ou qui attend
-      demande un regard sur [`src/engine/tools/puzzle.ts`](../../src/engine/tools/puzzle.ts) et
-      [`src/engine/tools/solve/expansion.ts`](../../src/engine/tools/solve/expansion.ts).
+      demande un regard sur [`src/engine/tools/puzzle.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/tools/puzzle.ts) et
+      [`src/engine/tools/solve/expansion.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/tools/solve/expansion.ts).
    6. **Textes.** Une commande qui porte une réplique a besoin de sa branche dans le parcours des textes,
-      [`src/engine/tools/i18n.ts`](../../src/engine/tools/i18n.ts) (extraction, langues), à côté de `say`, `toast`,
+      [`src/engine/tools/i18n.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/tools/i18n.ts) (extraction, langues), à côté de `say`, `toast`,
       `guide` et `choice`.
-   7. **Studio.** Son formulaire dans [`src/studio/schema.ts`](../../src/studio/schema.ts) ; le MCP lit les mêmes
+   7. **Studio.** Son formulaire dans [`src/studio/schema.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/studio/schema.ts) ; le MCP lit les mêmes
       schémas ([Outils MCP](FR-Studio-Outils-MCP)).
-   8. **Tests.** Un exemple dans la table de [`tests/cmds.test.ts`](../../tests/cmds.test.ts) (chaque clé doit en
-      avoir un), un test de comportement dans [`tests/core.test.ts`](../../tests/core.test.ts), et un cas du
+   8. **Tests.** Un exemple dans la table de [`tests/cmds.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tests/cmds.test.ts) (chaque clé doit en
+      avoir un), un test de comportement dans [`tests/core.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tests/core.test.ts), et un cas du
       validateur.
    9. **Docs.** Les pages du wiki de la commande, dans les deux langues ([Commandes du jeu](FR-Creer-Commandes-Du-Jeu),
       [Référence du DSL](FR-Creer-Reference-DSL)), et le fragment de la branche sous `changes/`
@@ -182,9 +188,9 @@ Tout est dans Git : `git restore <fichier>` ou `git stash` annule un changement 
 - [Architecture](FR-Contribuer-Architecture), [Visite du code](FR-Contribuer-Visite-Du-Code),
   [Frontières d'import](FR-Contribuer-Frontieres-D-Import).
 - [Quels tests tournent quand](FR-Contribuer-Quels-Tests-Tournent-Quand), [Avant une pull request](FR-Contribuer-Avant-Une-Pull-Request).
-- [ADR 0002](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0002-declarative-content.md), le contenu déclaratif ;
-  [ADR 0003](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0003-solver-runs-the-engine.md), le solveur fait tourner le moteur.
+- [ADR 0002](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0002-declarative-content.md), le contenu déclaratif ;
+  [ADR 0003](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0003-solver-runs-the-engine.md), le solveur fait tourner le moteur.
 
 ---
 
-[Modifier la source de cette page](https://github.com/wanoo/quest-n-click/edit/main/wiki/fr/contribute.dev-loop.md) · [Signaler une erreur](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.dev-loop%20(fr%2C%204.4.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/contribute.dev-loop.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.dev-loop%20(fr%2C%204.5.3))

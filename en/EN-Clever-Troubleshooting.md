@@ -1,11 +1,17 @@
 # Clever Cloud troubleshooting
 
-> [Français](FR-Clever-Depannage) · Type: troubleshooting · Audience: admin · Context: hosted Studio · Status: ready · Applies from: 4.2.3
->
-> **The Studio Server (hosted team Studio)** · contract: experimental · verified by CI (support matrix of 4.4.0, 2026-10-23): Postgres, S3 and Keycloak in CI; Chromium and Firefox (job studio-hosted); WebKit on macOS, by hand only · automated checks: jobs `studio-hosted`, `studio-install-smoke`; CI plan `studioHosted`; 3 test files · people's passes: `studio-hosted` not run ([#149](https://github.com/wanoo/quest-n-click/issues/149)), `studio-collab` not run ([#150](https://github.com/wanoo/quest-n-click/issues/150)), `studio-preview` not run ([#166](https://github.com/wanoo/quest-n-click/issues/166)), `studio-assets-hosted` not run ([#167](https://github.com/wanoo/quest-n-click/issues/167)), `studio-mcp-remote` not run ([#196](https://github.com/wanoo/quest-n-click/issues/196)), `studio-oidc-generic` not run ([#197](https://github.com/wanoo/quest-n-click/issues/197)) · known limits: none listed on this page
+> [Français](FR-Clever-Depannage) · Troubleshooting · Published, partly reviewed by a person · Applies from: 4.2.3
 
 The problems a hosted Studio on Clever Cloud has shown, or is built to show: a 503, connections exhausted, a missing
 cookie, a slow preview, jobs refused for a clock skew, a daily backup that did not run. Each starts from what you see.
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: admin · Context: hosted Studio
+>
+> **The Studio Server (hosted team Studio)** · contract: experimental · verified by CI (support matrix of 4.4.0, 2026-10-23): Postgres, S3 and Keycloak in CI; Chromium and Firefox (job studio-hosted); WebKit on macOS, by hand only · automated checks: jobs `studio-hosted`, `studio-install-smoke`; CI plan `studioHosted`; 3 test files · people's passes: `studio-hosted` not run ([#149](https://github.com/Quest-n-Click/quest-n-click/issues/149)), `studio-collab` not run ([#150](https://github.com/Quest-n-Click/quest-n-click/issues/150)), `studio-preview` not run ([#166](https://github.com/Quest-n-Click/quest-n-click/issues/166)), `studio-assets-hosted` not run ([#167](https://github.com/Quest-n-Click/quest-n-click/issues/167)), `studio-mcp-remote` not run ([#196](https://github.com/Quest-n-Click/quest-n-click/issues/196)), `studio-oidc-generic` not run ([#197](https://github.com/Quest-n-Click/quest-n-click/issues/197)) · known limits: none listed on this page
+
+</details>
 
 <a name="symptom"></a>
 
@@ -103,7 +109,7 @@ Each section below says which line or answer tells its case apart.
 > - version: 4.3.1
 > - volume: ten revisions per series (436 to 445, then 446 to 455)
 > - conditions: reference deployment, studio and worker XS, region par; engine at commits a3294282 then b9336a4d, the 4.4.0 work before its tag (package.json said 4.3.1); the 4.2.3 figures measured on 2026-10-19 on the same deployment, revisions 66 to 75
-> - source: [QUALIF-4.2.3-REFERENCE.md §6 and its 4.4.0 note](https://github.com/wanoo/quest-n-click/blob/78d77ff617f7db215f0c556a1768a90265e8ad74/docs/dev/QUALIF-4.2.3-REFERENCE.md)
+> - source: [QUALIF-4.2.3-REFERENCE.md §6 and its 4.4.0 note](https://github.com/Quest-n-Click/quest-n-click/blob/78d77ff617f7db215f0c556a1768a90265e8ad74/docs/dev/QUALIF-4.2.3-REFERENCE.md)
 
    The worker's job itself stays the main part: it builds the engine cold at each revision.
 
@@ -119,7 +125,7 @@ Each section below says which line or answer tells its case apart.
    (200 characters at most). If you still see it: check both apps run the same version, and read the worker's
    `worker-job-refused` line; a skew past 30 s is the platform's to fix.
 
-> **Guarantee** · `job-clock-skew` · referenced · scope self-checked by the author (AI), not reviewed
+> **Guarantee** · `job-clock-skew` · referenced · executed on `b061c4ae6fbe` · scope reviewed
 > The worker accepts a job signed by a Studio whose clock runs ahead of its own by up to 30 s.
 
 It still refuses a job that has expired, to the millisecond, or that would live longer than a job plus the skew.
@@ -159,4 +165,4 @@ line.
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/clever.troubleshooting.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20clever.troubleshooting%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/clever.troubleshooting.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20clever.troubleshooting%20(en%2C%204.5.3))

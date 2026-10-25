@@ -1,10 +1,16 @@
 # Puzzle design
 
-> [Français](FR-Creer-Concevoir-Des-Enigmes) · Type: explanation · Audience: author · Context: engine repository, created project · Status: ready · Applies from: 4.2.5
+> [Français](FR-Creer-Concevoir-Des-Enigmes) · Explanation · Published, reviewed by a person · Applies from: 4.2.5
 
 A practical, opinionated guide for an author, often working alone with an AI assistant: what to write so that the game
 is fun, fair and finished. The format is in the [Create a game](EN-Create-Rooms) pages, the method in
 [Working with an AI](EN-Create-Working-With-An-AI); this page is about taste.
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: author · Context: engine repository, created project
+
+</details>
 
 <a name="overview"></a>
 
@@ -280,7 +286,7 @@ deadline, no loss, no luck. A game that wants those leans on a `custom` minigame
 
 ## Decisions and references
 
-- The sample game: [`games/demo/`](../../games/demo/game.ts) (`game.ts`, `rooms/`, `cast.ts`, `rules.ts`,
+- The sample game: [`games/demo/`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/games/demo/game.ts) (`game.ts`, `rooms/`, `cast.ts`, `rules.ts`,
   `storyboard.json`).
 - Checking a game like a player, and the checklist before sharing the link: [Playtests](EN-Create-Playtests),
   [Checking your game](EN-Create-Checking-Your-Game).
@@ -289,4 +295,4 @@ deadline, no loss, no luck. A game that wants those leans on a `custom` minigame
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/create.puzzle-design.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.puzzle-design%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.puzzle-design.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.puzzle-design%20(en%2C%204.5.3))

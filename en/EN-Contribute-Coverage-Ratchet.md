@@ -1,10 +1,16 @@
 # The coverage ratchet
 
-> [Français](FR-Contribuer-Cliquet-De-Couverture) · Type: how-to · Audience: contributor · Context: engine repository · Status: ready · Applies from: 4.2.3
+> [Français](FR-Contribuer-Cliquet-De-Couverture) · How-to · Published, reviewed by a person · Applies from: 4.2.3
 
 The coverage floors of `vite.config.ts` only rise. Two checks hold them: Vitest fails when the tests reach less than a
 floor, and the ratchet fails when a floor lags three points or more behind what the tests reach. This page says what
 to do when either is red.
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: contributor · Context: engine repository
+
+</details>
 
 <a name="what-you-get"></a>
 
@@ -17,7 +23,7 @@ A `coverage` job green again: every floor met, and every floor within three poin
 ## Context and versions
 
 The engine repository. The floors date from 4.1.0 "Clarity" (the level measured then); the ratchet,
-[`tools/coverage-ratchet.ts`](../../tools/coverage-ratchet.ts), from 4.1.3; its GitHub annotations from 4.1.9.
+[`tools/coverage-ratchet.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/coverage-ratchet.ts), from 4.1.3; its GitHub annotations from 4.1.9.
 
 What is measured: V8 coverage of `src/**/*.ts` (not `*.d.ts`), `bridge/src/**/*.ts` and `studio-server/src/**/*.ts`,
 by the unit suite and the asset tests (`npm run test:coverage`). The floors as of 4.4.0:
@@ -31,7 +37,7 @@ by the unit suite and the asset tests (`npm run test:coverage`). The floors as o
 | 23 files of the Studio Server (the journal, the gate, OIDC, leases, previews, the worker's jobs…) | lines and branches, set two points under what was measured when each arrived |
 | 6 files of the Bridge (`bridge.ts`, `store.ts`, `server.ts`, `policy.ts`, `lock.ts`, `cli.ts`) | lines and branches |
 
-The exact values are in [`vite.config.ts`](../../vite.config.ts), `test.coverage.thresholds`, with the reason for each
+The exact values are in [`vite.config.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/vite.config.ts), `test.coverage.thresholds`, with the reason for each
 floor below 100 written beside it.
 
 > **Limit** · `lines-not-proof`
@@ -129,10 +135,10 @@ request), since a floor above the measure is a red build, not a promise.
 
 ## References
 
-- [`tools/coverage-ratchet.ts`](../../tools/coverage-ratchet.ts), [`vite.config.ts`](../../vite.config.ts).
+- [`tools/coverage-ratchet.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/coverage-ratchet.ts), [`vite.config.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/vite.config.ts).
 - [Which tests run when](EN-Contribute-Which-Tests-Run-When), [CI explained](EN-Contribute-CI#tiers),
   [Mutation testing](EN-Contribute-Mutation-Testing).
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/contribute.coverage-ratchet.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.coverage-ratchet%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/contribute.coverage-ratchet.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.coverage-ratchet%20(en%2C%204.5.3))

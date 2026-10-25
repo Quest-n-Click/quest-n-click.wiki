@@ -1,11 +1,17 @@
 # Premier déploiement
 
-> [English](EN-Clever-First-Deployment) · Type : tutoriel · Public : administrateur · Contexte : Studio hébergé · Statut : prête · S'applique depuis : 4.3.0
->
-> **Le Studio Server (Studio d'équipe hébergé)** · contrat : expérimental · vérifié par la CI (matrice de support de la 4.4.0, 2026-10-23) : Postgres, S3 et Keycloak en CI ; Chromium et Firefox (job studio-hosted) ; WebKit sous macOS, à la main seulement · vérifications automatiques : jobs `studio-hosted`, `studio-install-smoke` ; plan de CI `studioHosted` ; 3 fichiers de tests · passes humaines : `studio-hosted` pas faite ([#149](https://github.com/wanoo/quest-n-click/issues/149)), `studio-collab` pas faite ([#150](https://github.com/wanoo/quest-n-click/issues/150)), `studio-preview` pas faite ([#166](https://github.com/wanoo/quest-n-click/issues/166)), `studio-assets-hosted` pas faite ([#167](https://github.com/wanoo/quest-n-click/issues/167)), `studio-mcp-remote` pas faite ([#196](https://github.com/wanoo/quest-n-click/issues/196)), `studio-oidc-generic` pas faite ([#197](https://github.com/wanoo/quest-n-click/issues/197)) · limites connues : aucune listée sur cette page
+> [English](EN-Clever-First-Deployment) · Tutoriel · Publiée, relue en partie par une personne · S'applique depuis : 4.3.0
 
 La première mise en ligne du Studio d’équipe : déployer le worker, puis le studio, importer le jeu une fois, inviter
 le premier owner, et vérifier que l’instance sert les écritures.
+
+<details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
+
+> Public : administrateur · Contexte : Studio hébergé
+>
+> **Le Studio Server (Studio d'équipe hébergé)** · contrat : expérimental · vérifié par la CI (matrice de support de la 4.4.0, 2026-10-23) : Postgres, S3 et Keycloak en CI ; Chromium et Firefox (job studio-hosted) ; WebKit sous macOS, à la main seulement · vérifications automatiques : jobs `studio-hosted`, `studio-install-smoke` ; plan de CI `studioHosted` ; 3 fichiers de tests · passes humaines : `studio-hosted` pas faite ([#149](https://github.com/Quest-n-Click/quest-n-click/issues/149)), `studio-collab` pas faite ([#150](https://github.com/Quest-n-Click/quest-n-click/issues/150)), `studio-preview` pas faite ([#166](https://github.com/Quest-n-Click/quest-n-click/issues/166)), `studio-assets-hosted` pas faite ([#167](https://github.com/Quest-n-Click/quest-n-click/issues/167)), `studio-mcp-remote` pas faite ([#196](https://github.com/Quest-n-Click/quest-n-click/issues/196)), `studio-oidc-generic` pas faite ([#197](https://github.com/Quest-n-Click/quest-n-click/issues/197)) · limites connues : aucune listée sur cette page
+
+</details>
 
 <a name="what-you-will-build"></a>
 
@@ -18,8 +24,9 @@ bucket, vous connecté comme son premier owner, et `/readyz` qui répond 200.
 (package.json 4.2.2, le travail de la 4.2.3 avant son tag), organisation Clever Cloud de test, région `par`, deux
 applications XS, PostgreSQL DEV, Cellar S, Keycloak managé, sur trois noms en `*.cleverapps.io`. Non vérifiés sur une
 installation réelle : le texte exact de cette page, un domaine à soi, et la variante par les archives de la release
-([plus bas](#from-release-archives)). S’applique à partir de la 4.3.0, la version dont les paquets portent les noms
-`quest-n-click` utilisés ici.
+([plus bas](#from-release-archives)). S’applique à partir de la 4.3.0, la version dont les commandes portent les noms
+`quest-n-click` utilisés ici (les paquets sont des `@quest-n-click/…` à partir de la 4.5.2 ; les archives gardent leur
+nom).
 
 <a name="what-you-need"></a>
 
@@ -54,7 +61,7 @@ installation réelle : le texte exact de cette page, un domaine à soi, et la va
 > - version: 4.2.2
 > - volume: un déploiement de chaque application, depuis le dépôt
 > - conditions: phase A du déploiement de référence, moteur au commit 52e68932 avant le tag 4.2.3 (package.json disait 4.2.2) ; organisation Clever Cloud de test, région par ; deux applications XS, PostgreSQL DEV, Cellar S ; un échantillon chacun
-> - source: [QUALIF-4.2.3-REFERENCE.md §1](https://github.com/wanoo/quest-n-click/blob/78d77ff617f7db215f0c556a1768a90265e8ad74/docs/dev/QUALIF-4.2.3-REFERENCE.md)
+> - source: [QUALIF-4.2.3-REFERENCE.md §1](https://github.com/Quest-n-Click/quest-n-click/blob/78d77ff617f7db215f0c556a1768a90265e8ad74/docs/dev/QUALIF-4.2.3-REFERENCE.md)
 
 <!-- step: watch-start -->
 2. Regardez le studio démarrer. `clever logs` suit les journaux jusqu’à ce qu’on l’arrête, même avec `--until` :
@@ -95,7 +102,7 @@ installation réelle : le texte exact de cette page, un domaine à soi, et la va
 > - version: 4.2.2
 > - volume: `games/demo`, 500 fichiers envoyés à Cellar
 > - conditions: phase A du déploiement de référence, moteur au commit 52e68932 avant le tag 4.2.3 (package.json disait 4.2.2) ; application studio XS, Cellar S, région par ; un échantillon
-> - source: [QUALIF-4.2.3-REFERENCE.md §1](https://github.com/wanoo/quest-n-click/blob/78d77ff617f7db215f0c556a1768a90265e8ad74/docs/dev/QUALIF-4.2.3-REFERENCE.md)
+> - source: [QUALIF-4.2.3-REFERENCE.md §1](https://github.com/Quest-n-Click/quest-n-click/blob/78d77ff617f7db215f0c556a1768a90265e8ad74/docs/dev/QUALIF-4.2.3-REFERENCE.md)
 
 <!-- step: invite-owner -->
 4. Dans le même shell, invitez le premier owner :
@@ -154,11 +161,13 @@ npx quest-n-click-studio-worker          # sur la machine du worker, avec WORKER
 ```
 
 - Un worker installé depuis les archives prépare aussi les assets (depuis la 4.2.3 ; en 4.2.2, il fallait un worker
-  déployé depuis le dépôt). Son hook de build installe le verrou que porte le paquet du moteur, depuis le dossier du
-  worker, où le worker cherche les paquets (`WORKER_PYTHON_PATH` pour les mettre ailleurs) :
-  `CC_POST_BUILD_HOOK=python3 -m pip install --target .python --require-hashes --only-binary=:all: -r node_modules/quest-n-click/ops/studio/worker-requirements.lock`.
-  Le verrou vaut pour CPython 3.13 sous Linux x86_64, glibc 2.28 ou plus récente (le runtime natif de Clever Cloud) ;
-  sur une autre plateforme, refaites-le (son en-tête dit comment).
+  déployé depuis le dépôt). Son hook de build installe le `requirements.txt` à empreintes que porte le paquet du
+  moteur, depuis le dossier du worker, où le worker cherche les paquets (`WORKER_PYTHON_PATH` pour les mettre
+  ailleurs) :
+  `CC_POST_BUILD_HOOK=python3 -m pip install --target .python --require-hashes --only-binary=:all: -r node_modules/@quest-n-click/engine/requirements.txt`.
+  Ses empreintes couvrent les roues de toutes les plateformes que publie PyPI, dont le runtime natif de Clever Cloud
+  (CPython 3.13, Linux x86_64). Avant la 4.5.2, le hook nommait `ops/studio/worker-requirements.lock`, qui
+  n’existe plus.
 - L’archive du moteur apporte Vite et tsx, dont le worker a besoin pour exécuter le code du jeu et construire ses
   prévisualisations (le Studio lui-même ne fait plus tourner Vite, depuis la 4.2.2).
 - Mettez dans `publicDir` les assets préparés de votre jeu (`public/` de son dépôt) : le `public/` du moteur ne contient
@@ -188,9 +197,9 @@ L’installation générale depuis les archives, c’est [Installer depuis l’a
 - Invitez l’équipe : [Invitations](FR-Equipe-Invitations).
 - Posez les alertes : [Supervision](FR-Clever-Supervision). Prévoyez un [exercice de restauration](FR-Clever-Exercice-De-Restauration).
 - Le déploiement suivant : [Redéploiements](FR-Clever-Redeploiements).
-- Les commandes du serveur : [`studio-server/src/server/main.ts`](../../studio-server/src/server/main.ts) ; la référence
+- Les commandes du serveur : [`studio-server/src/server/main.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/server/main.ts) ; la référence
   de la CLI : [La CLI du serveur](FR-Equipe-CLI-Du-Serveur).
 
 ---
 
-[Modifier la source de cette page](https://github.com/wanoo/quest-n-click/edit/main/wiki/fr/clever.first-deployment.md) · [Signaler une erreur](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20clever.first-deployment%20(fr%2C%204.4.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/clever.first-deployment.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20clever.first-deployment%20(fr%2C%204.5.3))

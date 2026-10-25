@@ -1,12 +1,18 @@
 # Keycloak
 
-> [English](EN-Clever-Keycloak) · Type : procédure · Public : administrateur · Contexte : Studio hébergé · Statut : prête · S'applique depuis : 4.2.3
->
-> **Le Studio Server (Studio d'équipe hébergé)** · contrat : expérimental · vérifié par la CI (matrice de support de la 4.4.0, 2026-10-23) : Postgres, S3 et Keycloak en CI ; Chromium et Firefox (job studio-hosted) ; WebKit sous macOS, à la main seulement · vérifications automatiques : jobs `studio-hosted`, `studio-install-smoke` ; plan de CI `studioHosted` ; 3 fichiers de tests · passes humaines : `studio-hosted` pas faite ([#149](https://github.com/wanoo/quest-n-click/issues/149)), `studio-collab` pas faite ([#150](https://github.com/wanoo/quest-n-click/issues/150)), `studio-preview` pas faite ([#166](https://github.com/wanoo/quest-n-click/issues/166)), `studio-assets-hosted` pas faite ([#167](https://github.com/wanoo/quest-n-click/issues/167)), `studio-mcp-remote` pas faite ([#196](https://github.com/wanoo/quest-n-click/issues/196)), `studio-oidc-generic` pas faite ([#197](https://github.com/wanoo/quest-n-click/issues/197)) · limites connues : aucune listée sur cette page
+> [English](EN-Clever-Keycloak) · Procédure · Publiée, relue par une personne · S'applique depuis : 4.2.3
 
 Le Studio Server connecte les gens par un fournisseur OpenID Connect. Cette page prépare le Keycloak managé de Clever
 Cloud pour lui, à partir du realm de test que porte le dépôt. Le fournisseur dit qui est quelqu’un ; ce qu’il peut
 faire se décide dans le Studio.
+
+<details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
+
+> Public : administrateur · Contexte : Studio hébergé
+>
+> **Le Studio Server (Studio d'équipe hébergé)** · contrat : expérimental · vérifié par la CI (matrice de support de la 4.4.0, 2026-10-23) : Postgres, S3 et Keycloak en CI ; Chromium et Firefox (job studio-hosted) ; WebKit sous macOS, à la main seulement · vérifications automatiques : jobs `studio-hosted`, `studio-install-smoke` ; plan de CI `studioHosted` ; 3 fichiers de tests · passes humaines : `studio-hosted` pas faite ([#149](https://github.com/Quest-n-Click/quest-n-click/issues/149)), `studio-collab` pas faite ([#150](https://github.com/Quest-n-Click/quest-n-click/issues/150)), `studio-preview` pas faite ([#166](https://github.com/Quest-n-Click/quest-n-click/issues/166)), `studio-assets-hosted` pas faite ([#167](https://github.com/Quest-n-Click/quest-n-click/issues/167)), `studio-mcp-remote` pas faite ([#196](https://github.com/Quest-n-Click/quest-n-click/issues/196)), `studio-oidc-generic` pas faite ([#197](https://github.com/Quest-n-Click/quest-n-click/issues/197)) · limites connues : aucune listée sur cette page
+
+</details>
 
 <a name="what-you-get"></a>
 
@@ -33,7 +39,7 @@ configuration.
 
 - [Domaines et TLS](FR-Clever-Domaines-Et-TLS) : vous connaissez `publicUrl` (`https://studio.exemple.fr`).
 - `clever-tools` connecté, et `openssl` sur votre machine.
-- Le dépôt du moteur, pour [`ops/studio/keycloak/realm.json`](../../ops/studio/keycloak/realm.json).
+- Le dépôt du moteur, pour [`ops/studio/keycloak/realm.json`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/ops/studio/keycloak/realm.json).
 
 <a name="where-to-run"></a>
 
@@ -172,12 +178,12 @@ invitations ([Changer de domaine ou de fournisseur OIDC](FR-Clever-Changer-De-Do
 
 ## Références
 
-- Le realm de test : [`ops/studio/keycloak/realm.json`](../../ops/studio/keycloak/realm.json) ; les vérifications du
-  fournisseur : [`studio-server/src/server/auth/oidc.ts`](../../studio-server/src/server/auth/oidc.ts).
-- [ADR 0027](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0027-studio-oidc-sessions-tokens.md) ;
-  [`STUDIO_OIDC_CLIENT_SECRET`](reference.environment-variables.md#studio-oidc-client-secret).
+- Le realm de test : [`ops/studio/keycloak/realm.json`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/ops/studio/keycloak/realm.json) ; les vérifications du
+  fournisseur : [`studio-server/src/server/auth/oidc.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/server/auth/oidc.ts).
+- [ADR 0027](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0027-studio-oidc-sessions-tokens.md) ;
+  [`STUDIO_OIDC_CLIENT_SECRET`](FR-Reference-Variables-D-Environnement#studio-oidc-client-secret).
 - Un autre fournisseur : [OIDC générique et GitLab](FR-Clever-OIDC-Generique).
 
 ---
 
-[Modifier la source de cette page](https://github.com/wanoo/quest-n-click/edit/main/wiki/fr/clever.keycloak.md) · [Signaler une erreur](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20clever.keycloak%20(fr%2C%204.4.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/clever.keycloak.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20clever.keycloak%20(fr%2C%204.5.3))

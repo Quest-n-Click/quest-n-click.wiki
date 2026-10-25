@@ -1,12 +1,18 @@
 # Play and replay a session
 
-> [Français](FR-Studio-Sessions) · Type: how-to · Audience: author · Context: local Studio · Status: ready · Applies from: 4.1.14
->
-> **The local Studio** · contract: stable · verified by CI (support matrix of 4.4.0, 2026-10-23): Chromium end to end (the Studio's checks); Windows: the unit suite only · automated checks: jobs `e2e`, `windows`; CI plan `e2e`, `windows`; 2 test files · people's passes: `studio-hero-matrix` not run ([#238](https://github.com/wanoo/quest-n-click/issues/238)) · known limits: `text-switches-local`
+> [Français](FR-Studio-Sessions) · How-to · Published, reviewed by a person · Applies from: 4.1.14
 
 The Play tab runs the game in a frame beside its live state and its journal, exports what you played as a session
 file, replays one to land the game where it ends, and, for a speedrun game or a game with hero choice, adds the
 panels that go with them.
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: author · Context: local Studio
+>
+> **The local Studio** · contract: stable · verified by CI (support matrix of 4.4.0, 2026-10-23): Chromium end to end (the Studio's checks); Windows: the unit suite only · automated checks: jobs `e2e`, `windows`; CI plan `e2e`, `windows`; 2 test files · people's passes: `studio-hero-matrix` not run ([#238](https://github.com/Quest-n-Click/quest-n-click/issues/238)) · known limits: `text-switches-local`
+
+</details>
 
 <a name="what-you-get"></a>
 
@@ -119,10 +125,10 @@ None in the game, except **Write to the game** in the speedrun panel (the game's
 
 ## References
 
-- [`src/studio/play.ts`](../../src/studio/play.ts), [`src/studio/speedrun-panel.ts`](../../src/studio/speedrun-panel.ts),
-  [`src/studio/hero-picker.ts`](../../src/studio/hero-picker.ts), [`tools/replay.ts`](../../tools/replay.ts).
+- [`src/studio/play.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/studio/play.ts), [`src/studio/speedrun-panel.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/studio/speedrun-panel.ts),
+  [`src/studio/hero-picker.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/studio/hero-picker.ts), [`tools/replay.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/replay.ts).
 - [Playtests](EN-Create-Playtests) (shared sessions summed up), [Heroes: several characters and hero choice](EN-Create-Heroes).
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/studio.sessions.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.sessions%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/studio.sessions.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.sessions%20(en%2C%204.5.3))

@@ -1,23 +1,28 @@
 # Bot pull requests
 
-> [Français](FR-Contribuer-Pull-Requests-Des-Bots) · Type: how-to · Audience: contributor · Context: engine repository · Status: ready · Applies from: 4.4.0
+> [Français](FR-Contribuer-Pull-Requests-Des-Bots) · How-to · Published, partly reviewed by a person · Applies from: 4.4.0
 
 How the maintainer, or an assistant working for them, handles the pull requests Dependabot opens: when, how to judge
 each one, and what to do with a red one.
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: contributor · Context: engine repository
+
+</details>
 
 <a name="what-you-get"></a>
 
 ## What you get
 
 No bot pull request left open without a reason: each one merged on green, fixed and taken, or closed with its reason
-written, and the dependency it moves checked across the places that copy it (package locks, the worker's Python lock,
-action pins).
+written, and the dependency it moves checked across the places that copy it (package locks, action pins).
 
 <a name="context-and-versions"></a>
 
 ## Context and versions
 
-The engine repository on GitHub, `wanoo/quest-n-click`. `.github/dependabot.yml` as of 4.4.0: npm every week (minor
+The engine repository on GitHub, `Quest-n-Click/quest-n-click`. `.github/dependabot.yml` as of 4.4.0: npm every week (minor
 and patch updates grouped as `minor-and-patch`), GitHub Actions every week, pip (`requirements.txt`) every month.
 `@types/node` majors are ignored: the types follow the oldest Node the project supports (22.12, `engines`), and Node
 26's types reject code that is right on 22 (#101, 4.1.19); they are raised by hand when `engines` moves.
@@ -50,8 +55,8 @@ and patch updates grouped as `minor-and-patch`), GitHub Actions every week, pip 
 
    ```sh
    # anywhere, with gh logged in
-   gh pr list -R wanoo/quest-n-click --author app/dependabot
-   gh pr checks <number> -R wanoo/quest-n-click
+   gh pr list -R Quest-n-Click/quest-n-click --author app/dependabot
+   gh pr checks <number> -R Quest-n-Click/quest-n-click
    ```
 
 <!-- step: merge-green -->
@@ -72,8 +77,8 @@ and patch updates grouped as `minor-and-patch`), GitHub Actions every week, pip 
    - the packages' own locks under `scripts/locks/` (the Bridge, the connectors, the Studio Server, the Bridge image):
      run `npm run locks` when a dependency of those packages changes, review the diff, commit it;
      `npm run locks -- --check` says whether each lock still fits;
-   - the Studio worker's Python lock, which follows `requirements.txt` with its hashes (Pillow 13.0.0, #213:
-     `tests/worker-python-lock.test.ts`);
+   - nothing for Python: `requirements.txt` carries the sha256 of every file of each version and Dependabot rewrites
+     them with the version (D54, #285); `tests/python-requirements.test.ts` checks each line pins `==` with a hash;
    - an action's pin: check the new SHA against the official tag (`gh api repos/<owner>/<action>/git/ref/tags/<tag>`).
 
 <!-- step: release-path -->
@@ -89,7 +94,7 @@ and patch updates grouped as `minor-and-patch`), GitHub Actions every week, pip 
 
 ## Expected result, and how to check it
 
-`gh pr list -R wanoo/quest-n-click --author app/dependabot` lists nothing, or only pull requests opened since the last
+`gh pr list -R Quest-n-Click/quest-n-click --author app/dependabot` lists nothing, or only pull requests opened since the last
 release. `main` is green after the merges.
 
 <a name="common-errors"></a>
@@ -106,8 +111,8 @@ release. `main` is green after the merges.
 
 ## Files or data changed
 
-`package.json`, `package-lock.json`, `requirements.txt`, `.github/workflows/*.yml` (action pins), `scripts/locks/*.json`,
-the worker's Python lock. A code change that follows an update carries its `changes/` fragment
+`package.json`, `package-lock.json`, `requirements.txt`, `.github/workflows/*.yml` (action pins),
+`scripts/locks/*.json`. A code change that follows an update carries its `changes/` fragment
 ([Conventions](EN-Contribute-Conventions#changes-fragments)).
 
 <a name="recovery"></a>
@@ -121,10 +126,10 @@ proposes it again unless it is ignored in `.github/dependabot.yml`.
 
 ## References
 
-- [`.github/dependabot.yml`](../../.github/dependabot.yml), [`docs/dev/LOG.md`](../../docs/dev/LOG.md) (#169, the
+- [`.github/dependabot.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/.github/dependabot.yml), [`docs/dev/LOG.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/LOG.md) (#169, the
   pull requests of 11 October 2026).
 - [CI explained](EN-Contribute-CI), [Releasing](EN-Contribute-Releasing), [npm packages](EN-Contribute-NPM-Packages).
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/contribute.bot-prs.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.bot-prs%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/contribute.bot-prs.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.bot-prs%20(en%2C%204.5.3))

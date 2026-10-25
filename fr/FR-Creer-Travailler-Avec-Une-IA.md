@@ -1,11 +1,17 @@
 # Travailler avec une IA
 
-> [English](EN-Create-Working-With-An-AI) · Type : procédure · Public : auteur · Contexte : dépôt du moteur, projet créé · Statut : prête · S'applique depuis : 4.2.5
+> [English](EN-Create-Working-With-An-AI) · Procédure · Publiée, relue par une personne · S'applique depuis : 4.2.5
 
 quest'n'click est fait pour s'écrire avec un assistant IA : le jeu est une donnée, chaque étape a un outil qui dit si
 elle est juste, et l'humain voit chaque changement dans le Studio. Cette page donne la méthode, le serveur MCP qui
 confie les opérations du Studio à n'importe quel assistant, une session type, la recherche dans la documentation dont
 se sert un agent, et le découpage d'un gros jeu entre sous-agents.
+
+<details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
+
+> Public : auteur · Contexte : dépôt du moteur, projet créé
+
+</details>
 
 <a name="what-you-get"></a>
 
@@ -120,9 +126,9 @@ supposition.
 client MCP lit et modifie alors un jeu exactement comme le Studio, et l'humain voit le résultat en direct dans
 `npm run studio`, qui surveille les fichiers.
 
-- Serveur : [`tools/mcp/server.ts`](../../tools/mcp/server.ts), SDK `@modelcontextprotocol/sdk` 1.x. Sa version est
+- Serveur : [`tools/mcp/server.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/mcp/server.ts), SDK `@modelcontextprotocol/sdk` 1.x. Sa version est
   celle du moteur, lue dans `package.json`.
-- Les outils sont définis une seule fois, dans [`tools/studio/tools.ts`](../../tools/studio/tools.ts), et partagés
+- Les outils sont définis une seule fois, dans [`tools/studio/tools.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/studio/tools.ts), et partagés
   avec l'Assistant du Studio ([L'Assistant](FR-Studio-Assistant)). Chacun, avec ses arguments :
   [Outils MCP](FR-Studio-Outils-MCP). En bref : `list_rooms`, `get_room`, `set_layout`, `set_text`, `set_value`,
   `add_entity`, `get_storyboard`, `set_storyboard`, `get_notes`, `add_note`, `validate`, `solve`, `content_report`,
@@ -148,7 +154,8 @@ et répond dans **Notes** ou dans le **Storyboard** ; l'IA relit `games/<id>/not
 ## Une session type
 
 1. Apprendre le jeu et le format : `list_rooms`, `get_storyboard`, `get_notes`, et la documentation (plus bas :
-   `search_docs` puis `read_doc { id, section }` ; ou, en entier, `read_doc { name: "CONTENT_GUIDE" }`).
+   `search_docs` puis `read_doc { id, section }` ; ou la page historique `read_doc { name: "CONTENT_GUIDE" }`, qui
+   peut réduire les longues sections à un renvoi vers `read_doc { id, section }`).
 2. Modifier : `set_storyboard` d'abord, puis `set_text` / `add_entity` dans les lieux.
 3. Vérifier : `validate`, `solve`, `lint`, `run_tests` ; `screenshot` si l'humain fait tourner le Studio.
 4. Demander : `add_note` pour tout ce que l'humain doit décider ou placer ; lire sa réponse avec `get_notes`. Les notes
@@ -171,8 +178,11 @@ titre, son type, son contexte, ses versions et un extrait : on le lit avec `read
 s'applique pas à cette version. `list_docs` liste les pages par public, contexte, type, langue ou état. Sans réponse
 sûre, `search_docs` rend une liste vide et les pages d'index à essayer.
 
-`read_doc { name }` rend toujours une des huit pages historiques en entier : `CONTENT_GUIDE`, `ENGINE`, `TOOLS`,
-`STUDIO`, `WORKFLOW`, `AUDIO`, `UPGRADING`, `CLASSICS`. Donnez `name` ou `id`, pas les deux.
+`read_doc { name }` rend toujours une des huit pages historiques : `CONTENT_GUIDE`, `ENGINE`, `TOOLS`, `STUDIO`,
+`WORKFLOW`, `AUDIO`, `UPGRADING`, `CLASSICS`. Ce n'est pas toujours le texte entier : reconstruite à partir du wiki dans
+la limite de 1,5 fois sa taille en 4.4.0, elle réduit ses sections les plus longues à leur titre, leur premier
+paragraphe et le `read_doc { id, section }` qui donne la suite ; lisez aussi celles-là avant de vous fier à une section.
+Donnez `name` ou `id`, pas les deux.
 
 <a name="publish-read-back"></a>
 
@@ -244,12 +254,12 @@ Chaque écriture est un changement de fichier dans votre copie de travail : `git
 
 ## Références
 
-- [`AGENTS.md`](../../AGENTS.md) : les règles et les commandes pour tout assistant.
-- [`tools/mcp/server.ts`](../../tools/mcp/server.ts), [`tools/studio/tools.ts`](../../tools/studio/tools.ts).
+- [`AGENTS.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/AGENTS.md) : les règles et les commandes pour tout assistant.
+- [`tools/mcp/server.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/mcp/server.ts), [`tools/studio/tools.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/studio/tools.ts).
 - [MCP local : configurer chaque client](FR-Studio-Configurer-MCP), [Outils MCP](FR-Studio-Outils-MCP),
   [MCP distant](FR-Equipe-MCP-Distant), [L'Assistant](FR-Studio-Assistant).
 - [Modèle de production](FR-Creer-Modele-De-Production), [Contribuer avec des agents IA](FR-Contribuer-Agents-IA).
 
 ---
 
-[Modifier la source de cette page](https://github.com/wanoo/quest-n-click/edit/main/wiki/fr/create.working-with-ai.md) · [Signaler une erreur](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.working-with-ai%20(fr%2C%204.4.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.working-with-ai.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.working-with-ai%20(fr%2C%204.5.3))

@@ -1,11 +1,17 @@
 # Known limits
 
-> [Français](FR-Equipe-Limites-Connues) · Type: reference · Audience: author, admin · Context: hosted Studio · Status: ready · Applies from: 4.4.0
->
-> **The Studio Server (hosted team Studio)** · contract: experimental · verified by CI (support matrix of 4.4.0, 2026-10-23): Postgres, S3 and Keycloak in CI; Chromium and Firefox (job studio-hosted); WebKit on macOS, by hand only · automated checks: jobs `studio-hosted`, `studio-install-smoke`; CI plan `studioHosted`; 3 test files · people's passes: `studio-hosted` not run ([#149](https://github.com/wanoo/quest-n-click/issues/149)), `studio-collab` not run ([#150](https://github.com/wanoo/quest-n-click/issues/150)), `studio-preview` not run ([#166](https://github.com/wanoo/quest-n-click/issues/166)), `studio-assets-hosted` not run ([#167](https://github.com/wanoo/quest-n-click/issues/167)), `studio-mcp-remote` not run ([#196](https://github.com/wanoo/quest-n-click/issues/196)), `studio-oidc-generic` not run ([#197](https://github.com/wanoo/quest-n-click/issues/197)) · known limits: `one-instance`, `preview-of-a-revision`, `preview-text-only`, `preview-kept`, `game-frame-idle`, `diagnostics-on-worker`, `read-revision`, `health-bounds`, `worker-lanes`, `snapshot-shared`, `outside-folder`, `assets-hosted`, `local-only-features`, `base-revision-scope`, `room-editor-save`, `groupings-span-by-hand`, `undo-not-for-all`, `people-limits`, `browsers`
+> [Français](FR-Equipe-Limites-Connues) · Reference · Published, reviewed by a person · Applies from: 4.4.0
 
 What the team Studio (the Studio Server) does not do, or does only within bounds, as of the current code. Each limit
 says where it applies; the pages linked give the details.
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: author, admin · Context: hosted Studio
+>
+> **The Studio Server (hosted team Studio)** · contract: experimental · verified by CI (support matrix of 4.4.0, 2026-10-23): Postgres, S3 and Keycloak in CI; Chromium and Firefox (job studio-hosted); WebKit on macOS, by hand only · automated checks: jobs `studio-hosted`, `studio-install-smoke`; CI plan `studioHosted`; 3 test files · people's passes: `studio-hosted` not run ([#149](https://github.com/Quest-n-Click/quest-n-click/issues/149)), `studio-collab` not run ([#150](https://github.com/Quest-n-Click/quest-n-click/issues/150)), `studio-preview` not run ([#166](https://github.com/Quest-n-Click/quest-n-click/issues/166)), `studio-assets-hosted` not run ([#167](https://github.com/Quest-n-Click/quest-n-click/issues/167)), `studio-mcp-remote` not run ([#196](https://github.com/Quest-n-Click/quest-n-click/issues/196)), `studio-oidc-generic` not run ([#197](https://github.com/Quest-n-Click/quest-n-click/issues/197)) · known limits: `one-instance`, `preview-of-a-revision`, `preview-text-only`, `preview-kept`, `game-frame-idle`, `diagnostics-on-worker`, `read-revision`, `health-bounds`, `worker-lanes`, `snapshot-shared`, `outside-folder`, `assets-hosted`, `local-only-features`, `base-revision-scope`, `room-editor-save`, `groupings-span-by-hand`, `undo-not-for-all`, `people-limits`, `browsers`
+
+</details>
 
 <a name="instance"></a>
 
@@ -35,7 +41,7 @@ says where it applies; the pages linked give the details.
 > Each revision's preview is kept, with no expiry: `gc` never collects a blob a preview names. The base
 > `/preview/<rev>/` is written into the page and its code, so few files are shared between revisions (under 1 MB of
 > code per revision for the demo game: a design figure, not a measure, from
-> [the 4.2.2 preview spike](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/SPIKE-4.2.2-PREVIEW.md), 18 Oct 2026).
+> [the 4.2.2 preview spike](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/SPIKE-4.2.2-PREVIEW.md), 18 Oct 2026).
 
 > **Limit** · `game-frame-idle`
 > A game frame left idle past its 15-minute game session shows nothing new: "Reload view" (or the Play tab) opens it
@@ -158,4 +164,4 @@ says where it applies; the pages linked give the details.
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/team.limits.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20team.limits%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/team.limits.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20team.limits%20(en%2C%204.5.3))

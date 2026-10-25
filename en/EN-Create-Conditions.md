@@ -1,11 +1,17 @@
 # Conditions
 
-> [Français](FR-Creer-Conditions) · Type: reference · Audience: author · Context: engine repository, created project · Status: ready · Applies from: 4.3.0
+> [Français](FR-Creer-Conditions) · Reference · Published, reviewed by a person · Applies from: 4.3.0
 
 A condition is data: a string for a flag, an object for the rest, nested with `not`, `all` and `any`. Rules (`if`),
 `if` commands, exits, topics, hints (`until`), `visible`, scripts (`while`, `waitUntil`), listeners, map news,
 objectives and checkpoints' goals all take one. Each condition's exact shape is also in the generated
 [DSL reference](EN-Create-DSL-Reference).
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: author · Context: engine repository, created project
+
+</details>
 
 <a name="conditions"></a>
 
@@ -27,7 +33,7 @@ objectives and checkpoints' goals all take one. Each condition's exact shape is 
 | `{ actorIn: ['grandpa', 'house'] }` | the moving character is in that room ([moving characters](EN-Create-Moving-Characters)). |
 | `{ player: 'laverne' }` | this character is the one the player controls now ([heroes](EN-Create-Heroes)). |
 
-The code is [`src/engine/core/cond.ts`](../../src/engine/core/cond.ts). The Studio's rule explainer shows which part
+The code is [`src/engine/core/cond.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/core/cond.ts). The Studio's rule explainer shows which part
 of a condition fails, and why ([rule explainer](EN-Studio-Rule-Explainer)).
 
 ```room-example
@@ -66,7 +72,7 @@ of a condition fails, and why ([rule explainer](EN-Studio-Rule-Explainer)).
 
 `{ seen: key }` reads the save's record of what happened once: a heard topic, a fired `once` listener, a picked
 `once` option. In a schema 3 game the keys are made from the stable ids
-([`src/engine/core/keys.ts`](../../src/engine/core/keys.ts)):
+([`src/engine/core/keys.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/core/keys.ts)):
 
 | Thing | Key in schema 3 | Key without ids (schema 2) |
 |---|---|---|
@@ -94,10 +100,10 @@ reports a condition that can never be true (`cond-never-true`).
 
 ## Related identifiers
 
-- `Cond` in [`src/engine/core/types/content.ts`](../../src/engine/core/types/content.ts); `check` and `explainCond` in
+- `Cond` in [`src/engine/core/types/content.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/core/types/content.ts); `check` and `explainCond` in
   `cond.ts`.
 - [Reactions](EN-Create-Reactions), [commands](EN-Create-Game-Commands), [the DSL reference](EN-Create-DSL-Reference).
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/create.conditions.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.conditions%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.conditions.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.conditions%20(en%2C%204.5.3))

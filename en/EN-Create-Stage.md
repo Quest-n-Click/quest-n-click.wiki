@@ -1,10 +1,16 @@
 # The stage: lights, particles, floors
 
-> [Français](FR-Creer-Scene) · Type: reference · Audience: author · Context: engine repository, created project · Status: ready · Applies from: 3.4.0
+> [Français](FR-Creer-Scene) · Reference · Published, reviewed by a person · Applies from: 3.4.0
 
 A room can show more than its backdrop: layers in front of and behind the characters, things that hide a character
 standing behind them, pools of light, rain or dust, several floors joined by stairs, and a transition when the room
 is entered. This page is the reference of a room's `stage` and of the layout fields that place it.
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: author · Context: engine repository, created project
+
+</details>
 
 <a name="stage"></a>
 
@@ -38,7 +44,7 @@ stage: {
 
 An old room is a stage of one backdrop (`decor`) and one walk zone (`walk`, named `main`): nothing to rewrite.
 
-> **Guarantee** · `stage-not-state` · referenced · scope self-checked by the author (AI), not reviewed
+> **Guarantee** · `stage-not-state` · referenced · executed on `b061c4ae6fbe` · scope reviewed
 > Layers, lights and a transition on every room of the sample game change nothing the solver reports: the same
 > verdict, the same number of states, the same number of softlocks.
 
@@ -46,7 +52,7 @@ An old room is a stage of one backdrop (`decor`) and one walk zone (`walk`, name
 
 ## In the room: `stage`
 
-The types are in [src/engine/core/types/stage.ts](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/src/engine/core/types/stage.ts).
+The types are in [src/engine/core/types/stage.ts](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/core/types/stage.ts).
 
 ### `layers`
 
@@ -162,4 +168,4 @@ Layers, masks, lights, particles, transitions, several walk zones and links, the
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/create.stage.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.stage%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.stage.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.stage%20(en%2C%204.5.3))

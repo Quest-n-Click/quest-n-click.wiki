@@ -1,11 +1,17 @@
 # Security policy
 
-> [Français](FR-Contribuer-Politique-De-Securite) · Type: reference · Audience: admin, contributor · Context: engine repository · Status: ready · Applies from: 4.2.5
+> [Français](FR-Contribuer-Politique-De-Securite) · Reference · Published, partly reviewed by a person · Applies from: 4.2.5
 
 How to report a vulnerability in quest'n'click, which versions get a fix, and what the development tools trust and do
-not trust. The repository's [`SECURITY.md`](../../SECURITY.md) says the same in English; this page is its reference,
+not trust. The repository's [`SECURITY.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/SECURITY.md) says the same in English; this page is its reference,
 in both languages. The security of a hosted Studio is its own page ([Clever Cloud security](EN-Clever-Security)), and
 the Reality Bridge's too ([Bridge security](EN-Bridge-Security)).
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: admin, contributor · Context: engine repository
+
+</details>
 
 <a name="reporting"></a>
 
@@ -13,7 +19,7 @@ the Reality Bridge's too ([Bridge security](EN-Bridge-Security)).
 
 ### Form
 
-Report it privately through GitHub's **Security Advisory** feature of `wanoo/quest-n-click` (the repository's
+Report it privately through GitHub's **Security Advisory** feature of `Quest-n-Click/quest-n-click` (the repository's
 Security tab, "Report a vulnerability"), never in a public issue.
 
 ### What to include
@@ -28,8 +34,18 @@ Do not include provider keys or private game assets.
 
 ## Supported versions
 
-Security fixes target the **latest release line**. An older line gets none: upgrade
-([Upgrade](EN-Install-Upgrade)).
+The current major's last minor gets every fix, security fixes included. Each earlier minor gets security fixes for
+three months after the minor that followed it; after that, upgrade ([Upgrade](EN-Install-Upgrade)). At 4.5.0
+(23 October 2026), the same table as [Stability and support](EN-Start-Stability#versions):
+
+| Line | Security fixes until |
+| --- | --- |
+| 4.5 | the next minor, then three more months |
+| 4.4 | 23 January 2027 |
+| 4.3 | 22 January 2027 |
+| 4.2.5 | 21 January 2027, on a branch from `v4.2.5` |
+
+A fix for an older line is made on a branch from its last tag and released as a patch of that line.
 
 <a name="dev-studio"></a>
 
@@ -41,7 +57,7 @@ Security fixes target the **latest release line**. An older line gets none: upgr
 - `npm run studio:lan` and `npm run dev:lan` are explicit LAN modes: they generate a **one-session capability token**,
   require **same-origin writes** and print the authorised URL.
 
-> **Guarantee** · `lan-token-required` · referenced · scope self-checked by the author (AI), not reviewed
+> **Guarantee** · `lan-token-required` · referenced · executed on `b061c4ae6fbe` · scope reviewed
 > On the LAN, the Studio refuses a request without the session's token, and a write from another origin. The test covers
 > the Studio's request check; it does not cover what a browser on the same network can read.
 
@@ -76,7 +92,7 @@ would run their program.
   refused, in both IP families, including bracketed and IPv4-mapped IPv6 forms. A URL holding credentials is refused.
 - A provider call **never follows a redirect**, **times out after 60 s** and reads **at most 8 MB** of answer.
 
-> **Guarantee** · `policy-provider-no-redirect` · referenced · scope self-checked by the author (AI), not reviewed
+> **Guarantee** · `policy-provider-no-redirect` · referenced · executed on `b061c4ae6fbe` · scope reviewed
 > A provider that answers with a redirect is refused with an error.
 
 ### Constraints
@@ -108,4 +124,4 @@ answered in [Licences and credits](EN-Contribute-Licences-And-Credits) (`CREDITS
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/contribute.security-policy.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.security-policy%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/contribute.security-policy.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.security-policy%20(en%2C%204.5.3))

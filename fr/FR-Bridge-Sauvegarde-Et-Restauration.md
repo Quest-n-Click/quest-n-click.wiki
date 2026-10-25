@@ -1,15 +1,21 @@
 # Sauvegarde et restauration
 
-> [English](EN-Bridge-Backup-And-Restore) · Type : procédure · Public : administrateur · Contexte : Reality Bridge · Statut : prête · S'applique depuis : 4.2.5
->
-> **Le Reality Bridge, profil `local` (SQLite)** · contrat : stable · vérifié par la CI (matrice de support de la 4.4.0, 2026-10-23) : Node 22.13+ avec node:sqlite, sous Ubuntu ; Chromium et WebKit de bout en bout · vérifications automatiques : jobs `reality`, `reality-xcheck` ; plan de CI `reality` ; 2 fichiers de tests · passes humaines : aucune · limites connues : `bridge-backup-digest-not-signature`, `bridge-backup-bounds`, `bridge-replace-store-two-transactions`, `bridge-leases-older-bridges`
->
-> **Le Reality Bridge, profil `distributed` (Postgres)** · contrat : expérimental · vérifié par la CI (matrice de support de la 4.4.0, 2026-10-23) : Postgres 16 en CI ; Le profil de qualification : HTTPS, trois instances (ops/qualify/) · vérifications automatiques : jobs `bridge-postgres`, `deployment-smoke` ; plan de CI `reality` ; 1 fichier de tests · passes humaines : `bridge-postgres-https` pas faite ([#77](https://github.com/wanoo/quest-n-click/issues/77)) · limites connues : `bridge-backup-digest-not-signature`, `bridge-backup-bounds`, `bridge-replace-store-two-transactions`, `bridge-leases-older-bridges`
+> [English](EN-Bridge-Backup-And-Restore) · Procédure · Publiée, relue par une personne · S'applique depuis : 4.2.5
 
 Comment sauvegarder le stockage d’un Reality Bridge dans un seul fichier, le restaurer tout ou rien, et remettre un
 Bridge en route après la perte d’une instance ou de sa base. Il s’agit de la sauvegarde **du Bridge**
 (`npm run bridge -- backup`), pas de celle du Studio hébergé (`studio-server backup`,
 [Sauvegardes sur Clever Cloud](FR-Clever-Sauvegardes)).
+
+<details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
+
+> Public : administrateur · Contexte : Reality Bridge
+>
+> **Le Reality Bridge, profil `local` (SQLite)** · contrat : stable · vérifié par la CI (matrice de support de la 4.4.0, 2026-10-23) : Node 22.13+ avec node:sqlite, sous Ubuntu ; Chromium et WebKit de bout en bout · vérifications automatiques : jobs `reality`, `reality-xcheck` ; plan de CI `reality` ; 2 fichiers de tests · passes humaines : aucune · limites connues : `bridge-backup-digest-not-signature`, `bridge-backup-bounds`, `bridge-replace-store-two-transactions`, `bridge-leases-older-bridges`
+>
+> **Le Reality Bridge, profil `distributed` (Postgres)** · contrat : expérimental · vérifié par la CI (matrice de support de la 4.4.0, 2026-10-23) : Postgres 16 en CI ; Le profil de qualification : HTTPS, trois instances (ops/qualify/) · vérifications automatiques : jobs `bridge-postgres`, `deployment-smoke` ; plan de CI `reality` ; 1 fichier de tests · passes humaines : `bridge-postgres-https` pas faite ([#77](https://github.com/Quest-n-Click/quest-n-click/issues/77)) · limites connues : `bridge-backup-digest-not-signature`, `bridge-backup-bounds`, `bridge-replace-store-two-transactions`, `bridge-leases-older-bridges`
+
+</details>
 
 <a name="what-you-get"></a>
 
@@ -129,10 +135,10 @@ mémoire (une restauration n’a besoin que d’atteindre le stockage). `npm run
    npm run bridge -- doctor
    ```
 
-> **Garantie** · `bridge-restore-names-its-mode` · référencée · portée vérifiée par son auteur (IA), pas relue
+> **Garantie** · `bridge-restore-names-its-mode` · référencée · exécutée sur `b061c4ae6fbe` · portée relue
 > Sans `--mode`, ou avec `--force` seul, `restore` s’arrête avec le code de sortie 2, et l’usage nomme les deux modes.
 
-> **Garantie** · `bridge-restore-refused-while-serving` · référencée · portée vérifiée par son auteur (IA), pas relue
+> **Garantie** · `bridge-restore-refused-while-serving` · référencée · exécutée sur `b061c4ae6fbe` · portée relue
 > Tant qu’un Bridge sert le stockage, une restauration est refusée et dit que rien n’a été restauré. Une fois le Bridge
 > arrêté, elle restaure.
 
@@ -197,7 +203,7 @@ sans trou.
 - Mesures : acceptations, doublons, refus par code, accusés de réception, nouvelles tentatives du stockage,
   quarantaine, flux refusés, l’arriéré et la latence d’une proposition. Toujours gardées dans le processus ; par l’API
   de métriques d’OpenTelemetry quand `@opentelemetry/api` est installé à côté du Bridge, exportées en OTLP quand
-  [`OTEL_EXPORTER_OTLP_ENDPOINT`](reference.environment-variables.md#otel-exporter-otlp-endpoint) est défini et
+  [`OTEL_EXPORTER_OTLP_ENDPOINT`](FR-Reference-Variables-D-Environnement#otel-exporter-otlp-endpoint) est défini et
   `@opentelemetry/sdk-node` installé. Attributs : le tenant et un code, jamais un joueur ni une charge.
 - Une ligne gardée qui ne se vérifie plus est mise en quarantaine, jamais livrée, et `doctor` la liste.
 
@@ -217,7 +223,7 @@ tient deux fois (le fichier, puis le stockage relu pour comparer).
 > - version: 4.1.20
 > - volume: sauvegardes de 64, 128 et 256 Mio, sur SQLite et sur Postgres
 > - conditions: le job `backup-memory` du candidat (`tools/backup-memory.ts`), un runner Linux de GitHub, le Bridge de l’archive du candidat ; une mesure par taille et par stockage
-> - source: [REALITY-OPS.md, "Health, measures, backups"](https://github.com/wanoo/quest-n-click/blob/b55bd9bbf42145d44e1eaa5c1041fff74a2e905e/docs/en/REALITY-OPS.md)
+> - source: [REALITY-OPS.md, "Health, measures, backups"](https://github.com/Quest-n-Click/quest-n-click/blob/b55bd9bbf42145d44e1eaa5c1041fff74a2e905e/docs/en/REALITY-OPS.md)
 
 Dans un conteneur de 512 Mio, une restauration tient jusqu’à environ 20 Mio de sauvegarde. Lancez une plus grosse
 depuis une machine qui a la mémoire, ou abaissez `--max-bytes` et `--max-rows` à ce que la machine tient, pour qu’un
@@ -259,18 +265,18 @@ restent la sauvegarde de la base elle-même.
 
 ## Références
 
-- Le code : [`bridge/src/backup/`](../../bridge/src/backup/index.ts), [`bridge/src/cli-store.ts`](../../bridge/src/cli-store.ts),
-  [`bridge/src/maintenance.ts`](../../bridge/src/maintenance.ts).
-- La conception : [ADR 0021](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0021-backup-snapshot-and-atomic-restore.md) (un instantané, tout ou
-  rien), [ADR 0023](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0023-backup-completeness-and-restore-modes.md) (la complétude, les modes, les
+- Le code : [`bridge/src/backup/`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/bridge/src/backup/index.ts), [`bridge/src/cli-store.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/bridge/src/cli-store.ts),
+  [`bridge/src/maintenance.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/bridge/src/maintenance.ts).
+- La conception : [ADR 0021](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0021-backup-snapshot-and-atomic-restore.md) (un instantané, tout ou
+  rien), [ADR 0023](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0023-backup-completeness-and-restore-modes.md) (la complétude, les modes, les
   baux).
-- Répété par [`tests/bridge-backup.test.ts`](../../tests/bridge-backup.test.ts),
-  [`tests/bridge-backup-v4.test.ts`](../../tests/bridge-backup-v4.test.ts),
-  [`tests/bridge-maintenance.test.ts`](../../tests/bridge-maintenance.test.ts) et
-  [`tests/bridge-ops.test.ts`](../../tests/bridge-ops.test.ts) ; la topologie entière détruite et restaurée par
+- Répété par [`tests/bridge-backup.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tests/bridge-backup.test.ts),
+  [`tests/bridge-backup-v4.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tests/bridge-backup-v4.test.ts),
+  [`tests/bridge-maintenance.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tests/bridge-maintenance.test.ts) et
+  [`tests/bridge-ops.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tests/bridge-ops.test.ts) ; la topologie entière détruite et restaurée par
   `npm run ops:qualify` ([Le déploiement de référence](FR-Bridge-Installer-Et-Lancer#reference-deployment)).
 - [La ligne de commande du Bridge](FR-Bridge-CLI#backup) · [Dépannage](FR-Bridge-Depannage).
 
 ---
 
-[Modifier la source de cette page](https://github.com/wanoo/quest-n-click/edit/main/wiki/fr/bridge.backup-restore.md) · [Signaler une erreur](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20bridge.backup-restore%20(fr%2C%204.4.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/bridge.backup-restore.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20bridge.backup-restore%20(fr%2C%204.5.3))

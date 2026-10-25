@@ -1,10 +1,16 @@
 # Quels tests tournent quand
 
-> [English](EN-Contribute-Which-Tests-Run-When) · Type : référence · Public : contributeur · Contexte : dépôt du moteur · Statut : prête · S'applique depuis : 4.5.0
+> [English](EN-Contribute-Which-Tests-Run-When) · Référence · Publiée, relue par une personne · S'applique depuis : 4.5.0
 
 Chaque suite de tests du dépôt du moteur, la commande qui la lance, et quand la CI la lance : sur une pull request, sur
 `main`, dans un candidat, dans la release, chaque nuit ou chaque semaine. À lire avec [La CI expliquée](FR-Contribuer-CI),
 qui dit ce qu'est chaque workflow et chaque job.
+
+<details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
+
+> Public : contributeur · Contexte : dépôt du moteur
+
+</details>
 
 <a name="suites"></a>
 
@@ -86,4 +92,4 @@ Pour changer une commande de bout en bout, suivez [La boucle de développement](
 
 ---
 
-[Modifier la source de cette page](https://github.com/wanoo/quest-n-click/edit/main/wiki/fr/contribute.which-tests.md) · [Signaler une erreur](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.which-tests%20(fr%2C%204.4.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/contribute.which-tests.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.which-tests%20(fr%2C%204.5.3))

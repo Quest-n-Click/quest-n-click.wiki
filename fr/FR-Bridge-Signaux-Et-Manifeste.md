@@ -1,8 +1,6 @@
 # Signaux et manifeste
 
-> [English](EN-Bridge-Signals-And-Manifest) · Type : référence · Public : auteur · Contexte : Reality Bridge · Statut : prête · S'applique depuis : 4.2.5
->
-> **Le Reality Bridge, profil `local` (SQLite)** · contrat : stable · vérifié par la CI (matrice de support de la 4.4.0, 2026-10-23) : Node 22.13+ avec node:sqlite, sous Ubuntu ; Chromium et WebKit de bout en bout · vérifications automatiques : jobs `reality`, `reality-xcheck` ; plan de CI `reality` ; 2 fichiers de tests · passes humaines : aucune · limites connues : aucune listée sur cette page
+> [English](EN-Bridge-Signals-And-Manifest) · Référence · Publiée, relue en partie par une personne · S'applique depuis : 4.2.5
 
 Ce qu’un jeu déclare pour recevoir des signaux du monde extérieur (`reality` dans sa définition), ce que la
 construction en fait (le manifeste Reality que vérifie le Bridge), et ce que contient un signal signé. Pour les
@@ -26,6 +24,14 @@ events: [
   { id: 'mail-opens-gate', on: 'mail.answer.correct', do: [{ set: 'gate_open' }, 'Une lettre : « Oui. »'] },
 ],
 ```
+
+<details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
+
+> Public : auteur · Contexte : Reality Bridge
+>
+> **Le Reality Bridge, profil `local` (SQLite)** · contrat : stable · vérifié par la CI (matrice de support de la 4.4.0, 2026-10-23) : Node 22.13+ avec node:sqlite, sous Ubuntu ; Chromium et WebKit de bout en bout · vérifications automatiques : jobs `reality`, `reality-xcheck` ; plan de CI `reality` ; 2 fichiers de tests · passes humaines : aucune · limites connues : aucune listée sur cette page
+
+</details>
 
 <a name="reality-bridge"></a>
 
@@ -318,7 +324,7 @@ V1 en 4.1.1 ; V2 en 4.1.10 (ADR 0010).
 
 ## Identifiants liés
 
-- Le module `quest-n-click/reality` (`verifySignal`, `RealityClient`, `httpPort`, `SignalSimulator`,
+- Le module `@quest-n-click/engine/reality` (`verifySignal`, `RealityClient`, `httpPort`, `SignalSimulator`,
   `realityManifest`, `manifestHash`, `verifyDayToken`…), pour un jeu qui a son propre transport (`WorldSignalPort`) :
   [API publique](FR-Moteur-API-Publique#reality).
 - Les textes d’interface du lien au monde (`realityLink`…) : [Démarrage rapide](FR-Bridge-Demarrage-Rapide#player).
@@ -327,4 +333,4 @@ V1 en 4.1.1 ; V2 en 4.1.10 (ADR 0010).
 
 ---
 
-[Modifier la source de cette page](https://github.com/wanoo/quest-n-click/edit/main/wiki/fr/bridge.signals-manifest.md) · [Signaler une erreur](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20bridge.signals-manifest%20(fr%2C%204.4.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/bridge.signals-manifest.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20bridge.signals-manifest%20(fr%2C%204.5.3))

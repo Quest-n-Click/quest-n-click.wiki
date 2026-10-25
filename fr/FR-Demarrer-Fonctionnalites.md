@@ -1,10 +1,16 @@
 # Fonctionnalités
 
-> [English](EN-Start-Features) · Type : référence · Public : joueur, auteur, contributeur · Contexte : navigateur du joueur, dépôt du moteur, projet créé · Statut : prête · S'applique depuis : 4.4.0
+> [English](EN-Start-Features) · Référence · Publiée, relue par une personne · S'applique depuis : 4.4.0
 
 Ce que fait quest'n'click, à la 4.4.0, rangé selon ce que vous voulez faire, chaque point avec la page qui en dit plus.
 Ce que chaque fonction promet, et jusqu’où c’est prouvé : [Stabilité et support](FR-Demarrer-Stabilite#surfaces). Ce
 qu’il ne fait pas : [Ce que quest'n'click ne fait pas](FR-Index-Non-Pris-En-Charge).
+
+<details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
+
+> Public : joueur, auteur, contributeur · Contexte : navigateur du joueur, dépôt du moteur, projet créé
+
+</details>
 
 <a name="playing"></a>
 
@@ -94,7 +100,7 @@ README) :
 > - version: 4.4.0
 > - volume: la suite unitaire du dépôt du moteur ; le jeu de référence (`games/reference`) ; la première visite construite du jeu d’exemple
 > - conditions: `npm run quality:baseline` sur le commit de la release, chiffres écrits dans le README
-> - source: [README.md, « In numbers »](https://github.com/wanoo/quest-n-click/blob/c00b44fcffe56ffa99f9d2228297414ebe3145ac/README.md)
+> - source: [README.md, « In numbers »](https://github.com/Quest-n-Click/quest-n-click/blob/c00b44fcffe56ffa99f9d2228297414ebe3145ac/README.md)
 
 > **Mesure** · `hosted-preview-time`
 > Sur le Studio hébergé, de l’écriture à la prévisualisation prête : médiane 17,8 s avant les changements de la 4.4.0,
@@ -103,13 +109,13 @@ README) :
 > - version: 4.4.0
 > - volume: dix révisions par série (révisions 436 à 445, puis 446 à 455), une note toutes les 40 s
 > - conditions: le déploiement de référence sur l’organisation de test de Clever Cloud, les plus petits plans
-> - source: [QUALIF-4.2.3-REFERENCE.md §6](https://github.com/wanoo/quest-n-click/blob/c00b44fcffe56ffa99f9d2228297414ebe3145ac/docs/dev/QUALIF-4.2.3-REFERENCE.md)
+> - source: [QUALIF-4.2.3-REFERENCE.md §6](https://github.com/Quest-n-Click/quest-n-click/blob/c00b44fcffe56ffa99f9d2228297414ebe3145ac/docs/dev/QUALIF-4.2.3-REFERENCE.md)
 
 Chaque release est construite depuis le commit que son candidat a testé. Le candidat produit les quatre archives de
 packages, l’image du Bridge, les SBOM, les parties enregistrées et la baseline, et la release publie ces fichiers
 mêmes ; la release ne produit elle-même que le jeu construit, son manifeste d’assets, les catalogues Remix prouvés, le
 speedrun de référence et les sommes, depuis le même commit. Chaque fichier est publié avec sa somme SHA-256 et une
-attestation de provenance ([la liste](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/tools/release/artifacts.mjs), [Publier une release](FR-Contribuer-Publier-Une-Release)).
+attestation de provenance ([la liste](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/release/artifacts.mjs), [Publier une release](FR-Contribuer-Publier-Une-Release)).
 
 <a name="references"></a>
 
@@ -120,4 +126,4 @@ attestation de provenance ([la liste](https://github.com/wanoo/quest-n-click/blo
 
 ---
 
-[Modifier la source de cette page](https://github.com/wanoo/quest-n-click/edit/main/wiki/fr/start.features.md) · [Signaler une erreur](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20start.features%20(fr%2C%204.4.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/start.features.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20start.features%20(fr%2C%204.5.3))

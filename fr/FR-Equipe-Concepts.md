@@ -1,12 +1,18 @@
 # Concepts : révision, transaction, pan, bail, aperçu, build
 
-> [English](EN-Team-Concepts) · Type : explication · Public : auteur, administrateur · Contexte : Studio hébergé · Statut : prête · S'applique depuis : 4.2.3
->
-> **Le Studio Server (Studio d'équipe hébergé)** · contrat : expérimental · vérifié par la CI (matrice de support de la 4.4.0, 2026-10-23) : Postgres, S3 et Keycloak en CI ; Chromium et Firefox (job studio-hosted) ; WebKit sous macOS, à la main seulement · vérifications automatiques : jobs `studio-hosted`, `studio-install-smoke` ; plan de CI `studioHosted` ; 3 fichiers de tests · passes humaines : `studio-hosted` pas faite ([#149](https://github.com/wanoo/quest-n-click/issues/149)), `studio-collab` pas faite ([#150](https://github.com/wanoo/quest-n-click/issues/150)), `studio-preview` pas faite ([#166](https://github.com/wanoo/quest-n-click/issues/166)), `studio-assets-hosted` pas faite ([#167](https://github.com/wanoo/quest-n-click/issues/167)), `studio-mcp-remote` pas faite ([#196](https://github.com/wanoo/quest-n-click/issues/196)), `studio-oidc-generic` pas faite ([#197](https://github.com/wanoo/quest-n-click/issues/197)) · limites connues : `hosted-only`
+> [English](EN-Team-Concepts) · Explication · Publiée, relue par une personne · S'applique depuis : 4.2.3
 
 Le Studio d'équipe emploie quelques mots dans ses messages, ses écrans et son API. Cette page dit ce que chacun veut
 dire, pourquoi il existe, et où on le croise. Le code et l'interface sont en anglais : un *span* est un **pan**, un
 *lease* est un **bail** (un verrou), une *preview* est un **aperçu** (une prévisualisation).
+
+<details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
+
+> Public : auteur, administrateur · Contexte : Studio hébergé
+>
+> **Le Studio Server (Studio d'équipe hébergé)** · contrat : expérimental · vérifié par la CI (matrice de support de la 4.4.0, 2026-10-23) : Postgres, S3 et Keycloak en CI ; Chromium et Firefox (job studio-hosted) ; WebKit sous macOS, à la main seulement · vérifications automatiques : jobs `studio-hosted`, `studio-install-smoke` ; plan de CI `studioHosted` ; 3 fichiers de tests · passes humaines : `studio-hosted` pas faite ([#149](https://github.com/Quest-n-Click/quest-n-click/issues/149)), `studio-collab` pas faite ([#150](https://github.com/Quest-n-Click/quest-n-click/issues/150)), `studio-preview` pas faite ([#166](https://github.com/Quest-n-Click/quest-n-click/issues/166)), `studio-assets-hosted` pas faite ([#167](https://github.com/Quest-n-Click/quest-n-click/issues/167)), `studio-mcp-remote` pas faite ([#196](https://github.com/Quest-n-Click/quest-n-click/issues/196)), `studio-oidc-generic` pas faite ([#197](https://github.com/Quest-n-Click/quest-n-click/issues/197)) · limites connues : `hosted-only`
+
+</details>
 
 <a name="why"></a>
 
@@ -15,7 +21,7 @@ dire, pourquoi il existe, et où on le croise. Le code et l'interface sont en an
 Plusieurs personnes modifient une même copie vivante d'un jeu en même temps. Pour chaque changement, le serveur doit
 répondre à trois questions : est-il bien arrivé (et une seule fois), quelle version chacun regarde-t-il, et qui a le
 droit d'écrire quoi en ce moment. Chaque concept ci-dessous répond à l'une d'elles
-([ADR 0025](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0025-studio-server.md)).
+([ADR 0025](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0025-studio-server.md)).
 
 <a name="transaction"></a>
 
@@ -49,7 +55,7 @@ La **révision de base** est celle qu'un éditeur a lue avant d'écrire. Le Stud
 ## Pan
 
 Chaque fichier du jeu appartient à exactement un **pan**, décidé par son chemin
-([`studio-server/src/ops/spans.ts`](../../studio-server/src/ops/spans.ts)) :
+([`studio-server/src/ops/spans.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/ops/spans.ts)) :
 
 | Pan | Fichiers |
 |---|---|
@@ -61,12 +67,25 @@ Chaque fichier du jeu appartient à exactement un **pan**, décidé par son chem
 | `assets` | `art/`, `audio/`, `assets.gen.json`, `talk-kits.json`, `provenance.json`, `provenance.lock.json` |
 | `notes` | `notes.json` |
 | `groupings` | `groupings.json` (la carte du scénario) |
-| `meta` | `index.ts`, `site.json`, `e2e.mjs`, `ending.config.example.ts`, `ids.paths.json`, `ids.migration.json`, `tests/` |
+| `meta` | `index.ts`, `site.json`, `e2e.mjs`, `ending.config.example.ts`, `ids.paths.json`, `ids.migration.json`, `spans.json`, `audit-allow.json`, `tests/` |
 | `playtests` | `playtests/`, `replays/` |
 | `reality` | `reality/` |
 
 Un fichier qu'aucune règle ne nomme est refusé (422) sur un Studio partagé, tant que le moteur ne lui a pas donné de
 pan.
+
+Les fichiers propres à un jeu (4.5.1), que le moteur ne peut pas connaître (les modules qu'importe son `index.ts`, ses
+notes, ses scripts), prennent leur pan dans le `spans.json` du jeu, lui-même `meta` : un chemin, un dossier
+(`minigames/`) ou un motif (`prompts-*.md`, `art-tools/**/*.py`), chacun avec un pan qu'un client peut prendre. Le
+premier qui correspond l'emporte ; les règles du moteur ci-dessus passent avant, si bien qu'un jeu ne déplace jamais un
+fichier du moteur, et une clé qui nomme littéralement un fichier ou un dossier du moteur (`cast.ts`, `art/`) est
+refusée. Un fichier que ni l'un ni l'autre ne nomme est toujours refusé. Le fichier tient au plus 256 entrées d'au plus
+256 caractères, en 64 Kio ; le Studio hébergé le relit quand il change et, tant qu'il est fautif, dit pourquoi et les
+fichiers propres au jeu n'ont pas de pan, `spans.json` lui-même restant modifiable pour le réparer.
+
+```json
+{ "minigames/": "meta", "commands/": "meta", "swag.ts": "items", "prompts-*.md": "story", "art-tools/": "assets" }
+```
 
 <a name="lease"></a>
 
@@ -143,10 +162,10 @@ complète est dans [Rôles et actions](FR-Equipe-Roles).
 
 ## Décisions et ADR
 
-- [ADR 0025](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0025-studio-server.md) : transactions, un propriétaire par fichier, révisions.
-- [ADR 0026](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0026-saves-across-revisions.md) : les sauvegardes d'une révision à l'autre.
+- [ADR 0025](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0025-studio-server.md) : transactions, un propriétaire par fichier, révisions.
+- [ADR 0026](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0026-saves-across-revisions.md) : les sauvegardes d'une révision à l'autre.
 - [Ce qui tourne où](FR-Equipe-Ce-Qui-Tourne-Ou) : les morceaux qui portent tout cela.
 
 ---
 
-[Modifier la source de cette page](https://github.com/wanoo/quest-n-click/edit/main/wiki/fr/team.concepts.md) · [Signaler une erreur](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20team.concepts%20(fr%2C%204.4.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/team.concepts.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20team.concepts%20(fr%2C%204.5.3))

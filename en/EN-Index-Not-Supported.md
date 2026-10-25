@@ -1,10 +1,16 @@
 # What quest'n'click does not do
 
-> [Français](FR-Index-Non-Pris-En-Charge) · Type: explanation · Audience: player, author, contributor · Context: player's browser, engine repository, created project · Status: ready · Applies from: 4.4.0
+> [Français](FR-Index-Non-Pris-En-Charge) · Explanation · Published, partly reviewed by a person · Applies from: 4.4.0
 
 A plain list of what the engine, its tools and its servers do not do, as of 4.4.0, each with its reason and, when there
 is one, the nearest thing that exists. If you searched for a feature and landed here, it is not in the product: no
 other page will describe it.
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: player, author, contributor · Context: player's browser, engine repository, created project
+
+</details>
 
 <a name="multiplayer"></a>
 
@@ -128,7 +134,7 @@ renders no audio (the files are committed). Lip-sync markers in the voice table 
 
 ## Not yet
 
-- **`npm install quest-n-click`**: the packages are not on npm; the engine installs from a release's archive
+- **`npm install @quest-n-click/engine`**: the packages are not on npm; the engine installs from a release's archive
   ([Install from the release archive](EN-Install-From-Archive)).
 - The rest of what is planned or left for later: [Roadmap](EN-Start-Roadmap#open-items).
 
@@ -146,10 +152,10 @@ game, a second model of the content or a real-time loop is left out rather than 
 ## Decisions and ADRs
 
 - D10 (no Phaser, no general physics engine), D18 (the 4.1.x programme), D38 (what 4.2.0 promises), D50 (Clever Cloud
-  only for the hosted Studio's documentation): [`docs/dev/DECISIONS.md`](../../docs/dev/DECISIONS.md).
-- [ADR 0012](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0012-canvas-backend.md): Canvas 2D stays the complete backend.
+  only for the hosted Studio's documentation): [`docs/dev/DECISIONS.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/DECISIONS.md).
+- [ADR 0012](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0012-canvas-backend.md): Canvas 2D stays the complete backend.
 - [Stability and support](EN-Start-Stability): what is promised, surface by surface.
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/index.not-supported.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20index.not-supported%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/index.not-supported.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20index.not-supported%20(en%2C%204.5.3))

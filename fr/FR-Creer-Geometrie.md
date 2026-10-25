@@ -1,11 +1,17 @@
 # Géométrie : placement, zones de marche, masques, calques, caméra
 
-> [English](EN-Create-Geometry) · Type : référence + explication · Public : auteur · Contexte : dépôt du moteur, projet créé · Statut : prête · S'applique depuis : 4.3.0
+> [English](EN-Create-Geometry) · Référence + explication · Publiée, relue par une personne · S'applique depuis : 4.3.0
 
 Où sont les choses dans une salle, et ce qu'en fait le moteur : le fichier de layout, la zone de marche, les points
 d'approche, ce que touche un tap, la caméra d'une salle large, et les sols, calques et masques de la scène. La logique
 de la salle (ce qui s'y passe) est dans `rooms/<salle>.ts` ; tout ce que décrit cette page est dans
 `layout/<salle>.json`.
+
+<details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
+
+> Public : auteur · Contexte : dépôt du moteur, projet créé
+
+</details>
 
 <a name="placement"></a>
 
@@ -48,7 +54,9 @@ Champs lus par le moteur en plus des positions :
   horizontal), `flipV` (miroir vertical : l'image passe sous la ligne des pieds, comme sur la page de placement), `z`
   (ligne de profondeur forcée). Un champ absent d'un état reprend celui de l'accessoire. `on: true` dit que
   l'accessoire est posé sur un meuble.
-- Sur un acteur : `z` force sa profondeur (sinon elle suit ses pieds).
+- Sur un acteur : `z` force sa profondeur (sinon elle suit ses pieds) ; `flip` le tourne vers la gauche, sauf si le
+  `facing` que le lieu lui donne (ou celui qu'un script a laissé) dit autre chose. La case **mirror ↔** de l'éditeur de
+  placement le règle : [Placement](FR-Studio-Placement#placement-editor).
 - Sur la salle : `floor`.
 
 <a name="approach"></a>
@@ -57,7 +65,7 @@ Champs lus par le moteur en plus des positions :
 
 Avant d'agir sur quelque chose de la salle, le héros marche jusqu'à son point d'approche, puis se tourne vers lui (et
 un personnage sur qui il agit se tourne vers lui). Ce point est, dans l'ordre
-([`src/engine/core/world-queries.ts`](../../src/engine/core/world-queries.ts)) :
+([`src/engine/core/world-queries.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/core/world-queries.ts)) :
 
 1. l'`approach` que donne le layout (toujours pour une zone cliquable ; pour un accessoire ou un acteur, seulement s'il
    est à moins de 150 unités de la chose, `NEAR` : plus loin, il date d'avant un déplacement et il est recalculé) ;
@@ -78,7 +86,7 @@ côté. `actorGap` n'est que de la présentation, comme les points d'approche : 
 ## La zone de marche
 
 La zone de marche est triangulée une fois (earcut), puis le chemin entre deux points est le plus court chemin du
-navmesh, redressé là où le raccourci reste dedans ([`src/engine/dom/walk.ts`](../../src/engine/dom/walk.ts)). Une
+navmesh, redressé là où le raccourci reste dedans ([`src/engine/dom/walk.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/dom/walk.ts)). Une
 cible hors de la zone est remplacée par **le point le plus proche à l'intérieur** : le héros va aussi près que
 possible, puis l'action continue de là. Une salle sans `walk` se parcourt en ligne droite, partout.
 
@@ -90,7 +98,7 @@ Les tailles des personnages sont en unités logiques (dans la démo, Pixel mesur
 ## Ce que touche un tap
 
 Le moteur calcule, à chaque image, les cibles de la salle et leurs boîtes
-([`src/engine/scene/frame.ts`](../../src/engine/scene/frame.ts)) :
+([`src/engine/scene/frame.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/scene/frame.ts)) :
 
 - les cibles sont les zones cliquables de la salle, ses accessoires **qui ont un `name`**, ses acteurs sans
   `interactive: false`, et les autres personnages jouables qui s'y trouvent, chacun seulement tant qu'il est visible ;
@@ -164,10 +172,10 @@ Le héros marche jusqu'à son pied, dit sa réplique `locked`, et l'action conti
 derrière doivent donc tester la même condition : `npm run lint` prévient (`walk-link-gate`) quand une règle sur une
 cible derrière un lien fermé ne le fait pas. L'énigme, c'est la règle ; le lien ne fait qu'arrêter la marche.
 
-> **Garantie** · `closed-link-stops-walk` · référencée · portée vérifiée par son auteur (IA), pas relue
+> **Garantie** · `closed-link-stops-walk` · référencée · exécutée sur `b061c4ae6fbe` · portée relue
 > Un lien de marche fermé n'est jamais franchi : la marche s'arrête à son pied et nomme le lien.
 
-> **Garantie** · `geometry-stage-not-state` · référencée · portée vérifiée par son auteur (IA), pas relue
+> **Garantie** · `geometry-stage-not-state` · référencée · exécutée sur `b061c4ae6fbe` · portée relue
 > Les calques et les lumières de la scène ne sont pas un état du jeu : ils ne changent pas ce que voit le solveur. Le
 > jeu d'exemple, avec un calque de premier plan et une lumière dans chaque salle, se prouve à l'identique : même
 > verdict, même nombre d'états, mêmes softlocks.
@@ -197,18 +205,18 @@ déplace tous les rectangles et aucune règle. La garder dans son propre fichier
 la logique, que le Studio peut l'écrire sans risque, et que le solveur l'ignore : la marche, la caméra et la scène sont
 de la présentation, et ce que prouve le solveur n'en dépend pas ([ce que prouve le solveur](FR-Creer-Ce-Que-Prouve-Le-Solveur)).
 Le peintre de référence est le DOM, pour l'accessibilité ; Canvas est permis pour les salles qui ont besoin de ses
-effets ([ADR 0001](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0001-dom-renderer.md), [ADR 0011](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0011-scene-frame-intents-journal.md)).
+effets ([ADR 0001](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0001-dom-renderer.md), [ADR 0011](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0011-scene-frame-intents-journal.md)).
 
 <a name="related"></a>
 
 ## Identifiants liés
 
-- `FLOOR` (395) et `NEAR` (150) dans [`src/engine/core/define.ts`](../../src/engine/core/define.ts) ; `actorGap` dans
+- `FLOOR` (395) et `NEAR` (150) dans [`src/engine/core/define.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/core/define.ts) ; `actorGap` dans
   `game.ts`.
-- Les types : `Layout`, `StageDef` dans [`src/engine/core/types/stage.ts`](../../src/engine/core/types/stage.ts).
+- Les types : `Layout`, `StageDef` dans [`src/engine/core/types/stage.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/core/types/stage.ts).
 - [Salles](FR-Creer-Salles), [mise en scène](FR-Creer-Mise-En-Scene), [la scène](FR-Creer-Scene),
   [placement dans le Studio](FR-Studio-Placement).
 
 ---
 
-[Modifier la source de cette page](https://github.com/wanoo/quest-n-click/edit/main/wiki/fr/create.geometry.md) · [Signaler une erreur](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.geometry%20(fr%2C%204.4.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.geometry.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.geometry%20(fr%2C%204.5.3))

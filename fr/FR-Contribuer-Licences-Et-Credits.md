@@ -1,11 +1,17 @@
 # Licences et crédits
 
-> [English](EN-Contribute-Licences-And-Credits) · Type : référence · Public : auteur, contributeur · Contexte : dépôt du moteur · Statut : prête · S'applique depuis : 4.3.0
+> [English](EN-Contribute-Licences-And-Credits) · Référence · Publiée, relue en partie par une personne · S'applique depuis : 4.3.0
 
 Quelle licence couvre chaque partie de quest'n'click, qui a fait quoi, et d'où peut venir un son ou une image. Les
-fichiers du dépôt sont les textes qui font foi : [`LICENSE`](../../LICENSE) (le code),
-[`LICENSE-ASSETS`](../../LICENSE-ASSETS) (les images et le son du jeu d'exemple) et [`CREDITS.md`](../../CREDITS.md) ;
+fichiers du dépôt sont les textes qui font foi : [`LICENSE`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/LICENSE) (le code),
+[`LICENSE-ASSETS`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/LICENSE-ASSETS) (les images et le son du jeu d'exemple) et [`CREDITS.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/CREDITS.md) ;
 cette page les résume dans les deux langues.
+
+<details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
+
+> Public : auteur, contributeur · Contexte : dépôt du moteur
+
+</details>
 
 <a name="licences"></a>
 
@@ -20,7 +26,7 @@ cette page les résume dans les deux langues.
 | Les polices sous `public/fonts` et `src/engine/dom/fonts` | SIL Open Font License 1.1 | `src/engine/dom/fonts/OFL.txt` ; `licenses/THIRD_PARTY_NOTICES.txt` dans un build |
 
 L'attribution que demandent les assets sous CC BY 4.0 est : « Artwork by Wano, from the quest'n'click project, formerly
-web-scumm (https://github.com/wanoo/quest-n-click) ». En bref, comme le dit le README : code MIT ; images, bruitages et
+web-scumm (https://github.com/Quest-n-Click/quest-n-click) ». En bref, comme le dit le README : code MIT ; images, bruitages et
 thème du jeu d'exemple CC BY 4.0 (attribution « Wano ») ; le thème est le *Lac des cygnes* de Tchaïkovski (domaine
 public), transcrit et arrangé pour le projet ; polices SIL OFL.
 
@@ -38,7 +44,7 @@ Howler, earcut, navmesh, Tweakpane, Playwright et zod.
 
 - Les vecteurs de test Biscuit de `bridge/test-vectors/biscuit/` viennent du projet Biscuit (Apache-2.0, leur `LICENSE`
   à côté).
-- Le connecteur SSH (`quest-n-click-connectors`, 4.1.9) tourne sur ssh2 (MIT, Brian White) et ses dépendances asn1
+- Le connecteur SSH (`@quest-n-click/connectors`, 4.1.9) tourne sur ssh2 (MIT, Brian White) et ses dépendances asn1
   (MIT), bcrypt-pbkdf (BSD-3-Clause), safer-buffer (MIT) et tweetnacl (Unlicense).
 
 ### Images du jeu d'exemple (`games/demo/art`)
@@ -105,4 +111,4 @@ Lucasfilm, Disney ou du projet ScummVM, et n'en livre ni code, ni données, ni i
 
 ---
 
-[Modifier la source de cette page](https://github.com/wanoo/quest-n-click/edit/main/wiki/fr/contribute.licences.md) · [Signaler une erreur](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.licences%20(fr%2C%204.4.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/contribute.licences.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.licences%20(fr%2C%204.5.3))

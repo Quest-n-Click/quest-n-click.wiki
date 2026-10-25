@@ -1,16 +1,22 @@
 # Installer depuis le dépôt pour travailler sur le moteur
 
-> [English](EN-Install-From-Repository) · Type : procédure · Public : contributeur · Contexte : dépôt du moteur · Statut : prête · S'applique depuis : 4.2.5
+> [English](EN-Install-From-Repository) · Procédure · Publiée, relue en partie par une personne · S'applique depuis : 4.2.5
 
 Pour modifier le moteur lui-même, ses outils ou son Studio, ou pour jouer ses jeux d'exemple depuis les sources, on
 travaille dans un clone du dépôt du moteur. Pour faire votre propre jeu, vous n'en avez pas besoin :
 [Installer depuis l'archive de la release](FR-Installer-Depuis-Archive).
 
+<details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
+
+> Public : contributeur · Contexte : dépôt du moteur
+
+</details>
+
 <a name="what-you-get"></a>
 
 ## Ce que vous obtenez
 
-Un clone de `wanoo/quest-n-click` avec ses dépendances de développement, les modules Python et Chromium installés,
+Un clone de `Quest-n-Click/quest-n-click` avec ses dépendances de développement, les modules Python et Chromium installés,
 vérifié par `npm run doctor`, et le jeu d'exemple qui tourne avec `npm run dev`.
 
 <a name="context-and-versions"></a>
@@ -20,8 +26,8 @@ vérifié par `npm run doctor`, et le jeu d'exemple qui tourne avec `npm run dev
 - Le **dépôt du moteur**, sur votre machine. Chaque commande se lance à la racine du clone.
 - `main` contient du travail pas encore publié. Pour travailler sur une version publiée, prenez son tag
   (`git checkout v4.4.0`).
-- Le dépôt est `github.com/wanoo/quest-n-click` depuis la 4.2.5 ; l'ancienne adresse `github.com/wanoo/web-scumm`
-  redirige vers lui.
+- Le dépôt est `github.com/Quest-n-Click/quest-n-click` depuis la 4.5.2 ; les adresses précédentes,
+  `github.com/wanoo/quest-n-click` (de la 4.2.5 à la 4.5.1) et `github.com/wanoo/web-scumm`, redirigent vers lui.
 - L'installation complète d'un contributeur, avec les conventions et les vérifications avant une pull request, est
   [Préparer sa machine de développement](FR-Contribuer-Poste-De-Developpement) ; cette page ne couvre que l'installation.
 
@@ -49,7 +55,7 @@ Sur votre machine, dans le dossier qui accueillera le clone, puis à la racine d
 
    ```bash
    # dans le dossier qui accueillera le clone
-   git clone https://github.com/wanoo/quest-n-click.git
+   git clone https://github.com/Quest-n-Click/quest-n-click.git
    cd quest-n-click
    ```
 
@@ -76,7 +82,7 @@ Sur votre machine, dans le dossier qui accueillera le clone, puis à la racine d
 
    ```bash
    # à la racine du clone
-   python3 -m pip install -r requirements.txt
+   python3 -m pip install --require-hashes -r requirements.txt
    ```
 
 <!-- step: chromium -->
@@ -150,8 +156,8 @@ Supprimez le clone. Les navigateurs de Playwright restent dans son cache jusqu'�
 - [Préparer sa machine de développement](FR-Contribuer-Poste-De-Developpement), [Boucle de développement](FR-Contribuer-Boucle-De-Developpement),
   [Avant une pull request](FR-Contribuer-Avant-Une-Pull-Request)
 - [Prérequis](FR-Installer-Prerequis), [doctor](FR-Installer-Doctor)
-- [`CONTRIBUTING.md`](../../CONTRIBUTING.md), [`tools/select-game.ts`](../../tools/select-game.ts) (comment le jeu est choisi)
+- [`CONTRIBUTING.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/CONTRIBUTING.md), [`tools/select-game.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/select-game.ts) (comment le jeu est choisi)
 
 ---
 
-[Modifier la source de cette page](https://github.com/wanoo/quest-n-click/edit/main/wiki/fr/install.from-repository.md) · [Signaler une erreur](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.from-repository%20(fr%2C%204.4.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/install.from-repository.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.from-repository%20(fr%2C%204.5.3))

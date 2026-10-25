@@ -1,11 +1,17 @@
 # Notes
 
-> [Français](FR-Studio-Notes) · Type: how-to · Audience: author · Context: local Studio · Status: ready · Applies from: 4.2.1
->
-> **The local Studio** · contract: stable · verified by CI (support matrix of 4.4.0, 2026-10-23): Chromium end to end (the Studio's checks); Windows: the unit suite only · automated checks: jobs `e2e`, `windows`; CI plan `e2e`, `windows`; 2 test files · people's passes: `studio-hero-matrix` not run ([#238](https://github.com/wanoo/quest-n-click/issues/238)) · known limits: none listed on this page
+> [Français](FR-Studio-Notes) · How-to · Published, reviewed by a person · Applies from: 4.2.1
 
 The Notes tab is the shared log of the game, `games/<id>/notes.json`: you, your teammates and any AI leave notes
 there about a panel, a room, an entity or anything, and answer each other.
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: author · Context: local Studio
+>
+> **The local Studio** · contract: stable · verified by CI (support matrix of 4.4.0, 2026-10-23): Chromium end to end (the Studio's checks); Windows: the unit suite only · automated checks: jobs `e2e`, `windows`; CI plan `e2e`, `windows`; 2 test files · people's passes: `studio-hero-matrix` not run ([#238](https://github.com/Quest-n-Click/quest-n-click/issues/238)) · known limits: none listed on this page
+
+</details>
 
 <a name="what-you-get"></a>
 
@@ -100,11 +106,11 @@ The header's Undo does not cover notes; a deleted note comes back with git (`git
 
 ## References
 
-- [`src/studio/notes.ts`](../../src/studio/notes.ts); the operations `getNotes`, `addNote`, `editNote`, `deleteNote` of
-  [`studio-server/src/ops/core.ts`](../../studio-server/src/ops/core.ts).
+- [`src/studio/notes.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/studio/notes.ts); the operations `getNotes`, `addNote`, `editNote`, `deleteNote` of
+  [`studio-server/src/ops/core.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/ops/core.ts).
 - The routes `GET/POST notes`, `PUT/DELETE notes/:id`: [Studio API](EN-Studio-API). Working with an AI in general:
   [Working with an AI](EN-Create-Working-With-An-AI).
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/studio.notes.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.notes%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/studio.notes.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.notes%20(en%2C%204.5.3))

@@ -1,12 +1,18 @@
 # Hosted assets
 
-> [Français](FR-Equipe-Assets-Heberges) · Type: how-to + reference · Audience: author · Context: hosted Studio · Status: ready · Applies from: 4.2.3
->
-> **The Studio Server (hosted team Studio)** · contract: experimental · verified by CI (support matrix of 4.4.0, 2026-10-23): Postgres, S3 and Keycloak in CI; Chromium and Firefox (job studio-hosted); WebKit on macOS, by hand only · automated checks: jobs `studio-hosted`, `studio-install-smoke`; CI plan `studioHosted`; 3 test files · people's passes: `studio-hosted` not run ([#149](https://github.com/wanoo/quest-n-click/issues/149)), `studio-collab` not run ([#150](https://github.com/wanoo/quest-n-click/issues/150)), `studio-preview` not run ([#166](https://github.com/wanoo/quest-n-click/issues/166)), `studio-assets-hosted` not run ([#167](https://github.com/wanoo/quest-n-click/issues/167)), `studio-mcp-remote` not run ([#196](https://github.com/wanoo/quest-n-click/issues/196)), `studio-oidc-generic` not run ([#197](https://github.com/wanoo/quest-n-click/issues/197)) · known limits: `upload-bounds`, `cut-on-worker`, `prepare-bounds`
+> [Français](FR-Equipe-Assets-Heberges) · How-to + reference · Published, reviewed by a person · Applies from: 4.2.3
 
 On a team Studio the **Assets** tab works on the server: a reviewer reads the listing, the prompts and the files; a
 dev uploads sounds and decors, cuts sprite sheets, and prepares the game's images and sounds, as jobs on the worker.
 This page gives each action, its bounds, and the routes.
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: author · Context: hosted Studio
+>
+> **The Studio Server (hosted team Studio)** · contract: experimental · verified by CI (support matrix of 4.4.0, 2026-10-23): Postgres, S3 and Keycloak in CI; Chromium and Firefox (job studio-hosted); WebKit on macOS, by hand only · automated checks: jobs `studio-hosted`, `studio-install-smoke`; CI plan `studioHosted`; 3 test files · people's passes: `studio-hosted` not run ([#149](https://github.com/Quest-n-Click/quest-n-click/issues/149)), `studio-collab` not run ([#150](https://github.com/Quest-n-Click/quest-n-click/issues/150)), `studio-preview` not run ([#166](https://github.com/Quest-n-Click/quest-n-click/issues/166)), `studio-assets-hosted` not run ([#167](https://github.com/Quest-n-Click/quest-n-click/issues/167)), `studio-mcp-remote` not run ([#196](https://github.com/Quest-n-Click/quest-n-click/issues/196)), `studio-oidc-generic` not run ([#197](https://github.com/Quest-n-Click/quest-n-click/issues/197)) · known limits: `upload-bounds`, `cut-on-worker`, `prepare-bounds`
+
+</details>
 
 <a name="what-you-get"></a>
 
@@ -20,8 +26,8 @@ build plays; and long work (cuts, Prepare) you can follow and cancel.
 ## Context and versions
 
 A hosted Studio with its worker: Prepare from 4.2.2, the Assets tab's uploads and cuts and the jobs from 4.2.3. The
-code is [`studio-server/src/server/hosted-assets.ts`](../../studio-server/src/server/hosted-assets.ts),
-[`prepared.ts`](../../studio-server/src/server/prepared.ts) and [`jobs.ts`](../../studio-server/src/server/jobs.ts).
+code is [`studio-server/src/server/hosted-assets.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/server/hosted-assets.ts),
+[`prepared.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/server/prepared.ts) and [`jobs.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/server/jobs.ts).
 On a local Studio, see [Assets and cutting](EN-Studio-Assets).
 
 <a name="prerequisites"></a>
@@ -29,7 +35,7 @@ On a local Studio, see [Assets and cutting](EN-Studio-Assets).
 ## Prerequisites
 
 - `reviewer` to read, `dev` to upload, cut and prepare (see [Roles and actions](EN-Team-Roles#matrix-assets)).
-- The worker deployed with its Python packages (its build hook installs `ops/studio/worker-requirements.lock`; see
+- The worker deployed with its Python packages (its build hook installs `requirements.txt`, hashes checked; see
   [Configuration](EN-Clever-Configuration)).
 
 <a name="where-to-run"></a>
@@ -166,9 +172,9 @@ answer names it, `backup` or `backups`): to go back, upload that earlier file ag
 
 ## References
 
-- [ADR 0028](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0028-studio-content-execution.md).
-- [`tests/studio-assets-hosted.test.ts`](../../tests/studio-assets-hosted.test.ts), [`tests/studio-prepared.test.ts`](../../tests/studio-prepared.test.ts).
+- [ADR 0028](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0028-studio-content-execution.md).
+- [`tests/studio-assets-hosted.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tests/studio-assets-hosted.test.ts), [`tests/studio-prepared.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tests/studio-prepared.test.ts).
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/team.hosted-assets.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20team.hosted-assets%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/team.hosted-assets.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20team.hosted-assets%20(en%2C%204.5.3))

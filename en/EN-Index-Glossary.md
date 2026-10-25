@@ -1,6 +1,6 @@
 # Bilingual glossary
 
-> [Français](FR-Index-Glossaire) · Type: index · Audience: player, admin, author, contributor · Context: player's browser, engine repository, created project, local Studio, hosted Studio, Reality Bridge · Status: generated
+> [Français](FR-Index-Glossaire) · Index · Generated from the published pages
 
 - **build** (also: published build; French: build). The static game made from the sources (npm run build), ready to host; on a team Studio, a build can be published from a revision. → [Build and release a game](EN-Create-Build-And-Release), [Publishing builds](EN-Team-Builds)
 - **candidate** (also: release candidate, candidate run; French: candidat). A run of the candidate workflow on one commit: the checks a release needs, whose artifacts the release then publishes unchanged. → [Releasing](EN-Contribute-Releasing)
@@ -187,7 +187,7 @@
 - counter → [Flags, variables and events: which to use](EN-Create-Flags-Variables-Events)
 - coverage floor → [The coverage ratchet](EN-Contribute-Coverage-Ratchet)
 - coverage threshold → [The coverage ratchet](EN-Contribute-Coverage-Ratchet)
-- create-quest-n-click → [Install from npm, once published](EN-Install-From-NPM)
+- create-quest-n-click → [Install from npm](EN-Install-From-NPM)
 - created project → [Layout of a created project and of the engine repository](EN-Create-Project-Layout)
 - credits → [Title and credits](EN-Create-Title-And-Credits)
 - credits → [Asset provenance](EN-Create-Asset-Provenance)
@@ -342,6 +342,7 @@
 - HTTP policies → [Security](EN-Clever-Security)
 - HTTP status codes → [Error codes and messages](EN-Reference-Error-Codes)
 - human pass → [Field passes](EN-Contribute-Field-Passes)
+- I hear nothing → [Player troubleshooting](EN-Play-Troubleshooting)
 - i18n → [Translations](EN-Create-Translations)
 - idempotence → [Guarantees](EN-Bridge-Guarantees)
 - identity contract → [Content principles and the identity contract](EN-Create-Principles)
@@ -465,7 +466,7 @@
 - NPC → [Characters](EN-Create-Characters)
 - NPC movement → [Moving characters: patrols and walks](EN-Create-Moving-Characters)
 - npm packages → [Package reference](EN-Install-Package)
-- npm publish → [Install from npm, once published](EN-Install-From-NPM)
+- npm publish → [Install from npm](EN-Install-From-NPM)
 - npm publish → [npm packages](EN-Contribute-NPM-Packages)
 - npm run → [npm scripts](EN-Reference-NPM-Scripts)
 - OB2 → [Open Badges connector](EN-Bridge-Connector-Open-Badges)
@@ -859,6 +860,7 @@
 - who decides → [Governance](EN-Contribute-Governance)
 - Why? panel → [Rule explainer](EN-Studio-Rule-Explainer)
 - wiki → [Writing documentation](EN-Contribute-Writing-Documentation)
+- Wiki → [Upgrade notes: 4.5](EN-Install-Upgrade-Notes-4-5)
 - without OIDC → [Trying it locally with compose.yml](EN-Team-Try-Locally)
 - witness → [What the solver proves](EN-Create-What-The-Solver-Proves)
 - work packages → [Production template](EN-Create-Production-Template)

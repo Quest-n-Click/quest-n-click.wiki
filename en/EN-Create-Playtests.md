@@ -1,10 +1,16 @@
 # Playtests
 
-> [Français](FR-Creer-Playtests) · Type: how-to · Audience: author · Context: engine repository, created project · Status: ready · Applies from: 3.9.0
+> [Français](FR-Creer-Playtests) · How-to · Published, reviewed by a person · Applies from: 3.9.0
 
 The solver tells you the game can be finished. It cannot tell you where a person gets stuck. A playtest can: players
 share their session from the pause menu, you drop the files into the game, and `playtests` replays them on the current
 content and sums them up.
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: author · Context: engine repository, created project
+
+</details>
 
 <a name="what-you-get"></a>
 
@@ -78,7 +84,7 @@ minute, write it down: it is a missing Look line, a vague hint, or an exit nobod
    text, no name), the time of each input, the device family (`ios`, `android` or `desktop`, nothing finer), and the
    near misses: a tap on nothing within 24 px of a target, by room and target. The tester sends it the way they like.
 
-> **Guarantee** · `session-ids-only` · referenced · scope self-checked by the author (AI), not reviewed
+> **Guarantee** · `session-ids-only` · referenced · executed on `b061c4ae6fbe` · scope reviewed
 > A shared playtest session has a timestamp on every step and an empty journal, and a line the game said during the
 > play is not in the file.
 
@@ -195,11 +201,11 @@ A session is a plain file: delete it, or replace it with a fresh recording. Noth
 
 ## References
 
-- [`tools/playtests.ts`](../../tools/playtests.ts), [`src/engine/tools/playtests.ts`](../../src/engine/tools/playtests.ts)
-- [`tests/playtests.test.ts`](../../tests/playtests.test.ts)
+- [`tools/playtests.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/playtests.ts), [`src/engine/tools/playtests.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/tools/playtests.ts)
+- [`tests/playtests.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tests/playtests.test.ts)
 - [Checking your game](EN-Create-Checking-Your-Game), [What the solver proves](EN-Create-What-The-Solver-Proves)
 - [Field passes](EN-Contribute-Field-Passes#playtesters), [Privacy](EN-Play-Privacy)
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/create.playtests.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.playtests%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.playtests.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.playtests%20(en%2C%204.5.3))

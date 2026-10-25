@@ -1,6 +1,6 @@
 # Upgrade notes: 4.3
 
-> [Français](FR-Installer-Notes-Mise-A-Jour-4-3) · Type: reference · Audience: author · Context: created project · Status: ready · Applies from: 4.3.0
+> [Français](FR-Installer-Notes-Mise-A-Jour-4-3) · Reference · Published, reviewed by a person · Applies from: 4.3.0
 
 What 4.3.0 "Hero Choice" and 4.3.1 changed, kept unchanged. 4.3.0 is the one minor that removed something: the
 former names `web-scumm…`, aliases through 4.2.x (D47). A game that still says `web-scumm` runs
@@ -10,6 +10,12 @@ interface font on a phone, and, for a Bridge operator, the `limits` of each `con
 
 The upgrade itself is [Upgrade](EN-Install-Upgrade). The section numbers are those of the former
 `docs/en/UPGRADING.md`, so "§39" still finds its section.
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: author · Context: created project
+
+</details>
 
 <a name="from-4-2-5-to-4-3-0"></a>
 
@@ -47,7 +53,7 @@ like this, then `npm run verify`:
 
 ```bash
 npm uninstall web-scumm
-npm install https://github.com/wanoo/quest-n-click/releases/download/v4.3.0/quest-n-click-4.3.0.tgz
+npm install https://github.com/Quest-n-Click/quest-n-click/releases/download/v4.3.0/quest-n-click-4.3.0.tgz
 npx quest-n-click migrate
 ```
 
@@ -123,4 +129,4 @@ runs). The engine installs from `releases/download/v4.3.1/…`. What a game may 
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/install.upgrade-notes-4-3.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.upgrade-notes-4-3%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/install.upgrade-notes-4-3.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.upgrade-notes-4-3%20(en%2C%204.5.3))

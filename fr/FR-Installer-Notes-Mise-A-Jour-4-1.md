@@ -1,6 +1,6 @@
 # Notes de mise à jour : 4.1
 
-> [English](EN-Install-Upgrade-Notes-4-1) · Type : référence · Public : auteur · Contexte : projet créé · Statut : prête · S'applique depuis : 4.1.0
+> [English](EN-Install-Upgrade-Notes-4-1) · Référence · Publiée, relue par une personne · S'applique depuis : 4.1.0
 
 Ce que chaque release de la ligne 4.1 a changé, de la 4.0 à la 4.1.20, conservé tel quel. La ligne 4.1 pouvait encore
 casser, chaque rupture avec sa migration ([Stabilité et support](FR-Demarrer-Stabilite)) ; le SemVer strict commence à la 4.2.0. Deux ruptures
@@ -13,6 +13,12 @@ ce que ces notes demandent aux sources d'un jeu (le `tsconfig.json` de la 4.1.8,
 notes pour ce qu'un hôte, un opérateur de Bridge ou un outil à vous doit changer. Les noms `web-scumm…` qu'elles
 emploient sont `quest-n-click…` depuis la 4.2.5 ([Venir de web-scumm](FR-Installer-Depuis-Web-Scumm)). Les numéros de
 section sont ceux de l'ancien `docs/fr/UPGRADING.md` : « §27 » retrouve donc sa section.
+
+<details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
+
+> Public : auteur · Contexte : projet créé
+
+</details>
 
 <a name="from-4-0-to-4-1"></a>
 
@@ -470,4 +476,4 @@ la racine.
 
 ---
 
-[Modifier la source de cette page](https://github.com/wanoo/quest-n-click/edit/main/wiki/fr/install.upgrade-notes-4-1.md) · [Signaler une erreur](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.upgrade-notes-4-1%20(fr%2C%204.4.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/install.upgrade-notes-4-1.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.upgrade-notes-4-1%20(fr%2C%204.5.3))

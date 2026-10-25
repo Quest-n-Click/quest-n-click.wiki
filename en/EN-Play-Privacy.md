@@ -1,9 +1,15 @@
 # Privacy
 
-> [Français](FR-Jouer-Confidentialite) · Type: reference · Audience: player · Context: player's browser · Status: ready · Applies from: 4.1.16
+> [Français](FR-Jouer-Confidentialite) · Reference · Published, reviewed by a person · Applies from: 4.1.16
 
 What a quest'n'click game, its Reality Bridge and its connectors keep about a player, where, for how long, and how to
 delete it. True from 4.1.16 (speedrun runs kept in the Bridge's SQL store); the rest says since when.
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: player · Context: player's browser
+
+</details>
 
 <a name="overview"></a>
 
@@ -35,8 +41,9 @@ its own files from the site that serves it.
 removes the rest (Restart erases only the autosave, not the slots or the records).
 
 > **Limit** · `device-storage-browser-rules`
-> The browser decides how long site data lives: clearing site data, a private window, or Safari's removal of a site
-> unopened for seven days erases saves and records along with everything else.
+> The browser decides how long site data lives: clearing site data, a private window, a device short of space, or,
+> in a Safari tab (not a game added to the Home Screen), seven days of Safari use without a visit ([WebKit](https://webkit.org/tracking-prevention/)) erases saves
+> and records along with everything else.
 
 <a name="bridge"></a>
 
@@ -134,10 +141,10 @@ rotation; they hold no content to delete, and a `playerId` in them is pseudonymo
 - [The Reality Bridge: what it is](EN-Bridge-What-It-Is), [Guarantees](EN-Bridge-Guarantees),
   [Install and run the Bridge](EN-Bridge-Install-And-Run#retention).
 - [Saves](EN-Play-Saves), [Speedrun for players](EN-Play-Speedrun).
-- The code: [`bridge/src/server.ts`](../../bridge/src/server.ts) (the admin routes),
-  [`bridge/src/cli-store.ts`](../../bridge/src/cli-store.ts) (`compact`, `tenant`),
-  [`src/engine/dom/reality-ui.ts`](../../src/engine/dom/reality-ui.ts) (the link on the device).
+- The code: [`bridge/src/server.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/bridge/src/server.ts) (the admin routes),
+  [`bridge/src/cli-store.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/bridge/src/cli-store.ts) (`compact`, `tenant`),
+  [`src/engine/dom/reality-ui.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/dom/reality-ui.ts) (the link on the device).
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/play.privacy.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20play.privacy%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/play.privacy.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20play.privacy%20(en%2C%204.5.3))

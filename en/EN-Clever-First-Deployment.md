@@ -1,11 +1,17 @@
 # First deployment
 
-> [Français](FR-Clever-Premier-Deploiement) · Type: tutorial · Audience: admin · Context: hosted Studio · Status: ready · Applies from: 4.3.0
->
-> **The Studio Server (hosted team Studio)** · contract: experimental · verified by CI (support matrix of 4.4.0, 2026-10-23): Postgres, S3 and Keycloak in CI; Chromium and Firefox (job studio-hosted); WebKit on macOS, by hand only · automated checks: jobs `studio-hosted`, `studio-install-smoke`; CI plan `studioHosted`; 3 test files · people's passes: `studio-hosted` not run ([#149](https://github.com/wanoo/quest-n-click/issues/149)), `studio-collab` not run ([#150](https://github.com/wanoo/quest-n-click/issues/150)), `studio-preview` not run ([#166](https://github.com/wanoo/quest-n-click/issues/166)), `studio-assets-hosted` not run ([#167](https://github.com/wanoo/quest-n-click/issues/167)), `studio-mcp-remote` not run ([#196](https://github.com/wanoo/quest-n-click/issues/196)), `studio-oidc-generic` not run ([#197](https://github.com/wanoo/quest-n-click/issues/197)) · known limits: none listed on this page
+> [Français](FR-Clever-Premier-Deploiement) · Tutorial · Published, partly reviewed by a person · Applies from: 4.3.0
 
 The first time the team Studio goes live: deploy the worker, then the studio, import the game once, invite the first
 owner, and check that the instance serves writes.
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: admin · Context: hosted Studio
+>
+> **The Studio Server (hosted team Studio)** · contract: experimental · verified by CI (support matrix of 4.4.0, 2026-10-23): Postgres, S3 and Keycloak in CI; Chromium and Firefox (job studio-hosted); WebKit on macOS, by hand only · automated checks: jobs `studio-hosted`, `studio-install-smoke`; CI plan `studioHosted`; 3 test files · people's passes: `studio-hosted` not run ([#149](https://github.com/Quest-n-Click/quest-n-click/issues/149)), `studio-collab` not run ([#150](https://github.com/Quest-n-Click/quest-n-click/issues/150)), `studio-preview` not run ([#166](https://github.com/Quest-n-Click/quest-n-click/issues/166)), `studio-assets-hosted` not run ([#167](https://github.com/Quest-n-Click/quest-n-click/issues/167)), `studio-mcp-remote` not run ([#196](https://github.com/Quest-n-Click/quest-n-click/issues/196)), `studio-oidc-generic` not run ([#197](https://github.com/Quest-n-Click/quest-n-click/issues/197)) · known limits: none listed on this page
+
+</details>
 
 <a name="what-you-will-build"></a>
 
@@ -18,7 +24,8 @@ logged in as its first owner, and `/readyz` answering 200.
 (package.json 4.2.2, the 4.2.3 work before its tag), Clever Cloud test organisation, region `par`, two XS apps,
 PostgreSQL DEV, Cellar S, managed Keycloak, on three `*.cleverapps.io` names. Not verified on a live installation:
 this page's exact text, a custom domain, and the release-archive variant ([below](#from-release-archives)). Applies
-from 4.3.0, the version whose packages carry the `quest-n-click` names used below.
+from 4.3.0, the version whose commands carry the `quest-n-click` names used below (the packages are
+`@quest-n-click/…` from 4.5.2; the archives keep their names).
 
 <a name="what-you-need"></a>
 
@@ -53,7 +60,7 @@ from 4.3.0, the version whose packages carry the `quest-n-click` names used belo
 > - version: 4.2.2
 > - volume: one deploy of each app, from the repository
 > - conditions: reference deployment phase A, engine at commit 52e68932 before the 4.2.3 tag (package.json said 4.2.2); Clever Cloud test organisation, region par; two XS apps, PostgreSQL DEV, Cellar S; one sample each
-> - source: [QUALIF-4.2.3-REFERENCE.md §1](https://github.com/wanoo/quest-n-click/blob/78d77ff617f7db215f0c556a1768a90265e8ad74/docs/dev/QUALIF-4.2.3-REFERENCE.md)
+> - source: [QUALIF-4.2.3-REFERENCE.md §1](https://github.com/Quest-n-Click/quest-n-click/blob/78d77ff617f7db215f0c556a1768a90265e8ad74/docs/dev/QUALIF-4.2.3-REFERENCE.md)
 
 <!-- step: watch-start -->
 2. Watch the studio start. `clever logs` follows the logs until it is stopped, even with `--until`: run it in the
@@ -93,7 +100,7 @@ from 4.3.0, the version whose packages carry the `quest-n-click` names used belo
 > - version: 4.2.2
 > - volume: `games/demo`, 500 files sent to Cellar
 > - conditions: reference deployment phase A, engine at commit 52e68932 before the 4.2.3 tag (package.json said 4.2.2); studio app XS, Cellar S, region par; one sample
-> - source: [QUALIF-4.2.3-REFERENCE.md §1](https://github.com/wanoo/quest-n-click/blob/78d77ff617f7db215f0c556a1768a90265e8ad74/docs/dev/QUALIF-4.2.3-REFERENCE.md)
+> - source: [QUALIF-4.2.3-REFERENCE.md §1](https://github.com/Quest-n-Click/quest-n-click/blob/78d77ff617f7db215f0c556a1768a90265e8ad74/docs/dev/QUALIF-4.2.3-REFERENCE.md)
 
 <!-- step: invite-owner -->
 4. In the same shell, invite the first owner:
@@ -151,11 +158,11 @@ npx quest-n-click-studio-worker          # on the worker's machine, with WORKER_
 ```
 
 - A worker installed from the archives prepares assets too (since 4.2.3; in 4.2.2 this needed a worker deployed from
-  the repository). Its build hook installs the lock the engine's package carries, from the worker's folder, where the
-  worker looks for the packages (`WORKER_PYTHON_PATH` to put them elsewhere):
-  `CC_POST_BUILD_HOOK=python3 -m pip install --target .python --require-hashes --only-binary=:all: -r node_modules/quest-n-click/ops/studio/worker-requirements.lock`.
-  The lock is for CPython 3.13 on Linux x86_64 with glibc 2.28 or newer (Clever Cloud's native runtime); on another
-  platform, make it again (its header says how).
+  the repository). Its build hook installs the hashed `requirements.txt` the engine's package carries, from the
+  worker's folder, where the worker looks for the packages (`WORKER_PYTHON_PATH` to put them elsewhere):
+  `CC_POST_BUILD_HOOK=python3 -m pip install --target .python --require-hashes --only-binary=:all: -r node_modules/@quest-n-click/engine/requirements.txt`.
+  Its hashes cover the wheels of every platform PyPI publishes, Clever Cloud's native runtime (CPython 3.13, Linux
+  x86_64) among them. Before 4.5.2 the hook named `ops/studio/worker-requirements.lock`, which is gone.
 - The engine's archive brings Vite and tsx, which the worker needs to run the game's code and build its previews (the
   Studio itself no longer runs Vite, since 4.2.2).
 - Set `publicDir` to your game's prepared assets (`public/` of your game's repository): the engine's own `public/`
@@ -184,9 +191,9 @@ The general install from the archives is [Install from the release archive](EN-I
 - Invite the team: [Invitations](EN-Team-Invitations).
 - Set alerts: [Monitoring](EN-Clever-Monitoring). Schedule a [restore drill](EN-Clever-Restore-Drill).
 - The next deploy: [Redeploys](EN-Clever-Redeploys).
-- The server's commands: [`studio-server/src/server/main.ts`](../../studio-server/src/server/main.ts); the CLI
+- The server's commands: [`studio-server/src/server/main.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/server/main.ts); the CLI
   reference: [The server's CLI](EN-Team-Server-CLI).
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/clever.first-deployment.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20clever.first-deployment%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/clever.first-deployment.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20clever.first-deployment%20(en%2C%204.5.3))

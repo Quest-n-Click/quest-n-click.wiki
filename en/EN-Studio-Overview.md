@@ -1,11 +1,17 @@
 # The local Studio: overview and launch
 
-> [Français](FR-Studio-Presentation) · Type: tutorial + how-to · Audience: author · Context: local Studio · Status: ready · Applies from: 4.2.3
->
-> **The local Studio** · contract: stable · verified by CI (support matrix of 4.4.0, 2026-10-23): Chromium end to end (the Studio's checks); Windows: the unit suite only · automated checks: jobs `e2e`, `windows`; CI plan `e2e`, `windows`; 2 test files · people's passes: `studio-hero-matrix` not run ([#238](https://github.com/wanoo/quest-n-click/issues/238)) · known limits: `one-person`, `lan-engine-repo`
+> [Français](FR-Studio-Presentation) · Tutorial + how-to · Published, reviewed by a person · Applies from: 4.2.3
 
 The Studio is a page of the dev server where you edit a game with the real engine in front of you: what you see is
 what players get. This page starts it, on your computer or on your phone, and tours its tabs.
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: author · Context: local Studio
+>
+> **The local Studio** · contract: stable · verified by CI (support matrix of 4.4.0, 2026-10-23): Chromium end to end (the Studio's checks); Windows: the unit suite only · automated checks: jobs `e2e`, `windows`; CI plan `e2e`, `windows`; 2 test files · people's passes: `studio-hero-matrix` not run ([#238](https://github.com/Quest-n-Click/quest-n-click/issues/238)) · known limits: `one-person`, `lan-engine-repo`
+
+</details>
 
 <a name="overview"></a>
 
@@ -16,7 +22,7 @@ machine: every change is written to files under `games/<id>/` (in a created proj
 an AI assistant or a teammate edits with git. The room you edit is drawn by the engine itself (`src/engine/dom`), so a
 change shows as the game will show it.
 
-The Studio is one page, `studio.html` (entry [`src/studio/main.ts`](../../src/studio/main.ts)). Any dev server of the
+The Studio is one page, `studio.html` (entry [`src/studio/main.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/studio/main.ts)). Any dev server of the
 repository serves it at `/__studio/`, `npm run dev` too; `npm run studio` also opens it in your browser. A production
 build leaves it out, unless it is built on purpose as a static demo ([Demo mode](EN-Studio-Demo-Mode)).
 
@@ -139,4 +145,4 @@ engine view reloads).
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/studio.overview.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.overview%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/studio.overview.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.overview%20(en%2C%204.5.3))

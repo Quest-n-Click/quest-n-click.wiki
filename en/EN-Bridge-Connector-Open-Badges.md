@@ -1,13 +1,19 @@
 # Open Badges connector
 
-> [Français](FR-Bridge-Connecteur-Open-Badges) · Type: how-to + reference · Audience: admin · Context: Reality Bridge · Status: ready · Applies from: 4.3.0
->
-> **The connectors (email, Telnet, SSH, Open Badges)** · contract: experimental · verified by CI (support matrix of 4.4.0, 2026-10-23): Node 22 on Ubuntu (Telnet and SSH not on Windows) · automated checks: jobs `connectors`, `connector-archive-e2e`; CI plan `reality`; 3 test files · people's passes: `connectors-real-security` not run ([#79](https://github.com/wanoo/quest-n-click/issues/79)) · known limits: `bridge-badge-code-once`
+> [Français](FR-Bridge-Connecteur-Open-Badges) · How-to + reference · Published, reviewed by a person · Applies from: 4.3.0
 
 The Open Badges connector serves a small form: a player posts a badge (an Open Badges 2.0 assertion or a 3.0
 credential) with the pairing code their game shows, the connector verifies the badge, and the verdict (`valid`,
 `invalid`, `expired`, `revoked`, `indeterminate`) proposes the signal the game declares for it. The game never receives
 the badge. It is experimental, like every connector ([Connectors overview](EN-Bridge-Connectors)).
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: admin · Context: Reality Bridge
+>
+> **The connectors (email, Telnet, SSH, Open Badges)** · contract: experimental · verified by CI (support matrix of 4.4.0, 2026-10-23): Node 22 on Ubuntu (Telnet and SSH not on Windows) · automated checks: jobs `connectors`, `connector-archive-e2e`; CI plan `reality`; 3 test files · people's passes: `connectors-real-security` not run ([#79](https://github.com/Quest-n-Click/quest-n-click/issues/79)) · known limits: `bridge-badge-code-once`
+
+</details>
 
 <a name="what-you-get"></a>
 
@@ -154,7 +160,7 @@ the name resolved once, and no private, loopback, link-local, multicast or unspe
 IPv4-mapped IPv6); two redirects at most, each checked again; 64 KB; 10 seconds; JSON nested at most 8 deep;
 `@context` never fetched.
 
-> **Guarantee** · `bridge-badge-network-policy` · referenced · scope self-checked by the author (AI), not reviewed
+> **Guarantee** · `bridge-badge-network-policy` · referenced · executed on `b061c4ae6fbe` · scope reviewed
 > A fetch without `https:`, to a host off the list, with credentials in its URL, or whose name resolves to a private
 > address is refused, and a name is resolved once (no rebinding).
 
@@ -181,11 +187,11 @@ counted in memory for a minute (the rate limit), then forgotten.
 
 ## References
 
-- The code: [`connectors/src/badges/connector.ts`](../../connectors/src/badges/connector.ts),
-  [`verify.ts`](../../connectors/src/badges/verify.ts), [`fetch.ts`](../../connectors/src/badges/fetch.ts).
-- The threat model: [`docs/dev/threat-models/open-badge.md`](../../docs/dev/threat-models/open-badge.md).
-- Tested by [`tests/connectors-badges.test.ts`](../../tests/connectors-badges.test.ts).
+- The code: [`connectors/src/badges/connector.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/connectors/src/badges/connector.ts),
+  [`verify.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/connectors/src/badges/verify.ts), [`fetch.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/connectors/src/badges/fetch.ts).
+- The threat model: [`docs/dev/threat-models/open-badge.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/threat-models/open-badge.md).
+- Tested by [`tests/connectors-badges.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tests/connectors-badges.test.ts).
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/bridge.connector-open-badges.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20bridge.connector-open-badges%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/bridge.connector-open-badges.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20bridge.connector-open-badges%20(en%2C%204.5.3))

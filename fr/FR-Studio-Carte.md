@@ -1,12 +1,18 @@
 # Carte
 
-> [English](EN-Studio-Map) · Type : procédure · Public : auteur · Contexte : Studio local · Statut : prête · S'applique depuis : 4.2.3
->
-> **Le Studio local** · contrat : stable · vérifié par la CI (matrice de support de la 4.4.0, 2026-10-23) : Chromium de bout en bout (les vérifications du Studio) ; Windows : la suite unitaire seulement · vérifications automatiques : jobs `e2e`, `windows` ; plan de CI `e2e`, `windows` ; 2 fichiers de tests · passes humaines : `studio-hero-matrix` pas faite ([#238](https://github.com/wanoo/quest-n-click/issues/238)) · limites connues : `not-declared`
+> [English](EN-Studio-Map) · Procédure · Publiée, relue par une personne · S'applique depuis : 4.2.3
 
 L'onglet Map range ce que le jeu nomme déjà dans les chapitres, énigmes et personnages du scénario, montre où chaque
 pièce est écrite, et liste ce qu'aucun regroupement ne nomme encore. Il ne fait que référencer le contenu : il ne le
 change jamais.
+
+<details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
+
+> Public : auteur · Contexte : Studio local
+>
+> **Le Studio local** · contrat : stable · vérifié par la CI (matrice de support de la 4.4.0, 2026-10-23) : Chromium de bout en bout (les vérifications du Studio) ; Windows : la suite unitaire seulement · vérifications automatiques : jobs `e2e`, `windows` ; plan de CI `e2e`, `windows` ; 2 fichiers de tests · passes humaines : `studio-hero-matrix` pas faite ([#238](https://github.com/Quest-n-Click/quest-n-click/issues/238)) · limites connues : `not-declared`
+
+</details>
 
 <a name="what-you-get"></a>
 
@@ -62,7 +68,7 @@ Dans le navigateur, sur l'onglet Map.
 4. Lisez **Not in any grouping** : les lieux, personnages, objets, objectifs et checkpoints qu'aucun regroupement ne
    nomme encore (« Everything is in a grouping. » quand il n'en reste aucun).
 
-> **Garantie** · `groupings-only` · référencée · portée vérifiée par son auteur (IA), pas relue
+> **Garantie** · `groupings-only` · référencée · exécutée sur `b061c4ae6fbe` · portée relue
 > Un regroupement ne fait que référencer : l'enregistrer écrit `groupings.json` seul, jamais le contenu. Ajouter puis
 > supprimer un regroupement laisse chaque fichier de contenu tel qu'il était.
 
@@ -120,10 +126,10 @@ supprimez le regroupement.
 
 ## Références
 
-- [`tools/studio/scenario-map.ts`](../../tools/studio/scenario-map.ts), [`src/studio/map-tab.ts`](../../src/studio/map-tab.ts).
+- [`tools/studio/scenario-map.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/studio/scenario-map.ts), [`src/studio/map-tab.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/studio/map-tab.ts).
 - Les routes `GET/PUT groupings` et `GET map` : [API du Studio](FR-Studio-API). La carte du monde et de ses sorties
   est autre chose : [Carte du monde](FR-Creer-Carte-Du-Monde).
 
 ---
 
-[Modifier la source de cette page](https://github.com/wanoo/quest-n-click/edit/main/wiki/fr/studio.map.md) · [Signaler une erreur](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.map%20(fr%2C%204.4.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/studio.map.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.map%20(fr%2C%204.5.3))

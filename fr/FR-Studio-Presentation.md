@@ -1,12 +1,18 @@
 # Le Studio local : présentation et lancement
 
-> [English](EN-Studio-Overview) · Type : tutoriel + procédure · Public : auteur · Contexte : Studio local · Statut : prête · S'applique depuis : 4.2.3
->
-> **Le Studio local** · contrat : stable · vérifié par la CI (matrice de support de la 4.4.0, 2026-10-23) : Chromium de bout en bout (les vérifications du Studio) ; Windows : la suite unitaire seulement · vérifications automatiques : jobs `e2e`, `windows` ; plan de CI `e2e`, `windows` ; 2 fichiers de tests · passes humaines : `studio-hero-matrix` pas faite ([#238](https://github.com/wanoo/quest-n-click/issues/238)) · limites connues : `one-person`, `lan-engine-repo`
+> [English](EN-Studio-Overview) · Tutoriel + procédure · Publiée, relue par une personne · S'applique depuis : 4.2.3
 
 Le Studio est une page du serveur de dev où l'on modifie un jeu avec le vrai moteur sous les yeux : ce qu'on voit est
 ce que les joueurs auront. Cette page le lance, sur votre ordinateur ou sur votre téléphone, et fait le tour de ses
 onglets.
+
+<details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
+
+> Public : auteur · Contexte : Studio local
+>
+> **Le Studio local** · contrat : stable · vérifié par la CI (matrice de support de la 4.4.0, 2026-10-23) : Chromium de bout en bout (les vérifications du Studio) ; Windows : la suite unitaire seulement · vérifications automatiques : jobs `e2e`, `windows` ; plan de CI `e2e`, `windows` ; 2 fichiers de tests · passes humaines : `studio-hero-matrix` pas faite ([#238](https://github.com/Quest-n-Click/quest-n-click/issues/238)) · limites connues : `one-person`, `lan-engine-repo`
+
+</details>
 
 <a name="overview"></a>
 
@@ -17,7 +23,7 @@ machine : chaque changement est écrit dans des fichiers sous `games/<id>/` (dan
 mêmes qu'un assistant IA ou un collègue modifie avec git. Le lieu qu'on modifie est dessiné par le moteur lui-même
 (`src/engine/dom`) : un changement apparaît comme le jeu l'affichera.
 
-Le Studio est une seule page, `studio.html` (point d'entrée [`src/studio/main.ts`](../../src/studio/main.ts)). Tout
+Le Studio est une seule page, `studio.html` (point d'entrée [`src/studio/main.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/studio/main.ts)). Tout
 serveur de dev du dépôt la sert à `/__studio/`, `npm run dev` aussi ; `npm run studio` l'ouvre en plus dans le
 navigateur. Un build de production ne l'inclut pas, sauf s'il est construit exprès comme démo statique
 ([Mode démo](FR-Studio-Mode-Demo)).
@@ -145,4 +151,4 @@ par les fichiers du jeu (la vue du moteur, elle, se recharge).
 
 ---
 
-[Modifier la source de cette page](https://github.com/wanoo/quest-n-click/edit/main/wiki/fr/studio.overview.md) · [Signaler une erreur](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.overview%20(fr%2C%204.4.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/studio.overview.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.overview%20(fr%2C%204.5.3))

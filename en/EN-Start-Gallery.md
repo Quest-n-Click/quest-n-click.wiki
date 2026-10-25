@@ -1,6 +1,6 @@
 # Gallery
 
-> [Français](FR-Demarrer-Galerie) · Type: reference · Audience: player, author · Context: player's browser · Status: ready · Applies from: 4.1.19
+> [Français](FR-Demarrer-Galerie) · Reference · Published, reviewed by a person · Applies from: 4.1.19
 
 Screenshots of the sample game, *The Pantry Key*, and of the local Studio, taken from the real production build and the
 real Studio by `npm run docs:screenshots`, never mock-ups. Each picture has its important labels written out below it.
@@ -8,7 +8,13 @@ real Studio by `npm run docs:screenshots`, never mock-ups. Each picture has its 
 These captures were taken at **4.1.19** (11 October 2026). Since then the interface font changed (Galmuri11, 4.3.0),
 the hero can be chosen at New Game (4.3.0), and the Studio gained a hero × language matrix and before/after captures
 (4.4.0): none of those shows here yet. To see the current version, play it at
-[wanoo.github.io/quest-n-click](https://wanoo.github.io/quest-n-click/).
+[quest-n-click.cleverapps.io/demo](https://quest-n-click.cleverapps.io/demo/).
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: player, author · Context: player's browser
+
+</details>
 
 <a name="player"></a>
 
@@ -70,6 +76,23 @@ sounds**. The sheet **hero** (Pixel, a 6 × 4 grid, 24 cells, 19 used): each cel
 critical, 47 out of the solver's state**; nodes such as **tank_drained**, **shell phone**, **use pipe + tank**,
 **pantry key**.
 
+<a name="not-shown"></a>
+
+## Not shown yet
+
+No capture here shows these screens, each one the decisive step of a recent flow:
+
+| Screen | Since | Where to see it today |
+|---|---|---|
+| Choosing the hero at New Game, in two languages (`games/heroes`) | 4.3.0 | [Choosing the hero](EN-Create-Heroes) |
+| The Studio's Voices tab, "Heroes × languages" matrix | 4.4.0 | [The hero × language matrix](EN-Studio-Voices-Matrix) |
+| Before/after captures in the semantic diff (local Studio) | 4.4.0 | the local Studio |
+| A hosted Studio: a member's edit refused with 423, the hosted preview, the Check tab after a save | 4.2.x | [423 on the hosted Studio](EN-Team-Write-Refused-423) |
+
+`npm run docs:screenshots` cannot take them as it stands: it plays the sample game, *The Pantry Key*, and opens four
+tabs of the local Studio on it; it has no step for `games/heroes`, for the Voices tab or for a hosted Studio. Taking
+them means adding those steps to the script, then placing each capture in the page of its flow.
+
 <a name="regenerate"></a>
 
 ## Taking them again
@@ -82,8 +105,8 @@ npm run docs:screenshots
 It builds the game into `.cache/docs-dist`, plays the sample game through the end-to-end harness and drives the Studio
 with Playwright, then writes WebP files named for the release that took them (`4119-<name>.webp` at 4.1.19); a
 release's captures never overwrite another's. `--only=game|studio` takes one half; `--keep-png` keeps the raw
-captures. The script: [`scripts/docs-screenshots.mjs`](../../scripts/docs-screenshots.mjs).
+captures. The script: [`scripts/docs-screenshots.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/scripts/docs-screenshots.mjs).
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/start.gallery.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20start.gallery%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/start.gallery.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20start.gallery%20(en%2C%204.5.3))

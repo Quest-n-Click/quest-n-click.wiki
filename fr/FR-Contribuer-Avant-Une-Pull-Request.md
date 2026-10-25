@@ -1,9 +1,15 @@
 # Avant une pull request
 
-> [English](EN-Contribute-Before-A-Pull-Request) · Type : procédure · Public : contributeur · Contexte : dépôt du moteur · Statut : prête · S'applique depuis : 4.5.0
+> [English](EN-Contribute-Before-A-Pull-Request) · Procédure · Publiée, relue en partie par une personne · S'applique depuis : 4.5.0
 
 Une seule liste de ce qu'il faut lancer et vérifier avant d'ouvrir une pull request sur le moteur, pour que la CI
 confirme ce que vous savez déjà au lieu de vous l'apprendre.
+
+<details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
+
+> Public : contributeur · Contexte : dépôt du moteur
+
+</details>
 
 <a name="what-you-get"></a>
 
@@ -201,7 +207,7 @@ a réussi ([La CI expliquée](FR-Contribuer-CI)) ; un job que le plan épargne d
 | `knip` nomme un export ou un fichier inutilisé | Du code mort laissé par le changement | Supprimez-le, ou utilisez-le |
 | `✖ this branch changes the code and carries no fragment` | Pas de `changes/<slug>.md` | Écrivez-le ([Conventions](FR-Contribuer-Conventions#changes-fragments)) |
 | `✖ behaviour moved from tests/quality-baseline.json` | Une empreinte, un verdict, une sauvegarde de référence ou la surface d'API a bougé, ou un chiffre du README est en retard | [La référence de qualité](FR-Contribuer-Reference-De-Qualite) |
-| `test:assets` échoue à l'import | Modules Python absents | `python3 -m pip install -r requirements.txt` |
+| `test:assets` échoue à l'import | Modules Python absents | `python3 -m pip install --require-hashes -r requirements.txt` |
 | Le job de couverture de la CI avertit « coverage ratchet » | Un seuil est à trois points ou plus sous ce que les tests atteignent | Pas bloquant sur une pull request ; relevez-le ([Le cliquet de couverture](FR-Contribuer-Cliquet-De-Couverture)) |
 
 <a name="files-changed"></a>
@@ -227,8 +233,8 @@ interrompue peut laisser des workers Vitest en marche : arrêtez-les par leur nu
 - [Quels tests tournent quand](FR-Contribuer-Quels-Tests-Tournent-Quand), [La CI expliquée](FR-Contribuer-CI).
 - [Conventions](FR-Contribuer-Conventions), [La référence de qualité](FR-Contribuer-Reference-De-Qualite),
   [Le cliquet de couverture](FR-Contribuer-Cliquet-De-Couverture).
-- [`CONTRIBUTING.md`](../../CONTRIBUTING.md), [`.github/PULL_REQUEST_TEMPLATE.md`](../../.github/PULL_REQUEST_TEMPLATE.md).
+- [`CONTRIBUTING.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/CONTRIBUTING.md), [`.github/PULL_REQUEST_TEMPLATE.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/.github/PULL_REQUEST_TEMPLATE.md).
 
 ---
 
-[Modifier la source de cette page](https://github.com/wanoo/quest-n-click/edit/main/wiki/fr/contribute.before-a-pr.md) · [Signaler une erreur](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.before-a-pr%20(fr%2C%204.4.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/contribute.before-a-pr.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.before-a-pr%20(fr%2C%204.5.3))

@@ -1,11 +1,17 @@
 # Paramètres d'URL de développement
 
-> [English](EN-Reference-Dev-URL-Parameters) · Type : référence · Public : auteur, contributeur · Contexte : dépôt du moteur, projet créé · Statut : prête · S'applique depuis : 4.4.0
+> [English](EN-Reference-Dev-URL-Parameters) · Référence · Publiée, relue par une personne · S'applique depuis : 4.4.0
 
 Les paramètres de requête que lit la page d’un jeu. Ajoutez-les à l’URL de la page dans le navigateur : sur le serveur
 de dev (`npm run dev` depuis la racine du dépôt du moteur, ou depuis le dossier d’un projet créé), l’adresse est
 `http://localhost:5173/` sauf si Vite en annonce une autre. Certains sont des outils de développement, lus seulement
 par une page de développement ; les autres marchent dans tous les builds, celui de production compris.
+
+<details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
+
+> Public : auteur, contributeur · Contexte : dépôt du moteur, projet créé
+
+</details>
 
 <a name="where"></a>
 
@@ -13,7 +19,7 @@ par une page de développement ; les autres marchent dans tous les builds, celui
 
 - `?dev`, `?edit=<lieu>` et `&at=<checkpoint>` n’activent les outils de dev que sur le serveur de dev, dans un build de
   démo du Studio ([studio.demo-mode](FR-Studio-Mode-Demo)) et dans les prévisualisations d’une révision d’un Studio
-  hébergé ([`src/main.ts`](../../src/main.ts)). Sans eux, le jeu du joueur est le même dans tous les builds ; un build
+  hébergé ([`src/main.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/main.ts)). Sans eux, le jeu du joueur est le même dans tous les builds ; un build
   de production les ignore.
 - Tous les autres paramètres ci-dessous sont lus par le moteur dans tous les builds.
 
@@ -42,7 +48,7 @@ par une page de développement ; les autres marchent dans tous les builds, celui
 ## `?dev` : le calque et le panneau DEV
 
 `/?dev` démarre le jeu sur son premier checkpoint avec la trace du moteur activée, le calque de débogage et le panneau
-DEV ([`src/engine/dev/`](../../src/engine/dev/index.ts)).
+DEV ([`src/engine/dev/`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/dev/index.ts)).
 
 - **Calque**, affiché par-dessus la scène :
   - zones cliquables en bleu, accessoires en violet, personnages en vert ;
@@ -161,4 +167,4 @@ session que le serveur affiche dans son URL. Donné une fois, il est gardé dans
 
 ---
 
-[Modifier la source de cette page](https://github.com/wanoo/quest-n-click/edit/main/wiki/fr/reference.dev-url-parameters.md) · [Signaler une erreur](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20reference.dev-url-parameters%20(fr%2C%204.4.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/reference.dev-url-parameters.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20reference.dev-url-parameters%20(fr%2C%204.5.3))

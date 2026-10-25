@@ -1,10 +1,16 @@
 # Translations
 
-> [Français](FR-Creer-Traductions) · Type: how-to + reference · Audience: author · Context: engine repository, created project · Status: ready · Applies from: 4.3.0
+> [Français](FR-Creer-Traductions) · How-to + reference · Published, reviewed by a person · Applies from: 4.3.0
 
 The content stays written in one language (`lang` in `game.ts`, `en` when absent). Translating is a table, not keys
 in the content: one JSON file per language, `{ "<path>": "<text>" }`, made and kept up to date by the `i18n` tool.
 This page is the procedure, then the reference of the paths and of how the player picks a language.
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: author · Context: engine repository, created project
+
+</details>
 
 <a name="what-you-get"></a>
 
@@ -92,7 +98,7 @@ reference file (refreshed at the same time):
 Rule of thumb: run `extract --lang xx` after every refactor, before translating anything new, and commit the reference
 file with the translations.
 
-> **Guarantee** · `i18n-moved-texts` · referenced · scope self-checked by the author (AI), not reviewed
+> **Guarantee** · `i18n-moved-texts` · referenced · executed on `b061c4ae6fbe` · scope reviewed
 > `extract --lang` keeps the translation of a text that moved, parks the one that disappeared under `_stale:`, and
 > brings it back with its translation when its path returns.
 
@@ -172,9 +178,9 @@ goes to `_stale:`, never deleted.
 
 ## References
 
-- [`tools/i18n.ts`](../../tools/i18n.ts), [`src/engine/tools/i18n.ts`](../../src/engine/tools/i18n.ts) (`textPaths`, `mergeLocale`, `localeStatus`, `switchesKept`), [`src/engine/boot.ts`](../../src/engine/boot.ts) (`pickLanguage`)
+- [`tools/i18n.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/i18n.ts), [`src/engine/tools/i18n.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/tools/i18n.ts) (`textPaths`, `mergeLocale`, `localeStatus`, `switchesKept`), [`src/engine/boot.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/boot.ts) (`pickLanguage`)
 - [Voices](EN-Create-Voices), [Heroes](EN-Create-Heroes), [Languages, for the player](EN-Play-Languages)
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/create.translations.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.translations%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.translations.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.translations%20(en%2C%204.5.3))

@@ -1,10 +1,16 @@
 # Options du solveur
 
-> [English](EN-Create-Solver-Options) · Type : référence · Public : auteur · Contexte : dépôt du moteur, projet créé · Statut : prête · S'applique depuis : 4.1.13
+> [English](EN-Create-Solver-Options) · Référence · Publiée, relue par une personne · S'applique depuis : 4.1.13
 
 Chaque option de `solve`, la commande du solveur, et des outils qui l'entourent : ce qu'elle fait, sa valeur par
 défaut, et depuis quand. Ce que veulent dire les réponses (un chemin gagnant, une preuve, `truncated`) est dans
 [Ce que prouve le solveur](FR-Creer-Ce-Que-Prouve-Le-Solveur).
+
+<details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
+
+> Public : auteur · Contexte : dépôt du moteur, projet créé
+
+</details>
 
 <a name="where-to-run"></a>
 
@@ -75,7 +81,7 @@ Une option inconnue est ignorée : la commande ne lit que les options qu'elle co
   frontière (`checkpoint_mismatch` sinon). Un chapitre part d'au plus 1 000 états frontière distincts ; au-delà, il est
   `truncated` et la preuve s'arrête là.
 - `--goal=100%` cherche un état où chaque objectif non facultatif tient à la fois (4.1.12,
-  [ADR 0014](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0014-objectives.md)). Code 2 pour un jeu qui n'en déclare aucun. Un objectif dont le
+  [ADR 0014](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0014-objectives.md)). Code 2 pour un jeu qui n'en déclare aucun. Un objectif dont le
   contenu peut reprendre le `done` peut le rendre inatteignable ; le validateur le signale.
 
 ```sh
@@ -97,7 +103,7 @@ en `truncated`, code 2, et la phrase nomme le budget qui l'a arrêtée (« raise
 `--checkpoint=<fichier>` écrit la recherche toutes les `--checkpoint-every` secondes (300 par défaut) et quand un
 budget l'arrête : le stockage, la frontière dans son ordre, les compteurs. `--resume` la reprend depuis ce fichier,
 jusqu'au même verdict et au même témoin qu'une recherche jamais interrompue
-([`tests/checkpoint.test.ts`](../../tests/checkpoint.test.ts) tue un vrai processus avec SIGKILL à 30 % et le
+([`tests/checkpoint.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tests/checkpoint.test.ts) tue un vrai processus avec SIGKILL à 30 % et le
 reprend). Un instantané appartient à une recherche : le jeu et les options qui changent ce qui est trouvé sont son
 empreinte, et une autre recherche l'ignore (le profil dit pourquoi). Une recherche finie supprime son fichier. Le point
 de reprise couvre la recherche du jeu entier ; `--chapters` lance plusieurs recherches et ne l'utilise pas. Il demande
@@ -109,7 +115,7 @@ npm run solve -- --prove --checkpoint=p.ckpt --checkpoint-every=300 --mem=3500
 npm run solve -- --prove --checkpoint=p.ckpt --resume --max=200000
 ```
 
-> **Garantie** · `checkpoint-resume-same-proof` · référencée · portée vérifiée par son auteur (IA), pas relue
+> **Garantie** · `checkpoint-resume-same-proof` · référencée · exécutée sur `b061c4ae6fbe` · portée relue
 > Une recherche coupée par son budget est écrite, et un budget plus grand la reprend jusqu'à la même preuve qu'une
 > recherche jamais interrompue.
 
@@ -119,8 +125,8 @@ npm run solve -- --prove --checkpoint=p.ckpt --resume --max=200000
 
 `--workers=N` développe la frontière un lot à la fois (`--batch`, 64 par défaut) sur des threads de travail ; `auto`
 prend les cœurs moins un, 8 au plus. La fusion suit l'ordre du lot : le résultat dépend du lot, jamais du nombre de
-workers ([`tests/workers.test.ts`](../../tests/workers.test.ts),
-[`tests/partition.test.ts`](../../tests/partition.test.ts)). Depuis la 4.1.13, la recherche partage sa table des états
+workers ([`tests/workers.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tests/workers.test.ts),
+[`tests/partition.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tests/partition.test.ts)). Depuis la 4.1.13, la recherche partage sa table des états
 vus avec les workers (le hachage 64 bits de chaque état gardé) : un worker renvoie un état que la recherche a déjà
 gardé sans son état moteur. Les clés exactes restent l'autorité : un « déjà gardé » d'un worker que la recherche ne
 confirme pas est redéveloppé dans le thread de la recherche. Chaque nœud va d'abord au worker que désigne le hachage
@@ -192,7 +198,7 @@ Comment le lire :
 
 La carte de chaleur sur le graphe de puzzles (onglet Check) montre les mêmes chiffres sur les règles et les lieux ;
 « why is this live? » sur une carte explique pourquoi le solveur garde une chose dans son état.
-[`docs/dev/PROOF-PROFILE.md`](../../docs/dev/PROOF-PROFILE.md) donne ce profil pour chaque instance de la matrice de
+[`docs/dev/PROOF-PROFILE.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/PROOF-PROFILE.md) donne ce profil pour chaque instance de la matrice de
 preuve.
 
 <a name="output"></a>
@@ -219,7 +225,7 @@ sources du dossier du jeu) et des options. `solve` (tous les modes), `--chapters
 dans `.cache/proofs/` et le rendent quand rien de tout ça n'a changé, en le disant : `(from the proof cache, key …)`,
 et `cached` dans `--json`. Le build, `verify:game`, `prove:game` et `release-check` posent plusieurs fois les mêmes
 questions ; sur la démo, une preuve à chaud prenait 0,17 s au lieu de 2,4 s à froid à l'arrivée du cache (3.3.0,
-[`CHANGELOG.md`](../../CHANGELOG.md)).
+[`CHANGELOG.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/CHANGELOG.md)).
 
 - `--no-cache` (sur `solve`) ou `PROOF_CACHE=0` relance sans le lire ni l'écrire.
 - `PROOF_CACHE_DIR=<dossier>` le déplace.
@@ -239,7 +245,7 @@ questions ; sur la démo, une preuve à chaud prenait 0,17 s au lieu de 2,4 s à
 - `--ownership=off` : pas de propriétaire canonique (qui porte un objet qu'aucune condition ne lit) dans une preuve.
 - `--symmetry` : deux objets que le jeu traite pareil sont repliés dans une preuve. Désactivé par défaut.
 - `--representation=objects` : chaque état gardé en entier, comme en 4.1.8 : la référence à laquelle comparent les
-  tests différentiels. Le défaut est `compact` ([ADR 0015](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0015-compact-state.md)).
+  tests différentiels. Le défaut est `compact` ([ADR 0015](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0015-compact-state.md)).
 
 Ce que chacune change à un verdict est dans [Ce que prouve le solveur](FR-Creer-Ce-Que-Prouve-Le-Solveur#abstractions).
 
@@ -315,4 +321,4 @@ matrice des points de reprise) : chaque nuit, des minutes chacun. Voir
 
 ---
 
-[Modifier la source de cette page](https://github.com/wanoo/quest-n-click/edit/main/wiki/fr/create.solver-options.md) · [Signaler une erreur](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.solver-options%20(fr%2C%204.4.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.solver-options.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.solver-options%20(fr%2C%204.5.3))

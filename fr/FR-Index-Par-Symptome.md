@@ -1,6 +1,6 @@
 # Index par symptôme ou erreur
 
-> [English](EN-Index-By-Symptom) · Type : index · Public : joueur, administrateur, auteur, contributeur · Contexte : navigateur du joueur, dépôt du moteur, projet créé, Studio local, Studio hébergé, Reality Bridge · Statut : générée
+> [English](EN-Index-By-Symptom) · Index · Générée depuis les pages publiées
 
 ## Je vois…
 

@@ -1,17 +1,23 @@
 # Garanties
 
-> [English](EN-Bridge-Guarantees) · Type : explication + référence · Public : auteur, administrateur · Contexte : Reality Bridge · Statut : prête · S'applique depuis : 4.2.5
->
-> **Le Reality Bridge, profil `local` (SQLite)** · contrat : stable · vérifié par la CI (matrice de support de la 4.4.0, 2026-10-23) : Node 22.13+ avec node:sqlite, sous Ubuntu ; Chromium et WebKit de bout en bout · vérifications automatiques : jobs `reality`, `reality-xcheck` ; plan de CI `reality` ; 2 fichiers de tests · passes humaines : aucune · limites connues : `bridge-dedupe-retention`, `bridge-no-queue-for-connectors`, `bridge-tenant-isolation-scope`, `bridge-proof-scope`
->
-> **Le Reality Bridge, profil `distributed` (Postgres)** · contrat : expérimental · vérifié par la CI (matrice de support de la 4.4.0, 2026-10-23) : Postgres 16 en CI ; Le profil de qualification : HTTPS, trois instances (ops/qualify/) · vérifications automatiques : jobs `bridge-postgres`, `deployment-smoke` ; plan de CI `reality` ; 1 fichier de tests · passes humaines : `bridge-postgres-https` pas faite ([#77](https://github.com/wanoo/quest-n-click/issues/77)) · limites connues : `bridge-dedupe-retention`, `bridge-no-queue-for-connectors`, `bridge-tenant-isolation-scope`, `bridge-proof-scope`
->
-> **Les connecteurs (email, Telnet, SSH, Open Badges)** · contrat : expérimental · vérifié par la CI (matrice de support de la 4.4.0, 2026-10-23) : Node 22 sous Ubuntu (Telnet et SSH pas sous Windows) · vérifications automatiques : jobs `connectors`, `connector-archive-e2e` ; plan de CI `reality` ; 3 fichiers de tests · passes humaines : `connectors-real-security` pas faite ([#79](https://github.com/wanoo/quest-n-click/issues/79)) · limites connues : `bridge-dedupe-retention`, `bridge-no-queue-for-connectors`, `bridge-tenant-isolation-scope`, `bridge-proof-scope`
+> [English](EN-Bridge-Guarantees) · Explication + référence · Publiée, relue par une personne · S'applique depuis : 4.2.5
 
 Ce que le Reality Bridge et le joueur promettent à propos d’un signal : un doublon, l’ordre, une livraison répétée ou
 rejouée, un Bridge absent ou occupé, deux tenants côte à côte, et ce qu’un signal fait à la progression d’un jeu et à
 sa preuve. Chaque réponse est lue dans le code actuel et, quand un test le montre, rattachée à ce test. Chacune dit où
 elle s’arrête.
+
+<details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
+
+> Public : auteur, administrateur · Contexte : Reality Bridge
+>
+> **Le Reality Bridge, profil `local` (SQLite)** · contrat : stable · vérifié par la CI (matrice de support de la 4.4.0, 2026-10-23) : Node 22.13+ avec node:sqlite, sous Ubuntu ; Chromium et WebKit de bout en bout · vérifications automatiques : jobs `reality`, `reality-xcheck` ; plan de CI `reality` ; 2 fichiers de tests · passes humaines : aucune · limites connues : `bridge-dedupe-retention`, `bridge-no-queue-for-connectors`, `bridge-tenant-isolation-scope`, `bridge-proof-scope`
+>
+> **Le Reality Bridge, profil `distributed` (Postgres)** · contrat : expérimental · vérifié par la CI (matrice de support de la 4.4.0, 2026-10-23) : Postgres 16 en CI ; Le profil de qualification : HTTPS, trois instances (ops/qualify/) · vérifications automatiques : jobs `bridge-postgres`, `deployment-smoke` ; plan de CI `reality` ; 1 fichier de tests · passes humaines : `bridge-postgres-https` pas faite ([#77](https://github.com/Quest-n-Click/quest-n-click/issues/77)) · limites connues : `bridge-dedupe-retention`, `bridge-no-queue-for-connectors`, `bridge-tenant-isolation-scope`, `bridge-proof-scope`
+>
+> **Les connecteurs (email, Telnet, SSH, Open Badges)** · contrat : expérimental · vérifié par la CI (matrice de support de la 4.4.0, 2026-10-23) : Node 22 sous Ubuntu (Telnet et SSH pas sous Windows) · vérifications automatiques : jobs `connectors`, `connector-archive-e2e` ; plan de CI `reality` ; 3 fichiers de tests · passes humaines : `connectors-real-security` pas faite ([#79](https://github.com/Quest-n-Click/quest-n-click/issues/79)) · limites connues : `bridge-dedupe-retention`, `bridge-no-queue-for-connectors`, `bridge-tenant-isolation-scope`, `bridge-proof-scope`
+
+</details>
 
 <a name="at-a-glance"></a>
 
@@ -42,11 +48,11 @@ contraintes d’unicité sur `(tenant, player, dedupe_key)` et `(tenant, player,
 (`bridge/migrations/0001.up.sql`). Deux connecteurs, ou deux instances, qui proposent la même clé au même instant :
 une seule acceptation.
 
-> **Garantie** · `bridge-duplicate-200` · référencée · portée vérifiée par son auteur (IA), pas relue
+> **Garantie** · `bridge-duplicate-200` · référencée · exécutée sur `b061c4ae6fbe` · portée relue
 > Un signal proposé de nouveau avec une `dedupeKey` déjà acceptée pour ce joueur reçoit 200, avec la séquence du
 > premier signal et `"duplicate": true` ; le joueur ne le reçoit qu’une fois.
 
-> **Garantie** · `bridge-dedupe-concurrent` · référencée · portée vérifiée par son auteur (IA), pas relue
+> **Garantie** · `bridge-dedupe-concurrent` · référencée · exécutée sur `b061c4ae6fbe` · portée relue
 > Cinquante propositions d’une même clé en même temps donnent une acceptation et un identifiant ; cent clés
 > distinctes en même temps donnent les séquences 1 à 100, sans partage.
 
@@ -71,7 +77,7 @@ la suite contiguë.
 - Avec plusieurs instances, un signal accepté par l’une atteint le flux que tient une autre, dans l’ordre, une fois
   chacun.
 
-> **Garantie** · `bridge-sequences-contiguous` · référencée · portée vérifiée par son auteur (IA), pas relue
+> **Garantie** · `bridge-sequences-contiguous` · référencée · exécutée sur `b061c4ae6fbe` · portée relue
 > Quel que soit l’entrelacement des propositions concurrentes et de leurs répétitions, les séquences d’un joueur sont
 > 1..n sans trou ni doublon, et une `dedupeKey` n’est acceptée qu’une fois.
 
@@ -93,14 +99,14 @@ appliqué deux fois. Un signal est aussi une entrée de la session,
 `{ external: { id, sequence, signal, source, receivedAt, playerId } }` : `npm run replay` l’applique hors ligne, sans
 Bridge.
 
-> **Garantie** · `bridge-ack-after-durable-save` · référencée · portée vérifiée par son auteur (IA), pas relue
+> **Garantie** · `bridge-ack-after-durable-save` · référencée · exécutée sur `b061c4ae6fbe` · portée relue
 > Le client n’acquitte un signal qu’après que la sauvegarde qui le contient est durable, et seulement jusqu’au curseur
 > contigu.
 
-> **Garantie** · `bridge-resume-from-durable` · référencée · portée vérifiée par son auteur (IA), pas relue
+> **Garantie** · `bridge-resume-from-durable` · référencée · exécutée sur `b061c4ae6fbe` · portée relue
 > En polling, un signal remis au jeu et non acquitté est redemandé depuis le curseur acquitté.
 
-> **Garantie** · `bridge-session-replays-offline` · référencée · portée vérifiée par son auteur (IA), pas relue
+> **Garantie** · `bridge-session-replays-offline` · référencée · exécutée sur `b061c4ae6fbe` · portée relue
 > Une session qui contient des signaux se rejoue hors ligne, sans Bridge, jusqu’au même état.
 
 <a name="unavailability"></a>
@@ -122,7 +128,7 @@ continue, et ce qui arrive plus tard s’applique à son arrivée. Une instance 
 transaction est validée ou absente (`tests/bridge-fanout.test.ts` tue une instance sur trois pendant 1 000
 propositions).
 
-> **Garantie** · `bridge-busy-503` · référencée · portée vérifiée par son auteur (IA), pas relue
+> **Garantie** · `bridge-busy-503` · référencée · exécutée sur `b061c4ae6fbe` · portée relue
 > Un stockage SQLite occupé plus longtemps que son attente répond 503 avec `Retry-After: 1` en moins de deux secondes.
 > Une fois le verrou libre, la proposition suivante est acceptée avec la séquence 1.
 
@@ -147,11 +153,11 @@ tient plusieurs :
 - Un tenant d’un déploiement partagé signe des `WorldSignalV2`, qui nomment leur tenant : un signal de A présenté à un
   joueur de B est refusé `audience-mismatch`, même sous une clé d’événements partagée.
 
-> **Garantie** · `bridge-tenant-token-bound` · référencée · portée vérifiée par son auteur (IA), pas relue
+> **Garantie** · `bridge-tenant-token-bound` · référencée · exécutée sur `b061c4ae6fbe` · portée relue
 > Un jeton de connecteur lié à son tenant est refusé par un autre tenant (403), même quand les deux tenants partagent
 > une racine Biscuit.
 
-> **Garantie** · `bridge-tenant-routing` · référencée · portée vérifiée par son auteur (IA), pas relue
+> **Garantie** · `bridge-tenant-routing` · référencée · exécutée sur `b061c4ae6fbe` · portée relue
 > Un serveur qui tient plusieurs tenants route chaque requête par `Host`, par l’en-tête de tenant seulement quand il
 > est autorisé, et répond 404 à une requête qui ne nomme aucun de ses tenants.
 
@@ -180,10 +186,10 @@ Un signal arrive dans le jeu comme l’événement du même nom, comme une entr�
 - La sauvegarde et la session gardent l’identifiant du joueur, le curseur et les identifiants appliqués : jamais un
   jeton, un e-mail, un message ni une charge.
 
-> **Garantie** · `bridge-applied-once` · référencée · portée vérifiée par son auteur (IA), pas relue
+> **Garantie** · `bridge-applied-once` · référencée · exécutée sur `b061c4ae6fbe` · portée relue
 > Le moteur applique une fois un signal déclaré, l’inscrit dans la session et le sauvegarde avec l’état.
 
-> **Garantie** · `bridge-save-bound-to-player` · référencée · portée vérifiée par son auteur (IA), pas relue
+> **Garantie** · `bridge-save-bound-to-player` · référencée · exécutée sur `b061c4ae6fbe` · portée relue
 > La première livraison lie la sauvegarde à son joueur ; une livraison pour un autre joueur est un désaccord et ne
 > change rien.
 
@@ -209,10 +215,10 @@ un autre chemin (la solution de repli est déclarée sur une règle dont personn
 le témoin, ou faites de celle déclarée le passage obligé). Comment lire un résultat du solveur en général :
 [Ce que prouve le solveur](FR-Creer-Ce-Que-Prouve-Le-Solveur).
 
-> **Garantie** · `bridge-proof-closed` · référencée · portée vérifiée par son auteur (IA), pas relue
+> **Garantie** · `bridge-proof-closed` · référencée · exécutée sur `b061c4ae6fbe` · portée relue
 > Dans le monde fermé, le solveur finit le jeu par la solution de repli, jamais par un signal.
 
-> **Garantie** · `bridge-proof-adversarial` · référencée · portée vérifiée par son auteur (IA), pas relue
+> **Garantie** · `bridge-proof-adversarial` · référencée · exécutée sur `b061c4ae6fbe` · portée relue
 > Dans le monde adverse, les doublons et tous les ordres des signaux déclarés ne font jamais perdre la partie.
 
 La catégorie d’un speedrun dit ce qu’elle accepte de l’extérieur : `forbidden` (un signal dans le run est
@@ -222,7 +228,7 @@ sans preuve : `missing-reality-proof`) ou `live` (la même preuve, dans une cat�
 disponibilité d’un signal en direct ne se reproduisent pas ; sans les clés, le vérificateur ne peut pas conclure,
 `no-keyring`). Le détail : [Speedrun pour les auteurs](FR-Creer-Speedrun).
 
-> **Garantie** · `bridge-speedrun-reality-proof` · référencée · portée vérifiée par son auteur (IA), pas relue
+> **Garantie** · `bridge-speedrun-reality-proof` · référencée · exécutée sur `b061c4ae6fbe` · portée relue
 > Un run dont la preuve Reality manque reçoit le code `signal-missing`, une preuve modifiée `signal-signature`, et une
 > preuve signée par une autre clé le verdict `missing-reality-proof`. Sans trousseau, le verdict est `inconclusive`
 > (`no-keyring`).
@@ -261,4 +267,4 @@ pseudonymes, jamais un secret. Conservation, export et suppression :
 
 ---
 
-[Modifier la source de cette page](https://github.com/wanoo/quest-n-click/edit/main/wiki/fr/bridge.guarantees.md) · [Signaler une erreur](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20bridge.guarantees%20(fr%2C%204.4.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/bridge.guarantees.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20bridge.guarantees%20(fr%2C%204.5.3))

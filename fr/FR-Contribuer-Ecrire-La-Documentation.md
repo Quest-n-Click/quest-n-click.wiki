@@ -1,11 +1,17 @@
 # Écrire la documentation
 
-> [English](EN-Contribute-Writing-Documentation) · Type : procédure + référence · Public : contributeur · Contexte : dépôt du moteur · Statut : prête · S'applique depuis : 4.5.0
+> [English](EN-Contribute-Writing-Documentation) · Procédure + référence · Publiée, relue en partie par une personne · S'applique depuis : 4.5.0
 
 Comment la documentation de quest'n'click s'écrit, se vérifie et se publie : une seule source, `wiki/`, en anglais et en
 français, d'où sont générés le wiki GitHub, le site Pages par version, le bundle du paquet et les outils MCP de
 documentation. Cette page est d'abord la procédure pour écrire ou modifier une page, puis la référence de ce qu'une page
 et le manifeste peuvent contenir.
+
+<details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
+
+> Public : contributeur · Contexte : dépôt du moteur
+
+</details>
 
 <a name="what-you-get"></a>
 
@@ -107,8 +113,12 @@ Dans le dépôt du moteur, sur votre machine. Chaque commande `npm run wiki -- �
 ## Résultat attendu, et comment le vérifier
 
 `npm run wiki -- check` finit par `✔` et 0 erreur. `npm run wiki -- stats` montre la page dans son état. Quand la page
-répond à une vraie question, `npm run wiki -- acceptance` la trouve dans les trois premiers résultats de cette question
-([les commandes](#commands)).
+répond à une vraie question, `npm run wiki -- acceptance` la trouve dans les trois premiers résultats de cette question,
+et en premier pour une question marquée `top1` (un symptôme clair comme « pas de son », un message tapé en entier) ; le
+rapport donne à part le top 3 et le top 1 ([les commandes](#commands)). Ni l'un ni l'autre ne dit qu'un lecteur
+comprend la réponse ou sait la suivre : c'est le test du lecteur IA et les passes humaines. Ajoutez une nouvelle
+formulation à `questions.json` plutôt qu'aux alias de la page, pour que le test mesure encore des formulations pour
+lesquelles la page n'a pas été écrite.
 
 <a name="common-errors"></a>
 
@@ -254,7 +264,7 @@ Des citations avec un id, appariées par id entre les langues, et rendues par le
 > - version: 4.2.3
 > - volume: 508 lignes de journal
 > - conditions: les plus petits plans
-> - source: https://github.com/wanoo/quest-n-click/blob/<40-hex sha>/docs/dev/QUALIF-4.2.3-REFERENCE.md
+> - source: https://github.com/Quest-n-Click/quest-n-click/blob/<40-hex sha>/docs/dev/QUALIF-4.2.3-REFERENCE.md
 ```
 
 - **`[!LIMIT]`** : ce que la page ne couvre pas, ou là où une fonction s'arrête, dit simplement.
@@ -302,10 +312,13 @@ erreur pour `check --publish`. `wiki/reviews.json` consigne la même chose pour 
 du texte de la garantie et de son fichier de test).
 
 Chaque relecteur est `{ name, kind: human|ai, relation: author|independent, date }`, et les deux commandes exigent
-`--by`, `--kind` et `--relation`. Le même texte relu ajoute un relecteur ; un texte changé repart de zéro. Une page
-publiée demande une relecture par une personne (`kind: human`) pour chaque paire de traduction et chaque garantie ;
-d'ici là la page dit « vérifiée par son auteur (IA), non relue » (ou « vérifiée par une IA indépendante, non relue par
-une personne »), jamais « relue ».
+`--by`, `--kind` et `--relation`. Le même texte relu ajoute un relecteur ; un texte changé repart de zéro. Une garantie
+publiée demande une relecture par une personne (`kind: human`) ; d'ici là elle dit « vérifiée par son auteur (IA), pas
+relue » (ou « vérifiée par une IA indépendante, pas relue par une personne »), jamais « relue ». Une paire de
+traduction publiée demande un enregistrement, celui d'une IA compris : une paire vérifiée par une IA seulement
+n'arrête pas `check --publish`, qui dit combien il y en a parmi ses manques, et l'en-tête de la page dit qui l'a lue
+(« écrite et vérifiée par une IA, pas relue par une personne », « relue en partie par une personne »…). Seule une
+paire « à relire » l'arrête.
 
 > **Limite** · `ai-review-is-not-review`
 > La vérification par une IA de ce qu'elle a écrit se consigne en `--kind ai --relation author` et n'est jamais montrée
@@ -363,10 +376,10 @@ dérive : gardez-les étroites.
 
 ## Décisions et ADR
 
-- [ADR 0030](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0030-documentation-from-wiki-sources.md) : la documentation est générée depuis une seule
-  source dans le dépôt, et publiée par release ; D50 dans [`docs/dev/DECISIONS.md`](../../docs/dev/DECISIONS.md).
-- Le plan : [`docs/dev/PLAN-4.5-WIKI.md`](../../docs/dev/PLAN-4.5-WIKI.md).
+- [ADR 0030](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0030-documentation-from-wiki-sources.md) : la documentation est générée depuis une seule
+  source dans le dépôt, et publiée par release ; D50 dans [`docs/dev/DECISIONS.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/DECISIONS.md).
+- Le plan : [`docs/dev/PLAN-4.5-WIKI.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/PLAN-4.5-WIKI.md).
 
 ---
 
-[Modifier la source de cette page](https://github.com/wanoo/quest-n-click/edit/main/wiki/fr/contribute.writing-docs.md) · [Signaler une erreur](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.writing-docs%20(fr%2C%204.4.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/contribute.writing-docs.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.writing-docs%20(fr%2C%204.5.3))

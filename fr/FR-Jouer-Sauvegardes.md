@@ -1,12 +1,18 @@
 # Sauvegardes : emplacements, export et import
 
-> [English](EN-Play-Saves) · Type : procédure + explication · Public : joueur · Contexte : navigateur du joueur · Statut : prête · S'applique depuis : 4.1.15
->
-> **Le joueur (peintre DOM)** · contrat : stable · vérifié par la CI (matrice de support de la 4.4.0, 2026-10-23) : Chromium de bureau, souris et clavier ; Chromium et WebKit à la taille d'un téléphone, tactile et clavier (émulés) ; axe-core sur chaque écran (pas une conformité WCAG) · vérifications automatiques : jobs `e2e` ; plan de CI `e2e` ; 2 fichiers de tests · passes humaines : `phone-both-renderers` pas faite ([#83](https://github.com/wanoo/quest-n-click/issues/83)), `code-wheel-human` pas faite ([#78](https://github.com/wanoo/quest-n-click/issues/78)), `blind-playtesters` pas faite ([#76](https://github.com/wanoo/quest-n-click/issues/76)) · limites connues : `saves-device-only`
+> [English](EN-Play-Saves) · Procédure + explication · Publiée, relue par une personne · S'applique depuis : 4.1.15
 
 Comment un jeu quest'n'click garde votre progression, comment sauvegarder dans un emplacement, comment passer une
 sauvegarde sur un autre appareil, et ce que contient une sauvegarde. Les libellés cités sont ceux du jeu d’exemple en
 français ; un autre jeu peut les formuler autrement.
+
+<details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
+
+> Public : joueur · Contexte : navigateur du joueur
+>
+> **Le joueur (peintre DOM)** · contrat : stable · vérifié par la CI (matrice de support de la 4.4.0, 2026-10-23) : Chromium de bureau, souris et clavier ; Chromium et WebKit à la taille d'un téléphone, tactile et clavier (émulés) ; axe-core sur chaque écran (pas une conformité WCAG) · vérifications automatiques : jobs `e2e` ; plan de CI `e2e` ; 2 fichiers de tests · passes humaines : `phone-both-renderers` pas faite ([#83](https://github.com/Quest-n-Click/quest-n-click/issues/83)), `code-wheel-human` pas faite ([#78](https://github.com/Quest-n-Click/quest-n-click/issues/78)), `blind-playtesters` pas faite ([#76](https://github.com/Quest-n-Click/quest-n-click/issues/76)) · limites connues : `saves-device-only`
+
+</details>
 
 <a name="what-you-get"></a>
 
@@ -95,17 +101,28 @@ restent à part dans le navigateur) ni vos records de speedrun.
 
 Une sauvegarde écrite par n’importe quelle version 3.x ou 4.x du moteur se charge dans toute 4.x suivante : quand
 l’auteur change le jeu d’une façon qu’une ancienne sauvegarde ne peut pas suivre, le jeu la convertit lui-même. Quand
-une version plus récente d’un jeu n’a plus quelque chose que votre sauvegarde nomme (un objet, un lieu), la sauvegarde
-se charge quand même, sans cela, et le jeu affiche « Sauvegarde adaptée à cette version » avec ce qu’il a laissé de
-côté. Voir [Stabilité et support](FR-Demarrer-Stabilite#saves).
+une version plus récente d’un jeu n’a plus quelque chose que votre sauvegarde nomme, deux cas :
 
-> **Garantie** · `play-save-refused-untouched` · référencée · portée vérifiée par son auteur (IA), pas relue
+- **la salle où vous avez sauvegardé, ou le héros que vous jouiez, n’existe plus** : la sauvegarde est **refusée**
+  (« state.room: unknown current room … »), et la partie en cours reste telle quelle. Chargez un emplacement plus ancien
+  ou un fichier exporté ailleurs, ou prévenez l’auteur du jeu : une salle renommée avec une migration fait suivre la
+  sauvegarde, qui se charge ;
+- **autre chose a disparu** (un objet du sac, un lieu de la carte, une salle visitée, la position d’un personnage) : la
+  sauvegarde se charge sans cela, et le jeu affiche « Sauvegarde adaptée à cette version » avec ce qu’il a laissé de
+  côté.
+
+Voir [Stabilité et support](FR-Demarrer-Stabilite#saves), et pour un auteur [État et sauvegardes](FR-Creer-Etat-Et-Sauvegardes).
+
+> **Garantie** · `play-save-refused-untouched` · référencée · exécutée sur `b061c4ae6fbe` · portée relue
 > La sauvegarde d’un autre jeu, une sauvegarde abîmée, ou une sauvegarde dont la salle courante n’existe plus est
 > refusée, et la partie en cours reste telle quelle.
 
 > **Limite** · `saves-device-only`
-> Les sauvegardes vivent dans ce navigateur, sur cet appareil. Effacer les données du site, ou Safari qui efface un
-> site pas ouvert depuis sept jours, les supprime : exportez celles qui comptent.
+> Les sauvegardes vivent dans ce navigateur, sur cet appareil. Effacer les données du site les supprime. Dans un
+> onglet Safari, Safari peut aussi les effacer après sept jours d’utilisation de Safari sans visite du jeu ; un jeu
+> ajouté à l’écran d’accueil échappe à cette règle ([WebKit](https://webkit.org/tracking-prevention/)). Tout navigateur peut aussi évincer les données d’un site
+> quand l’appareil manque de place. Le projet n’a pas testé ces règles sur un vrai appareil : exportez les sauvegardes
+> qui comptent.
 
 <a name="expected-result"></a>
 
@@ -180,10 +197,10 @@ toucher à la session en cours. Le sujet complet, avec le type `Migration` :
 
 - [Stabilité et support](FR-Demarrer-Stabilite#saves) : quelles sauvegardes se chargent dans quelles versions.
 - [Confidentialité](FR-Jouer-Confidentialite#device) : ce qui reste sur l’appareil.
-- Le code : [`src/engine/core/save.ts`](../../src/engine/core/save.ts),
-  [`src/engine/dom/save-store.ts`](../../src/engine/dom/save-store.ts),
-  [`src/engine/dom/menus.ts`](../../src/engine/dom/menus.ts).
+- Le code : [`src/engine/core/save.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/core/save.ts),
+  [`src/engine/dom/save-store.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/dom/save-store.ts),
+  [`src/engine/dom/menus.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/dom/menus.ts).
 
 ---
 
-[Modifier la source de cette page](https://github.com/wanoo/quest-n-click/edit/main/wiki/fr/play.saves.md) · [Signaler une erreur](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20play.saves%20(fr%2C%204.4.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/play.saves.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20play.saves%20(fr%2C%204.5.3))

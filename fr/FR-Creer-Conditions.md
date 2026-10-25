@@ -1,11 +1,17 @@
 # Conditions
 
-> [English](EN-Create-Conditions) · Type : référence · Public : auteur · Contexte : dépôt du moteur, projet créé · Statut : prête · S'applique depuis : 4.3.0
+> [English](EN-Create-Conditions) · Référence · Publiée, relue par une personne · S'applique depuis : 4.3.0
 
 Une condition est une donnée : une chaîne pour un drapeau, un objet pour le reste, imbriqués avec `not`, `all` et
 `any`. Les règles (`if`), les commandes `if`, les sorties, les sujets, les indices (`until`), `visible`, les scripts
 (`while`, `waitUntil`), les écouteurs, les nouvelles de la carte, les objectifs et les buts des points de reprise en
 prennent tous une. La forme exacte de chaque condition est aussi dans la [référence du DSL](FR-Creer-Reference-DSL), générée.
+
+<details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
+
+> Public : auteur · Contexte : dépôt du moteur, projet créé
+
+</details>
 
 <a name="conditions"></a>
 
@@ -27,7 +33,7 @@ prennent tous une. La forme exacte de chaque condition est aussi dans la [réfé
 | `{ actorIn: ['grandpa', 'house'] }` | le personnage mobile est dans cette salle ([faire bouger les personnages](FR-Creer-Deplacer-Personnages)). |
 | `{ player: 'laverne' }` | ce personnage est celui que le joueur contrôle maintenant ([héros](FR-Creer-Heros)). |
 
-Le code est [`src/engine/core/cond.ts`](../../src/engine/core/cond.ts). L'explication de règle du Studio montre quelle
+Le code est [`src/engine/core/cond.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/core/cond.ts). L'explication de règle du Studio montre quelle
 partie d'une condition échoue, et pourquoi ([explication de règle](FR-Studio-Explication-Des-Regles)).
 
 ```room-example
@@ -66,7 +72,7 @@ partie d'une condition échoue, et pourquoi ([explication de règle](FR-Studio-E
 
 `{ seen: clé }` lit ce que la sauvegarde retient de ce qui n'arrive qu'une fois : un sujet entendu, un écouteur `once`
 déclenché, une option `once` choisie. Dans un jeu en schéma 3, les clés sont faites des ids stables
-([`src/engine/core/keys.ts`](../../src/engine/core/keys.ts)) :
+([`src/engine/core/keys.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/core/keys.ts)) :
 
 | Chose | Clé en schéma 3 | Clé sans ids (schéma 2) |
 |---|---|---|
@@ -95,10 +101,10 @@ gardé) : le journal ne reprend jamais un objectif accompli ([chapitres et objec
 
 ## Identifiants liés
 
-- `Cond` dans [`src/engine/core/types/content.ts`](../../src/engine/core/types/content.ts) ; `check` et `explainCond`
+- `Cond` dans [`src/engine/core/types/content.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/core/types/content.ts) ; `check` et `explainCond`
   dans `cond.ts`.
 - [Réactions](FR-Creer-Reactions), [commandes](FR-Creer-Commandes-Du-Jeu), [la référence du DSL](FR-Creer-Reference-DSL).
 
 ---
 
-[Modifier la source de cette page](https://github.com/wanoo/quest-n-click/edit/main/wiki/fr/create.conditions.md) · [Signaler une erreur](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.conditions%20(fr%2C%204.4.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.conditions.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.conditions%20(fr%2C%204.5.3))

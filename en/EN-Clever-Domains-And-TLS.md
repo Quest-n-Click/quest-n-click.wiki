@@ -1,11 +1,17 @@
 # Domains and TLS
 
-> [Français](FR-Clever-Domaines-Et-TLS) · Type: how-to · Audience: admin · Context: hosted Studio · Status: ready · Applies from: 4.2.3
->
-> **The Studio Server (hosted team Studio)** · contract: experimental · verified by CI (support matrix of 4.4.0, 2026-10-23): Postgres, S3 and Keycloak in CI; Chromium and Firefox (job studio-hosted); WebKit on macOS, by hand only · automated checks: jobs `studio-hosted`, `studio-install-smoke`; CI plan `studioHosted`; 3 test files · people's passes: `studio-hosted` not run ([#149](https://github.com/wanoo/quest-n-click/issues/149)), `studio-collab` not run ([#150](https://github.com/wanoo/quest-n-click/issues/150)), `studio-preview` not run ([#166](https://github.com/wanoo/quest-n-click/issues/166)), `studio-assets-hosted` not run ([#167](https://github.com/wanoo/quest-n-click/issues/167)), `studio-mcp-remote` not run ([#196](https://github.com/wanoo/quest-n-click/issues/196)), `studio-oidc-generic` not run ([#197](https://github.com/wanoo/quest-n-click/issues/197)) · known limits: `never-cleverapps`
+> [Français](FR-Clever-Domaines-Et-TLS) · How-to · Published, partly reviewed by a person · Applies from: 4.2.3
 
 The Studio and its game need two origins, and they must be two subdomains of one domain you own. This page gives
 them to the studio app, gives the worker its own name, and says why `*.cleverapps.io` names are not enough.
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: admin · Context: hosted Studio
+>
+> **The Studio Server (hosted team Studio)** · contract: experimental · verified by CI (support matrix of 4.4.0, 2026-10-23): Postgres, S3 and Keycloak in CI; Chromium and Firefox (job studio-hosted); WebKit on macOS, by hand only · automated checks: jobs `studio-hosted`, `studio-install-smoke`; CI plan `studioHosted`; 3 test files · people's passes: `studio-hosted` not run ([#149](https://github.com/Quest-n-Click/quest-n-click/issues/149)), `studio-collab` not run ([#150](https://github.com/Quest-n-Click/quest-n-click/issues/150)), `studio-preview` not run ([#166](https://github.com/Quest-n-Click/quest-n-click/issues/166)), `studio-assets-hosted` not run ([#167](https://github.com/Quest-n-Click/quest-n-click/issues/167)), `studio-mcp-remote` not run ([#196](https://github.com/Quest-n-Click/quest-n-click/issues/196)), `studio-oidc-generic` not run ([#197](https://github.com/Quest-n-Click/quest-n-click/issues/197)) · known limits: `never-cleverapps`
+
+</details>
 
 <a name="what-you-get"></a>
 
@@ -69,7 +75,10 @@ at your DNS provider.
 
 The game runs in a frame of the Studio, on `playUrl`, behind its own session cookie
 (`Secure; HttpOnly; SameSite=None; Partitioned`). With two subdomains of your domain, the Studio and the game are one
-**site**, and the frame keeps its cookie in every browser.
+**site**. Where that was checked, the frame keeps its cookie: the hosted e2e shows it in Chromium, Firefox and WebKit
+on macOS. Not everywhere: WebKit on Linux (GNOME Web) keeps no cookie a frame of another host sets, even on one site,
+and a real Safari on macOS and iOS has not been checked yet (the `studio-hosted` pass). One domain is the
+architecture to choose; it is not a proof on every browser.
 
 `cleverapps.io` is on the Public Suffix List (a private entry, Clever Cloud's): `studio-x.cleverapps.io` and
 `play-x.cleverapps.io` are **two sites**. The game's cookie then lives in a frame of another site only because it is
@@ -82,7 +91,7 @@ partitioned (CHIPS):
 > - version: 4.2.1
 > - volume: one page `/iframe-test`, three authentications per browser
 > - conditions: spike S, Clever Cloud test organisation, region par; browsers driven by Playwright; real Safari on macOS and iOS not measured
-> - source: [SPIKE-4.2.1-CLEVER.md §7](https://github.com/wanoo/quest-n-click/blob/e7132fe6cdc4b5c0d9d9b9496aa2fda7965fa405/docs/dev/SPIKE-4.2.1-CLEVER.md)
+> - source: [SPIKE-4.2.1-CLEVER.md §7](https://github.com/Quest-n-Click/quest-n-click/blob/e7132fe6cdc4b5c0d9d9b9496aa2fda7965fa405/docs/dev/SPIKE-4.2.1-CLEVER.md)
 
 > **Limit** · `never-cleverapps`
 > Never use two `*.cleverapps.io` names for `publicUrl` and `playUrl` in a deployment people use. The hosted e2e
@@ -127,11 +136,11 @@ The apps' domain lists in Clever Cloud, your DNS zone, and later the configurati
 
 ## References
 
-- The game origin's cookie: [`studio-server/src/server/play.ts`](../../studio-server/src/server/play.ts); the origins
-  checked: [`studio-server/src/server/config.ts`](../../studio-server/src/server/config.ts).
-- Spike S §7 and §9: [`docs/dev/SPIKE-4.2.1-CLEVER.md`](../../docs/dev/SPIKE-4.2.1-CLEVER.md).
+- The game origin's cookie: [`studio-server/src/server/play.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/server/play.ts); the origins
+  checked: [`studio-server/src/server/config.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/server/config.ts).
+- Spike S §7 and §9: [`docs/dev/SPIKE-4.2.1-CLEVER.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/SPIKE-4.2.1-CLEVER.md).
 - [Security](EN-Clever-Security), for the cookie policies.
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/clever.domains-tls.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20clever.domains-tls%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/clever.domains-tls.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20clever.domains-tls%20(en%2C%204.5.3))

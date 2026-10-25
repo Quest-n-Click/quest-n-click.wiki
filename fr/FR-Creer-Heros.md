@@ -1,12 +1,18 @@
 # Héros : plusieurs personnages et choix du héros
 
-> [English](EN-Create-Heroes) · Type : tutoriel + référence + explication · Public : auteur · Contexte : dépôt du moteur, projet créé · Statut : prête · S'applique depuis : 4.4.0
+> [English](EN-Create-Heroes) · Tutoriel + référence + explication · Publiée, relue par une personne · S'applique depuis : 4.4.0
 
 Un jeu peut avoir plus d’un héros, de deux façons différentes. **Choisir le héros** (4.3.0) : à la Nouvelle partie,
 le joueur choisit qui est le héros (un chevalier, une sorcière ou un robot ; un garçon ou une fille), et tout le jeu
 suit ce choix. **Plusieurs personnages jouables** (à la Day of the Tentacle) : le joueur passe d’un personnage à
 l’autre, chacun dans son propre lieu. Cette page déroule le premier avec le jeu d’exemple, puis donne la référence des
 deux et dit quand choisir l’un ou l’autre.
+
+<details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
+
+> Public : auteur · Contexte : dépôt du moteur, projet créé
+
+</details>
 
 <a name="what-you-will-build"></a>
 
@@ -164,7 +170,7 @@ look: { grandma: 'Grand-mère. La poussière {form?knight=le|witch=la|robot=le} 
   s’arrête au premier chemin gagnant ; `npm run solve -- --prove` vérifie chaque héros. Les sauvegardes gardent le
   drapeau, les checkpoints le prennent dans `flags`.
 
-> **Garantie** · `hero-choice-save-keeps-hero` · référencée · portée vérifiée par son auteur (IA), pas relue
+> **Garantie** · `hero-choice-save-keeps-hero` · référencée · exécutée sur `b061c4ae6fbe` · portée relue
 > Une sauvegarde garde le héros : le drapeau qui l’a choisi est dans l’état sauvegardé, si bien qu’une partie chargée
 > dans un nouveau moteur montre le même héros, avec son nom. Limite : le test charge une sauvegarde de la fixture des
 > héros (`tests/fixtures/heroes.ts`) dans la même version du moteur ; ce que devient une sauvegarde après une mise à
@@ -277,8 +283,8 @@ couverte par `*=` ne demande aucune copie. Le prix : un aiguillage n’est rempl
 > Rien dans l’interface du joueur ne change le héros en cours de partie : le choix se fait dans l’intro. Une commande
 > peut reposer le drapeau plus tard, et la variante suit alors, mais aucun écran ne le propose.
 
-La trace de conception : [ADR 0022](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0022-hero-choice.md), décision D49 dans
-[`docs/dev/DECISIONS.md`](../../docs/dev/DECISIONS.md).
+La trace de conception : [ADR 0022](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0022-hero-choice.md), décision D49 dans
+[`docs/dev/DECISIONS.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/DECISIONS.md).
 
 <a name="what-you-learned"></a>
 
@@ -300,4 +306,4 @@ La trace de conception : [ADR 0022](https://github.com/wanoo/quest-n-click/blob/
 
 ---
 
-[Modifier la source de cette page](https://github.com/wanoo/quest-n-click/edit/main/wiki/fr/create.heroes.md) · [Signaler une erreur](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.heroes%20(fr%2C%204.4.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.heroes.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.heroes%20(fr%2C%204.5.3))

@@ -1,12 +1,18 @@
 # Le jeu dans Git
 
-> [English](EN-Team-Game-In-Git) · Type : procédure + référence · Public : auteur, administrateur · Contexte : Studio hébergé · Statut : prête · S'applique depuis : 4.2.3
->
-> **Le Studio Server (Studio d'équipe hébergé)** · contrat : expérimental · vérifié par la CI (matrice de support de la 4.4.0, 2026-10-23) : Postgres, S3 et Keycloak en CI ; Chromium et Firefox (job studio-hosted) ; WebKit sous macOS, à la main seulement · vérifications automatiques : jobs `studio-hosted`, `studio-install-smoke` ; plan de CI `studioHosted` ; 3 fichiers de tests · passes humaines : `studio-hosted` pas faite ([#149](https://github.com/wanoo/quest-n-click/issues/149)), `studio-collab` pas faite ([#150](https://github.com/wanoo/quest-n-click/issues/150)), `studio-preview` pas faite ([#166](https://github.com/wanoo/quest-n-click/issues/166)), `studio-assets-hosted` pas faite ([#167](https://github.com/wanoo/quest-n-click/issues/167)), `studio-mcp-remote` pas faite ([#196](https://github.com/wanoo/quest-n-click/issues/196)), `studio-oidc-generic` pas faite ([#197](https://github.com/wanoo/quest-n-click/issues/197)) · limites connues : `git-limits`
+> [English](EN-Team-Game-In-Git) · Procédure + référence · Publiée, relue par une personne · S'applique depuis : 4.2.3
 
 Un Studio d'équipe peut pousser le jeu vers un dépôt Git et l'en réimporter. Un owner pousse en un commit les
 révisions confirmées depuis le dernier push, chaque auteur crédité ; un import remplace le jeu par une branche ou un
 commit. Le Studio ne force jamais un push et ne fait jamais de checkout.
+
+<details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
+
+> Public : auteur, administrateur · Contexte : Studio hébergé
+>
+> **Le Studio Server (Studio d'équipe hébergé)** · contrat : expérimental · vérifié par la CI (matrice de support de la 4.4.0, 2026-10-23) : Postgres, S3 et Keycloak en CI ; Chromium et Firefox (job studio-hosted) ; WebKit sous macOS, à la main seulement · vérifications automatiques : jobs `studio-hosted`, `studio-install-smoke` ; plan de CI `studioHosted` ; 3 fichiers de tests · passes humaines : `studio-hosted` pas faite ([#149](https://github.com/Quest-n-Click/quest-n-click/issues/149)), `studio-collab` pas faite ([#150](https://github.com/Quest-n-Click/quest-n-click/issues/150)), `studio-preview` pas faite ([#166](https://github.com/Quest-n-Click/quest-n-click/issues/166)), `studio-assets-hosted` pas faite ([#167](https://github.com/Quest-n-Click/quest-n-click/issues/167)), `studio-mcp-remote` pas faite ([#196](https://github.com/Quest-n-Click/quest-n-click/issues/196)), `studio-oidc-generic` pas faite ([#197](https://github.com/Quest-n-Click/quest-n-click/issues/197)) · limites connues : `git-limits`
+
+</details>
 
 <a name="what-you-get"></a>
 
@@ -20,7 +26,7 @@ Les fichiers du jeu dans un dossier de votre dépôt, un commit par push, chaque
 ## Contexte et versions
 
 Un Studio hébergé (le Studio Server), depuis la 4.2.3 (D44 : une clé de déploiement, un dépôt par instance). Le code
-est [`studio-server/src/server/git.ts`](../../studio-server/src/server/git.ts). Pousser et importer reviennent à un
+est [`studio-server/src/server/git.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/server/git.ts). Pousser et importer reviennent à un
 owner ; l'état est visible dès le rôle reviewer.
 
 <a name="prerequisites"></a>
@@ -104,7 +110,7 @@ Pousser et importer se font dans le Studio, onglet **Play**, panneau **Git**, ou
 - **Git tourne à part** : un environnement à lui (aucun secret de la plateforme), la clé dans un fichier le temps
   d'une commande, le clone dans `workDir/git`, refait quand le disque est neuf.
 
-> **Garantie** · `git-never-forced` · référencée · portée vérifiée par son auteur (IA), pas relue
+> **Garantie** · `git-never-forced` · référencée · exécutée sur `b061c4ae6fbe` · portée relue
 > Un push vers une branche qui a bougé depuis le dernier push du Studio est refusé, et la branche reste telle qu'elle
 > était.
 
@@ -155,10 +161,10 @@ pour revenir en arrière, importez un commit plus ancien, ou restaurez une sauve
 
 ## Références
 
-- [`tests/studio-git.test.ts`](../../tests/studio-git.test.ts).
+- [`tests/studio-git.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tests/studio-git.test.ts).
 - [Exporter le jeu et quitter l'installation](FR-Clever-Exporter-Et-Quitter).
 - [Rôles et actions](FR-Equipe-Roles#matrix-owner).
 
 ---
 
-[Modifier la source de cette page](https://github.com/wanoo/quest-n-click/edit/main/wiki/fr/team.game-in-git.md) · [Signaler une erreur](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20team.game-in-git%20(fr%2C%204.4.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/team.game-in-git.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20team.game-in-git%20(fr%2C%204.5.3))

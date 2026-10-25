@@ -1,11 +1,17 @@
 # The sealed ending
 
-> [Français](FR-Creer-Fin-Scellee) · Type: how-to · Audience: author · Context: engine repository, created project · Status: ready · Applies from: 4.1.2
+> [Français](FR-Creer-Fin-Scellee) · How-to · Published, reviewed by a person · Applies from: 4.1.2
 
 The sealed ending is an optional module: the last texts of your game (a scratch ticket, a headline, a final card with
 photos) are encrypted into one file with a password, so they are never in the game's code. A player who opens the
 built game's files reads nothing; the ending shows only when the game reaches it. This page sets it up, seals one
 outcome and checks that nothing leaked.
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: author · Context: engine repository, created project
+
+</details>
 
 <a name="what-you-get"></a>
 
@@ -92,7 +98,7 @@ cannot be read or decrypted, the game shows "…" instead of the ending.
    Fix the import path in the copy: the example imports `../../scripts/seal-types`; from `private/` it is
    `../../../scripts/seal-types`. Its `password` must be the same as `ending.password` in `games/<GAME>/game.ts` (or
    what the player will type). The demo game's example is
-   [`games/demo/ending.config.example.ts`](../../games/demo/ending.config.example.ts).
+   [`games/demo/ending.config.example.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/games/demo/ending.config.example.ts).
 
 <!-- step: seal -->
 2. **Seal one outcome.** Only the chosen outcome is encrypted:
@@ -119,7 +125,7 @@ cannot be read or decrypted, the game shows "…" instead of the ending.
 
 ## The configuration and the two commands
 
-The private configuration (`EndingConfig`, [`scripts/seal-types.ts`](../../scripts/seal-types.ts)):
+The private configuration (`EndingConfig`, [`scripts/seal-types.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/scripts/seal-types.ts)):
 
 | Field | Meaning |
 |---|---|
@@ -130,14 +136,14 @@ The private configuration (`EndingConfig`, [`scripts/seal-types.ts`](../../scrip
 | `lines` | common lines, added after the outcome's own |
 | `judgeGuess` | `false`: the sealed file does not carry the outcome, and the guess is not judged (a test version) |
 
-**`npm run seal -- --outcome=<key>`** ([`scripts/seal.ts`](../../scripts/seal.ts)) reads
+**`npm run seal -- --outcome=<key>`** ([`scripts/seal.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/scripts/seal.ts)) reads
 `games/<GAME>/private/ending.config.ts`; without it, it uses the committed example and warns ("using the EXAMPLE
 configuration"). A missing or unknown `--outcome` stops it with the list of keys. It encrypts `{ ticket, headline,
 message, photos, lines, outcome }` with AES-GCM (256-bit key derived from the password by PBKDF2, SHA-256, 120 000
 iterations; the password is compared without accents, case, spaces or punctuation) and writes
 `public/data/dossier.bin`.
 
-**`npm run check:spoilers`** ([`scripts/check-spoilers.ts`](../../scripts/check-spoilers.ts)) needs `dist/` (it stops
+**`npm run check:spoilers`** ([`scripts/check-spoilers.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/scripts/check-spoilers.ts)) needs `dist/` (it stops
 with "dist/ not found: run npm run build first."). It looks in every `.js`, `.html`, `.css`, `.json` and `.txt` file of
 `dist/` for every outcome's headline, ticket text (when longer than two words) and lines, and the first line of the
 message; it refuses a private file in `dist/` (a `private` folder, a `*ending.config*` or `*reveal.config*` file) and a
@@ -192,11 +198,11 @@ public/data/dossier.bin` brings back the committed file.
 
 ## References
 
-- [`src/engine/ending/seal.ts`](../../src/engine/ending/seal.ts) (the format and the encryption),
-  [`src/engine/ending/index.ts`](../../src/engine/ending/index.ts) (the player side).
+- [`src/engine/ending/seal.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/ending/seal.ts) (the format and the encryption),
+  [`src/engine/ending/index.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/ending/index.ts) (the player side).
 - [Built-in minigames](EN-Create-Minigames) (`scratch`), [Skin and fonts](EN-Create-Skin-And-Fonts) (the confetti and the
   sounds), [Game commands](EN-Create-Game-Commands).
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/create.sealed-ending.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.sealed-ending%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.sealed-ending.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.sealed-ending%20(en%2C%204.5.3))

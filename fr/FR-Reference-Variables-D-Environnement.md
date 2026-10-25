@@ -1,10 +1,34 @@
 # Variables d’environnement
 
-> [English](EN-Reference-Environment-Variables) · Type : référence · Public : auteur, administrateur, contributeur · Contexte : dépôt du moteur, projet créé, Studio hébergé, Reality Bridge · Statut : prête · S'applique depuis : 4.5.0
+> [English](EN-Reference-Environment-Variables) · Référence · Publiée, relue en partie par une personne · S'applique depuis : 4.5.0
 
 Toutes les variables d’environnement que lit quest-n-click, et celles que Clever Cloud et ses add-ons donnent au Studio
 hébergé. Chacune a sa propre section : liez-la sous la forme
 `reference.environment-variables.md#studio-session-key` (le nom en minuscules, `_` écrit `-`).
+
+<details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
+
+> Public : auteur, administrateur, contributeur · Contexte : dépôt du moteur, projet créé, Studio hébergé, Reality Bridge
+
+</details>
+
+<a name="quick-entry"></a>
+
+## Accès rapide, par tâche
+
+- **Déployer un Studio hébergé chez Clever Cloud** : vous posez [`STUDIO_SESSION_KEY`](#studio-session-key) et
+  [`STUDIO_WORKER_KEY`](#studio-worker-key) ; la base et le bucket viennent des add-ons liés, laissez donc
+  [`STUDIO_DATABASE_URL`](#studio-database-url) et [`STUDIO_S3_KEY_ID`](#studio-s3-key-id) vides là-bas
+  ([le premier déploiement](FR-Clever-Premier-Deploiement)).
+- **Changer une clé** : [`STUDIO_SESSION_KEY`](#studio-session-key), puis [la rotation des clés](FR-Clever-Renouveler-Les-Cles).
+- **Lire les métriques** : [`STUDIO_METRICS_TOKEN`](#studio-metrics-token), puis [la surveillance](FR-Clever-Supervision).
+- **Choisir le jeu sur lequel vous travaillez dans le dépôt du moteur** : [`GAME`](#game).
+- **Ouvrir le Studio ou le serveur de développement à votre réseau** : `npm run studio:lan` ou `npm run dev:lan`, qui
+  posent [`WEB_SCUMM_LAN`](#web-scumm-lan) pour vous ([tester sur un téléphone par le réseau local](FR-Creer-Telephone-En-Reseau-Local)).
+- **Stocker un Reality Bridge dans SQLite ou Postgres** : [`BRIDGE_STORE`](#bridge-store).
+- **Une variable croisée dans un message d'erreur** : cherchez son nom dans cette page (chacune a sa section), puis la
+  page de dépannage de son lieu : [Studio hébergé](FR-Clever-Depannage), [Studio local](FR-Studio-Depannage),
+  [Bridge](FR-Bridge-Depannage).
 
 <a name="how-to-read"></a>
 
@@ -42,7 +66,7 @@ Ce que lit l’application `studio-server` : sur Clever Cloud, posez-les avec `c
 Pas prise dans votre environnement : le Studio Server construit l’environnement de ses propres commandes `git`, y pose `GIT_DIR` sur le dépôt du jeu, et la retire pour `git init`. Une `GIT_DIR` à vous ne leur parvient jamais.
 
 - Origine : posée par le Studio Server lui-même.
-- Lue par : [`studio-server/src/server/git.ts`](../../studio-server/src/server/git.ts).
+- Lue par : [`studio-server/src/server/git.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/server/git.ts).
 
 <a name="studio-backup-cron"></a>
 
@@ -51,7 +75,7 @@ Pas prise dans votre environnement : le Studio Server construit l’environnemen
 `1` active la sauvegarde quotidienne vers le bucket que `clevercloud/cron.json` lance à 03:17 UTC (`ops/studio/backup-cron.sh`). À poser sur l’application studio seulement, jamais sur le worker.
 
 - Origine : vous la posez ; le code la lit.
-- Lue par : [`ops/studio/backup-cron.sh`](../../ops/studio/backup-cron.sh).
+- Lue par : [`ops/studio/backup-cron.sh`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/ops/studio/backup-cron.sh).
 
 <a name="studio-backup-keep"></a>
 
@@ -60,7 +84,7 @@ Pas prise dans votre environnement : le Studio Server construit l’environnemen
 Le nombre de sauvegardes que la sauvegarde quotidienne garde dans le bucket (`--keep`) ; 14 quand elle n’est pas posée.
 
 - Origine : vous la posez ; le code la lit.
-- Lue par : [`ops/studio/backup-cron.sh`](../../ops/studio/backup-cron.sh).
+- Lue par : [`ops/studio/backup-cron.sh`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/ops/studio/backup-cron.sh).
 
 <a name="studio-config"></a>
 
@@ -69,7 +93,7 @@ Le nombre de sauvegardes que la sauvegarde quotidienne garde dans le bucket (`--
 Le chemin du fichier de configuration, lu quand aucun `--config <fichier>` n’est donné. Il passe avant `STUDIO_CONFIG_JSON`.
 
 - Origine : vous la posez ; le code la lit.
-- Lue par : [`studio-server/src/server/main.ts`](../../studio-server/src/server/main.ts).
+- Lue par : [`studio-server/src/server/main.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/server/main.ts).
 
 <a name="studio-config-json"></a>
 
@@ -78,7 +102,7 @@ Le chemin du fichier de configuration, lu quand aucun `--config <fichier>` n’e
 Toute la configuration en JSON sur une ligne, pour une plateforme qui ne donne pas de fichier (Clever Cloud). Elle ne contient aucun secret ; le chargeur refuse une clé inconnue.
 
 - Origine : vous la posez ; le code la lit.
-- Lue par : [`studio-server/src/server/main.ts`](../../studio-server/src/server/main.ts).
+- Lue par : [`studio-server/src/server/main.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/server/main.ts).
 
 <a name="studio-database-url"></a>
 
@@ -89,7 +113,7 @@ L’URI de connexion PostgreSQL (`store.kind: postgres`). Sur Clever Cloud, ne l
 - Origine : vous la posez ; le code la lit.
 - Secret : oui, lue une fois au démarrage, puis retirée de l’environnement ; jamais journalisée.
 - Depuis un fichier : `STUDIO_DATABASE_URL_FILE` nomme un fichier où la lire à la place (mode 0600 sous Linux et macOS).
-- Lue par : [`studio-server/src/server/config.ts`](../../studio-server/src/server/config.ts).
+- Lue par : [`studio-server/src/server/config.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/server/config.ts).
 
 <a name="studio-git-key"></a>
 
@@ -100,7 +124,7 @@ Facultative (4.2.3) : la clé de déploiement SSH du dépôt Git du jeu (`git.re
 - Origine : vous la posez ; le code la lit.
 - Secret : oui, lue une fois au démarrage, puis retirée de l’environnement ; jamais journalisée.
 - Depuis un fichier : `STUDIO_GIT_KEY_FILE` nomme un fichier où la lire à la place (mode 0600 sous Linux et macOS).
-- Lue par : [`studio-server/src/server/config.ts`](../../studio-server/src/server/config.ts).
+- Lue par : [`studio-server/src/server/config.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/server/config.ts).
 
 <a name="studio-metrics-token"></a>
 
@@ -111,7 +135,7 @@ Facultative (4.2.3) : le jeton bearer de `GET /metrics`, 32 caractères ou plus.
 - Origine : vous la posez ; le code la lit.
 - Secret : oui, lue une fois au démarrage, puis retirée de l’environnement ; jamais journalisée.
 - Depuis un fichier : `STUDIO_METRICS_TOKEN_FILE` nomme un fichier où la lire à la place (mode 0600 sous Linux et macOS).
-- Lue par : [`studio-server/src/server/config.ts`](../../studio-server/src/server/config.ts).
+- Lue par : [`studio-server/src/server/config.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/server/config.ts).
 
 <a name="studio-oidc-client-secret"></a>
 
@@ -122,7 +146,7 @@ Le secret du fournisseur OpenID pour le client `studio`. Obligatoire quand la co
 - Origine : vous la posez ; le code la lit.
 - Secret : oui, lue une fois au démarrage, puis retirée de l’environnement ; jamais journalisée.
 - Depuis un fichier : `STUDIO_OIDC_CLIENT_SECRET_FILE` nomme un fichier où la lire à la place (mode 0600 sous Linux et macOS).
-- Lue par : [`studio-server/src/server/config.ts`](../../studio-server/src/server/config.ts).
+- Lue par : [`studio-server/src/server/config.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/server/config.ts).
 
 <a name="studio-s3-key-id"></a>
 
@@ -133,7 +157,7 @@ L’identifiant de clé d’accès S3 (Cellar) du bucket (`blobs.kind: s3`). Sur
 - Origine : vous la posez ; le code la lit.
 - Secret : oui, lue une fois au démarrage, puis retirée de l’environnement ; jamais journalisée.
 - Depuis un fichier : `STUDIO_S3_KEY_ID_FILE` nomme un fichier où la lire à la place (mode 0600 sous Linux et macOS).
-- Lue par : [`studio-server/src/server/config.ts`](../../studio-server/src/server/config.ts).
+- Lue par : [`studio-server/src/server/config.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/server/config.ts).
 
 <a name="studio-s3-key-secret"></a>
 
@@ -144,7 +168,7 @@ La clé secrète S3 (Cellar) du bucket. Sur Clever Cloud, `CELLAR_ADDON_KEY_SECR
 - Origine : vous la posez ; le code la lit.
 - Secret : oui, lue une fois au démarrage, puis retirée de l’environnement ; jamais journalisée.
 - Depuis un fichier : `STUDIO_S3_KEY_SECRET_FILE` nomme un fichier où la lire à la place (mode 0600 sous Linux et macOS).
-- Lue par : [`studio-server/src/server/config.ts`](../../studio-server/src/server/config.ts).
+- Lue par : [`studio-server/src/server/config.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/server/config.ts).
 
 <a name="studio-session-key"></a>
 
@@ -155,7 +179,7 @@ Les clés qui scellent les cookies de session des membres : une clé, ou plusieu
 - Origine : vous la posez ; le code la lit.
 - Secret : oui, lue une fois au démarrage, puis retirée de l’environnement ; jamais journalisée.
 - Depuis un fichier : `STUDIO_SESSION_KEY_FILE` nomme un fichier où la lire à la place (mode 0600 sous Linux et macOS).
-- Lue par : [`studio-server/src/server/config.ts`](../../studio-server/src/server/config.ts).
+- Lue par : [`studio-server/src/server/config.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/server/config.ts).
 
 <a name="studio-worker-key"></a>
 
@@ -166,7 +190,7 @@ La clé privée Ed25519 (PEM) qui signe les jobs envoyés au worker ; les retour
 - Origine : vous la posez ; le code la lit.
 - Secret : oui, lue une fois au démarrage, puis retirée de l’environnement ; jamais journalisée.
 - Depuis un fichier : `STUDIO_WORKER_KEY_FILE` nomme un fichier où la lire à la place (mode 0600 sous Linux et macOS).
-- Lue par : [`studio-server/src/server/config.ts`](../../studio-server/src/server/config.ts).
+- Lue par : [`studio-server/src/server/config.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/server/config.ts).
 
 <a name="web-scumm-studio-client"></a>
 
@@ -175,7 +199,7 @@ La clé privée Ed25519 (PEM) qui signe les jobs envoyés au worker ; les retour
 Le dossier de la page du Studio construite que le serveur sert, quand la configuration n’a pas de `clientDir` ; `.cache/studio-client` à côté du moteur par défaut. Le lanceur de l’archive de publication la pose.
 
 - Origine : vous la posez ; le code la lit.
-- Lue par : [`scripts/pack.mjs`](../../scripts/pack.mjs), [`studio-server/src/server/main.ts`](../../studio-server/src/server/main.ts).
+- Lue par : [`scripts/pack.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/scripts/pack.mjs), [`studio-server/src/server/main.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/server/main.ts).
 
 <a name="studio-worker"></a>
 
@@ -190,7 +214,7 @@ Ce que lit le worker de traitement (`npm run studio-worker`). Il ne détient auc
 Le nom du seul Studio dont ce worker exécute les jobs : le même que `worker.instance` dans la configuration du Studio.
 
 - Origine : vous la posez ; le code la lit.
-- Lue par : [`studio-server/src/worker/main.ts`](../../studio-server/src/worker/main.ts).
+- Lue par : [`studio-server/src/worker/main.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/worker/main.ts).
 
 <a name="worker-public-key"></a>
 
@@ -199,7 +223,7 @@ Le nom du seul Studio dont ce worker exécute les jobs : le même que `worker.in
 La clé publique Ed25519 (PEM) qui vérifie les jobs signés du Studio : le contenu de `studio-worker.pub`.
 
 - Origine : vous la posez ; le code la lit.
-- Lue par : [`studio-server/src/worker/main.ts`](../../studio-server/src/worker/main.ts).
+- Lue par : [`studio-server/src/worker/main.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/worker/main.ts).
 
 <a name="worker-public-key-file"></a>
 
@@ -208,7 +232,7 @@ La clé publique Ed25519 (PEM) qui vérifie les jobs signés du Studio : le cont
 Un fichier qui contient la clé publique, lu à la place de `WORKER_PUBLIC_KEY` quand elle est posée.
 
 - Origine : vous la posez ; le code la lit.
-- Lue par : [`studio-server/src/worker/main.ts`](../../studio-server/src/worker/main.ts).
+- Lue par : [`studio-server/src/worker/main.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/worker/main.ts).
 
 <a name="worker-python-path"></a>
 
@@ -217,7 +241,7 @@ Un fichier qui contient la clé publique, lu à la place de `WORKER_PUBLIC_KEY` 
 L’endroit où le hook de construction a installé les paquets Python des outils d’images ; `.python` dans le dossier du worker quand elle n’est pas posée.
 
 - Origine : vous la posez ; le code la lit.
-- Lue par : [`studio-server/src/worker/prepare.ts`](../../studio-server/src/worker/prepare.ts).
+- Lue par : [`studio-server/src/worker/prepare.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/worker/prepare.ts).
 
 <a name="clever-cloud"></a>
 
@@ -241,7 +265,7 @@ Clever Cloud les donne à une application, ou les lit lui-même pour la construi
 Le dossier de l’application sur l’instance ; la sauvegarde quotidienne s’y lance (`cd "$APP_HOME"` dans une session `clever ssh` aussi).
 
 - Origine : posée par Clever Cloud.
-- Lue par : [`ops/studio/backup-cron.sh`](../../ops/studio/backup-cron.sh).
+- Lue par : [`ops/studio/backup-cron.sh`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/ops/studio/backup-cron.sh).
 
 <a name="cc-health-check-path"></a>
 
@@ -265,7 +289,7 @@ Le chemin que Clever Cloud sonde avant d’envoyer du trafic à une nouvelle ins
 
 ### `CC_POST_BUILD_HOOK`
 
-Une commande que Clever Cloud lance après la construction : `npm run studio-client` sur l’application studio ; celle du worker installe les paquets Python de `ops/studio/worker-requirements.lock`.
+Une commande que Clever Cloud lance après la construction : `npm run studio-client` sur l’application studio ; celle du worker installe les paquets Python de `requirements.txt`, empreintes vérifiées.
 
 - Origine : posée par vous ; Clever Cloud la lit.
 - Lue par : aucun fichier du code ; la plateforme la lit.
@@ -288,7 +312,7 @@ L’identifiant de clé de l’add-on Cellar, lu quand `STUDIO_S3_KEY_ID` n’es
 - Origine : injectée par l’add-on Cellar de Clever Cloud.
 - Secret : oui, lue une fois au démarrage, puis retirée de l’environnement ; jamais journalisée.
 - Lue à la place de `STUDIO_S3_KEY_ID` quand `STUDIO_S3_KEY_ID` n’est pas posée.
-- Lue par : [`studio-server/src/server/config.ts`](../../studio-server/src/server/config.ts).
+- Lue par : [`studio-server/src/server/config.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/server/config.ts).
 
 <a name="cellar-addon-key-secret"></a>
 
@@ -299,7 +323,7 @@ La clé secrète de l’add-on Cellar, lue quand `STUDIO_S3_KEY_SECRET` n’est 
 - Origine : injectée par l’add-on Cellar de Clever Cloud.
 - Secret : oui, lue une fois au démarrage, puis retirée de l’environnement ; jamais journalisée.
 - Lue à la place de `STUDIO_S3_KEY_SECRET` quand `STUDIO_S3_KEY_SECRET` n’est pas posée.
-- Lue par : [`studio-server/src/server/config.ts`](../../studio-server/src/server/config.ts).
+- Lue par : [`studio-server/src/server/config.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/server/config.ts).
 
 <a name="instance-number"></a>
 
@@ -308,7 +332,7 @@ La clé secrète de l’add-on Cellar, lue quand `STUDIO_S3_KEY_SECRET` n’est 
 Le numéro de l’instance de l’application. La sauvegarde quotidienne ne tourne que sur l’instance `0`, pour que deux instances ne sauvegardent pas toutes les deux.
 
 - Origine : posée par Clever Cloud.
-- Lue par : [`ops/studio/backup-cron.sh`](../../ops/studio/backup-cron.sh).
+- Lue par : [`ops/studio/backup-cron.sh`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/ops/studio/backup-cron.sh).
 
 <a name="port"></a>
 
@@ -317,7 +341,7 @@ Le numéro de l’instance de l’application. La sauvegarde quotidienne ne tour
 Le port d’écoute. Clever Cloud la donne aux applications studio et worker ; ailleurs, 8080 quand elle n’est pas posée. Un `port` dans la configuration du Studio passe avant.
 
 - Origine : posée par l’hébergeur (Clever Cloud la donne).
-- Lue par : [`scripts/start.mjs`](../../scripts/start.mjs), [`studio-server/src/server/config.ts`](../../studio-server/src/server/config.ts), [`studio-server/src/worker/main.ts`](../../studio-server/src/worker/main.ts).
+- Lue par : [`scripts/start.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/scripts/start.mjs), [`studio-server/src/server/config.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/server/config.ts), [`studio-server/src/worker/main.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/worker/main.ts).
 
 <a name="postgresql-addon-uri"></a>
 
@@ -328,7 +352,7 @@ L’URI de connexion de l’add-on PostgreSQL. Le Studio Server la lit quand `ST
 - Origine : injectée par l’add-on PostgreSQL de Clever Cloud.
 - Secret : oui, lue une fois au démarrage, puis retirée de l’environnement ; jamais journalisée.
 - Lue à la place de `STUDIO_DATABASE_URL` quand `STUDIO_DATABASE_URL` n’est pas posée.
-- Lue par : [`studio-server/src/server/config.ts`](../../studio-server/src/server/config.ts).
+- Lue par : [`studio-server/src/server/config.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/server/config.ts).
 
 <a name="root"></a>
 
@@ -337,7 +361,7 @@ L’URI de connexion de l’add-on PostgreSQL. Le Studio Server la lit quand `ST
 Le dossier de l’application, utilisé par `clevercloud/cron.json` (les crons veulent des chemins absolus) et par le script de sauvegarde quand `APP_HOME` manque.
 
 - Origine : posée par Clever Cloud.
-- Lue par : [`clevercloud/cron.json`](../../clevercloud/cron.json), [`ops/studio/backup-cron.sh`](../../ops/studio/backup-cron.sh).
+- Lue par : [`clevercloud/cron.json`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/clevercloud/cron.json), [`ops/studio/backup-cron.sh`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/ops/studio/backup-cron.sh).
 
 <a name="local-tools"></a>
 
@@ -352,7 +376,7 @@ Lues par les commandes du moteur, le Studio local et son serveur MCP, dans le d�
 Le dossier des images et sons construits livrés, à la place de `public/assets` (les fichiers propres à une fixture de test).
 
 - Origine : vous la posez ; le code la lit.
-- Lue par : [`tools/game.ts`](../../tools/game.ts).
+- Lue par : [`tools/game.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/game.ts).
 
 <a name="dist-dir"></a>
 
@@ -361,7 +385,7 @@ Le dossier des images et sons construits livrés, à la place de `public/assets`
 Le dossier construit que mesure `npm run weight` ; `dist` quand elle n’est pas posée.
 
 - Origine : vous la posez ; le code la lit.
-- Lue par : [`tools/weight.ts`](../../tools/weight.ts).
+- Lue par : [`tools/weight.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/weight.ts).
 
 <a name="furnace-bin"></a>
 
@@ -370,7 +394,7 @@ Le dossier construit que mesure `npm run weight` ; `dist` quand elle n’est pas
 Le chemin de l’exécutable Furnace avec lequel la chaîne audio fait son rendu, quand il n’est pas là où `python -m mdpipe setup` l’a mis.
 
 - Origine : vous la posez ; le code la lit.
-- Lue par : [`tools/audio/mdpipe/render.py`](../../tools/audio/mdpipe/render.py).
+- Lue par : [`tools/audio/mdpipe/render.py`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/audio/mdpipe/render.py).
 
 <a name="game"></a>
 
@@ -379,7 +403,7 @@ Le chemin de l’exécutable Furnace avec lequel la chaîne audio fait son rendu
 Le jeu de `games/` sur lequel travaillent les commandes du dépôt du moteur (`GAME=reference npm run validate`). Sans elle, le dernier jeu choisi (`npm run game -- <id>`), puis `config.game` de `package.json`, puis `demo`.
 
 - Origine : vous la posez ; le code la lit.
-- Lue par : [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml), [`.github/workflows/prove.yml`](../../.github/workflows/prove.yml), [`scripts/e2e-studio.mjs`](../../scripts/e2e-studio.mjs), et 9 de plus.
+- Lue par : [`.github/workflows/ci.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/.github/workflows/ci.yml), [`.github/workflows/prove.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/.github/workflows/prove.yml), [`scripts/e2e-studio.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/scripts/e2e-studio.mjs), et 9 de plus.
 
 <a name="game-dir"></a>
 
@@ -388,7 +412,7 @@ Le jeu de `games/` sur lequel travaillent les commandes du dépôt du moteur (`G
 Le dossier de jeu sur lequel travaillent les outils, n’importe où sur le disque. Posée, c’est toujours le dossier lu, quoi que dise `GAME`, à la place de `games/<GAME>` ou du `game/` d’un projet créé ; sans `GAME`, l’identifiant du jeu est le nom du dossier.
 
 - Origine : vous la posez ; le code la lit.
-- Lue par : [`scripts/e2e-worker-container.ts`](../../scripts/e2e-worker-container.ts), [`scripts/ops-qualify/setup.mjs`](../../scripts/ops-qualify/setup.mjs), [`tools/assets.py`](../../tools/assets.py), et 3 de plus.
+- Lue par : [`scripts/e2e-worker-container.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/scripts/e2e-worker-container.ts), [`scripts/ops-qualify/setup.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/scripts/ops-qualify/setup.mjs), [`tools/assets.py`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/assets.py), et 3 de plus.
 
 <a name="proof-cache"></a>
 
@@ -397,7 +421,7 @@ Le dossier de jeu sur lequel travaillent les outils, n’importe où sur le disq
 `0` coupe le cache des résultats du solveur pour une exécution (comme `--no-cache`).
 
 - Origine : vous la posez ; le code la lit.
-- Lue par : [`tools/proof-cache.ts`](../../tools/proof-cache.ts).
+- Lue par : [`tools/proof-cache.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/proof-cache.ts).
 
 <a name="proof-cache-dir"></a>
 
@@ -406,7 +430,7 @@ Le dossier de jeu sur lequel travaillent les outils, n’importe où sur le disq
 L’endroit où vit le cache des résultats du solveur ; `.cache/proofs` du projet quand elle n’est pas posée.
 
 - Origine : vous la posez ; le code la lit.
-- Lue par : [`tools/proof-cache.ts`](../../tools/proof-cache.ts).
+- Lue par : [`tools/proof-cache.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/proof-cache.ts).
 
 <a name="python"></a>
 
@@ -415,7 +439,7 @@ L’endroit où vit le cache des résultats du solveur ; `.cache/proofs` du proj
 L’interpréteur Python que lance `quest-n-click assets` ; `python3` quand elle n’est pas posée.
 
 - Origine : vous la posez ; le code la lit.
-- Lue par : [`cli/quest-n-click.mjs`](../../cli/quest-n-click.mjs).
+- Lue par : [`cli/quest-n-click.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/cli/quest-n-click.mjs).
 
 <a name="web-scumm-allow-custom-provider"></a>
 
@@ -424,7 +448,7 @@ L’interpréteur Python que lance `quest-n-click assets` ; `python3` quand elle
 `1` permet à l’Assistant du Studio d’appeler une URL de fournisseur que vous saisissez vous-même ; refusé sinon.
 
 - Origine : vous la posez ; le code la lit.
-- Lue par : [`tools/studio/assistant.ts`](../../tools/studio/assistant.ts).
+- Lue par : [`tools/studio/assistant.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/studio/assistant.ts).
 
 <a name="web-scumm-dev-url"></a>
 
@@ -433,7 +457,7 @@ L’interpréteur Python que lance `quest-n-click assets` ; `python3` quand elle
 Le serveur de développement qu’ouvre l’outil MCP `screenshot` ; `http://localhost:5173/` quand elle n’est pas posée.
 
 - Origine : vous la posez ; le code la lit.
-- Lue par : [`tools/mcp/server.ts`](../../tools/mcp/server.ts).
+- Lue par : [`tools/mcp/server.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/mcp/server.ts).
 
 <a name="web-scumm-lan"></a>
 
@@ -442,7 +466,7 @@ Le serveur de développement qu’ouvre l’outil MCP `screenshot` ; `http://loc
 `1` fait écouter le serveur de développement et le Studio local sur le réseau local, derrière un jeton. `npm run dev:lan` et `studio:lan` la posent.
 
 - Origine : posée par `npm run dev:lan` et `studio:lan`.
-- Lue par : [`tools/studio/security.ts`](../../tools/studio/security.ts), [`vite.config.ts`](../../vite.config.ts).
+- Lue par : [`tools/studio/security.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/studio/security.ts), [`vite.config.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/vite.config.ts).
 
 <a name="web-scumm-project"></a>
 
@@ -451,7 +475,7 @@ Le serveur de développement qu’ouvre l’outil MCP `screenshot` ; `http://loc
 Le projet créé sur lequel travaillent les outils du moteur. La commande `quest-n-click` la pose sur le dossier où elle tourne ; vous ne la posez pas vous-même.
 
 - Origine : posée par la commande `quest-n-click`.
-- Lue par : [`tools/assets.py`](../../tools/assets.py), [`tools/game.ts`](../../tools/game.ts).
+- Lue par : [`tools/assets.py`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/assets.py), [`tools/game.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/game.ts).
 
 <a name="web-scumm-studio-hosts"></a>
 
@@ -460,7 +484,7 @@ Le projet créé sur lequel travaillent les outils du moteur. La commande `quest
 Les noms d’hôte auxquels répond le Studio local en mode réseau local, séparés par des virgules ; tout autre `Host` est refusé. `studio:lan` la pose d’après les adresses de la machine.
 
 - Origine : posée par `npm run dev:lan` et `studio:lan`.
-- Lue par : [`tools/studio/security.ts`](../../tools/studio/security.ts).
+- Lue par : [`tools/studio/security.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/studio/security.ts).
 
 <a name="web-scumm-studio-token"></a>
 
@@ -469,7 +493,7 @@ Les noms d’hôte auxquels répond le Studio local en mode réseau local, sépa
 Le jeton que demande le Studio local en mode réseau local. `studio:lan` en tire un au hasard sauf si vous la posez.
 
 - Origine : vous la posez ; le code la lit.
-- Lue par : [`tools/serve-args.ts`](../../tools/serve-args.ts), [`tools/studio/security.ts`](../../tools/studio/security.ts).
+- Lue par : [`tools/serve-args.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/serve-args.ts), [`tools/studio/security.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/studio/security.ts).
 
 <a name="build"></a>
 
@@ -484,7 +508,7 @@ Lues quand Vite construit le jeu, le Studio ou une prévisualisation. Les script
 Le sous-chemin sous lequel le jeu est servi (`/<dépôt>/` sur GitHub Pages) ; `/` quand elle n’est pas posée.
 
 - Origine : lue à la construction de la page ou du paquet.
-- Lue par : [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml), [`tools/vite/plugins.ts`](../../tools/vite/plugins.ts).
+- Lue par : [`tools/vite/plugins.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/vite/plugins.ts).
 
 <a name="base-url"></a>
 
@@ -493,7 +517,7 @@ Le sous-chemin sous lequel le jeu est servi (`/<dépôt>/` sur GitHub Pages) ; `
 La base pour laquelle la page a été construite, tirée de `BASE_PATH`.
 
 - Origine : posée par Vite (lue à la construction de la page ou du paquet).
-- Lue par : [`src/main.ts`](../../src/main.ts), [`src/studio/api.ts`](../../src/studio/api.ts), [`src/studio/game-origin.ts`](../../src/studio/game-origin.ts).
+- Lue par : [`src/main.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/main.ts), [`src/studio/api.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/studio/api.ts), [`src/studio/game-origin.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/studio/game-origin.ts).
 
 <a name="dev"></a>
 
@@ -502,7 +526,7 @@ La base pour laquelle la page a été construite, tirée de `BASE_PATH`.
 Vrai sous le serveur de développement (`npm run dev`), faux dans une version construite.
 
 - Origine : posée par Vite (lue à la construction de la page ou du paquet).
-- Lue par : [`src/main.ts`](../../src/main.ts).
+- Lue par : [`src/main.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/main.ts).
 
 <a name="studio"></a>
 
@@ -511,7 +535,7 @@ Vrai sous le serveur de développement (`npm run dev`), faux dans une version co
 `1` construit ou sert les pages du Studio à côté du jeu (`npm run studio`, le Studio de démonstration).
 
 - Origine : posée par les scripts npm (lue à la construction de la page ou du paquet).
-- Lue par : [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml), [`tools/vite/plugins.ts`](../../tools/vite/plugins.ts), [`vite.config.ts`](../../vite.config.ts).
+- Lue par : [`.github/workflows/ci.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/.github/workflows/ci.yml), [`tools/vite/plugins.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/vite/plugins.ts), [`vite.config.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/vite.config.ts).
 
 <a name="studio-client"></a>
 
@@ -520,7 +544,7 @@ Vrai sous le serveur de développement (`npm run dev`), faux dans une version co
 `1` ne construit que la page du Studio hébergé (`npm run studio-client`).
 
 - Origine : posée par `npm run studio-client` (lue à la construction de la page ou du paquet).
-- Lue par : [`vite.config.ts`](../../vite.config.ts).
+- Lue par : [`vite.config.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/vite.config.ts).
 
 <a name="vite-studio-demo"></a>
 
@@ -529,7 +553,7 @@ Vrai sous le serveur de développement (`npm run dev`), faux dans une version co
 `1` construit le Studio de démonstration, qui tourne dans le navigateur sans serveur (`npm run build:studio-demo`).
 
 - Origine : posée par `npm run build:studio-demo` (lue à la construction de la page ou du paquet).
-- Lue par : [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml), [`src/engine/dev/editor.ts`](../../src/engine/dev/editor.ts), [`src/main.ts`](../../src/main.ts), et 1 de plus.
+- Lue par : [`.github/workflows/ci.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/.github/workflows/ci.yml), [`src/engine/dev/editor.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/dev/editor.ts), [`src/main.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/main.ts), et 1 de plus.
 
 <a name="vite-studio-hosted"></a>
 
@@ -538,7 +562,7 @@ Vrai sous le serveur de développement (`npm run dev`), faux dans une version co
 `1` construit le Studio pour un Studio Server (`npm run studio-client`).
 
 - Origine : posée par `npm run studio-client` (lue à la construction de la page ou du paquet).
-- Lue par : [`src/studio/main.ts`](../../src/studio/main.ts).
+- Lue par : [`src/studio/main.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/studio/main.ts).
 
 <a name="vite-studio-preview"></a>
 
@@ -547,7 +571,7 @@ Vrai sous le serveur de développement (`npm run dev`), faux dans une version co
 `1` dans la prévisualisation d’une révision, que le worker construit avec les outils d’édition ; `0` dans une version publiée.
 
 - Origine : posée par le worker du Studio (lue à la construction de la page ou du paquet).
-- Lue par : [`src/main.ts`](../../src/main.ts), [`studio-server/src/worker/preview-build.ts`](../../studio-server/src/worker/preview-build.ts).
+- Lue par : [`src/main.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/main.ts), [`studio-server/src/worker/preview-build.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/worker/preview-build.ts).
 
 <a name="bridge"></a>
 
@@ -562,7 +586,7 @@ Lues par `quest-n-click-bridge` (ou `npm run bridge` dans le dépôt du moteur).
 Le stockage du Bridge quand aucun `--store=` n’est donné : `jsonl`, `sqlite`, `sqlite:<fichier>` ou une URL `postgres://`. Elle passe avant `store` de `config.json`.
 
 - Origine : vous la posez ; le code la lit.
-- Lue par : [`bridge/src/cli-store.ts`](../../bridge/src/cli-store.ts), [`tools/load-report.ts`](../../tools/load-report.ts).
+- Lue par : [`bridge/src/cli-store.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/bridge/src/cli-store.ts), [`tools/load-report.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/load-report.ts).
 
 <a name="bridge-store-file"></a>
 
@@ -571,7 +595,7 @@ Le stockage du Bridge quand aucun `--store=` n’est donné : `jsonl`, `sqlite`,
 Un fichier qui contient l’URL du stockage, lu quand `BRIDGE_STORE` est vide, pour qu’un mot de passe de base soit monté en fichier secret et n’apparaisse jamais dans une liste de processus.
 
 - Origine : vous la posez ; le code la lit.
-- Lue par : [`bridge/src/cli-store.ts`](../../bridge/src/cli-store.ts).
+- Lue par : [`bridge/src/cli-store.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/bridge/src/cli-store.ts).
 
 <a name="otel-exporter-otlp-endpoint"></a>
 
@@ -580,7 +604,7 @@ Un fichier qui contient l’URL du stockage, lu quand `BRIDGE_STORE` est vide, p
 L’adresse où le Bridge exporte ses mesures en OTLP, quand `@opentelemetry/sdk-node` est installé à côté ; rien n’est exporté sinon. Le SDK lit lui-même les autres variables `OTEL_*` standard.
 
 - Origine : vous la posez ; le code la lit.
-- Lue par : [`bridge/src/telemetry.ts`](../../bridge/src/telemetry.ts).
+- Lue par : [`bridge/src/telemetry.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/bridge/src/telemetry.ts).
 
 <a name="contributing"></a>
 
@@ -595,7 +619,7 @@ Lues seulement par les scripts de test, de CI et de publication du dépôt du mo
 Le module `pg` qu’importe `tools/backup-memory.ts`, quand ce n’est pas celui du dépôt.
 
 - Origine : vous la posez ; le code la lit.
-- Lue par : [`tools/backup-memory.ts`](../../tools/backup-memory.ts).
+- Lue par : [`tools/backup-memory.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/backup-memory.ts).
 
 <a name="bridge-pg-url"></a>
 
@@ -604,7 +628,7 @@ Le module `pg` qu’importe `tools/backup-memory.ts`, quand ce n’est pas celui
 Une URL PostgreSQL sur laquelle les tests font tourner le stockage du Bridge et les mutations ; ces tests sont sautés sans elle.
 
 - Origine : vous la posez ; le code la lit.
-- Lue par : [`.github/workflows/candidate.yml`](../../.github/workflows/candidate.yml), [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml), [`.github/workflows/mutation.yml`](../../.github/workflows/mutation.yml), et 3 de plus.
+- Lue par : [`.github/workflows/candidate.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/.github/workflows/candidate.yml), [`.github/workflows/ci.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/.github/workflows/ci.yml), [`.github/workflows/mutation.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/.github/workflows/mutation.yml), et 2 de plus.
 
 <a name="consumer-pg-url"></a>
 
@@ -613,7 +637,7 @@ Une URL PostgreSQL sur laquelle les tests font tourner le stockage du Bridge et 
 Une URL PostgreSQL sur laquelle `npm run external-consumer` fait aussi tourner le Bridge installé.
 
 - Origine : vous la posez ; le code la lit.
-- Lue par : [`.github/workflows/candidate.yml`](../../.github/workflows/candidate.yml), [`scripts/external-consumer.mjs`](../../scripts/external-consumer.mjs).
+- Lue par : [`.github/workflows/candidate.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/.github/workflows/candidate.yml), [`scripts/external-consumer.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/scripts/external-consumer.mjs).
 
 <a name="e2e-browser"></a>
 
@@ -622,7 +646,7 @@ Une URL PostgreSQL sur laquelle `npm run external-consumer` fait aussi tourner l
 Le navigateur dans lequel tourne un test de bout en bout (`chromium`, `firefox`, `webkit`) ; Chromium quand elle n’est pas posée.
 
 - Origine : vous la posez ; le code la lit.
-- Lue par : [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml), [`scripts/e2e-a11y.mjs`](../../scripts/e2e-a11y.mjs), [`scripts/e2e-pwa.mjs`](../../scripts/e2e-pwa.mjs), et 2 de plus.
+- Lue par : [`.github/workflows/ci.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/.github/workflows/ci.yml), [`scripts/e2e-a11y.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/scripts/e2e-a11y.mjs), [`scripts/e2e-pwa.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/scripts/e2e-pwa.mjs), et 2 de plus.
 
 <a name="e2e-cpu"></a>
 
@@ -631,7 +655,7 @@ Le navigateur dans lequel tourne un test de bout en bout (`chromium`, `firefox`,
 Un facteur de ralentissement du processeur pour les tests de bout en bout sous Chromium (`4` tourne quatre fois plus lentement).
 
 - Origine : vous la posez ; le code la lit.
-- Lue par : [`scripts/e2e/lib.mjs`](../../scripts/e2e/lib.mjs).
+- Lue par : [`scripts/e2e/lib.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/scripts/e2e/lib.mjs).
 
 <a name="e2e-debug"></a>
 
@@ -640,7 +664,7 @@ Un facteur de ralentissement du processeur pour les tests de bout en bout sous C
 Toute valeur fait afficher au test de bout en bout du Studio hébergé ce qu’il fait.
 
 - Origine : vous la posez ; le code la lit.
-- Lue par : [`scripts/e2e-studio-hosted.ts`](../../scripts/e2e-studio-hosted.ts).
+- Lue par : [`scripts/e2e-studio-hosted.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/scripts/e2e-studio-hosted.ts).
 
 <a name="e2e-input"></a>
 
@@ -649,7 +673,7 @@ Toute valeur fait afficher au test de bout en bout du Studio hébergé ce qu’i
 `keyboard` joue la soluce de bout en bout au clavier au lieu de touchers.
 
 - Origine : vous la posez ; le code la lit.
-- Lue par : [`scripts/e2e/lib.mjs`](../../scripts/e2e/lib.mjs).
+- Lue par : [`scripts/e2e/lib.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/scripts/e2e/lib.mjs).
 
 <a name="e2e-out"></a>
 
@@ -658,7 +682,7 @@ Toute valeur fait afficher au test de bout en bout du Studio hébergé ce qu’i
 L’endroit où un test de bout en bout écrit ses captures et ses rapports.
 
 - Origine : vous la posez ; le code la lit.
-- Lue par : [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml), [`scripts/e2e-a11y.mjs`](../../scripts/e2e-a11y.mjs), [`scripts/e2e/lib.mjs`](../../scripts/e2e/lib.mjs).
+- Lue par : [`.github/workflows/ci.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/.github/workflows/ci.yml), [`scripts/e2e-a11y.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/scripts/e2e-a11y.mjs), [`scripts/e2e/lib.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/scripts/e2e/lib.mjs).
 
 <a name="e2e-weight-debug"></a>
 
@@ -667,7 +691,7 @@ L’endroit où un test de bout en bout écrit ses captures et ses rapports.
 Toute valeur fait afficher à `e2e:weight` les requêtes qu’il a comptées.
 
 - Origine : vous la posez ; le code la lit.
-- Lue par : [`scripts/e2e-weight.mjs`](../../scripts/e2e-weight.mjs).
+- Lue par : [`scripts/e2e-weight.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/scripts/e2e-weight.mjs).
 
 <a name="gh-token"></a>
 
@@ -676,7 +700,7 @@ Toute valeur fait afficher à `e2e:weight` les requêtes qu’il a comptées.
 Le jeton GitHub de la commande `gh`. `tools/release/run-jobs.mjs` la lit avant `GITHUB_TOKEN` ; `npm run wiki -- publish` ne la lit que si `GITHUB_TOKEN` n’est pas posée.
 
 - Origine : vous la posez ; le code la lit.
-- Lue par : [`.github/workflows/candidate.yml`](../../.github/workflows/candidate.yml), [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml), [`.github/workflows/docs-publish.yml`](../../.github/workflows/docs-publish.yml), et 3 de plus.
+- Lue par : [`.github/workflows/candidate.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/.github/workflows/candidate.yml), [`.github/workflows/ci.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/.github/workflows/ci.yml), [`.github/workflows/docs-publish.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/.github/workflows/docs-publish.yml), et 3 de plus.
 
 <a name="github-token"></a>
 
@@ -685,7 +709,7 @@ Le jeton GitHub de la commande `gh`. `tools/release/run-jobs.mjs` la lit avant `
 Un jeton GitHub pour les outils de publication et de documentation. `npm run wiki -- publish` la lit avant `GH_TOKEN` (après la clé de déploiement `WIKI_DEPLOY_KEY`) ; `tools/release/run-jobs.mjs` ne la lit que si `GH_TOKEN` n’est pas posée. Sur un runner, GitHub Actions la donne.
 
 - Origine : vous la posez ; le code la lit.
-- Lue par : [`.github/workflows/docs-publish.yml`](../../.github/workflows/docs-publish.yml), [`tools/release/run-jobs.mjs`](../../tools/release/run-jobs.mjs), [`tools/wiki.ts`](../../tools/wiki.ts).
+- Lue par : [`.github/workflows/docs-publish.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/.github/workflows/docs-publish.yml), [`tools/release/run-jobs.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/release/run-jobs.mjs), [`tools/wiki.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/wiki.ts).
 
 <a name="mutation-set"></a>
 
@@ -694,7 +718,7 @@ Un jeton GitHub pour les outils de publication et de documentation. `npm run wik
 L’ensemble de tests qui juge un mutant (`core`, `reality`…) ; `core` quand elle n’est pas posée. `npm run test:mutation:*` la pose.
 
 - Origine : vous la posez ; le code la lit.
-- Lue par : [`vitest.mutation.config.ts`](../../vitest.mutation.config.ts).
+- Lue par : [`vitest.mutation.config.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/vitest.mutation.config.ts).
 
 <a name="needs"></a>
 
@@ -703,7 +727,7 @@ L’ensemble de tests qui juge un mutant (`core`, `reality`…) ; `core` quand e
 Les résultats des jobs d’un workflow, en JSON, que lit le verdict du candidat. Le workflow la pose.
 
 - Origine : vous la posez ; le code la lit.
-- Lue par : [`.github/workflows/candidate.yml`](../../.github/workflows/candidate.yml), [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml), [`tools/release/candidate.mjs`](../../tools/release/candidate.mjs).
+- Lue par : [`.github/workflows/candidate.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/.github/workflows/candidate.yml), [`.github/workflows/ci.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/.github/workflows/ci.yml), [`tools/release/candidate.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/release/candidate.mjs).
 
 <a name="qualify-app"></a>
 
@@ -712,7 +736,7 @@ Les résultats des jobs d’un workflow, en JSON, que lit le verdict du candidat
 Posée par `npm run ops:qualify` pour `ops/qualify/compose.yml` : l’arbre commité que lit le worker des speedruns.
 
 - Origine : posée par `npm run ops:qualify`.
-- Lue par : [`ops/qualify/compose.yml`](../../ops/qualify/compose.yml).
+- Lue par : [`ops/qualify/compose.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/ops/qualify/compose.yml).
 
 <a name="qualify-build"></a>
 
@@ -721,7 +745,7 @@ Posée par `npm run ops:qualify` pour `ops/qualify/compose.yml` : l’arbre comm
 Posée par `npm run ops:qualify` pour `ops/qualify/compose.yml` : le dossier du contexte de construction de l’image du Bridge.
 
 - Origine : posée par `npm run ops:qualify`.
-- Lue par : [`ops/qualify/compose.yml`](../../ops/qualify/compose.yml).
+- Lue par : [`ops/qualify/compose.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/ops/qualify/compose.yml).
 
 <a name="qualify-data"></a>
 
@@ -730,7 +754,7 @@ Posée par `npm run ops:qualify` pour `ops/qualify/compose.yml` : le dossier du 
 Posée par `npm run ops:qualify` pour `ops/qualify/compose.yml` : le dossier des données des deux tenants.
 
 - Origine : posée par `npm run ops:qualify`.
-- Lue par : [`ops/qualify/compose.yml`](../../ops/qualify/compose.yml).
+- Lue par : [`ops/qualify/compose.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/ops/qualify/compose.yml).
 
 <a name="qualify-gid"></a>
 
@@ -739,7 +763,7 @@ Posée par `npm run ops:qualify` pour `ops/qualify/compose.yml` : le dossier des
 Posée par `npm run ops:qualify` pour `ops/qualify/compose.yml` : l’identifiant de groupe des conteneurs (1000 par défaut).
 
 - Origine : posée par `npm run ops:qualify`.
-- Lue par : [`ops/qualify/compose.yml`](../../ops/qualify/compose.yml), [`scripts/ops-qualify/backup.mjs`](../../scripts/ops-qualify/backup.mjs).
+- Lue par : [`ops/qualify/compose.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/ops/qualify/compose.yml), [`scripts/ops-qualify/backup.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/scripts/ops-qualify/backup.mjs).
 
 <a name="qualify-modules"></a>
 
@@ -748,7 +772,7 @@ Posée par `npm run ops:qualify` pour `ops/qualify/compose.yml` : l’identifian
 Posée par `npm run ops:qualify` pour `ops/qualify/compose.yml` : les modules installés montés à côté.
 
 - Origine : posée par `npm run ops:qualify`.
-- Lue par : [`ops/qualify/compose.yml`](../../ops/qualify/compose.yml).
+- Lue par : [`ops/qualify/compose.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/ops/qualify/compose.yml).
 
 <a name="qualify-port"></a>
 
@@ -757,7 +781,7 @@ Posée par `npm run ops:qualify` pour `ops/qualify/compose.yml` : les modules in
 Posée par `npm run ops:qualify` pour `ops/qualify/compose.yml` : le port local du proxy (8443 par défaut).
 
 - Origine : posée par `npm run ops:qualify`.
-- Lue par : [`ops/qualify/compose.yml`](../../ops/qualify/compose.yml).
+- Lue par : [`ops/qualify/compose.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/ops/qualify/compose.yml).
 
 <a name="qualify-port-1"></a>
 
@@ -766,7 +790,7 @@ Posée par `npm run ops:qualify` pour `ops/qualify/compose.yml` : le port local 
 Posée par `npm run ops:qualify` pour `ops/qualify/compose.yml` : le deuxième port local du proxy (8444 par défaut).
 
 - Origine : posée par `npm run ops:qualify`.
-- Lue par : [`ops/qualify/compose.yml`](../../ops/qualify/compose.yml).
+- Lue par : [`ops/qualify/compose.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/ops/qualify/compose.yml).
 
 <a name="qualify-port-2"></a>
 
@@ -775,7 +799,7 @@ Posée par `npm run ops:qualify` pour `ops/qualify/compose.yml` : le deuxième p
 Posée par `npm run ops:qualify` pour `ops/qualify/compose.yml` : le troisième port local du proxy (8445 par défaut).
 
 - Origine : posée par `npm run ops:qualify`.
-- Lue par : [`ops/qualify/compose.yml`](../../ops/qualify/compose.yml).
+- Lue par : [`ops/qualify/compose.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/ops/qualify/compose.yml).
 
 <a name="qualify-port-3"></a>
 
@@ -784,7 +808,7 @@ Posée par `npm run ops:qualify` pour `ops/qualify/compose.yml` : le troisième 
 Posée par `npm run ops:qualify` pour `ops/qualify/compose.yml` : le quatrième port local du proxy (8446 par défaut).
 
 - Origine : posée par `npm run ops:qualify`.
-- Lue par : [`ops/qualify/compose.yml`](../../ops/qualify/compose.yml).
+- Lue par : [`ops/qualify/compose.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/ops/qualify/compose.yml).
 
 <a name="qualify-secrets"></a>
 
@@ -793,7 +817,7 @@ Posée par `npm run ops:qualify` pour `ops/qualify/compose.yml` : le quatrième 
 Posée par `npm run ops:qualify` pour `ops/qualify/compose.yml` : le dossier du mot de passe de la base et de l’URL du stockage.
 
 - Origine : posée par `npm run ops:qualify`.
-- Lue par : [`ops/qualify/compose.yml`](../../ops/qualify/compose.yml).
+- Lue par : [`ops/qualify/compose.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/ops/qualify/compose.yml).
 
 <a name="qualify-uid"></a>
 
@@ -802,7 +826,7 @@ Posée par `npm run ops:qualify` pour `ops/qualify/compose.yml` : le dossier du 
 Posée par `npm run ops:qualify` pour `ops/qualify/compose.yml` : l’identifiant d’utilisateur des conteneurs (1000 par défaut).
 
 - Origine : posée par `npm run ops:qualify`.
-- Lue par : [`ops/qualify/compose.yml`](../../ops/qualify/compose.yml), [`scripts/ops-qualify/backup.mjs`](../../scripts/ops-qualify/backup.mjs).
+- Lue par : [`ops/qualify/compose.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/ops/qualify/compose.yml), [`scripts/ops-qualify/backup.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/scripts/ops-qualify/backup.mjs).
 
 <a name="ship-pids"></a>
 
@@ -811,7 +835,7 @@ Posée par `npm run ops:qualify` pour `ops/qualify/compose.yml` : l’identifian
 Le dossier où `npm run ship` écrit ses identifiants de processus ; `.cache/pids` quand elle n’est pas posée.
 
 - Origine : vous la posez ; le code la lit.
-- Lue par : [`tools/release/lib.mjs`](../../tools/release/lib.mjs).
+- Lue par : [`tools/release/lib.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/release/lib.mjs).
 
 <a name="ship-trailers"></a>
 
@@ -820,7 +844,7 @@ Le dossier où `npm run ship` écrit ses identifiants de processus ; `.cache/pid
 Des lignes de pied supplémentaires que `npm run ship` ajoute à un commit de fusion, après `Agent: Claude`.
 
 - Origine : vous la posez ; le code la lit.
-- Lue par : [`tools/release/ship.mjs`](../../tools/release/ship.mjs).
+- Lue par : [`tools/release/ship.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/release/ship.mjs).
 
 <a name="studio-test-s3"></a>
 
@@ -829,16 +853,25 @@ Des lignes de pied supplémentaires que `npm run ship` ajoute à un commit de fu
 Le point d’accès S3, les identifiants et le bucket du stockage objet de la CI, en une URL, pour les tests du Studio hébergé.
 
 - Origine : vous la posez ; le code la lit.
-- Lue par : [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml), [`ops/studio/ci/s3-ready.ts`](../../ops/studio/ci/s3-ready.ts).
+- Lue par : [`.github/workflows/ci.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/.github/workflows/ci.yml), [`ops/studio/ci/s3-ready.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/ops/studio/ci/s3-ready.ts).
 
 <a name="web-scumm-repo"></a>
 
 ### `WEB_SCUMM_REPO`
 
-Le dépôt GitHub sur lequel travaillent les outils de publication ; `wanoo/quest-n-click` quand elle n’est pas posée.
+Le dépôt GitHub sur lequel travaillent les outils de publication ; `Quest-n-Click/quest-n-click` quand elle n’est pas posée.
 
 - Origine : vous la posez ; le code la lit.
-- Lue par : [`tools/release/lib.mjs`](../../tools/release/lib.mjs), [`tools/release/provenance.mjs`](../../tools/release/provenance.mjs).
+- Lue par : [`tools/release/lib.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/release/lib.mjs), [`tools/release/provenance.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/release/provenance.mjs).
+
+<a name="web-scumm-repo-id"></a>
+
+### `WEB_SCUMM_REPO_ID`
+
+L’id numérique que doit nommer le certificat de chaque attestation ; `1402166796` (ce dépôt, sous chacun de ses noms) quand elle n’est pas posée. Un fork qui ne pose que `WEB_SCUMM_REPO` n’est pas vérifié par id.
+
+- Origine : vous la posez ; le code la lit.
+- Lue par : [`tools/release/provenance.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/release/provenance.mjs).
 
 <a name="wiki-deploy-key"></a>
 
@@ -847,7 +880,7 @@ Le dépôt GitHub sur lequel travaillent les outils de publication ; `wanoo/ques
 La clé de déploiement SSH qui pousse la documentation vers le wiki GitHub (`npm run wiki -- publish`) ; `GITHUB_TOKEN` sert sans elle.
 
 - Origine : vous la posez ; le code la lit.
-- Lue par : [`.github/workflows/docs-publish.yml`](../../.github/workflows/docs-publish.yml), [`tools/wiki.ts`](../../tools/wiki.ts).
+- Lue par : [`.github/workflows/docs-publish.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/.github/workflows/docs-publish.yml), [`tools/wiki.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/wiki.ts).
 
 <a name="system"></a>
 
@@ -862,7 +895,7 @@ Personne ne les pose à la main : le système, npm, Vitest ou un runner GitHub s
 `true` sur un runner GitHub : les tests et les cliquets adaptent leur sortie et leurs limites.
 
 - Origine : posée par GitHub Actions.
-- Lue par : [`scripts/e2e-pwa.mjs`](../../scripts/e2e-pwa.mjs), [`scripts/e2e.mjs`](../../scripts/e2e.mjs), [`tools/coverage-ratchet.ts`](../../tools/coverage-ratchet.ts).
+- Lue par : [`scripts/e2e-pwa.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/scripts/e2e-pwa.mjs), [`scripts/e2e.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/scripts/e2e.mjs), [`tools/coverage-ratchet.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/coverage-ratchet.ts), et 1 de plus.
 
 <a name="github-api-url"></a>
 
@@ -871,7 +904,7 @@ Personne ne les pose à la main : le système, npm, Vitest ou un runner GitHub s
 L’adresse de l’API GitHub sur un runner.
 
 - Origine : posée par GitHub Actions.
-- Lue par : [`tools/release/run-jobs.mjs`](../../tools/release/run-jobs.mjs).
+- Lue par : [`tools/release/run-jobs.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/release/run-jobs.mjs).
 
 <a name="github-env"></a>
 
@@ -880,7 +913,7 @@ L’adresse de l’API GitHub sur un runner.
 Le fichier auquel une étape ajoute des lignes `NOM=valeur`, pour les étapes suivantes de son job.
 
 - Origine : posée par GitHub Actions.
-- Lue par : [`.github/workflows/candidate.yml`](../../.github/workflows/candidate.yml), [`.github/workflows/docs-publish.yml`](../../.github/workflows/docs-publish.yml), [`.github/workflows/release.yml`](../../.github/workflows/release.yml).
+- Lue par : [`.github/workflows/candidate.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/.github/workflows/candidate.yml), [`.github/workflows/docs-publish.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/.github/workflows/docs-publish.yml), [`.github/workflows/release.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/.github/workflows/release.yml).
 
 <a name="github-output"></a>
 
@@ -889,7 +922,25 @@ Le fichier auquel une étape ajoute des lignes `NOM=valeur`, pour les étapes su
 Le fichier où une étape écrit ses sorties.
 
 - Origine : posée par GitHub Actions.
-- Lue par : [`.github/workflows/candidate.yml`](../../.github/workflows/candidate.yml), [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml), [`.github/workflows/nightly.yml`](../../.github/workflows/nightly.yml), et 1 de plus.
+- Lue par : [`.github/workflows/candidate.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/.github/workflows/candidate.yml), [`.github/workflows/ci.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/.github/workflows/ci.yml), [`.github/workflows/nightly.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/.github/workflows/nightly.yml), et 1 de plus.
+
+<a name="github-repository"></a>
+
+### `GITHUB_REPOSITORY`
+
+Le dépôt où tourne un workflow (`owner/name`) ; le job `npm-stage` de release.yml y compare le `repository` de chaque paquet, comme le fait la provenance de npm, et `tools/release/main-ci.mjs` y liste les runs `ci` de main (4.5.3).
+
+- Origine : posée par GitHub Actions.
+- Lue par : [`.github/workflows/release.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/.github/workflows/release.yml), [`tools/release/main-ci.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/release/main-ci.mjs), [`tools/release/npm-stage.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/release/npm-stage.mjs).
+
+<a name="github-sha"></a>
+
+### `GITHUB_SHA`
+
+Le commit d’un lancement ; pour release.yml, lancé par le push du tag depuis la 4.5.3, le commit du tag, que nomme la provenance de npm : `npm-stage` l’écrit dans son résumé et le signale s’il n’est pas celui du tag.
+
+- Origine : posée par GitHub Actions.
+- Lue par : [`tools/release/npm-stage.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/release/npm-stage.mjs).
 
 <a name="github-step-summary"></a>
 
@@ -898,7 +949,7 @@ Le fichier où une étape écrit ses sorties.
 Le fichier où un job écrit son résumé ; `npm run ci:plan` y écrit le plan.
 
 - Origine : posée par GitHub Actions.
-- Lue par : [`.github/workflows/candidate.yml`](../../.github/workflows/candidate.yml), [`.github/workflows/nightly.yml`](../../.github/workflows/nightly.yml), [`tools/ci-plan.ts`](../../tools/ci-plan.ts).
+- Lue par : [`.github/workflows/candidate.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/.github/workflows/candidate.yml), [`.github/workflows/nightly.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/.github/workflows/nightly.yml), [`tools/ci-plan.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/ci-plan.ts), et 1 de plus.
 
 <a name="home"></a>
 
@@ -907,7 +958,7 @@ Le fichier où un job écrit son résumé ; `npm run ci:plan` y écrit le plan.
 Le dossier personnel de l’utilisateur. Le script de la chaîne A7 le refuse comme dossier de sortie ; le Studio Server donne à ses propres commandes `git` un `HOME` dans son dossier de travail, jamais le vôtre.
 
 - Origine : posée par le système d’exploitation.
-- Lue par : [`docs/dev/acceptance/a7-chain.sh`](../../docs/dev/acceptance/a7-chain.sh).
+- Lue par : [`.github/workflows/ci.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/.github/workflows/ci.yml), [`docs/dev/acceptance/a7-chain.sh`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/acceptance/a7-chain.sh).
 
 <a name="imageos"></a>
 
@@ -916,7 +967,16 @@ Le dossier personnel de l’utilisateur. Le script de la chaîne A7 le refuse co
 L’image du runner, notée à côté d’une mesure.
 
 - Origine : posée par GitHub Actions.
-- Lue par : [`tools/backup-memory.ts`](../../tools/backup-memory.ts), [`tools/load-median.ts`](../../tools/load-median.ts), [`tools/release/baseline.mjs`](../../tools/release/baseline.mjs).
+- Lue par : [`tools/backup-memory.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/backup-memory.ts), [`tools/load-median.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/load-median.ts), [`tools/release/baseline.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/release/baseline.mjs).
+
+<a name="npm-config-userconfig"></a>
+
+### `NPM_CONFIG_USERCONFIG`
+
+Le fichier de configuration utilisateur de npm ; `npm-stage` refuse celui qui contient un jeton d’authentification (OIDC seulement).
+
+- Origine : posée par npm, ou qui le lance.
+- Lue par : [`tools/release/npm-stage.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/release/npm-stage.mjs).
 
 <a name="path"></a>
 
@@ -925,7 +985,7 @@ L’image du runner, notée à côté d’une mesure.
 Le chemin de recherche du système. Le Studio Server et le worker la passent à leurs processus enfants, et rien d’autre de l’environnement.
 
 - Origine : posée par le système d’exploitation.
-- Lue par : [`bridge/src/runs.ts`](../../bridge/src/runs.ts), [`scripts/e2e-worker-container.ts`](../../scripts/e2e-worker-container.ts), [`scripts/studio-install-smoke.mjs`](../../scripts/studio-install-smoke.mjs), et 3 de plus.
+- Lue par : [`bridge/src/runs.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/bridge/src/runs.ts), [`scripts/e2e-worker-container.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/scripts/e2e-worker-container.ts), [`scripts/studio-install-smoke.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/scripts/studio-install-smoke.mjs), et 3 de plus.
 
 <a name="pwd"></a>
 
@@ -934,7 +994,7 @@ Le chemin de recherche du système. Le Studio Server et le worker la passent à 
 Le dossier courant du shell.
 
 - Origine : posée par le shell.
-- Lue par : [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml).
+- Lue par : [`.github/workflows/ci.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/.github/workflows/ci.yml).
 
 <a name="runner-os"></a>
 
@@ -943,7 +1003,16 @@ Le dossier courant du shell.
 Le système du runner, noté à côté d’une mesure.
 
 - Origine : posée par GitHub Actions.
-- Lue par : [`tools/backup-memory.ts`](../../tools/backup-memory.ts), [`tools/load-median.ts`](../../tools/load-median.ts), [`tools/release/baseline.mjs`](../../tools/release/baseline.mjs).
+- Lue par : [`tools/backup-memory.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/backup-memory.ts), [`tools/load-median.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/load-median.ts), [`tools/release/baseline.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/release/baseline.mjs).
+
+<a name="runner-temp"></a>
+
+### `RUNNER_TEMP`
+
+Le dossier temporaire du runner : la release y garde la réponse de la revalidation du site web.
+
+- Origine : posée par GitHub Actions.
+- Lue par : [`.github/workflows/release.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/.github/workflows/release.yml).
 
 <a name="systemroot"></a>
 
@@ -952,7 +1021,7 @@ Le système du runner, noté à côté d’une mesure.
 Le dossier de Windows ; les outils y trouvent `tar.exe`.
 
 - Origine : posée par Windows.
-- Lue par : [`scripts/lib/archive-harness.mjs`](../../scripts/lib/archive-harness.mjs), [`tools/field/field.ts`](../../tools/field/field.ts).
+- Lue par : [`scripts/lib/archive-harness.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/scripts/lib/archive-harness.mjs), [`tools/field/field.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/field/field.ts).
 
 <a name="vitest"></a>
 
@@ -961,7 +1030,7 @@ Le dossier de Windows ; les outils y trouvent `tar.exe`.
 Posée pendant que Vitest tourne : le plugin du Studio local ne lance alors rien.
 
 - Origine : posée par Vitest.
-- Lue par : [`tools/studio/plugin.ts`](../../tools/studio/plugin.ts).
+- Lue par : [`tools/studio/plugin.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/studio/plugin.ts).
 
 <a name="npm-lifecycle-event"></a>
 
@@ -970,7 +1039,7 @@ Posée pendant que Vitest tourne : le plugin du Studio local ne lance alors rien
 Le script npm en cours ; un outil qui écrit le jeu l’enregistre comme auteur du changement.
 
 - Origine : posée par npm.
-- Lue par : [`tools/game-write.ts`](../../tools/game-write.ts).
+- Lue par : [`tools/game-write.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/game-write.ts).
 
 <a name="workflows"></a>
 
@@ -985,7 +1054,7 @@ Posées et lues seulement par les workflows de `.github/workflows/` : une entré
 ci : `true` quand tous les contrôles tournent (un push, ou une pull request étiquetée `full-ci`).
 
 - Origine : posée par un workflow de `.github/workflows/` (CI et publications).
-- Lue par : [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml).
+- Lue par : [`.github/workflows/ci.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/.github/workflows/ci.yml).
 
 <a name="archive"></a>
 
@@ -994,7 +1063,7 @@ ci : `true` quand tous les contrôles tournent (un push, ou une pull request ét
 docs-publish : le chemin de l’archive à publier.
 
 - Origine : posée par un workflow de `.github/workflows/` (CI et publications).
-- Lue par : [`.github/workflows/docs-publish.yml`](../../.github/workflows/docs-publish.yml).
+- Lue par : [`.github/workflows/docs-publish.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/.github/workflows/docs-publish.yml).
 
 <a name="archive-sha"></a>
 
@@ -1003,7 +1072,7 @@ docs-publish : le chemin de l’archive à publier.
 docs-publish : le sha256 de cette archive.
 
 - Origine : posée par un workflow de `.github/workflows/` (CI et publications).
-- Lue par : [`.github/workflows/docs-publish.yml`](../../.github/workflows/docs-publish.yml).
+- Lue par : [`.github/workflows/docs-publish.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/.github/workflows/docs-publish.yml).
 
 <a name="called"></a>
 
@@ -1012,7 +1081,7 @@ docs-publish : le sha256 de cette archive.
 docs-publish : `true` quand release.yml l’appelle, avec une archive vérifiée.
 
 - Origine : posée par un workflow de `.github/workflows/` (CI et publications).
-- Lue par : [`.github/workflows/docs-publish.yml`](../../.github/workflows/docs-publish.yml).
+- Lue par : [`.github/workflows/docs-publish.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/.github/workflows/docs-publish.yml).
 
 <a name="candidate"></a>
 
@@ -1021,7 +1090,7 @@ docs-publish : `true` quand release.yml l’appelle, avec une archive vérifiée
 docs-publish : le lancement candidat dont le rapport de tests est lu.
 
 - Origine : posée par un workflow de `.github/workflows/` (CI et publications).
-- Lue par : [`.github/workflows/docs-publish.yml`](../../.github/workflows/docs-publish.yml), [`.github/workflows/release.yml`](../../.github/workflows/release.yml).
+- Lue par : [`.github/workflows/docs-publish.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/.github/workflows/docs-publish.yml), [`.github/workflows/release.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/.github/workflows/release.yml).
 
 <a name="dispatched-mode"></a>
 
@@ -1030,7 +1099,7 @@ docs-publish : le lancement candidat dont le rapport de tests est lu.
 docs-publish : le mode choisi à la main (`revision`, `rollback`, `promote`, `preview`).
 
 - Origine : posée par un workflow de `.github/workflows/` (CI et publications).
-- Lue par : [`.github/workflows/docs-publish.yml`](../../.github/workflows/docs-publish.yml).
+- Lue par : [`.github/workflows/docs-publish.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/.github/workflows/docs-publish.yml).
 
 <a name="docs-archive"></a>
 
@@ -1039,7 +1108,7 @@ docs-publish : le mode choisi à la main (`revision`, `rollback`, `promote`, `pr
 release : l’archive de documentation de la version, quand elle en a une.
 
 - Origine : posée par un workflow de `.github/workflows/` (CI et publications).
-- Lue par : [`.github/workflows/release.yml`](../../.github/workflows/release.yml).
+- Lue par : [`.github/workflows/release.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/.github/workflows/release.yml).
 
 <a name="extra-assets"></a>
 
@@ -1048,7 +1117,7 @@ release : l’archive de documentation de la version, quand elle en a une.
 release : les autres fichiers déposés avec la version.
 
 - Origine : posée par un workflow de `.github/workflows/` (CI et publications).
-- Lue par : [`.github/workflows/release.yml`](../../.github/workflows/release.yml).
+- Lue par : [`.github/workflows/release.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/.github/workflows/release.yml).
 
 <a name="file"></a>
 
@@ -1057,16 +1126,7 @@ release : les autres fichiers déposés avec la version.
 mutation : un seul fichier à muter, choisi à la main.
 
 - Origine : posée par un workflow de `.github/workflows/` (CI et publications).
-- Lue par : [`.github/workflows/mutation.yml`](../../.github/workflows/mutation.yml).
-
-<a name="full"></a>
-
-### `FULL`
-
-ci : `false` dans un lancement Pages seulement, qui saute alors ses autres étapes.
-
-- Origine : posée par un workflow de `.github/workflows/` (CI et publications).
-- Lue par : [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml).
+- Lue par : [`.github/workflows/mutation.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/.github/workflows/mutation.yml).
 
 <a name="in-candidate"></a>
 
@@ -1075,7 +1135,7 @@ ci : `false` dans un lancement Pages seulement, qui saute alors ses autres étap
 docs-publish : le lancement candidat que passe release.yml.
 
 - Origine : posée par un workflow de `.github/workflows/` (CI et publications).
-- Lue par : [`.github/workflows/docs-publish.yml`](../../.github/workflows/docs-publish.yml).
+- Lue par : [`.github/workflows/docs-publish.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/.github/workflows/docs-publish.yml).
 
 <a name="in-revision"></a>
 
@@ -1084,7 +1144,7 @@ docs-publish : le lancement candidat que passe release.yml.
 docs-publish : la révision de documentation que passe release.yml (`r1`).
 
 - Origine : posée par un workflow de `.github/workflows/` (CI et publications).
-- Lue par : [`.github/workflows/docs-publish.yml`](../../.github/workflows/docs-publish.yml).
+- Lue par : [`.github/workflows/docs-publish.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/.github/workflows/docs-publish.yml).
 
 <a name="in-sha"></a>
 
@@ -1093,7 +1153,7 @@ docs-publish : la révision de documentation que passe release.yml (`r1`).
 docs-publish : le commit du tag que passe release.yml.
 
 - Origine : posée par un workflow de `.github/workflows/` (CI et publications).
-- Lue par : [`.github/workflows/docs-publish.yml`](../../.github/workflows/docs-publish.yml).
+- Lue par : [`.github/workflows/docs-publish.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/.github/workflows/docs-publish.yml).
 
 <a name="in-sha256"></a>
 
@@ -1102,7 +1162,7 @@ docs-publish : le commit du tag que passe release.yml.
 docs-publish : le sha256 de l’archive vérifiée par `ship verify`.
 
 - Origine : posée par un workflow de `.github/workflows/` (CI et publications).
-- Lue par : [`.github/workflows/docs-publish.yml`](../../.github/workflows/docs-publish.yml).
+- Lue par : [`.github/workflows/docs-publish.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/.github/workflows/docs-publish.yml).
 
 <a name="in-tag"></a>
 
@@ -1111,7 +1171,7 @@ docs-publish : le sha256 de l’archive vérifiée par `ship verify`.
 docs-publish : le tag de version que passe release.yml.
 
 - Origine : posée par un workflow de `.github/workflows/` (CI et publications).
-- Lue par : [`.github/workflows/docs-publish.yml`](../../.github/workflows/docs-publish.yml).
+- Lue par : [`.github/workflows/docs-publish.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/.github/workflows/docs-publish.yml).
 
 <a name="mode"></a>
 
@@ -1120,7 +1180,7 @@ docs-publish : le tag de version que passe release.yml.
 docs-publish : le mode décidé pour le lancement, laissé aux étapes suivantes.
 
 - Origine : posée par un workflow de `.github/workflows/` (CI et publications).
-- Lue par : [`.github/workflows/docs-publish.yml`](../../.github/workflows/docs-publish.yml).
+- Lue par : [`.github/workflows/docs-publish.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/.github/workflows/docs-publish.yml).
 
 <a name="mutation"></a>
 
@@ -1129,7 +1189,7 @@ docs-publish : le mode décidé pour le lancement, laissé aux étapes suivantes
 ci : `true` quand une pull request étiquetée `full-ci` lance aussi les tests de mutation.
 
 - Origine : posée par un workflow de `.github/workflows/` (CI et publications).
-- Lue par : [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml).
+- Lue par : [`.github/workflows/ci.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/.github/workflows/ci.yml).
 
 <a name="npm-publish-node"></a>
 
@@ -1138,7 +1198,7 @@ ci : `true` quand une pull request étiquetée `full-ci` lance aussi les tests d
 release : la version de Node.js sur laquelle tourne la publication npm.
 
 - Origine : posée par un workflow de `.github/workflows/` (CI et publications).
-- Lue par : [`.github/workflows/release.yml`](../../.github/workflows/release.yml).
+- Lue par : [`.github/workflows/release.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/.github/workflows/release.yml).
 
 <a name="npm-publish-npm"></a>
 
@@ -1147,7 +1207,7 @@ release : la version de Node.js sur laquelle tourne la publication npm.
 release : la version de npm qui publie.
 
 - Origine : posée par un workflow de `.github/workflows/` (CI et publications).
-- Lue par : [`.github/workflows/release.yml`](../../.github/workflows/release.yml).
+- Lue par : [`.github/workflows/release.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/.github/workflows/release.yml).
 
 <a name="p"></a>
 
@@ -1156,16 +1216,7 @@ release : la version de npm qui publie.
 release : le préfixe des noms de fichiers de la version (`quest-n-click`).
 
 - Origine : posée par un workflow de `.github/workflows/` (CI et publications).
-- Lue par : [`.github/workflows/release.yml`](../../.github/workflows/release.yml).
-
-<a name="pages-only"></a>
-
-### `PAGES_ONLY`
-
-ci : `true` pour un lancement Pages seulement, qui reconstruit le site et `/docs/` et rien d’autre.
-
-- Origine : posée par un workflow de `.github/workflows/` (CI et publications).
-- Lue par : [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml).
+- Lue par : [`.github/workflows/release.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/.github/workflows/release.yml).
 
 <a name="postgres-db"></a>
 
@@ -1174,7 +1225,7 @@ ci : `true` pour un lancement Pages seulement, qui reconstruit le site et `/docs
 La base du conteneur de service PostgreSQL.
 
 - Origine : posée par un workflow de `.github/workflows/` (CI et publications).
-- Lue par : [`.github/workflows/candidate.yml`](../../.github/workflows/candidate.yml), [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml), [`.github/workflows/mutation.yml`](../../.github/workflows/mutation.yml), et 2 de plus.
+- Lue par : [`.github/workflows/candidate.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/.github/workflows/candidate.yml), [`.github/workflows/ci.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/.github/workflows/ci.yml), [`.github/workflows/mutation.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/.github/workflows/mutation.yml), et 1 de plus.
 
 <a name="postgres-password"></a>
 
@@ -1183,7 +1234,7 @@ La base du conteneur de service PostgreSQL.
 Le mot de passe du conteneur de service PostgreSQL, pour la CI seulement.
 
 - Origine : posée par un workflow de `.github/workflows/` (CI et publications).
-- Lue par : [`.github/workflows/candidate.yml`](../../.github/workflows/candidate.yml), [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml), [`.github/workflows/mutation.yml`](../../.github/workflows/mutation.yml), et 2 de plus.
+- Lue par : [`.github/workflows/candidate.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/.github/workflows/candidate.yml), [`.github/workflows/ci.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/.github/workflows/ci.yml), [`.github/workflows/mutation.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/.github/workflows/mutation.yml), et 1 de plus.
 
 <a name="postgres-user"></a>
 
@@ -1192,7 +1243,7 @@ Le mot de passe du conteneur de service PostgreSQL, pour la CI seulement.
 L’utilisateur du conteneur de service PostgreSQL, lu par son image.
 
 - Origine : posée par un workflow de `.github/workflows/` (CI et publications).
-- Lue par : [`.github/workflows/candidate.yml`](../../.github/workflows/candidate.yml), [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml), [`.github/workflows/mutation.yml`](../../.github/workflows/mutation.yml), et 2 de plus.
+- Lue par : [`.github/workflows/candidate.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/.github/workflows/candidate.yml), [`.github/workflows/ci.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/.github/workflows/ci.yml), [`.github/workflows/mutation.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/.github/workflows/mutation.yml), et 1 de plus.
 
 <a name="product-tag"></a>
 
@@ -1201,7 +1252,7 @@ L’utilisateur du conteneur de service PostgreSQL, lu par son image.
 docs-publish : le tag du produit que décrit la documentation.
 
 - Origine : posée par un workflow de `.github/workflows/` (CI et publications).
-- Lue par : [`.github/workflows/docs-publish.yml`](../../.github/workflows/docs-publish.yml).
+- Lue par : [`.github/workflows/docs-publish.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/.github/workflows/docs-publish.yml).
 
 <a name="profile"></a>
 
@@ -1210,7 +1261,7 @@ docs-publish : le tag du produit que décrit la documentation.
 candidate : le profil du test de déploiement, `full` lancé à la main, `short` sinon.
 
 - Origine : posée par un workflow de `.github/workflows/` (CI et publications).
-- Lue par : [`.github/workflows/candidate.yml`](../../.github/workflows/candidate.yml).
+- Lue par : [`.github/workflows/candidate.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/.github/workflows/candidate.yml).
 
 <a name="release-tag"></a>
 
@@ -1219,16 +1270,7 @@ candidate : le profil du test de déploiement, `full` lancé à la main, `short`
 docs-publish : la version GitHub qui porte l’archive (`v<v>` ou `docs-v<v>-r<n>`).
 
 - Origine : posée par un workflow de `.github/workflows/` (CI et publications).
-- Lue par : [`.github/workflows/docs-publish.yml`](../../.github/workflows/docs-publish.yml).
-
-<a name="remix-assets"></a>
-
-### `REMIX_ASSETS`
-
-release : les fichiers de remix ajoutés à la version, quand il y en a.
-
-- Origine : posée par un workflow de `.github/workflows/` (CI et publications).
-- Lue par : [`.github/workflows/release.yml`](../../.github/workflows/release.yml).
+- Lue par : [`.github/workflows/docs-publish.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/.github/workflows/docs-publish.yml).
 
 <a name="repo"></a>
 
@@ -1237,7 +1279,7 @@ release : les fichiers de remix ajoutés à la version, quand il y en a.
 Le dépôt où tourne le workflow (`propriétaire/nom`), pour ses appels à `gh`.
 
 - Origine : posée par un workflow de `.github/workflows/` (CI et publications).
-- Lue par : [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml), [`.github/workflows/docs-publish.yml`](../../.github/workflows/docs-publish.yml).
+- Lue par : [`.github/workflows/docs-publish.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/.github/workflows/docs-publish.yml).
 
 <a name="reused"></a>
 
@@ -1246,7 +1288,7 @@ Le dépôt où tourne le workflow (`propriétaire/nom`), pour ses appels à `gh`
 docs-publish : `true` quand une version déjà créée par un lancement précédent est réutilisée.
 
 - Origine : posée par un workflow de `.github/workflows/` (CI et publications).
-- Lue par : [`.github/workflows/docs-publish.yml`](../../.github/workflows/docs-publish.yml).
+- Lue par : [`.github/workflows/docs-publish.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/.github/workflows/docs-publish.yml).
 
 <a name="revision"></a>
 
@@ -1255,7 +1297,7 @@ docs-publish : `true` quand une version déjà créée par un lancement précéd
 docs-publish : la révision de documentation publiée (`r1`, `r2`…).
 
 - Origine : posée par un workflow de `.github/workflows/` (CI et publications).
-- Lue par : [`.github/workflows/docs-publish.yml`](../../.github/workflows/docs-publish.yml).
+- Lue par : [`.github/workflows/docs-publish.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/.github/workflows/docs-publish.yml).
 
 <a name="run"></a>
 
@@ -1264,7 +1306,7 @@ docs-publish : la révision de documentation publiée (`r1`, `r2`…).
 ci : si le plan demande les jobs Reality.
 
 - Origine : posée par un workflow de `.github/workflows/` (CI et publications).
-- Lue par : [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml).
+- Lue par : [`.github/workflows/ci.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/.github/workflows/ci.yml).
 
 <a name="run-id"></a>
 
@@ -1273,7 +1315,7 @@ ci : si le plan demande les jobs Reality.
 docs-publish : l’identifiant de ce lancement, l’identifiant de construction de l’archive.
 
 - Origine : posée par un workflow de `.github/workflows/` (CI et publications).
-- Lue par : [`.github/workflows/docs-publish.yml`](../../.github/workflows/docs-publish.yml).
+- Lue par : [`.github/workflows/docs-publish.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/.github/workflows/docs-publish.yml).
 
 <a name="run-ref"></a>
 
@@ -1282,7 +1324,7 @@ docs-publish : l’identifiant de ce lancement, l’identifiant de construction 
 docs-publish : la ref sur laquelle tourne le lancement, vérifiée selon son mode.
 
 - Origine : posée par un workflow de `.github/workflows/` (CI et publications).
-- Lue par : [`.github/workflows/docs-publish.yml`](../../.github/workflows/docs-publish.yml).
+- Lue par : [`.github/workflows/docs-publish.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/.github/workflows/docs-publish.yml).
 
 <a name="set"></a>
 
@@ -1291,7 +1333,7 @@ docs-publish : la ref sur laquelle tourne le lancement, vérifiée selon son mod
 mutation : l’ensemble de mutation choisi à la main.
 
 - Origine : posée par un workflow de `.github/workflows/` (CI et publications).
-- Lue par : [`.github/workflows/mutation.yml`](../../.github/workflows/mutation.yml).
+- Lue par : [`.github/workflows/mutation.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/.github/workflows/mutation.yml).
 
 <a name="sha"></a>
 
@@ -1300,7 +1342,25 @@ mutation : l’ensemble de mutation choisi à la main.
 release : le commit qu’a testé le lancement candidat.
 
 - Origine : posée par un workflow de `.github/workflows/` (CI et publications).
-- Lue par : [`.github/workflows/release.yml`](../../.github/workflows/release.yml).
+- Lue par : [`.github/workflows/release.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/.github/workflows/release.yml).
+
+<a name="site-revalidate-secret"></a>
+
+### `SITE_REVALIDATE_SECRET`
+
+release : le secret du dépôt envoyé en `Authorization: Bearer` à `/api/revalidate` du site web ; vide, l'appel est sauté avec un avis.
+
+- Origine : posée par un workflow de `.github/workflows/` (CI et publications).
+- Lue par : [`.github/workflows/release.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/.github/workflows/release.yml).
+
+<a name="site-url"></a>
+
+### `SITE_URL`
+
+release : le site web du projet que la release fait revalider (`<SITE_URL>/api/revalidate`) ; la variable de dépôt `SITE_URL`, sinon `https://quest-n-click.cleverapps.io`.
+
+- Origine : posée par un workflow de `.github/workflows/` (CI et publications).
+- Lue par : [`.github/workflows/release.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/.github/workflows/release.yml).
 
 <a name="store"></a>
 
@@ -1309,7 +1369,7 @@ release : le commit qu’a testé le lancement candidat.
 candidate : le stockage que mesure `tools/backup-memory.ts`, `sqlite` ou une URL PostgreSQL.
 
 - Origine : posée par un workflow de `.github/workflows/` (CI et publications).
-- Lue par : [`.github/workflows/candidate.yml`](../../.github/workflows/candidate.yml).
+- Lue par : [`.github/workflows/candidate.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/.github/workflows/candidate.yml).
 
 <a name="studio-test-captures"></a>
 
@@ -1318,7 +1378,7 @@ candidate : le stockage que mesure `tools/backup-memory.ts`, `sqlite` ou une URL
 ci : `1` garde les captures du test du Studio hébergé.
 
 - Origine : posée par un workflow de `.github/workflows/` (CI et publications).
-- Lue par : [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml).
+- Lue par : [`.github/workflows/ci.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/.github/workflows/ci.yml).
 
 <a name="studio-test-keycloak"></a>
 
@@ -1327,7 +1387,7 @@ ci : `1` garde les captures du test du Studio hébergé.
 ci : le service Keycloak avec lequel se connecte le test de bout en bout du Studio hébergé.
 
 - Origine : posée par un workflow de `.github/workflows/` (CI et publications).
-- Lue par : [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml).
+- Lue par : [`.github/workflows/ci.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/.github/workflows/ci.yml).
 
 <a name="studio-test-keycloak-admin"></a>
 
@@ -1336,7 +1396,7 @@ ci : le service Keycloak avec lequel se connecte le test de bout en bout du Stud
 ci : l’administrateur de ce Keycloak, pour la CI seulement.
 
 - Origine : posée par un workflow de `.github/workflows/` (CI et publications).
-- Lue par : [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml).
+- Lue par : [`.github/workflows/ci.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/.github/workflows/ci.yml).
 
 <a name="studio-test-pg-url"></a>
 
@@ -1345,7 +1405,7 @@ ci : l’administrateur de ce Keycloak, pour la CI seulement.
 ci : le service PostgreSQL qu’utilisent les tests du Studio hébergé.
 
 - Origine : posée par un workflow de `.github/workflows/` (CI et publications).
-- Lue par : [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml).
+- Lue par : [`.github/workflows/ci.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/.github/workflows/ci.yml).
 
 <a name="tag"></a>
 
@@ -1354,7 +1414,7 @@ ci : le service PostgreSQL qu’utilisent les tests du Studio hébergé.
 release : le tag publié.
 
 - Origine : posée par un workflow de `.github/workflows/` (CI et publications).
-- Lue par : [`.github/workflows/release.yml`](../../.github/workflows/release.yml).
+- Lue par : [`.github/workflows/release.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/.github/workflows/release.yml).
 
 <a name="target"></a>
 
@@ -1363,7 +1423,7 @@ release : le tag publié.
 docs-publish : le `<version>[-r<n>]` que vise un retour arrière ou une promotion.
 
 - Origine : posée par un workflow de `.github/workflows/` (CI et publications).
-- Lue par : [`.github/workflows/docs-publish.yml`](../../.github/workflows/docs-publish.yml).
+- Lue par : [`.github/workflows/docs-publish.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/.github/workflows/docs-publish.yml).
 
 <a name="version"></a>
 
@@ -1372,7 +1432,7 @@ docs-publish : le `<version>[-r<n>]` que vise un retour arrière ou une promotio
 docs-publish : la version du produit à publier (son entrée `version`).
 
 - Origine : posée par un workflow de `.github/workflows/` (CI et publications).
-- Lue par : [`.github/workflows/docs-publish.yml`](../../.github/workflows/docs-publish.yml).
+- Lue par : [`.github/workflows/docs-publish.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/.github/workflows/docs-publish.yml).
 
 <a name="want"></a>
 
@@ -1381,10 +1441,19 @@ docs-publish : la version du produit à publier (son entrée `version`).
 candidate : le SHA complet qu’un lancement à la main doit tester (son entrée `sha`).
 
 - Origine : posée par un workflow de `.github/workflows/` (CI et publications).
-- Lue par : [`.github/workflows/candidate.yml`](../../.github/workflows/candidate.yml).
+- Lue par : [`.github/workflows/candidate.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/.github/workflows/candidate.yml).
+
+<a name="web"></a>
+
+### `WEB`
+
+release : la démo du site web, `<P>-<tag>-web.tar.gz`, quand le candidat en a fait une (depuis la 4.5.2) ; vide avant.
+
+- Origine : posée par un workflow de `.github/workflows/` (CI et publications).
+- Lue par : [`.github/workflows/release.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/.github/workflows/release.yml).
 
 <!-- env:end -->
 
 ---
 
-[Modifier la source de cette page](https://github.com/wanoo/quest-n-click/edit/main/wiki/fr/reference.environment-variables.md) · [Signaler une erreur](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20reference.environment-variables%20(fr%2C%204.4.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/reference.environment-variables.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20reference.environment-variables%20(fr%2C%204.5.3))

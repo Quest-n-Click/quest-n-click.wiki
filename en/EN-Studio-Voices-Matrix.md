@@ -1,13 +1,19 @@
 # Voices and the heroes × languages matrix
 
-> [Français](FR-Studio-Matrice-Des-Voix) · Type: how-to · Audience: author · Context: local Studio · Status: ready · Applies from: 4.4.0
->
-> **The local Studio** · contract: stable · verified by CI (support matrix of 4.4.0, 2026-10-23): Chromium end to end (the Studio's checks); Windows: the unit suite only · automated checks: jobs `e2e`, `windows`; CI plan `e2e`, `windows`; 2 test files · people's passes: `studio-hero-matrix` not run ([#238](https://github.com/wanoo/quest-n-click/issues/238)) · known limits: `table-dev-server`, `matrix-bounds`
->
-> **Voices and music** · contract: stable · verified by CI (support matrix of 4.4.0, 2026-10-23): The music director in Chromium and WebKit · automated checks: jobs `e2e`; CI plan `e2e`; 2 test files · people's passes: `voices-listening` not run ([#87](https://github.com/wanoo/quest-n-click/issues/87)) · known limits: `table-dev-server`, `matrix-bounds`
+> [Français](FR-Studio-Matrice-Des-Voix) · How-to · Published, reviewed by a person · Applies from: 4.4.0
 
 The Voices tab holds the voice recording table, per language, and its second view, **Heroes × languages**: every line
 that depends on the hero, the text each hero reads in each language and the clip that plays, with what is missing.
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: author · Context: local Studio
+>
+> **The local Studio** · contract: stable · verified by CI (support matrix of 4.4.0, 2026-10-23): Chromium end to end (the Studio's checks); Windows: the unit suite only · automated checks: jobs `e2e`, `windows`; CI plan `e2e`, `windows`; 2 test files · people's passes: `studio-hero-matrix` not run ([#238](https://github.com/Quest-n-Click/quest-n-click/issues/238)) · known limits: `table-dev-server`, `matrix-bounds`
+>
+> **Voices and music** · contract: stable · verified by CI (support matrix of 4.4.0, 2026-10-23): The music director in Chromium and WebKit · automated checks: jobs `e2e`; CI plan `e2e`; 2 test files · people's passes: `voices-listening` not run ([#87](https://github.com/Quest-n-Click/quest-n-click/issues/87)) · known limits: `table-dev-server`, `matrix-bounds`
+
+</details>
 
 <a name="what-you-get"></a>
 
@@ -121,11 +127,11 @@ A status, actor or note change is undoable from the header during the session; o
 
 ## References
 
-- [`src/studio/voices.ts`](../../src/studio/voices.ts), [`src/studio/hero-matrix.ts`](../../src/studio/hero-matrix.ts),
-  [`src/engine/tools/hero-matrix.ts`](../../src/engine/tools/hero-matrix.ts), [`tools/voices.ts`](../../tools/voices.ts).
+- [`src/studio/voices.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/studio/voices.ts), [`src/studio/hero-matrix.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/studio/hero-matrix.ts),
+  [`src/engine/tools/hero-matrix.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/tools/hero-matrix.ts), [`tools/voices.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/voices.ts).
 - The routes `GET voices[/:lang]`, `PUT voices/:lang/:id`, `GET voices/:lang/csv` and `GET hero-matrix`
   (`{ langs, flags, columns, rows, truncated? }`): [Studio API](EN-Studio-API).
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/studio.voices-matrix.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.voices-matrix%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/studio.voices-matrix.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.voices-matrix%20(en%2C%204.5.3))

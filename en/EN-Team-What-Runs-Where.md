@@ -1,11 +1,17 @@
 # What runs where
 
-> [Français](FR-Equipe-Ce-Qui-Tourne-Ou) · Type: explanation · Audience: author, admin · Context: hosted Studio · Status: ready · Applies from: 4.2.1
->
-> **The Studio Server (hosted team Studio)** · contract: experimental · verified by CI (support matrix of 4.4.0, 2026-10-23): Postgres, S3 and Keycloak in CI; Chromium and Firefox (job studio-hosted); WebKit on macOS, by hand only · automated checks: jobs `studio-hosted`, `studio-install-smoke`; CI plan `studioHosted`; 3 test files · people's passes: `studio-hosted` not run ([#149](https://github.com/wanoo/quest-n-click/issues/149)), `studio-collab` not run ([#150](https://github.com/wanoo/quest-n-click/issues/150)), `studio-preview` not run ([#166](https://github.com/wanoo/quest-n-click/issues/166)), `studio-assets-hosted` not run ([#167](https://github.com/wanoo/quest-n-click/issues/167)), `studio-mcp-remote` not run ([#196](https://github.com/wanoo/quest-n-click/issues/196)), `studio-oidc-generic` not run ([#197](https://github.com/wanoo/quest-n-click/issues/197)) · known limits: `hosted-only`
+> [Français](FR-Equipe-Ce-Qui-Tourne-Ou) · Explanation · Published, reviewed by a person · Applies from: 4.2.1
 
 The team Studio, or Studio Server, puts one game's Studio online for a small team. This page shows its parts, where
 each runs, what each holds, and why it is cut that way.
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: author, admin · Context: hosted Studio
+>
+> **The Studio Server (hosted team Studio)** · contract: experimental · verified by CI (support matrix of 4.4.0, 2026-10-23): Postgres, S3 and Keycloak in CI; Chromium and Firefox (job studio-hosted); WebKit on macOS, by hand only · automated checks: jobs `studio-hosted`, `studio-install-smoke`; CI plan `studioHosted`; 3 test files · people's passes: `studio-hosted` not run ([#149](https://github.com/Quest-n-Click/quest-n-click/issues/149)), `studio-collab` not run ([#150](https://github.com/Quest-n-Click/quest-n-click/issues/150)), `studio-preview` not run ([#166](https://github.com/Quest-n-Click/quest-n-click/issues/166)), `studio-assets-hosted` not run ([#167](https://github.com/Quest-n-Click/quest-n-click/issues/167)), `studio-mcp-remote` not run ([#196](https://github.com/Quest-n-Click/quest-n-click/issues/196)), `studio-oidc-generic` not run ([#197](https://github.com/Quest-n-Click/quest-n-click/issues/197)) · known limits: `hosted-only`
+
+</details>
 
 <a name="overview"></a>
 
@@ -13,7 +19,7 @@ each runs, what each holds, and why it is cut that way.
 
 The Studio Server puts a game's Studio online for a small team. Everyone logs in through an OpenID Connect provider
 (Keycloak or another), works on the same game at the same time, and sees every change as it lands. It is the work of
-the 4.2.x line (plan [`docs/dev/PLAN-4.2.1-4.2.3-STUDIO-SERVER.md`](../../docs/dev/PLAN-4.2.1-4.2.3-STUDIO-SERVER.md)).
+the 4.2.x line (plan [`docs/dev/PLAN-4.2.1-4.2.3-STUDIO-SERVER.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/PLAN-4.2.1-4.2.3-STUDIO-SERVER.md)).
 
 Alone on your machine you do not need any of this: `npm run studio` stays as it was (see
 [The local Studio](EN-Studio-Overview)).
@@ -68,14 +74,14 @@ In words:
   it without a restart.
 - **The game's code never runs in the Studio.** A game is TypeScript: reading or validating it means running it. So
   validation, reads of the game module, previews, builds, lint, the solver and playtests go to `studio-worker`, which
-  holds no password, key or database access ([ADR 0028](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0028-studio-content-execution.md)).
+  holds no password, key or database access ([ADR 0028](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0028-studio-content-execution.md)).
 - **The game is played on another origin** (`playUrl`). Its code cannot act with a member's Studio session: the
   Studio's cookie never goes there, and no Studio API answers there.
 - **The provider gives identity only.** Roles, invitations and the audit live in the Studio's database
-  ([ADR 0027](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0027-studio-oidc-sessions-tokens.md)).
+  ([ADR 0027](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0027-studio-oidc-sessions-tokens.md)).
 - **One writer per project.** Every change is a transaction in a journal, every file belongs to one span, and one
   instance at a time serves writes, under a service lease in PostgreSQL
-  ([ADR 0025](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0025-studio-server.md)). The words are explained in
+  ([ADR 0025](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0025-studio-server.md)). The words are explained in
   [Concepts](EN-Team-Concepts).
 
 <a name="alternatives"></a>
@@ -107,13 +113,13 @@ In words:
 
 ## Decisions and ADRs
 
-- [ADR 0025: one shared game, edited live](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0025-studio-server.md)
-- [ADR 0026: saves across revisions](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0026-saves-across-revisions.md)
-- [ADR 0027: OIDC for who, the Studio for what](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0027-studio-oidc-sessions-tokens.md)
-- [ADR 0028: a worker without secrets](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0028-studio-content-execution.md)
-- [ADR 0029: the remote MCP](https://github.com/wanoo/quest-n-click/blob/8dc717c69acb62c4742b69c54a7e7dfb620f75d8/docs/dev/adr/0029-remote-mcp.md)
-- Decisions D39 to D47 in [`docs/dev/DECISIONS.md`](../../docs/dev/DECISIONS.md).
+- [ADR 0025: one shared game, edited live](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0025-studio-server.md)
+- [ADR 0026: saves across revisions](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0026-saves-across-revisions.md)
+- [ADR 0027: OIDC for who, the Studio for what](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0027-studio-oidc-sessions-tokens.md)
+- [ADR 0028: a worker without secrets](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0028-studio-content-execution.md)
+- [ADR 0029: the remote MCP](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0029-remote-mcp.md)
+- Decisions D39 to D47 in [`docs/dev/DECISIONS.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/DECISIONS.md).
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/team.what-runs-where.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20team.what-runs-where%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/team.what-runs-where.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20team.what-runs-where%20(en%2C%204.5.3))

@@ -1,12 +1,18 @@
 # Renouveler les clés
 
-> [English](EN-Clever-Key-Rotation) · Type : procédure · Public : administrateur · Contexte : Studio hébergé · Statut : prête · S'applique depuis : 4.2.3
->
-> **Le Studio Server (Studio d'équipe hébergé)** · contrat : expérimental · vérifié par la CI (matrice de support de la 4.4.0, 2026-10-23) : Postgres, S3 et Keycloak en CI ; Chromium et Firefox (job studio-hosted) ; WebKit sous macOS, à la main seulement · vérifications automatiques : jobs `studio-hosted`, `studio-install-smoke` ; plan de CI `studioHosted` ; 3 fichiers de tests · passes humaines : `studio-hosted` pas faite ([#149](https://github.com/wanoo/quest-n-click/issues/149)), `studio-collab` pas faite ([#150](https://github.com/wanoo/quest-n-click/issues/150)), `studio-preview` pas faite ([#166](https://github.com/wanoo/quest-n-click/issues/166)), `studio-assets-hosted` pas faite ([#167](https://github.com/wanoo/quest-n-click/issues/167)), `studio-mcp-remote` pas faite ([#196](https://github.com/wanoo/quest-n-click/issues/196)), `studio-oidc-generic` pas faite ([#197](https://github.com/wanoo/quest-n-click/issues/197)) · limites connues : `builds-old-key`
+> [English](EN-Clever-Key-Rotation) · Procédure · Publiée, relue par une personne · S'applique depuis : 4.2.3
 
 Comment remplacer chaque secret d’un Studio hébergé, et ce que chaque changement fait aux personnes connectées : la clé
 de session, la clé des jobs du worker, le secret client du fournisseur, la clé de déploiement Git et le jeton des
 métriques.
+
+<details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
+
+> Public : administrateur · Contexte : Studio hébergé
+>
+> **Le Studio Server (Studio d'équipe hébergé)** · contrat : expérimental · vérifié par la CI (matrice de support de la 4.4.0, 2026-10-23) : Postgres, S3 et Keycloak en CI ; Chromium et Firefox (job studio-hosted) ; WebKit sous macOS, à la main seulement · vérifications automatiques : jobs `studio-hosted`, `studio-install-smoke` ; plan de CI `studioHosted` ; 3 fichiers de tests · passes humaines : `studio-hosted` pas faite ([#149](https://github.com/Quest-n-Click/quest-n-click/issues/149)), `studio-collab` pas faite ([#150](https://github.com/Quest-n-Click/quest-n-click/issues/150)), `studio-preview` pas faite ([#166](https://github.com/Quest-n-Click/quest-n-click/issues/166)), `studio-assets-hosted` pas faite ([#167](https://github.com/Quest-n-Click/quest-n-click/issues/167)), `studio-mcp-remote` pas faite ([#196](https://github.com/Quest-n-Click/quest-n-click/issues/196)), `studio-oidc-generic` pas faite ([#197](https://github.com/Quest-n-Click/quest-n-click/issues/197)) · limites connues : `builds-old-key`
+
+</details>
 
 <a name="what-you-get"></a>
 
@@ -82,7 +88,7 @@ chaque session par le fournisseur (sous 5 min) ne peut plus ouvrir son jeton de 
 fin : le membre voit « the session can no longer be checked: log in again » (401) et se reconnecte. Les jetons Bearer
 de la CLI et du MCP ne sont pas scellés par cette clé et ne sont pas touchés.
 
-> **Garantie** · `unreadable-session-ends` · référencée · portée vérifiée par son auteur (IA), pas relue
+> **Garantie** · `unreadable-session-ends` · référencée · exécutée sur `b061c4ae6fbe` · portée relue
 > Une session dont le jeton de rafraîchissement scellé ne s’ouvre plus (sa clé a quitté le trousseau) prend fin à sa
 > vérification suivante, avec un 401, plutôt que de vivre sans vérification jusqu’à sa durée absolue.
 
@@ -207,17 +213,17 @@ clé de session retirée du trousseau ne peut pas être rendue aux sessions qu�
 
 ## Références
 
-- Le trousseau : [`studio-server/src/server/auth/store.ts`](../../studio-server/src/server/auth/store.ts) (`Sealer`) ;
-  les vérifications : [`studio-server/src/server/auth/gate.ts`](../../studio-server/src/server/auth/gate.ts) ; les
-  erreurs de rafraîchissement : [`studio-server/src/server/auth/oidc.ts`](../../studio-server/src/server/auth/oidc.ts) ;
-  les clés des jobs : [`studio-server/src/worker/job.ts`](../../studio-server/src/worker/job.ts) ; la signature des
-  builds : [`studio-server/src/server/builds.ts`](../../studio-server/src/server/builds.ts).
-- [`STUDIO_SESSION_KEY`](reference.environment-variables.md#studio-session-key),
-  [`STUDIO_WORKER_KEY`](reference.environment-variables.md#studio-worker-key),
-  [`STUDIO_GIT_KEY`](reference.environment-variables.md#studio-git-key),
-  [`STUDIO_METRICS_TOKEN`](reference.environment-variables.md#studio-metrics-token).
-- Le test derrière la garantie : [`tests/studio-auth.test.ts`](../../tests/studio-auth.test.ts).
+- Le trousseau : [`studio-server/src/server/auth/store.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/server/auth/store.ts) (`Sealer`) ;
+  les vérifications : [`studio-server/src/server/auth/gate.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/server/auth/gate.ts) ; les
+  erreurs de rafraîchissement : [`studio-server/src/server/auth/oidc.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/server/auth/oidc.ts) ;
+  les clés des jobs : [`studio-server/src/worker/job.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/worker/job.ts) ; la signature des
+  builds : [`studio-server/src/server/builds.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/server/builds.ts).
+- [`STUDIO_SESSION_KEY`](FR-Reference-Variables-D-Environnement#studio-session-key),
+  [`STUDIO_WORKER_KEY`](FR-Reference-Variables-D-Environnement#studio-worker-key),
+  [`STUDIO_GIT_KEY`](FR-Reference-Variables-D-Environnement#studio-git-key),
+  [`STUDIO_METRICS_TOKEN`](FR-Reference-Variables-D-Environnement#studio-metrics-token).
+- Le test derrière la garantie : [`tests/studio-auth.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tests/studio-auth.test.ts).
 
 ---
 
-[Modifier la source de cette page](https://github.com/wanoo/quest-n-click/edit/main/wiki/fr/clever.key-rotation.md) · [Signaler une erreur](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20clever.key-rotation%20(fr%2C%204.4.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/clever.key-rotation.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20clever.key-rotation%20(fr%2C%204.5.3))

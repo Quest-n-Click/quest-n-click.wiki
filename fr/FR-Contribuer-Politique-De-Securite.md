@@ -1,11 +1,17 @@
 # Politique de sécurité
 
-> [English](EN-Contribute-Security-Policy) · Type : référence · Public : administrateur, contributeur · Contexte : dépôt du moteur · Statut : prête · S'applique depuis : 4.2.5
+> [English](EN-Contribute-Security-Policy) · Référence · Publiée, relue en partie par une personne · S'applique depuis : 4.2.5
 
 Comment signaler une vulnérabilité de quest'n'click, quelles versions reçoivent un correctif, et ce à quoi les outils
-de développement font confiance ou non. Le fichier [`SECURITY.md`](../../SECURITY.md) du dépôt dit la même chose en
+de développement font confiance ou non. Le fichier [`SECURITY.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/SECURITY.md) du dépôt dit la même chose en
 anglais ; cette page en est la référence, dans les deux langues. La sécurité d'un Studio hébergé a sa propre page
 ([Sécurité sur Clever Cloud](FR-Clever-Securite)), celle du Reality Bridge aussi ([Sécurité du Bridge](FR-Bridge-Securite)).
+
+<details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
+
+> Public : administrateur, contributeur · Contexte : dépôt du moteur
+
+</details>
 
 <a name="reporting"></a>
 
@@ -13,7 +19,7 @@ anglais ; cette page en est la référence, dans les deux langues. La sécurité
 
 ### Forme
 
-Signalez-la en privé par la fonction **Security Advisory** de GitHub sur `wanoo/quest-n-click` (l'onglet Security du
+Signalez-la en privé par la fonction **Security Advisory** de GitHub sur `Quest-n-Click/quest-n-click` (l'onglet Security du
 dépôt, « Report a vulnerability »), jamais dans une issue publique.
 
 ### Ce qu'il faut joindre
@@ -28,8 +34,20 @@ N'y mettez ni clés de fournisseur ni assets de jeu privés.
 
 ## Versions prises en charge
 
-Les correctifs de sécurité visent la **dernière ligne de releases**. Une ligne plus ancienne n'en reçoit pas : mettez à
-jour ([Mettre à jour](FR-Installer-Mise-A-Jour)).
+La dernière mineure de la majeure en cours reçoit tous les correctifs, ceux de sécurité compris. Chaque mineure plus
+ancienne reçoit les correctifs de sécurité pendant trois mois après la mineure qui l'a suivie ; ensuite, mettez à jour
+([Mettre à jour](FR-Installer-Mise-A-Jour)). À la 4.5.0 (23 octobre 2026), le même tableau que
+[Stabilité et support](FR-Demarrer-Stabilite#versions) :
+
+| Ligne | Correctifs de sécurité jusqu'au |
+| --- | --- |
+| 4.5 | la mineure suivante, puis trois mois de plus |
+| 4.4 | 23 janvier 2027 |
+| 4.3 | 22 janvier 2027 |
+| 4.2.5 | 21 janvier 2027, sur une branche partie de `v4.2.5` |
+
+Le correctif d'une ligne plus ancienne se fait sur une branche partie de son dernier tag, et sort comme un correctif de
+cette ligne.
 
 <a name="dev-studio"></a>
 
@@ -41,7 +59,7 @@ jour ([Mettre à jour](FR-Installer-Mise-A-Jour)).
 - `npm run studio:lan` et `npm run dev:lan` sont des modes réseau local explicites : ils génèrent un **jeton de
   capacité valable une session**, exigent des **écritures de même origine** et affichent l'URL autorisée.
 
-> **Garantie** · `lan-token-required` · référencée · portée vérifiée par son auteur (IA), pas relue
+> **Garantie** · `lan-token-required` · référencée · exécutée sur `b061c4ae6fbe` · portée relue
 > Sur le réseau local, le Studio refuse une requête sans le jeton de la session, et une écriture venant d'une autre
 > origine. Le test couvre la vérification des requêtes par le Studio ; il ne couvre pas ce qu'un navigateur du même
 > réseau peut lire.
@@ -79,7 +97,7 @@ de quelqu'un en qui vous n'avez pas confiance comme vous lanceriez son programme
 - Un appel au fournisseur **ne suit jamais de redirection**, **abandonne après 60 s** et lit **au plus 8 Mo** de
   réponse.
 
-> **Garantie** · `policy-provider-no-redirect` · référencée · portée vérifiée par son auteur (IA), pas relue
+> **Garantie** · `policy-provider-no-redirect` · référencée · exécutée sur `b061c4ae6fbe` · portée relue
 > Un fournisseur qui répond par une redirection est refusé avec une erreur.
 
 ### Contraintes
@@ -112,4 +130,4 @@ questions de licence trouvent leur réponse dans [Licences et crédits](FR-Contr
 
 ---
 
-[Modifier la source de cette page](https://github.com/wanoo/quest-n-click/edit/main/wiki/fr/contribute.security-policy.md) · [Signaler une erreur](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.security-policy%20(fr%2C%204.4.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/contribute.security-policy.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.security-policy%20(fr%2C%204.5.3))

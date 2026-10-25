@@ -1,11 +1,17 @@
 # Language and objectives
 
-> [Français](FR-Studio-Langue-Et-Objectifs) · Type: how-to · Audience: author · Context: local Studio · Status: ready · Applies from: 4.2.1
->
-> **The local Studio** · contract: stable · verified by CI (support matrix of 4.4.0, 2026-10-23): Chromium end to end (the Studio's checks); Windows: the unit suite only · automated checks: jobs `e2e`, `windows`; CI plan `e2e`, `windows`; 2 test files · people's passes: `studio-hero-matrix` not run ([#238](https://github.com/wanoo/quest-n-click/issues/238)) · known limits: `game-file-objectives-only`
+> [Français](FR-Studio-Langue-Et-Objectifs) · How-to · Published, reviewed by a person · Applies from: 4.2.1
 
 The Language tab shows the game as the tools see it: its objectives first, editable through forms generated from
 their schema, then its IR, the game's logic as data with the `file:line` that writes each piece.
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: author · Context: local Studio
+>
+> **The local Studio** · contract: stable · verified by CI (support matrix of 4.4.0, 2026-10-23): Chromium end to end (the Studio's checks); Windows: the unit suite only · automated checks: jobs `e2e`, `windows`; CI plan `e2e`, `windows`; 2 test files · people's passes: `studio-hero-matrix` not run ([#238](https://github.com/Quest-n-Click/quest-n-click/issues/238)) · known limits: `game-file-objectives-only`
+
+</details>
 
 <a name="what-you-get"></a>
 
@@ -44,7 +50,7 @@ In the browser, on the Language tab. `npm run ir` runs in the engine repository.
 
 <!-- step: edit -->
 2. **Edit** an objective, or **+ objective**. The form is generated from the objective's schema
-   ([`src/studio/forms-gen.ts`](../../src/studio/forms-gen.ts)): each field with its description, the parent's id with
+   ([`src/studio/forms-gen.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/studio/forms-gen.ts)): each field with its description, the parent's id with
    the game's objectives as suggestions, the condition with the DSL's editor. A problem is named by file, id and field
    before anything is sent.
 
@@ -100,9 +106,9 @@ The header's Undo, during the session; otherwise git.
 
 ## References
 
-- [`src/studio/ir-tab.ts`](../../src/studio/ir-tab.ts), [`src/studio/forms-gen.ts`](../../src/studio/forms-gen.ts), [`tools/ir.ts`](../../tools/ir.ts).
+- [`src/studio/ir-tab.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/studio/ir-tab.ts), [`src/studio/forms-gen.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/studio/forms-gen.ts), [`tools/ir.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/ir.ts).
 - [File formats](EN-Engine-File-Formats), [DSL reference](EN-Create-DSL-Reference).
 
 ---
 
-[Edit the source of this page](https://github.com/wanoo/quest-n-click/edit/main/wiki/en/studio.language-objectives.md) · [Report an error](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.language-objectives%20(en%2C%204.4.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/studio.language-objectives.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.language-objectives%20(en%2C%204.5.3))

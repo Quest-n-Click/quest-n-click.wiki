@@ -1,13 +1,19 @@
 # Sauvegardes
 
-> [English](EN-Clever-Backups) · Type : procédure + référence · Public : administrateur · Contexte : Studio hébergé · Statut : prête · S'applique depuis : 4.2.3
->
-> **Le Studio Server (Studio d'équipe hébergé)** · contrat : expérimental · vérifié par la CI (matrice de support de la 4.4.0, 2026-10-23) : Postgres, S3 et Keycloak en CI ; Chromium et Firefox (job studio-hosted) ; WebKit sous macOS, à la main seulement · vérifications automatiques : jobs `studio-hosted`, `studio-install-smoke` ; plan de CI `studioHosted` ; 3 fichiers de tests · passes humaines : `studio-hosted` pas faite ([#149](https://github.com/wanoo/quest-n-click/issues/149)), `studio-collab` pas faite ([#150](https://github.com/wanoo/quest-n-click/issues/150)), `studio-preview` pas faite ([#166](https://github.com/wanoo/quest-n-click/issues/166)), `studio-assets-hosted` pas faite ([#167](https://github.com/wanoo/quest-n-click/issues/167)), `studio-mcp-remote` pas faite ([#196](https://github.com/wanoo/quest-n-click/issues/196)), `studio-oidc-generic` pas faite ([#197](https://github.com/wanoo/quest-n-click/issues/197)) · limites connues : aucune listée sur cette page
+> [English](EN-Clever-Backups) · Procédure + référence · Publiée, relue en partie par une personne · S'applique depuis : 4.2.3
 
 Un Studio hébergé protège son jeu deux fois : le journal de chaque modification confirmée est expédié vers le bucket à
 mesure qu’il s’écrit, et une sauvegarde quotidienne des tables du projet est écrite dans le même bucket. Cette page met
 en place la sauvegarde quotidienne, dit ce qu’une sauvegarde contient et ne contient pas, et combien de temps les
 sauvegardes sont gardées.
+
+<details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
+
+> Public : administrateur · Contexte : Studio hébergé
+>
+> **Le Studio Server (Studio d'équipe hébergé)** · contrat : expérimental · vérifié par la CI (matrice de support de la 4.4.0, 2026-10-23) : Postgres, S3 et Keycloak en CI ; Chromium et Firefox (job studio-hosted) ; WebKit sous macOS, à la main seulement · vérifications automatiques : jobs `studio-hosted`, `studio-install-smoke` ; plan de CI `studioHosted` ; 3 fichiers de tests · passes humaines : `studio-hosted` pas faite ([#149](https://github.com/Quest-n-Click/quest-n-click/issues/149)), `studio-collab` pas faite ([#150](https://github.com/Quest-n-Click/quest-n-click/issues/150)), `studio-preview` pas faite ([#166](https://github.com/Quest-n-Click/quest-n-click/issues/166)), `studio-assets-hosted` pas faite ([#167](https://github.com/Quest-n-Click/quest-n-click/issues/167)), `studio-mcp-remote` pas faite ([#196](https://github.com/Quest-n-Click/quest-n-click/issues/196)), `studio-oidc-generic` pas faite ([#197](https://github.com/Quest-n-Click/quest-n-click/issues/197)) · limites connues : aucune listée sur cette page
+
+</details>
 
 <a name="what-you-get"></a>
 
@@ -58,8 +64,8 @@ restaure le jeu jusqu’à sa dernière révision expédiée ([exercice de resta
    clever env set --alias my-game-studio STUDIO_BACKUP_KEEP 14      # facultatif ; 14 en son absence
    ```
 
-   Le [`clevercloud/cron.json`](../../clevercloud/cron.json) du dépôt lance
-   [`ops/studio/backup-cron.sh`](../../ops/studio/backup-cron.sh) chaque jour à 03:17 UTC. Clever Cloud installe les
+   Le [`clevercloud/cron.json`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/clevercloud/cron.json) du dépôt lance
+   [`ops/studio/backup-cron.sh`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/ops/studio/backup-cron.sh) chaque jour à 03:17 UTC. Clever Cloud installe les
    tâches d’un dépôt sur chaque application et chaque instance déployée depuis lui : le script ne fait donc rien si
    l’application ne définit pas `STUDIO_BACKUP_CRON=1`, et rien sur une autre instance que la numéro 0
    (`INSTANCE_NUMBER`). Il lance alors `npm run -s studio-server -- backup --to-bucket --keep "${STUDIO_BACKUP_KEEP:-14}"`.
@@ -85,7 +91,7 @@ restaure le jeu jusqu’à sa dernière révision expédiée ([exercice de resta
 > - version: 4.2.2
 > - volume: le jeu de démo à la révision 63 (500 fichiers) ; des sauvegardes de 170 746 octets (r1) à 253 958 octets (r63)
 > - conditions: phase B du déploiement de référence, moteur au commit c66fbf56 avant le tag 4.2.3 (package.json disait 4.2.2) ; application studio XS, PostgreSQL DEV, Cellar S, région par ; un échantillon chacun
-> - source: [QUALIF-4.2.3-REFERENCE.md §3](https://github.com/wanoo/quest-n-click/blob/78d77ff617f7db215f0c556a1768a90265e8ad74/docs/dev/QUALIF-4.2.3-REFERENCE.md)
+> - source: [QUALIF-4.2.3-REFERENCE.md §3](https://github.com/Quest-n-Click/quest-n-click/blob/78d77ff617f7db215f0c556a1768a90265e8ad74/docs/dev/QUALIF-4.2.3-REFERENCE.md)
 
 <!-- step: by-hand -->
 3. Avant une montée de version, ou toute opération risquée, faites-en une à la main et notez sa révision. Sans
@@ -106,7 +112,7 @@ restaure le jeu jusqu’à sa dernière révision expédiée ([exercice de resta
    `backups/` seule ne restaure rien. Le bucket contient les trois ensemble : une sauvegarde survit à la perte de la
    base, pas à celle du bucket ou de ses identifiants.
 
-> **Garantie** · `backup-keep-own-only` · référencée · portée vérifiée par son auteur (IA), pas relue
+> **Garantie** · `backup-keep-own-only` · référencée · exécutée sur `b061c4ae6fbe` · portée relue
 > `--keep n` ne supprime que les sauvegardes que cette commande a écrites (les clés `backups/<date>-r<révision>.json`)
 > au-delà des n plus récentes, celle qui vient d’être écrite comptant pour l’une d’elles : jamais un autre objet du
 > bucket, ni un fichier d’un autre nom sous `backups/`.
@@ -218,14 +224,14 @@ contre la base d’un exercice : il supprimerait des blobs que la production nom
 
 ## Références
 
-- [`studio-server/src/ops/backup.ts`](../../studio-server/src/ops/backup.ts) (ce qui est gardé, et pourquoi),
-  [`studio-server/src/ops/backup-bucket.ts`](../../studio-server/src/ops/backup-bucket.ts),
-  [`studio-server/src/ops/gc.ts`](../../studio-server/src/ops/gc.ts),
-  [`ops/studio/backup-cron.sh`](../../ops/studio/backup-cron.sh), [`clevercloud/cron.json`](../../clevercloud/cron.json).
-- [`STUDIO_BACKUP_CRON`](reference.environment-variables.md#studio-backup-cron),
-  [`STUDIO_BACKUP_KEEP`](reference.environment-variables.md#studio-backup-keep).
+- [`studio-server/src/ops/backup.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/ops/backup.ts) (ce qui est gardé, et pourquoi),
+  [`studio-server/src/ops/backup-bucket.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/ops/backup-bucket.ts),
+  [`studio-server/src/ops/gc.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/ops/gc.ts),
+  [`ops/studio/backup-cron.sh`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/ops/studio/backup-cron.sh), [`clevercloud/cron.json`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/clevercloud/cron.json).
+- [`STUDIO_BACKUP_CRON`](FR-Reference-Variables-D-Environnement#studio-backup-cron),
+  [`STUDIO_BACKUP_KEEP`](FR-Reference-Variables-D-Environnement#studio-backup-keep).
 - [Rétention](FR-Clever-Retention), [Exercice de restauration](FR-Clever-Exercice-De-Restauration), [RPO et RTO](FR-Clever-RPO-Et-RTO).
 
 ---
 
-[Modifier la source de cette page](https://github.com/wanoo/quest-n-click/edit/main/wiki/fr/clever.backups.md) · [Signaler une erreur](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20clever.backups%20(fr%2C%204.4.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/clever.backups.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20clever.backups%20(fr%2C%204.5.3))

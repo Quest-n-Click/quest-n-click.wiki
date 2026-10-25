@@ -1,6 +1,6 @@
 # Jeux d'exemple
 
-> [English](EN-Create-Example-Games) · Type : référence · Public : auteur, contributeur · Contexte : dépôt du moteur, projet créé · Statut : prête · S'applique depuis : 4.4.0
+> [English](EN-Create-Example-Games) · Référence · Publiée, relue en partie par une personne · S'applique depuis : 4.4.0
 
 Le dépôt du moteur contient cinq jeux sous `games/`. Chacun a sa raison d'être : un point de départ, un jeu d'exemple
 qui montre chaque fonctionnalité une fois, un chapitre de référence que la CI prouve et joue, un exemple jouable du
@@ -14,6 +14,12 @@ avant de l'écrire.
 | [`reference`](#reference) | The Night Market | 8 | le chapitre de référence : deux chats jouables, mise en scène, Remix, catégories de speedrun | 3.4.0 |
 | [`heroes`](#heroes) | Who Am I Today? | 1 | le choix du héros, en deux langues, voix par héros | 4.4.0 |
 | [`signals`](#signals) | Signals | 1 | les signaux du monde extérieur (Reality Bridge) et les connecteurs | 4.1.1 |
+
+<details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
+
+> Public : auteur, contributeur · Contexte : dépôt du moteur, projet créé
+
+</details>
 
 <a name="playing-one"></a>
 
@@ -31,7 +37,7 @@ GAME=reference npm run game           # en faire le jeu courant pour toutes les 
 
 Un projet créé contient un seul jeu, dans `game/`, fait à partir de `_template`. Le paquet npm ne livre que
 `games/_template/` : lisez les quatre autres dans le dépôt du moteur
-([github.com/wanoo/quest-n-click](https://github.com/wanoo/quest-n-click), dossier `games/`).
+([github.com/Quest-n-Click/quest-n-click](https://github.com/Quest-n-Click/quest-n-click), dossier `games/`).
 
 <a name="template"></a>
 
@@ -49,7 +55,7 @@ C'est la copie dont part tout nouveau jeu :
 
 - `npm run new-game <id> ["Titre"]` (dépôt du moteur) le copie dans `games/<id>/`, dessine des images provisoires et en
   fait le jeu courant ;
-- `quest-n-click create <dossier> ["Titre"]`, ou `npx create-quest-n-click <dossier>`, le copie dans `<dossier>/game/`
+- `quest-n-click create <dossier> ["Titre"]`, ou `npm init @quest-n-click <dossier>`, le copie dans `<dossier>/game/`
   sans son `tests/` (un projet créé vérifie son jeu avec `npm run verify`), et écrit un `provenance.json` qui marque les
   images comme provisoires.
 
@@ -187,4 +193,4 @@ La CI lance `GAME=signals npm run solve:reality` et le joue de bout en bout face
 
 ---
 
-[Modifier la source de cette page](https://github.com/wanoo/quest-n-click/edit/main/wiki/fr/create.example-games.md) · [Signaler une erreur](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.example-games%20(fr%2C%204.4.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.example-games.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.example-games%20(fr%2C%204.5.3))

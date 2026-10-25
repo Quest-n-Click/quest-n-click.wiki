@@ -1,9 +1,15 @@
 # Publier sur GitHub Pages
 
-> [English](EN-Create-GitHub-Pages) · Type : procédure · Public : auteur · Contexte : projet créé · Statut : prête · S'applique depuis : 4.2.5
+> [English](EN-Create-GitHub-Pages) · Procédure · Publiée, relue en partie par une personne · S'applique depuis : 4.2.5
 
 Un projet créé n'a pas de workflow de CI. Cette page en donne un : à chaque push sur `main`, GitHub construit le jeu
 avec le chemin de base du dépôt et publie `dist/` sur GitHub Pages, à `https://<utilisateur>.github.io/<dépôt>/`.
+
+<details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
+
+> Public : auteur · Contexte : projet créé
+
+</details>
 
 <a name="what-you-get"></a>
 
@@ -16,13 +22,15 @@ vérifications et la construction du jeu, et ne déploie le résultat sur Pages 
 
 ## Contexte et versions
 
-- Un projet créé (`quest-n-click create`), poussé sur un dépôt GitHub. Le dépôt du moteur a son propre job Pages dans
-  `.github/workflows/ci.yml` ; ce workflow en reprend la partie jeu, sans ce que le moteur y ajoute (la démo du Studio
-  et la documentation sous `/docs/`).
+- Un projet créé (`quest-n-click create`), poussé sur un dépôt GitHub. Le dépôt du moteur avait son propre job Pages
+  dans `.github/workflows/ci.yml` jusqu'à la 4.5.1 ; ce workflow en reprend la partie jeu, sans ce que le moteur y
+  ajoutait (la démo du Studio et la documentation sous `/docs/`). Depuis la 4.5.2, le moteur ne déploie plus Pages : sa
+  démo est sur le site web du projet, `https://quest-n-click.cleverapps.io/demo/`, servie depuis le `quest-n-click-v<version>-web.tar.gz` de chaque
+  release (le même build sous `BASE_PATH=/demo/`).
 - À partir de la 4.2.5 (la commande `quest-n-click`). `BASE_PATH` est lu par la configuration Vite du moteur
-  ([`tools/vite/plugins.ts`](../../tools/vite/plugins.ts)).
+  ([`tools/vite/plugins.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/vite/plugins.ts)).
 - **Vérifié sur : pas exécuté tel quel sur un projet créé.** Les étapes sont celles du job Pages du dépôt du moteur
-  (lancé à chaque push sur `main`), avec les commandes du projet créé à la place de celles du dépôt. Lisez le journal
+  en 4.5.1 (lancé à chaque push sur `main`), avec les commandes du projet créé à la place de celles du dépôt. Lisez le journal
   du premier lancement.
 
 <a name="prerequisites"></a>
@@ -78,7 +86,7 @@ même construction se lance dans le projet créé, sur votre machine.
              python-version: '3.12'
          - run: npm ci
          # L'étape des assets (npm run assets, dans build) demande Pillow ; la liste est livrée avec le moteur.
-         - run: pip install -r node_modules/quest-n-click/requirements.txt
+         - run: pip install --require-hashes -r node_modules/@quest-n-click/engine/requirements.txt
          # Seulement quand game/audio ou une vidéo contient des fichiers à encoder : le runner n'a pas ffmpeg.
          - run: command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
          # Assets, verify (validation, solveur, traductions, lint, playtests), la construction, dist/ recensé.
@@ -105,7 +113,7 @@ même construction se lance dans le projet créé, sur votre machine.
    ```
 
    Les actions sont épinglées sur les commits qu'utilise le dépôt du moteur. Pour publier avec les contrôles de
-   release ([`npm run release`](create.build-release.md#steps)), mettez `npm run release` à la place de
+   release ([`npm run release`](FR-Creer-Construire-Et-Publier#steps)), mettez `npm run release` à la place de
    `npm run build`.
 
 <!-- step: base-path -->
@@ -136,7 +144,7 @@ même construction se lance dans le projet créé, sur votre machine.
    l'adresse du site.
 
 > **Limite** · `no-studio-no-docs`
-> Ce workflow ne publie que le jeu. Le Pages du dépôt du moteur construit aussi la démo du Studio (`STUDIO=1`,
+> Ce workflow ne publie que le jeu. Le site du projet construit aussi la démo du Studio (`STUDIO=1`,
 > `VITE_STUDIO_DEMO=1`) et assemble `/docs/` ; ni l'une ni l'autre ne font partie du site d'un projet créé.
 
 <a name="expected-result"></a>
@@ -183,13 +191,13 @@ règles de [Retour arrière](FR-Creer-Sous-Chemin-Et-Cache#going-back). Désacti
 
 ## Références
 
-- Le job Pages du dépôt du moteur : [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml) (`check`, la
-  construction avec `BASE_PATH`, et `pages`).
-- `BASE_PATH` et le manifeste : [`tools/vite/plugins.ts`](../../tools/vite/plugins.ts) ;
-  [`BASE_PATH`](reference.environment-variables.md#base-path).
-- Ce que lancent `npm run build` et `release` dans un projet créé : [`cli/quest-n-click.mjs`](../../cli/quest-n-click.mjs) ;
-  les fichiers du projet : [`cli/create.mjs`](../../cli/create.mjs).
+- Le job Pages du dépôt du moteur, jusqu'à la 4.5.1 : [`.github/workflows/ci.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/.github/workflows/ci.yml), qui
+  n'en a plus depuis la 4.5.2 ; [sa version de la 4.5.1](https://github.com/Quest-n-Click/quest-n-click/blob/v4.5.1/.github/workflows/ci.yml) (`check`, la construction avec `BASE_PATH`, et `pages`).
+- `BASE_PATH` et le manifeste : [`tools/vite/plugins.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/vite/plugins.ts) ;
+  [`BASE_PATH`](FR-Reference-Variables-D-Environnement#base-path).
+- Ce que lancent `npm run build` et `release` dans un projet créé : [`cli/quest-n-click.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/cli/quest-n-click.mjs) ;
+  les fichiers du projet : [`cli/create.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/cli/create.mjs).
 
 ---
 
-[Modifier la source de cette page](https://github.com/wanoo/quest-n-click/edit/main/wiki/fr/create.github-pages.md) · [Signaler une erreur](https://github.com/wanoo/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.github-pages%20(fr%2C%204.4.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.github-pages.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.github-pages%20(fr%2C%204.5.3))
