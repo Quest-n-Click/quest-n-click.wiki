@@ -129,10 +129,10 @@ with the standalone package.
    npm run bridge -- doctor
    ```
 
-> **Guarantee** · `bridge-restore-names-its-mode` · referenced · executed on `b061c4ae6fbe` · scope reviewed
+> **Guarantee** · `bridge-restore-names-its-mode` · referenced · executed on `47dccf1b4b15` · scope reviewed
 > Without `--mode`, or with `--force` alone, `restore` stops with exit code 2, and its usage names both modes.
 
-> **Guarantee** · `bridge-restore-refused-while-serving` · referenced · executed on `b061c4ae6fbe` · scope reviewed
+> **Guarantee** · `bridge-restore-refused-while-serving` · referenced · executed on `47dccf1b4b15` · scope reviewed
 > While a Bridge serves the store, a restore is refused and says nothing was restored. Once the Bridge stops, it
 > restores.
 
@@ -254,18 +254,18 @@ itself.
 
 ## References
 
-- The code: [`bridge/src/backup/`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/bridge/src/backup/index.ts), [`bridge/src/cli-store.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/bridge/src/cli-store.ts),
-  [`bridge/src/maintenance.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/bridge/src/maintenance.ts).
-- The design: [ADR 0021](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0021-backup-snapshot-and-atomic-restore.md) (one snapshot, all or
-  nothing), [ADR 0023](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0023-backup-completeness-and-restore-modes.md) (completeness, the modes, the
+- The code: [`bridge/src/backup/`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/bridge/src/backup/index.ts), [`bridge/src/cli-store.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/bridge/src/cli-store.ts),
+  [`bridge/src/maintenance.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/bridge/src/maintenance.ts).
+- The design: [ADR 0021](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/docs/dev/adr/0021-backup-snapshot-and-atomic-restore.md) (one snapshot, all or
+  nothing), [ADR 0023](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/docs/dev/adr/0023-backup-completeness-and-restore-modes.md) (completeness, the modes, the
   leases).
-- Rehearsed by [`tests/bridge-backup.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tests/bridge-backup.test.ts),
-  [`tests/bridge-backup-v4.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tests/bridge-backup-v4.test.ts),
-  [`tests/bridge-maintenance.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tests/bridge-maintenance.test.ts) and
-  [`tests/bridge-ops.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tests/bridge-ops.test.ts); the whole topology destroyed and restored by
+- Rehearsed by [`tests/bridge-backup.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tests/bridge-backup.test.ts),
+  [`tests/bridge-backup-v4.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tests/bridge-backup-v4.test.ts),
+  [`tests/bridge-maintenance.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tests/bridge-maintenance.test.ts) and
+  [`tests/bridge-ops.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tests/bridge-ops.test.ts); the whole topology destroyed and restored by
   `npm run ops:qualify` ([The reference deployment](EN-Bridge-Install-And-Run#reference-deployment)).
 - [The Bridge's command line](EN-Bridge-CLI#backup) · [Troubleshooting](EN-Bridge-Troubleshooting).
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/bridge.backup-restore.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20bridge.backup-restore%20(en%2C%204.5.3))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/bridge.backup-restore.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20bridge.backup-restore%20(en%2C%204.5.4))

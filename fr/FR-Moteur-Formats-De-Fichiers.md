@@ -27,8 +27,8 @@ runs existants continuent de se charger après le renommage (décision D47). Ce 
 
 Ce que garde une sauvegarde : l'état du jeu, dans une enveloppe qui dit à quel jeu, à quelle version de sauvegarde et
 à quel monde il appartient. L'autosauvegarde, les emplacements manuels et le fichier exporté contiennent tous la même
-enveloppe. Source : [`src/engine/core/save.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/core/save.ts), migrations dans
-[`src/engine/core/migrate.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/core/migrate.ts).
+enveloppe. Source : [`src/engine/core/save.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/engine/core/save.ts), migrations dans
+[`src/engine/core/migrate.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/engine/core/migrate.ts).
 
 **Schéma (enveloppe de schéma 4, écrite depuis la 4.1.15).**
 
@@ -49,7 +49,7 @@ booléennes, numériques ou textuelles), `props`, `actors`, `hero` (la position 
 [Les signaux Reality dans la session et la sauvegarde](#session-reality)).
 
 **Exemple minimal** (une sauvegarde du jeu `demo`, monde de l'histoire ; abrégée depuis
-[`tests/fixtures/saves/demo-4.2.0.json`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tests/fixtures/saves/demo-4.2.0.json), où `hash` et `manifestHash`
+[`tests/fixtures/saves/demo-4.2.0.json`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tests/fixtures/saves/demo-4.2.0.json), où `hash` et `manifestHash`
 sont réels) :
 
 ```json
@@ -112,8 +112,8 @@ sont réels) :
   l'histoire.
 - Un état nu, sans enveloppe (le format v2), se lit aussi, avec les mêmes vérifications.
 - Une sauvegarde par version, de la 3.0.0 à la 4.4.0, est gardée dans
-  [`tests/fixtures/saves/`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tests/fixtures/saves) (`demo-<version>.json`). Le test
-  [`tests/save-v3.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tests/save-v3.test.ts) charge chacune sur le moteur actuel, la migre et la joue
+  [`tests/fixtures/saves/`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tests/fixtures/saves) (`demo-<version>.json`). Le test
+  [`tests/save-v3.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tests/save-v3.test.ts) charge chacune sur le moteur actuel, la migre et la joue
   jusqu'à la fin.
 
 **Champs inconnus.** L'enveloppe est stricte : un champ qu'elle ne connaît pas fait refuser toute la sauvegarde.
@@ -121,7 +121,7 @@ L'état ne l'est pas : un champ inconnu est accepté et laissé dans l'état, po
 récent puisse encore s'importer. La partie `reality` de l'état redevient stricte (`playerId`, `cursor`, `applied`
 seulement).
 
-> **Garantie** · `save-foreign-game-refused` · référencée · exécutée sur `b061c4ae6fbe` · portée relue
+> **Garantie** · `save-foreign-game-refused` · référencée · exécutée sur `47dccf1b4b15` · portée relue
 > Une sauvegarde d'un autre jeu, un état de mauvaise forme ou un état dont la salle courante n'existe pas est refusé,
 > et la partie en cours reste telle quelle. Le test couvre ces trois cas ; les autres refus ci-dessus sont lus dans le
 > code.
@@ -133,7 +133,7 @@ seulement).
 
 > *fonction apparue en 3.0.0*
 
-Source : [`src/engine/dom/save-store.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/dom/save-store.ts).
+Source : [`src/engine/dom/save-store.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/engine/dom/save-store.ts).
 
 - **Dans le navigateur.** Base IndexedDB `web-scumm-saves`, magasin d'objets `slots`. L'autosauvegarde est la clé
   `<gameId>:auto` (l'enveloppe). Un emplacement manuel est la clé `<gameId>:slot:<n>`, qui contient un enregistrement
@@ -156,7 +156,7 @@ Source : [`src/engine/dom/save-store.ts`](https://github.com/Quest-n-Click/quest
   que la prochaine autosauvegarde ne la perde pas.
 
 Comment c'est testé : écritures et suppressions refusées avec un IndexedDB factice
-([`tests/save-store.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tests/save-store.test.ts)) ; les sauvegardes figées ci-dessus ; et dans un vrai
+([`tests/save-store.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tests/save-store.test.ts)) ; les sauvegardes figées ci-dessus ; et dans un vrai
 navigateur, `npm run e2e -- --save` (une sauvegarde manuelle survit à un rechargement) et
 `npm run e2e -- --save --no-indexeddb` (le repli aussi), dans le dépôt du moteur. La mise à niveau d'une ancienne
 sauvegarde par la vraie version construite tourne dans Chromium et WebKit (`npm run e2e:a11y`, sa partie stockage,
@@ -178,8 +178,8 @@ Une session, ce sont toutes les entrées d'une partie, dans l'ordre, avec les r�
 tournaient (choix de dialogue, choix sur la carte, tirages aléatoires, résultats de mini-jeux) et une empreinte de
 l'état après chacune. `replay` la rejoue sur le vrai moteur, sans affichage, et nomme la première entrée dont l'état
 diffère : le rapport de bug d'un testeur est un fichier de session. Sources :
-[`src/engine/tools/replay.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/tools/replay.ts) (`sessionFile`, `parseSessionFile`),
-[`src/engine/core/types/session.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/core/types/session.ts).
+[`src/engine/tools/replay.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/engine/tools/replay.ts) (`sessionFile`, `parseSessionFile`),
+[`src/engine/core/types/session.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/engine/core/types/session.ts).
 
 **D'où il vient.** « Exporter la session » du menu de sauvegarde (`<gameId>-session.json`), « Partager la session »
 (un playtest, `<gameId>-<date>.session.json`, pour `games/<id>/playtests/`), l'onglet Jouer du Studio et le panneau de
@@ -207,7 +207,7 @@ depuis la 4.1.17, leurs transcriptions), `skipAt`, `ran`, `digest` et `t` (ms de
 lisent, `replay` l'ignore).
 
 **Exemple minimal** (abrégé depuis
-[`tests/fixtures/formats/session.json`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tests/fixtures/formats/session.json)) :
+[`tests/fixtures/formats/session.json`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tests/fixtures/formats/session.json)) :
 
 ```json
 {
@@ -249,7 +249,7 @@ npm run replay -- demo-session.json
 La commande affiche le journal et l'état final, et sort en 1 là où le rejeu cesse de correspondre à l'enregistrement.
 Un projet créé n'a pas de script `replay`.
 
-> **Garantie** · `session-replays` · référencée · exécutée sur `b061c4ae6fbe` · portée relue
+> **Garantie** · `session-replays` · référencée · exécutée sur `47dccf1b4b15` · portée relue
 > Le format de fichier de session de la 4.1.7 est figé dans une fixture : ses clés sont vérifiées, et il se rejoue
 > jusqu'à l'empreinte qu'il a enregistrée. Changer le format, c'est changer ce test.
 
@@ -295,8 +295,8 @@ Le côté Bridge de ces garanties : [Garanties du Bridge](FR-Bridge-Garanties#se
 > *fonction apparue en 4.1.14*
 
 La preuve d'un speedrun : les entrées du run, chaînées par des hashes, et le résumé qu'affiche un classement.
-Sources : [`src/engine/tools/speedrun/envelope.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/tools/speedrun/envelope.ts) (écriture),
-[`src/engine/tools/speedrun/verify.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/tools/speedrun/verify.ts) (lecture). ADR 0016, 0017, 0019.
+Sources : [`src/engine/tools/speedrun/envelope.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/engine/tools/speedrun/envelope.ts) (écriture),
+[`src/engine/tools/speedrun/verify.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/engine/tools/speedrun/verify.ts) (lecture). ADR 0016, 0017, 0019.
 
 **Schéma 2 (écrit depuis la 4.1.16, `SpeedrunEnvelopeV2`).**
 
@@ -362,7 +362,7 @@ d'après sa graine.
 **Champs inconnus.** Refusés : « unknown field(s) in the envelope: … », code `envelope-shape`, verdict
 `invalid-replay`. Un champ du schéma 1 dans une enveloppe de schéma 2 (`seed`) est inconnu lui aussi.
 
-> **Garantie** · `wsrun-unknown-field-refused` · référencée · exécutée sur `b061c4ae6fbe` · portée relue
+> **Garantie** · `wsrun-unknown-field-refused` · référencée · exécutée sur `47dccf1b4b15` · portée relue
 > Un fichier `.wsrun` qui porte un champ que le vérificateur ne connaît pas est refusé avec `envelope-shape`, champs
 > nommés ; un champ du schéma 1 dans une enveloppe de schéma 2 compte comme inconnu.
 
@@ -383,8 +383,8 @@ npx quest-n-click speedrun verify run.wsrun
 > *fonction apparue en 4.1.0*
 
 Le script d'un jeu, dans `games/<id>/storyboard.json` : la source de vérité de chaque texte, les salles sont écrites à
-partir de lui. Sources : [`tools/pages/storyboard-data.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/pages/storyboard-data.ts) (normalisation et
-vérifications), [`tools/pages/storyboard-schema.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/pages/storyboard-schema.md) (le schéma commenté).
+partir de lui. Sources : [`tools/pages/storyboard-data.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tools/pages/storyboard-data.ts) (normalisation et
+vérifications), [`tools/pages/storyboard-schema.md`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tools/pages/storyboard-schema.md) (le schéma commenté).
 
 **Schéma.** `{ title?, intro?, boards: Board[] }`. Une planche (board) : `id`, `title`, et en option `room` (un id de
 salle : son décor est montré), `goal`, `music`, `arrival` (des répliques), `panels` (dans l'ordre de jeu :
@@ -442,7 +442,7 @@ Comment écrire un storyboard : [Le storyboard](FR-Creer-Storyboard).
 Les regroupements qu'une équipe déclare pour la carte du scénario (un personnage, une énigme, un chapitre), dans
 `games/<id>/groupings.json`. Un regroupement ne fait que lister des références à ce que le jeu nomme déjà ; il ne les
 écrit jamais. La carte elle-même n'est jamais stockée : elle est dérivée de l'IR et de ce fichier. Source :
-[`tools/studio/scenario-map.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/studio/scenario-map.ts).
+[`tools/studio/scenario-map.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tools/studio/scenario-map.ts).
 
 **Schéma.** `{ "groupings": [{ id, kind, title, refs }] }`.
 
@@ -470,7 +470,7 @@ fichier modifié à la main (par une personne, une IA, une fusion) n'est pas ref
 formés sont pris (le premier d'un id répété), les autres sont laissés de côté avec leur raison, et l'onglet Carte dit
 ce qu'il a écarté. Enregistrer depuis le Studio écrit alors les regroupements lisibles.
 
-> **Garantie** · `groupings-unknown-refused` · référencée · exécutée sur `b061c4ae6fbe` · portée relue
+> **Garantie** · `groupings-unknown-refused` · référencée · exécutée sur `47dccf1b4b15` · portée relue
 > La vérification des regroupements nomme un champ inconnu du fichier ou d'un regroupement avec les phrases ci-dessus.
 > Elle nomme aussi, d'une phrase chacun, un problème de forme, de nombre, d'id, de titre ou de références.
 
@@ -482,8 +482,8 @@ Sur un Studio hébergé, `groupings.json` est un pan à lui seul. Voir [La carte
 
 Le journal partagé entre l'auteur et un assistant IA, dans `games/<id>/notes.json`, affiché par l'onglet Notes du
 Studio et lu par les outils MCP `get_notes` et `add_note`. Sources :
-[`tools/studio/types.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/studio/types.ts) (`Note`, `NotesFile`),
-[`studio-server/src/ops/core.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/ops/core.ts) (lecture et écriture).
+[`tools/studio/types.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tools/studio/types.ts) (`Note`, `NotesFile`),
+[`studio-server/src/ops/core.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/studio-server/src/ops/core.ts) (lecture et écriture).
 
 **Schéma.** `{ "entries": [{ id, about, author, text, at, edited?, task? }] }` : `id` est donné par le Studio (`n`
 suivi d'un suffixe tiré de l'heure) ; `about` est un id de panneau, un id de salle, `salle.entité` ou du texte libre ;
@@ -516,8 +516,8 @@ connaît pas sont gardés. Tout autre champ de premier niveau disparaît à la p
 > *fonction apparue en 4.1.12*
 
 `npm run build`, dans le dépôt du moteur comme dans un projet créé, écrit à côté du jeu, dans `dist/`, les fichiers qui
-décrivent le build. Sources : [`tools/vite/plugins.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/vite/plugins.ts) (`sealBuild`),
-[`tools/dist.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/dist.ts), [`src/engine/tools/inventory.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/tools/inventory.ts).
+décrivent le build. Sources : [`tools/vite/plugins.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tools/vite/plugins.ts) (`sealBuild`),
+[`tools/dist.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tools/dist.ts), [`src/engine/tools/inventory.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/engine/tools/inventory.ts).
 
 **`dist/site.json`** (depuis la 4.1.12) : le `games/<id>/site.json` du jeu (titre, nom court, description, couleur de
 thème, langue…) avec deux champs ajoutés : `trustedExtensions` (le hash du code du jeu à côté de son contenu, la partie
@@ -550,8 +550,8 @@ Le build lui-même et ses vérifications : [Construire et publier un jeu](FR-Cre
 > *fonction apparue en 4.1.1*
 
 Les signaux que déclare un jeu, sans aucun secret, construits depuis son contenu : ce contre quoi le Bridge vérifie
-les propositions. Source : [`src/engine/reality/manifest.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/reality/manifest.ts) ; lu par
-[`bridge/src/cli.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/bridge/src/cli.ts) et [`bridge/src/bridge.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/bridge/src/bridge.ts).
+les propositions. Source : [`src/engine/reality/manifest.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/engine/reality/manifest.ts) ; lu par
+[`bridge/src/cli.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/bridge/src/cli.ts) et [`bridge/src/bridge.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/bridge/src/bridge.ts).
 
 **Schéma 1.**
 
@@ -590,11 +590,11 @@ Les signaux eux-mêmes : [Les signaux et le manifeste](FR-Bridge-Signaux-Et-Mani
 
 > *fonction apparue en 4.1.12*
 
-ADR 0013. [`src/engine/core/ir.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/core/ir.ts) `compileIR` fait la représentation intermédiaire
+ADR 0013. [`src/engine/core/ir.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/engine/core/ir.ts) `compileIR` fait la représentation intermédiaire
 du jeu depuis le jeu compilé : sa logique en données simples (salles, entités, règles, scripts, objectifs, politiques
 Reality, le monde, les extensions de confiance par nom, l'emplacement de variante de la 4.1.15), avec le
 `fichier:ligne` de chaque id quand les sources sont données (`provenanceOf`, depuis les clés d'objet des sources,
-[`src/engine/core/source-keys.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/core/source-keys.ts)).
+[`src/engine/core/source-keys.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/engine/core/source-keys.ts)).
 
 **L'IR comme fichier.** Elle n'est pas stockée : `npm run ir -- --json` l'affiche, le même texte pour les mêmes
 sources (dépôt du moteur ; `--game <id>` pour un autre jeu ; sans `--json`, un plan lisible). Son premier niveau :
@@ -610,7 +610,7 @@ npm run ir -- --json > demo-ir.json
 Le runtime, le solveur et le replay continuent de lire `CompiledGame` : l'IR en est une projection. L'ADR a mesuré
 l'autre voie : faire lire l'IR au runtime réécrirait 641 lectures et porterait la présentation que l'IR laisse dehors.
 
-**Ce que compte chaque champ.** [`src/engine/core/ir-fields.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/core/ir-fields.ts) classe chaque
+**Ce que compte chaque champ.** [`src/engine/core/ir-fields.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/engine/core/ir-fields.ts) classe chaque
 champ d'un jeu, d'une salle et d'une entité, vérifié par le compilateur (un champ ajouté sans classe ne compile pas) :
 `logic` est dans l'IR et dans le `logic` de l'empreinte ; `presentation` dans son `presentation` ; `both` se partage
 (l'IR garde la partie logique, la présentation le tout) ; `meta` ne sert qu'aux outils.
@@ -635,9 +635,9 @@ Une salle (`RoomDef`) :
 
 La référence du DSL champ par champ : [Référence du DSL](FR-Creer-Reference-DSL#field-counts).
 
-**L'empreinte.** [`src/engine/core/canonical.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/core/canonical.ts) `canonicalJson` écrit un seul
+**L'empreinte.** [`src/engine/core/canonical.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/engine/core/canonical.ts) `canonicalJson` écrit un seul
 texte par valeur sur chaque runtime (NFC, clés triées, pas de `-0`, grands entiers en chaînes).
-[`src/engine/core/fingerprint.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/core/fingerprint.ts) le hache avec WebCrypto (SHA-256) en quatre
+[`src/engine/core/fingerprint.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/engine/core/fingerprint.ts) le hache avec WebCrypto (SHA-256) en quatre
 composantes :
 
 - `logic` : l'IR sans sa provenance ;
@@ -650,7 +650,7 @@ L'empreinte n'est pas un fichier à part : un `.wsrun` la porte, et le `meta.rev
 porte l'empreinte du contenu où il a été fait. La ligne d'empreinte du menu pause (`ui.fingerprint`, « Build » par
 défaut) la calcule à la demande, sur le jeu tel qu'écrit (avant une traduction), et montre les huit premiers chiffres
 de chaque composante. La ligne des objectifs (`ui.objectives`) ouvre le journal de quêtes
-([`src/engine/dom/objectives-menu.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/dom/objectives-menu.ts)).
+([`src/engine/dom/objectives-menu.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/engine/dom/objectives-menu.ts)).
 
 <a name="related"></a>
 
@@ -664,4 +664,4 @@ de chaque composante. La ligne des objectifs (`ui.objectives`) ouvre le journal 
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/engine.file-formats.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20engine.file-formats%20(fr%2C%204.5.3))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/engine.file-formats.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20engine.file-formats%20(fr%2C%204.5.4))

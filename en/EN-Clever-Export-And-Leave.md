@@ -126,12 +126,12 @@ new history.
 
 ## References
 
-- `export`, `import`: [`studio-server/src/server/main.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/server/main.ts); the backup:
-  [`studio-server/src/ops/backup.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/ops/backup.ts); Git:
-  [`studio-server/src/server/git.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/server/git.ts).
+- `export`, `import`: [`studio-server/src/server/main.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/studio-server/src/server/main.ts); the backup:
+  [`studio-server/src/ops/backup.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/studio-server/src/ops/backup.ts); Git:
+  [`studio-server/src/server/git.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/studio-server/src/server/git.ts).
 - Then delete the installation: [Costs and teardown](EN-Clever-Costs-And-Teardown); what is kept and for how long:
   [Retention](EN-Clever-Retention).
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/clever.export-leave.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20clever.export-leave%20(en%2C%204.5.3))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/clever.export-leave.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20clever.export-leave%20(en%2C%204.5.4))

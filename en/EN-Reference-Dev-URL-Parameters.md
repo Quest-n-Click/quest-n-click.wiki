@@ -19,7 +19,7 @@ the others work in every build, the production one included.
 
 - `?dev`, `?edit=<room>` and `&at=<checkpoint>` turn on the dev tools only on the dev server, in a Studio demo build
   ([studio.demo-mode](EN-Studio-Demo-Mode)) and in a hosted Studio's previews of a revision
-  ([`src/main.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/main.ts)). Without them the player's game is the same in every build; a production build
+  ([`src/main.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/main.ts)). Without them the player's game is the same in every build; a production build
   ignores them.
 - Every other parameter below is read by the engine in every build.
 
@@ -47,7 +47,7 @@ the others work in every build, the production one included.
 ## `?dev`: the layer and the DEV panel
 
 `/?dev` starts the game on its first checkpoint with the engine's trace on, the debug layer and the DEV panel
-([`src/engine/dev/`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/dev/index.ts)).
+([`src/engine/dev/`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/engine/dev/index.ts)).
 
 - **Layer**, drawn over the scene:
   - clickable zones in blue, props in purple, characters in green;
@@ -163,4 +163,4 @@ without the `x-web-scumm-token` header) is refused with 401. See [studio.securit
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/reference.dev-url-parameters.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20reference.dev-url-parameters%20(en%2C%204.5.3))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/reference.dev-url-parameters.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20reference.dev-url-parameters%20(en%2C%204.5.4))

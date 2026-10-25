@@ -131,7 +131,7 @@ A pass has a stable id (`tools/field/schema.ts`). A pass added later is not aske
 | `studio-oidc-generic` | The Studio Server behind a second OpenID Connect provider (GitLab, D44): login, roles, a revoked member refused, verified by a person | 4.2.3 |
 | `heroes-two-languages` | The heroes example (`games/heroes`) on a real phone, in English and French: each hero's card, name, lines and voice, a save resumed | 4.4.0 |
 | `studio-hero-matrix` | The Studio's hero × language matrix read by an author on their own game: what it shows, what is missing, what it should say | 4.4.0 |
-| `docs-beginner-reader` | A beginner reads the published documentation for answers to ten real questions ([BEGINNER-READER.md](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/acceptance/BEGINNER-READER.md)): found, missing or misread, in their language | 4.5.0 |
+| `docs-beginner-reader` | A beginner reads the published documentation for answers to ten real questions ([BEGINNER-READER.md](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/docs/dev/acceptance/BEGINNER-READER.md)): found, missing or misread, in their language | 4.5.0 |
 
 <a name="playtesters"></a>
 
@@ -158,15 +158,15 @@ More on playtests for authors: [Playtests](EN-Create-Playtests).
 
 ### The hand-written sheet (before 4.1.18)
 
-Before the Field Kit, a release's sheet was a copy of [`docs/dev/passes/TEMPLATE.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/passes/TEMPLATE.md)
+Before the Field Kit, a release's sheet was a copy of [`docs/dev/passes/TEMPLATE.md`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/docs/dev/passes/TEMPLATE.md)
 filled by hand before tagging, "not done" left where nothing was done, and `scripts/release-notes.mjs` put the table in
 the release notes with "n of 7 done". The template still holds those seven checks, and the release notes still name
 them when a release has no sheet at all:
 
 | # | Pass | How | Bring back |
 |---|---|---|---|
-| 1 | Screen reader | [SCREEN-READER.md](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/SCREEN-READER.md): VoiceOver on iOS or TalkBack on Android, a game from the title to the first puzzle solved | the sheet's row: device, OS, what could not be reached or was not read |
-| 2 | Safari offline | [SAFARI-OFFLINE.md](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/SAFARI-OFFLINE.md): first visit online, airplane mode, a room never visited, a reload | the row: iOS and Safari versions, the step that failed |
+| 1 | Screen reader | [SCREEN-READER.md](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/docs/dev/SCREEN-READER.md): VoiceOver on iOS or TalkBack on Android, a game from the title to the first puzzle solved | the sheet's row: device, OS, what could not be reached or was not read |
+| 2 | Safari offline | [SAFARI-OFFLINE.md](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/docs/dev/SAFARI-OFFLINE.md): first visit online, airplane mode, a room never visited, a reload | the row: iOS and Safari versions, the step that failed |
 | 3 | A real phone | the heaviest scene (the reference market, the demo's garden) on a mid-range phone, the frame rate overlay (`?fps`) | the lowest FPS seen (≥ 30 wanted), the phone |
 | 4 | Playtesters | five people who do not know the puzzles, each on their own phone, no help given | their session files (above), then `npm run verify:field` |
 | 5 | Recorded voices | `npm run voices -- check --release` after recording: lines approved out of lines with an id | the count, the lines left |
@@ -306,13 +306,13 @@ it; a carry with one unsigned commit on its path stays refused.
 
 ## References
 
-- [`tools/field/field.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/field/field.ts) (the commands), [`tools/field/schema.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/field/schema.ts)
-  (pass ids, statuses, labels), [`tools/field/bundle.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/field/bundle.ts),
-  [`tools/field/carry.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/field/carry.ts), [`tools/field/tar.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/field/tar.ts) (budgets).
-- [`scripts/release-notes.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/scripts/release-notes.mjs) (the count in the notes),
-  [`docs/dev/passes/`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/passes/TEMPLATE.md), ADR 0024 (carried passes), D12, D18.
+- [`tools/field/field.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tools/field/field.ts) (the commands), [`tools/field/schema.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tools/field/schema.ts)
+  (pass ids, statuses, labels), [`tools/field/bundle.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tools/field/bundle.ts),
+  [`tools/field/carry.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tools/field/carry.ts), [`tools/field/tar.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tools/field/tar.ts) (budgets).
+- [`scripts/release-notes.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/scripts/release-notes.mjs) (the count in the notes),
+  [`docs/dev/passes/`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/docs/dev/passes/TEMPLATE.md), ADR 0024 (carried passes), D12, D18.
 - [Releasing](EN-Contribute-Releasing), [Playtests](EN-Create-Playtests).
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/contribute.field-passes.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.field-passes%20(en%2C%204.5.3))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/contribute.field-passes.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.field-passes%20(en%2C%204.5.4))

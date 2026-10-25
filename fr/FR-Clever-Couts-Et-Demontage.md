@@ -142,9 +142,9 @@ dossier exporté, une nouvelle peut importer le jeu, en nouvelle histoire.
 ## Références
 
 - [Vue d’ensemble](FR-Clever-Vue-D-Ensemble), [Rétention](FR-Clever-Retention), [Exporter le jeu](FR-Clever-Exporter-Et-Quitter).
-- Les ressources mesurées : [`docs/dev/QUALIF-4.2.3-REFERENCE.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/QUALIF-4.2.3-REFERENCE.md) §1 ;
-  [`docs/dev/SPIKE-4.2.1-CLEVER.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/SPIKE-4.2.1-CLEVER.md).
+- Les ressources mesurées : [`docs/dev/QUALIF-4.2.3-REFERENCE.md`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/docs/dev/QUALIF-4.2.3-REFERENCE.md) §1 ;
+  [`docs/dev/SPIKE-4.2.1-CLEVER.md`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/docs/dev/SPIKE-4.2.1-CLEVER.md).
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/clever.costs-teardown.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20clever.costs-teardown%20(fr%2C%204.5.3))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/clever.costs-teardown.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20clever.costs-teardown%20(fr%2C%204.5.4))

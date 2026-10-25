@@ -4,10 +4,10 @@
 
 Sur un Studio d'équipe, chaque membre a un rôle : `owner`, `dev` ou `reviewer`. Cette page liste chaque route du
 Studio Server et le rôle qu'elle demande, lus dans le code : le contrôle d'accès
-([`auth/gate.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/server/auth/gate.ts)), le rôle de chaque route d'API (`roleFor` dans
-[`http.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/server/http.ts)), les routes de l'owner
-([`auth/routes.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/server/auth/routes.ts)) et la table de l'API
-([`ops/routes.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/ops/routes.ts)).
+([`auth/gate.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/studio-server/src/server/auth/gate.ts)), le rôle de chaque route d'API (`roleFor` dans
+[`http.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/studio-server/src/server/http.ts)), les routes de l'owner
+([`auth/routes.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/studio-server/src/server/auth/routes.ts)) et la table de l'API
+([`ops/routes.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/studio-server/src/ops/routes.ts)).
 
 <details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
 
@@ -202,7 +202,7 @@ Même avec le bon rôle, une écriture peut être refusée :
   d'identité n'a pas confirmé votre session depuis 15 minutes (`suspended`).
 - **429** : trop d'authentifications refusées depuis une même adresse en une minute (30), ou une file de jobs pleine.
 
-> **Garantie** · `roles-read-review-write-dev` · référencée · exécutée sur `b061c4ae6fbe` · portée relue
+> **Garantie** · `roles-read-review-write-dev` · référencée · exécutée sur `47dccf1b4b15` · portée relue
 > Chaque route de la table de l'API du Studio demande un reviewer quand elle ne fait que lire (un `GET`, ou l'un des
 > `POST` de lecture) et un dev sinon ; le test parcourt toute la table.
 
@@ -216,8 +216,8 @@ Même avec le bon rôle, une écriture peut être refusée :
 
 - [Gérer les membres](FR-Equipe-Membres), [Invitations](FR-Equipe-Invitations).
 - [Concepts](FR-Equipe-Concepts) : pans, baux, bail exclusif.
-- [ADR 0027](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0027-studio-oidc-sessions-tokens.md) : les quatre politiques HTTP.
+- [ADR 0027](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/docs/dev/adr/0027-studio-oidc-sessions-tokens.md) : les quatre politiques HTTP.
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/team.roles.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20team.roles%20(fr%2C%204.5.3))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/team.roles.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20team.roles%20(fr%2C%204.5.4))

@@ -2,7 +2,7 @@
 
 > [English](EN-Install-Upgrade-Notes-4-5) · Référence · Publiée, relue en partie par une personne · S'applique depuis : 4.5.0
 
-Ce que la 4.5.0 « Wiki », la 4.5.1, la 4.5.2 et la 4.5.3 ont changé. Rien à changer jusqu'à la 4.5.1 (la doc a
+Ce que la 4.5.0 « Wiki », la 4.5.1, la 4.5.2, la 4.5.3 et la 4.5.4 ont changé. Rien à changer jusqu'à la 4.5.1 (la doc a
 déménagé) ; en 4.5.2, `npx quest-n-click migrate` passe les imports aux paquets à scope ; la 4.5.3 change la façon de
 faire une release, pas un jeu.
 
@@ -171,6 +171,34 @@ release, pour les mainteneurs ([Publier une release](FR-Contribuer-Publier-Une-R
 - **Le candidat d'une pull request** ne démarre que quand on ajoute le label `full-ci` ; retirez le label et
   remettez-le pour le relancer.
 
+<a name="from-4-5-3-to-4-5-4"></a>
+
+
+## De la 4.5.3 à la 4.5.4 « Simple release »
+
+> *S'applique depuis la 4.5.4*
+
+Rien à changer dans un jeu : il se construit, se joue et se sauvegarde comme en 4.5.3 (aucun champ de contenu,
+aucune sauvegarde, aucun schéma ni aucune empreinte de jeu ne bouge). Installez `@quest-n-click/engine@4.5.4`
+([Installer depuis npm](FR-Installer-Depuis-NPM)).
+
+- **Dans un projet créé depuis npm**, les outils trouvent son `game/` : les prompts d'images
+  (`npx quest-n-click prompts`, l'outil MCP `asset_prompts`) nomment les chemins du projet, `cut-sheet.py` découpe
+  dans `game/art` par défaut, et les kits de bouches se lancent avec `npx quest-n-click talk-kit`, `talk-apply`,
+  `talk-normalize`. Le `.gitignore` d'un nouveau projet liste `game/private`.
+- **`cables`** prend `tipDeg`, `socketX`, `socketY` et `plugInset` pour s'ajuster à la fiche et au tableau d'un jeu.
+- **La variante d'un personnage** (un costume, un accessoire) s'affiche dès que son drapeau change, au milieu d'une
+  conversation aussi.
+- **La palette audio** gagne `church_organ`, un grand orgue qui porte une mélodie.
+- **Pour les mainteneurs**, une release se fait en trois actions (D57,
+  [Publier une release](FR-Contribuer-Publier-Une-Release#release-command)) : `npm run release -- prepare <version>
+  --name="<nom>"` fait la pull request de release (sa CI lance `npm run release -- check`, relectures humaines des
+  docs comprises) ; son merge lance le candidat ; `npm run release -- <version>` signe le tag, suit la release et
+  approuve npm. La documentation se publie sans clic sous l'environnement `docs-publish` ; les lancements à la main
+  attendent un relecteur sous `docs-publish-manual`.
+- **Pour les contributeurs**, une pull request qui ne touche pas au code du produit attend moins, et un nouveau test
+  n'oblige plus à réécrire les chiffres des README ni la référence.
+
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/install.upgrade-notes-4-5.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.upgrade-notes-4-5%20(fr%2C%204.5.3))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/install.upgrade-notes-4-5.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.upgrade-notes-4-5%20(fr%2C%204.5.4))

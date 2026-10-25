@@ -1,6 +1,6 @@
 # Review pages: validate from a phone
 
-> [Français](FR-Creer-Pages-De-Relecture) · Reference · Published, reviewed by a person · Applies from: 4.2.5
+> [Français](FR-Creer-Pages-De-Relecture) · Reference · Published, partly reviewed by a person · Applies from: 4.2.5
 
 Five generated HTML pages let the author check the game away from the computer. Three take annotations: the
 **storyboard**, the **sprite review** and the **placement** page. Two are read-only pictures: the **world** and the
@@ -20,6 +20,7 @@ claude.ai artifact: the author annotates on a phone, the AI reads the annotation
 ```
 npm run page:storyboard              # → dist-pages/storyboard.html   (needs games/<id>/storyboard.json)
 npm run page:storyboard -- --md      # also writes games/<id>/storyboard.md (plain text for agents)
+npm run page:storyboard -- --readonly --out <file.html>   # the same story, no notes, to publish beside the game
 npm run page:review                  # → dist-pages/review.html
 npm run page:placement               # → dist-pages/placement.html
 npm run page:world                   # → dist-pages/world   (no .html extension: --out world.html for one)
@@ -49,7 +50,7 @@ a page under 16 MB, the artifact limit: the generator prints the page's size and
 
 ### Storyboard
 
-`tools/pages/storyboard.ts`, schema in [`tools/pages/storyboard-schema.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/pages/storyboard-schema.md).
+`tools/pages/storyboard.ts`, schema in [`tools/pages/storyboard-schema.md`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tools/pages/storyboard-schema.md).
 One section per board: the room's decor, the goal, then every panel with its action, its lines (portrait, name, text),
 its sounds, and a notes box. Talk topics, optional reactions and hints follow. Notes go to the collection `notes` (doc
 id = panel id; also `general`, `<board>__talk__<character>`, `<board>__reactions`, `<board>__hints`). Whatever Claude
@@ -58,6 +59,11 @@ digits and `_ - . ~ : @ +`; other characters become `_`.
 
 The page refuses an invalid storyboard with the same sentences as the Studio and the MCP's `set_storyboard`. What the
 storyboard is for: [The storyboard, source of truth](EN-Create-Storyboard).
+
+`--readonly` (4.5.4) renders the same story for readers who should not annotate it: no notes box, no rewrites, nothing
+saved, and a `noindex` meta so search engines leave it alone. Publish it beside the game under `pages/` (for example
+`dist/pages/storyboard-<secret>.html`, written after the build): the game's service worker never answers `pages/` with
+the game. The page tells the whole story: give it an address nobody can guess, and never link it from the game.
 
 <a name="review-page"></a>
 
@@ -174,19 +180,19 @@ entity replaces the stored one), `walk`, `scale` and `floor` are replaced when p
 command prints every change (`+` added, `~` changed) and `<n> room(s) updated in …` (`would change` with `--dry`).
 Then run `npm run validate` and look at the room (`?dev&at=<checkpoint>`).
 
-> **Guarantee** · `import-layout-merges` · referenced · executed on `b061c4ae6fbe` · scope reviewed
+> **Guarantee** · `import-layout-merges` · referenced · executed on `47dccf1b4b15` · scope reviewed
 > `import-layout` replaces the exported entities, and keeps the other entities and the keys the export did not carry.
 
 <a name="related"></a>
 
 ## Related
 
-- Sources: [`tools/pages/`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/pages/storyboard.ts) (`storyboard.ts`, `review.ts`, `placement.ts`,
-  `world.ts`, `puzzles.ts`, `import-layout.ts`, `lib.ts`), [`tests/pages.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tests/pages.test.ts).
+- Sources: [`tools/pages/`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tools/pages/storyboard.ts) (`storyboard.ts`, `review.ts`, `placement.ts`,
+  `world.ts`, `puzzles.ts`, `import-layout.ts`, `lib.ts`), [`tests/pages.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tests/pages.test.ts).
 - [The storyboard, source of truth](EN-Create-Storyboard) · [Images](EN-Create-Images) ·
   [Placement and stage](EN-Studio-Placement) · [Check in the Studio](EN-Studio-Check) ·
   [Working with an AI](EN-Create-Working-With-An-AI).
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.review-pages.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.review-pages%20(en%2C%204.5.3))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.review-pages.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.review-pages%20(en%2C%204.5.4))

@@ -1,6 +1,6 @@
 # Outils en ligne de commande
 
-> [English](EN-Reference-CLI) · Référence · Publiée, relue par une personne · S'applique depuis : 4.4.0
+> [English](EN-Reference-CLI) · Référence · Publiée, relue en partie par une personne · S'applique depuis : 4.4.0
 
 Les six commandes qu'installe quest'n'click, avec chaque sous-commande, ses options et les codes de sortie que le code
 définit. Chaque commande dit où elle se lance : le dossier d'un projet créé, le dépôt du moteur, la machine du Bridge ou
@@ -109,7 +109,7 @@ Les outils du moteur pour un projet de jeu qui a installé le paquet (3.9 ; appe
 
 - Paquet : `@quest-n-click/engine`.
 - Où : dans le dossier d'un projet créé (`npx quest-n-click <commande>`, ou par les scripts npm du projet). Le projet est le dossier de travail (`WEB_SCUMM_PROJECT` le désigne à chaque outil) : il contient `game/`, `public/`, `dist/` et `.cache/` ; le moteur dans `node_modules/@quest-n-click/engine` est lu, jamais écrit.
-- Source : [`cli/quest-n-click.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/cli/quest-n-click.mjs), [`tools/speedrun/verify.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/speedrun/verify.ts).
+- Source : [`cli/quest-n-click.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/cli/quest-n-click.mjs), [`tools/speedrun/verify.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tools/speedrun/verify.ts).
 
 <a name="quest-n-click-help"></a>
 
@@ -291,6 +291,30 @@ Les prompts d'images des planches que le jeu nomme.
 
 Utilisation : `quest-n-click prompts [--missing]`
 
+<a name="quest-n-click-talk-kit"></a>
+
+### `quest-n-click talk-kit`
+
+Les kits bouche à envoyer à un générateur d'images : pour chaque personnage et chaque pose de `game/talk-kits.json` (tous, ou les personnages nommés), la tête du sprite validé copiée 6 fois dans une grille 3 × 2, écrite dans `game/private/talk_kits/<character>_<pose>.png` avec un `.json` à côté. Lance `tools/talk-kit.py` avec `PYTHON` (par défaut `python3` ; Pillow et NumPy).
+
+Utilisation : `quest-n-click talk-kit [<character> …]`
+
+<a name="quest-n-click-talk-apply"></a>
+
+### `quest-n-click talk-apply`
+
+La réponse du générateur (`game/private/talk_kits/<character>_<pose>_out.png`, ou `_chatgpt.png`) recollée sur le sprite validé, seulement là où la bouche et les yeux ont changé : `game/art/talk_<character>/<pose>/t1.png` … `t6.png`, `t1` étant le sprite lui-même. Lance `tools/talk-apply.py` (OpenCV et SciPy en plus).
+
+Utilisation : `quest-n-click talk-apply <character>_<pose>`
+
+<a name="quest-n-click-talk-normalize"></a>
+
+### `quest-n-click talk-normalize`
+
+Une rangée (1 à 4) d'une planche de parole générée d'un bloc, ramenée à la hauteur et aux couleurs du sprite validé, écrite en `t1.png` … `t6.png` dans le dossier de sortie. Chaque chemin part du dossier du projet. Lance `tools/talk-normalize.py` (OpenCV et SciPy en plus).
+
+Utilisation : `quest-n-click talk-normalize <talk_sheet.png> <row> <validated_sprite.png> <output_folder>`
+
 <a name="quest-n-click-verify"></a>
 
 ### `quest-n-click verify`
@@ -327,6 +351,14 @@ Sert `dist/` en local (`vite preview --host 127.0.0.1`).
 
 Utilisation : `quest-n-click preview [<Vite preview options>]`
 
+<a name="quest-n-click-page"></a>
+
+### `quest-n-click page`
+
+Une des pages pour téléphone de [create.review-pages](FR-Creer-Pages-De-Relecture), à partir du jeu du projet : le storyboard (`--md` écrit aussi `game/storyboard.md` ; `--readonly`, la même histoire sans notes, à publier à côté du jeu), la revue des sprites, la page de placement, le monde ou les énigmes. Écrite dans `dist-pages/`, sauf si `--out` dit autre chose.
+
+Utilisation : `quest-n-click page <storyboard|review|placement|world|puzzles> [--out <dir|file.html>] [--md] [--readonly]`
+
 <a name="quest-n-click-migrate"></a>
 
 ### `quest-n-click migrate`
@@ -343,7 +375,7 @@ Le paquet `@quest-n-click/create` dépend du moteur de la même version et lance
 
 - Paquet : `@quest-n-click/create`.
 - Où : n'importe où : le dossier du nouveau projet est créé là où vous la lancez (`npm init @quest-n-click my-game`).
-- Source : [`cli/create.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/cli/create.mjs).
+- Source : [`cli/create.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/cli/create.mjs).
 
 <a name="create-usage"></a>
 
@@ -371,7 +403,7 @@ Le Reality Bridge de référence seul (4.1.1 ; ses commandes de store en 4.1.10)
 
 - Paquet : `@quest-n-click/bridge`.
 - Où : sur la machine qui fait tourner le Bridge, dans le dossier qui contient son répertoire (`--dir`, par défaut `.cache/bridge`). Dans le dépôt du moteur, `npm run bridge -- <commande>` ; dans un projet, `npx quest-n-click bridge <commande>`, ou le paquet autonome pour un jeu construit.
-- Source : [`bridge/src/cli.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/bridge/src/cli.ts), [`bridge/src/cli-store.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/bridge/src/cli-store.ts).
+- Source : [`bridge/src/cli.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/bridge/src/cli.ts), [`bridge/src/cli-store.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/bridge/src/cli-store.ts).
 
 <a name="bridge-init"></a>
 
@@ -568,7 +600,7 @@ Un connecteur du monde extérieur, dans son propre processus (4.1.9, expériment
 
 - Paquet : `@quest-n-click/connectors`.
 - Où : sur une machine à côté du Bridge, dans le dossier de son fichier de configuration (ses chemins sont relatifs à ce fichier). Depuis le dépôt du moteur : `npm run connector -- <id> --config <fichier.json>`.
-- Source : [`connectors/src/run.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/connectors/src/run.ts), [`connectors/src/registry.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/connectors/src/registry.ts).
+- Source : [`connectors/src/run.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/connectors/src/run.ts), [`connectors/src/registry.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/connectors/src/registry.ts).
 
 | Option | Signifie |
 |---|---|
@@ -621,7 +653,7 @@ Le Studio Server (4.2.1) : un jeu, plusieurs personnes, en ligne. La commande la
 
 - Paquet : `@quest-n-click/studio-server`.
 - Où : sur la machine du Studio Server (une application Clever Cloud, ou la vôtre), à côté du moteur de la même version (`npm install quest-n-click-<v>.tgz quest-n-click-studio-server-<v>.tgz`) ; dans le dépôt du moteur, `npm run studio-server -- <commande>`. `login` et `token` se lancent sur votre propre machine.
-- Source : [`studio-server/src/server/main.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/server/main.ts), [`studio-server/src/ops/backup-bucket.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/ops/backup-bucket.ts).
+- Source : [`studio-server/src/server/main.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/studio-server/src/server/main.ts), [`studio-server/src/ops/backup-bucket.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/studio-server/src/ops/backup-bucket.ts).
 
 <a name="studio-server-serve"></a>
 
@@ -785,7 +817,7 @@ L'application de traitement du Studio Server (4.2.1, ADR 0028) : elle exécute l
 
 - Paquet : `@quest-n-click/studio-server`.
 - Où : sur sa propre machine (une application Clever Cloud à part), sans aucun secret de la plateforme ; dans le dépôt du moteur, `npm run studio-worker`.
-- Source : [`studio-server/src/worker/main.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/worker/main.ts).
+- Source : [`studio-server/src/worker/main.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/studio-server/src/worker/main.ts).
 
 <a name="studio-worker-usage"></a>
 
@@ -805,4 +837,4 @@ Utilisation : `quest-n-click-studio-worker`
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/reference.cli.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20reference.cli%20(fr%2C%204.5.3))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/reference.cli.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20reference.cli%20(fr%2C%204.5.4))

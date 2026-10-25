@@ -170,7 +170,7 @@ without an error (validate, solve, translations status, lint, playtests).
 | `dist/` | the build, with `licenses/` (`npm run build`) |
 | `package.json` | the scripts `dev`, `studio`, `assets`, `verify`, `build`, `release`, `preview`, each calling `quest-n-click`, and the engine as its one dependency |
 | `tsconfig.json` | `@engine/*` points into `node_modules/@quest-n-click/engine/src/engine`, `@quest-n-click/engine/*` into its public API |
-| `.gitignore`, `README.md` | `node_modules`, `dist`, `.cache`, `public/assets` ignored; the commands above |
+| `.gitignore`, `README.md` | `node_modules`, `dist`, `.cache`, `public/assets`, `game/private` ignored; the commands above |
 
 The template's art is a placeholder drawn from shapes (`tools/placeholder-art.py`): `game/provenance.json` says so, and
 `npm run release` refuses it until each file is replaced and reviewed (`npx quest-n-click provenance --lock`). The
@@ -235,9 +235,9 @@ archives in an empty folder and serves a game from them, its dependencies found 
 
 - [Requirements](EN-Install-Requirements), [Package reference](EN-Install-Package), [Upgrade](EN-Install-Upgrade)
 - [Your first game](EN-Create-First-Game), [Play online](EN-Start-Play-Online)
-- [`cli/create.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/cli/create.mjs) (what `create` writes), [`scripts/readme-quickstart.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/scripts/readme-quickstart.mjs)
+- [`cli/create.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/cli/create.mjs) (what `create` writes), [`scripts/readme-quickstart.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/scripts/readme-quickstart.mjs)
   (the quick start replayed by each candidate)
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/install.from-archive.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.from-archive%20(en%2C%204.5.3))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/install.from-archive.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.from-archive%20(en%2C%204.5.4))

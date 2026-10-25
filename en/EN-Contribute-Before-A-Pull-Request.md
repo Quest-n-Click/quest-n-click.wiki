@@ -104,8 +104,9 @@ compete for the same cores and leave orphan workers behind when interrupted.
    npm run quality:baseline -- --check
    ```
 
-   A change that alters behaviour on purpose, or adds a test, rewrites it with `npm run quality:baseline` (which also
-   writes the READMEs' figures) and commits the result. See [The quality baseline](EN-Contribute-Quality-Baseline).
+   A change that alters behaviour on purpose rewrites it with `npm run quality:baseline` and commits the result. A
+   test added alone needs nothing: `--check` says it as a gain, and the figures move at the release (4.5.4), so two
+   open pull requests never conflict on them. See [The quality baseline](EN-Contribute-Quality-Baseline).
 
 <!-- step: docs -->
 7. **The documentation**, when you touched it or the code a page rests on:
@@ -226,8 +227,8 @@ can leave Vitest workers running: stop them by their process id (`ps` then `kill
 - [Which tests run when](EN-Contribute-Which-Tests-Run-When), [CI explained](EN-Contribute-CI).
 - [Conventions](EN-Contribute-Conventions), [The quality baseline](EN-Contribute-Quality-Baseline),
   [The coverage ratchet](EN-Contribute-Coverage-Ratchet).
-- [`CONTRIBUTING.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/CONTRIBUTING.md), [`.github/PULL_REQUEST_TEMPLATE.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/.github/PULL_REQUEST_TEMPLATE.md).
+- [`CONTRIBUTING.md`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/CONTRIBUTING.md), [`.github/PULL_REQUEST_TEMPLATE.md`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/.github/PULL_REQUEST_TEMPLATE.md).
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/contribute.before-a-pr.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.before-a-pr%20(en%2C%204.5.3))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/contribute.before-a-pr.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.before-a-pr%20(en%2C%204.5.4))

@@ -2,12 +2,12 @@
   "format": "quest-n-click-docs-publication",
   "version": 1,
   "latest": {
-    "version": "4.5.3",
-    "revision": "r1",
-    "sha256": "6f4de517b5309ada84e7511e9518299661ac629d52c724796757923c0733d3ea",
+    "version": "4.5.4",
+    "revision": "r2",
+    "sha256": "adb4f088f0b7aef4b78a7de87d53ad8a4102382bc449f138b0dd082022c91d5c",
     "date": "2026-10-25",
-    "docRevision": "b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1",
-    "buildId": "40182646521"
+    "docRevision": "63112c877c587cc4fad16b25a3400408db2c36bd",
+    "buildId": "40236604143"
   },
   "versions": {
     "4.5.3": {
@@ -19,6 +19,18 @@
           "date": "2026-10-25",
           "docRevision": "b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1",
           "buildId": "40182646521"
+        }
+      }
+    },
+    "4.5.4": {
+      "approved": "r2",
+      "revisions": {
+        "r2": {
+          "sha256": "adb4f088f0b7aef4b78a7de87d53ad8a4102382bc449f138b0dd082022c91d5c",
+          "tag": "docs-v4.5.4-r2",
+          "date": "2026-10-25",
+          "docRevision": "63112c877c587cc4fad16b25a3400408db2c36bd",
+          "buildId": "40236604143"
         }
       }
     }

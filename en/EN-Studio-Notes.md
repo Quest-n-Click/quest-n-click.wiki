@@ -106,11 +106,11 @@ The header's Undo does not cover notes; a deleted note comes back with git (`git
 
 ## References
 
-- [`src/studio/notes.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/studio/notes.ts); the operations `getNotes`, `addNote`, `editNote`, `deleteNote` of
-  [`studio-server/src/ops/core.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/ops/core.ts).
+- [`src/studio/notes.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/studio/notes.ts); the operations `getNotes`, `addNote`, `editNote`, `deleteNote` of
+  [`studio-server/src/ops/core.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/studio-server/src/ops/core.ts).
 - The routes `GET/POST notes`, `PUT/DELETE notes/:id`: [Studio API](EN-Studio-API). Working with an AI in general:
   [Working with an AI](EN-Create-Working-With-An-AI).
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/studio.notes.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.notes%20(en%2C%204.5.3))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/studio.notes.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.notes%20(en%2C%204.5.4))

@@ -54,7 +54,7 @@ owner can be neither demoted nor removed.
 
 Browser sessions also end after 8 h idle or 24 h in all (`sessions.idleHours`, `sessions.absoluteHours`).
 
-> **Guarantee** · `provider-unreachable-suspends` · referenced · executed on `b061c4ae6fbe` · scope reviewed
+> **Guarantee** · `provider-unreachable-suspends` · referenced · executed on `47dccf1b4b15` · scope reviewed
 > When the provider cannot be reached for longer than R, a session is suspended: the Studio answers 503 rather than
 > serving it unchecked, and the session comes back once the provider answers a check. The test runs on a simulated
 > clock, against a test provider.
@@ -126,15 +126,15 @@ partitioned one (CHIPS), which WebKit on Linux does not keep: [Domains and TLS](
 
 ## Decisions and ADRs
 
-- [ADR 0027, identity, sessions, tokens](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0027-studio-oidc-sessions-tokens.md);
-  [ADR 0028, where the game's code runs](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0028-studio-content-execution.md);
-  [the threat model](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/threat-models/studio-server.md).
-- The code: [`studio-server/src/server/auth/gate.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/server/auth/gate.ts),
-  [`studio-server/src/server/auth/routes.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/server/auth/routes.ts),
-  [`studio-server/src/server/play.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/server/play.ts),
-  [`studio-server/src/worker/job.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/worker/job.ts).
-- The test behind the guarantee: [`tests/studio-auth.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tests/studio-auth.test.ts).
+- [ADR 0027, identity, sessions, tokens](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/docs/dev/adr/0027-studio-oidc-sessions-tokens.md);
+  [ADR 0028, where the game's code runs](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/docs/dev/adr/0028-studio-content-execution.md);
+  [the threat model](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/docs/dev/threat-models/studio-server.md).
+- The code: [`studio-server/src/server/auth/gate.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/studio-server/src/server/auth/gate.ts),
+  [`studio-server/src/server/auth/routes.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/studio-server/src/server/auth/routes.ts),
+  [`studio-server/src/server/play.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/studio-server/src/server/play.ts),
+  [`studio-server/src/worker/job.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/studio-server/src/worker/job.ts).
+- The test behind the guarantee: [`tests/studio-auth.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tests/studio-auth.test.ts).
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/clever.security.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20clever.security%20(en%2C%204.5.3))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/clever.security.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20clever.security%20(en%2C%204.5.4))

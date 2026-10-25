@@ -1,6 +1,6 @@
 # The quality baseline
 
-> [Français](FR-Contribuer-Reference-De-Qualite) · How-to · Published, reviewed by a person · Applies from: 4.4.0
+> [Français](FR-Contribuer-Reference-De-Qualite) · How-to · Published, partly reviewed by a person · Applies from: 4.4.0
 
 `tests/quality-baseline.json` freezes what the engine does: on a set of games, the witness the solver finds and the
 digest of the state after every input, the proof's verdict and state count, every golden save played to its end, the
@@ -28,7 +28,7 @@ The engine repository. The baseline dates from 4.1.0 "Clarity" (frozen before th
 "ratcheted" report from 4.1.3; the READMEs' figures from 4.1.8; the README's install section from 4.1.20; `heroes` in
 the measured games from 4.4.0.
 
-What it measures, as of 4.4.0 ([`tools/quality-baseline.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/quality-baseline.ts)):
+What it measures, as of 4.4.0 ([`tools/quality-baseline.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tools/quality-baseline.ts)):
 
 | Part | What is frozen | Rule |
 |---|---|---|
@@ -72,7 +72,7 @@ change.
    It solves and replays every game (`quality baseline: solving and replaying…`), then prints `✔ same behaviour…`, or
    one `✖` line per difference, for instance `demo witness.digests: … → …` (a state after some input differs:
    `npm run replay` on the witness names the entry), `golden save demo-3.4.0.json last: … → …`,
-   `tests/api-surface.json: the public API or the MCP tools changed`, or `README.md: a figure is behind the baseline`.
+   `tests/api-surface.json: the public API or the MCP tools changed`, or `README.md: a figure is not the baseline's`.
 
 <!-- step: decide -->
 2. **Decide what a difference is.**
@@ -117,8 +117,8 @@ golden saves, n test declarations, first visit n KB` and exit code 0.
 
 | Symptom | Cause | Fix |
 |---|---|---|
-| `README.md: a figure is behind the baseline (npm run quality:baseline writes it)` | You added a test (the test count moved) without rewriting | `npm run quality:baseline`, commit the READMEs |
-| `⚠ better than the baseline, ratchet it` | More tests, or a smaller first visit: not a failure by itself | Rewrite it so the gain is kept |
+| `README.md: a figure is not the baseline's (npm run quality:baseline writes it)` | The READMEs' figures and `tests/quality-baseline.json` disagree (one was edited without the other) | `npm run quality:baseline`, commit both |
+| `⚠ better than the baseline, ratchet it` | More tests, or a smaller first visit: not a failure (4.5.4: the READMEs are checked against the committed baseline) | Nothing in a pull request; the release rewrites it |
 | `tests: n declarations → m (a test was removed)` | A test was deleted or merged | Restore it, or own the removal in the pull request and rewrite |
 | `first visit's JavaScript: n KB → m KB gzipped` | The player's first chunk grew | Load the new code on demand ([Import boundaries](EN-Contribute-Import-Boundaries#layers)), or own the growth |
 | `<game>: new game, not in the baseline` | A game was added to the list | Rewrite it |
@@ -140,10 +140,10 @@ golden saves, n test declarations, first visit n KB` and exit code 0.
 
 ## References
 
-- [`tools/quality-baseline.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/quality-baseline.ts), [`tests/quality-baseline.json`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tests/quality-baseline.json).
+- [`tools/quality-baseline.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tools/quality-baseline.ts), [`tests/quality-baseline.json`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tests/quality-baseline.json).
 - [Before a pull request](EN-Contribute-Before-A-Pull-Request#steps), [The dev loop](EN-Contribute-Dev-Loop),
   [Benchmarks](EN-Contribute-Benchmarks).
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/contribute.quality-baseline.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.quality-baseline%20(en%2C%204.5.3))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/contribute.quality-baseline.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.quality-baseline%20(en%2C%204.5.4))

@@ -1,6 +1,6 @@
 # Le cliquet de couverture
 
-> [English](EN-Contribute-Coverage-Ratchet) · Procédure · Publiée, relue par une personne · S'applique depuis : 4.2.3
+> [English](EN-Contribute-Coverage-Ratchet) · Procédure · Publiée, relue en partie par une personne · S'applique depuis : 4.2.3
 
 Les seuils de couverture de `vite.config.ts` ne font que monter. Deux vérifications les tiennent : Vitest échoue quand
 les tests atteignent moins qu'un seuil, et le cliquet échoue quand un seuil traîne trois points ou plus derrière ce que
@@ -24,7 +24,7 @@ les tests.
 ## Contexte et versions
 
 Le dépôt du moteur. Les seuils datent de la 4.1.0 « Clarity » (le niveau mesuré alors) ; le cliquet,
-[`tools/coverage-ratchet.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/coverage-ratchet.ts), de la 4.1.3 ; ses annotations GitHub de la 4.1.9.
+[`tools/coverage-ratchet.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tools/coverage-ratchet.ts), de la 4.1.3 ; ses annotations GitHub de la 4.1.9.
 
 Ce qui est mesuré : la couverture V8 de `src/**/*.ts` (pas les `*.d.ts`), `bridge/src/**/*.ts` et
 `studio-server/src/**/*.ts`, par la suite unitaire et les tests d'assets (`npm run test:coverage`). Les seuils en
@@ -39,7 +39,7 @@ Ce qui est mesuré : la couverture V8 de `src/**/*.ts` (pas les `*.d.ts`), `brid
 | 23 fichiers du Studio Server (le journal, la barrière, OIDC, les baux, les aperçus, les jobs du worker…) | lignes et branches, deux points sous ce qui était mesuré à l'arrivée de chacun |
 | 6 fichiers du Bridge (`bridge.ts`, `store.ts`, `server.ts`, `policy.ts`, `lock.ts`, `cli.ts`) | lignes et branches |
 
-Les valeurs exactes sont dans [`vite.config.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/vite.config.ts), `test.coverage.thresholds`, avec la raison de
+Les valeurs exactes sont dans [`vite.config.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/vite.config.ts), `test.coverage.thresholds`, avec la raison de
 chaque seuil sous 100 écrite à côté.
 
 > **Limite** · `lines-not-proof`
@@ -58,7 +58,7 @@ tests d'assets tournent eux aussi sous couverture.
 
 ## Où lancer les commandes
 
-Dans le dépôt du moteur, sur votre machine. La CI lance la même chose dans son job `coverage`.
+Dans le dépôt du moteur, sur votre machine. La CI lance la même chose en quatre fragments (`unit`) fusionnés par son job `coverage`.
 
 <a name="steps"></a>
 
@@ -138,10 +138,10 @@ raison dans la pull request), car un seuil au-dessus de la mesure est un build r
 
 ## Références
 
-- [`tools/coverage-ratchet.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/coverage-ratchet.ts), [`vite.config.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/vite.config.ts).
+- [`tools/coverage-ratchet.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tools/coverage-ratchet.ts), [`vite.config.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/vite.config.ts).
 - [Quels tests tournent quand](FR-Contribuer-Quels-Tests-Tournent-Quand), [La CI expliquée](FR-Contribuer-CI#tiers),
   [Tests de mutation](FR-Contribuer-Tests-De-Mutation).
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/contribute.coverage-ratchet.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.coverage-ratchet%20(fr%2C%204.5.3))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/contribute.coverage-ratchet.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.coverage-ratchet%20(fr%2C%204.5.4))

@@ -132,7 +132,7 @@ Chaque section ci-dessous dit quelle ligne ou quelle réponse distingue son cas.
    encore : vérifiez que les deux applications sont à la même version, et lisez la ligne `worker-job-refused` du
    worker ; un décalage de plus de 30 s est à corriger côté plateforme.
 
-> **Garantie** · `job-clock-skew` · référencée · exécutée sur `b061c4ae6fbe` · portée relue
+> **Garantie** · `job-clock-skew` · référencée · exécutée sur `47dccf1b4b15` · portée relue
 > Le worker accepte un job signé par un Studio dont l’horloge avance sur la sienne jusqu’à 30 s.
 
 Il refuse toujours un job expiré, à la milliseconde, ou qui vivrait plus longtemps qu’un job plus le décalage.
@@ -174,4 +174,4 @@ lendemain matin a sa ligne `"event":"backup"`.
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/clever.troubleshooting.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20clever.troubleshooting%20(fr%2C%204.5.3))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/clever.troubleshooting.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20clever.troubleshooting%20(fr%2C%204.5.4))

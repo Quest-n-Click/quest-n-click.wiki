@@ -87,7 +87,9 @@ Sur votre machine, à la racine du dépôt du moteur ou du projet créé. Chaque
 
    Le fichier a une section par planche à générer, toutes partageant un même bloc STYLE et une même planche de
    référence (`art/_reference.png`, ou la planche validée du héros tant qu’elle n’existe pas), et se termine par une
-   liste de contrôle (voir [Ce que lit `npm run prompts`](#prompts)). Un assistant obtient le même texte par l’outil
+   liste de contrôle (voir [Ce que lit `npm run prompts`](#prompts)). Ses chemins et ses commandes partent du dossier
+   où vous travaillez : `games/<id>/`, `tools/` et `npm run` dans le dépôt du moteur ; `game/`,
+   `node_modules/@quest-n-click/engine/tools/` et `npx quest-n-click` dans un projet créé. Un assistant obtient le même texte par l’outil
    MCP `asset_prompts` (`{ missing?: boolean }`), qui renvoie aussi les ids d’images manquants en JSON. Dans le Studio,
    l’onglet **Assets** montre le prompt de chaque planche à côté de ses cases, avec un bouton **Copy prompt**.
 
@@ -110,8 +112,8 @@ Sur votre machine, à la racine du dépôt du moteur ou du projet créé. Chaque
    ```
 
    ```bash
-   # dans le projet créé
-   python3 node_modules/@quest-n-click/engine/tools/cut-sheet.py <sheet.png> <sheet-id> --out game/art
+   # dans le projet créé, depuis son dossier
+   python3 node_modules/@quest-n-click/engine/tools/cut-sheet.py <sheet.png> <sheet-id>   # → game/art/<sheet-id>/…
    ```
 
    Ne découpez que la nouvelle planche. Le découpeur écrase sans demander une case qui existe déjà : donnez `--cells`
@@ -135,10 +137,9 @@ Sur votre machine, à la racine du dépôt du moteur ou du projet créé. Chaque
    La commande ne prépare que les images citées par le contenu, écrit `assets.gen.json`, et ne retraite que ce qui a
    changé.
 
-> **Limite** · `talk-tools-repo`
-> Les outils du kit bouche (`tools/talk-kit.py`, `tools/talk-apply.py`, `tools/talk-normalize.py`) écrivent dans
-> `games/<id>/private/` et `games/<id>/art/` : ils sont faits pour l’arborescence du dépôt du moteur. Dans un projet
-> créé, découpez et placez les images de parole à la main, ou passez par l’onglet Assets du Studio.
+Les outils du kit bouche ([parole](#character-talking)) marchent dans les deux arborescences : `python3
+tools/talk-kit.py` dans le dépôt du moteur écrit sous `games/<id>/`, `npx quest-n-click talk-kit` dans un projet créé
+sous `game/`.
 
 <a name="expected-result"></a>
 
@@ -365,7 +366,7 @@ réduit 4× un décor de plus de 640 px de large vers ses pixels d’art. Change
 |---|---|---|
 | `<sheet.png> <sheet-id>` | | La planche, et le dossier où vont ses cases (le nom des images : `<sheet-id>/r<row>c<col>`) |
 | `--grid COLSxROWS` | `6x4` | La grille (`3x3`, `2x2` pour de plus gros objets) |
-| `--out <dir>` | `games/<GAME>/art` | La racine des images (projet créé : `game/art`) |
+| `--out <dir>` | le `art/` du jeu | La racine des images : `games/<GAME>/art`, ou `game/art` dans un projet créé |
 | `--cells r1c2,r3c1` | toutes | Ne (re)découper que ces cases |
 | `--auto` | | Sans grille : chaque sprite détecté où qu’il soit ; écrit `sprite_<row>_<col>.png` et `index.json` |
 | `--tol`, `--min` | 40, 2500 | Mode auto : tolérance sur la couleur du fond, surface minimale d’un sprite en px |
@@ -373,9 +374,11 @@ réduit 4× un décor de plus de 640 px de large vers ses pixels d’art. Change
 | `--scale`, `--colors` | 4, 32 | Pixel art : l’agrandissement de la planche, les couleurs par case |
 
 La détection se fait par figure, pas par case fixe : une figure qui déborde un peu de sa case est quand même prise en
-entier ; une case où rien n’est trouvé retombe sur son rectangle fixe, donc chaque case demandée est écrite. Le jeu est
-`GAME`, sinon celui vers lequel pointe `.cache/game`, sinon `config.game` de `package.json` ; son `site.json` est
-cherché d’abord à côté du dossier `--out`.
+entier ; une case où rien n’est trouvé retombe sur son rectangle fixe, donc chaque case demandée est écrite. Le dossier
+du jeu est `GAME_DIR`, sinon `game/` dans un projet créé (le `WEB_SCUMM_PROJECT` de la commande `quest-n-click`, ou un
+dossier qui contient `game/index.ts`, même à côté d’un vieux `games/` ; `tools/game_folder.py`), sinon `games/<GAME>` avec `GAME`, sinon celui vers lequel
+pointe `.cache/game`, sinon `config.game` de `package.json` ; son `site.json` est cherché d’abord à côté du dossier
+`--out`.
 
 <a name="prompts"></a>
 
@@ -400,7 +403,9 @@ Ce que lit `npm run prompts`, dans le module du jeu et le dossier d’art :
   accessoires, meubles et personnages (gauche / centre / droite d’après `layout/<lieu>.json`) ;
 - **meubles** : les accessoires dont l’image vit dans un dossier `furniture_*`, et la liste `furniture` du lieu ;
 - une **liste de contrôle** : référence → héros → autres personnages → objets → décors → meubles, chacun avec sa
-  commande `python3 tools/cut-sheet.py` (`--cells` pour les seules cases manquantes), puis `npm run assets`.
+  commande de découpe (`python3 tools/cut-sheet.py`, dans un projet créé
+  `python3 node_modules/@quest-n-click/engine/tools/cut-sheet.py` ; `--cells` pour les seules cases manquantes), puis
+  `npm run assets`.
 
 <a name="common-rules"></a>
 
@@ -602,19 +607,23 @@ N ». Pour deux personnages dans une case, dites « one single figure group ».
 Le corps ne doit jamais changer pendant qu’un personnage parle : seule la bouche bouge. Sinon, il semble sauter d’une
 pose à l’autre.
 
-**Méthode conseillée : le kit bouche** (dépôt du moteur). On ne demande jamais au générateur de redessiner le
-personnage. Il fournit seulement des bouches, qu’un script recolle sur le sprite validé.
+**Méthode conseillée : le kit bouche.** On ne demande jamais au générateur de redessiner le personnage. Il fournit
+seulement des bouches, qu’un script recolle sur le sprite validé. Ci-dessous, `<game>` est le dossier du jeu :
+`games/<id>/` dans le dépôt du moteur (`python3 tools/talk-kit.py`, `python3 tools/talk-apply.py`), `game/` dans un
+projet créé (`npx quest-n-click talk-kit`, `npx quest-n-click talk-apply`, mêmes arguments).
 
-1. **Préparer les kits :** `python3 tools/talk-kit.py`. Il écrit la tête du sprite validé, agrandie et copiée 6 fois
-   dans une grille 3 × 2 (1536 × 1024), dans `games/<id>/private/talk_kits/<character>_<pose>.png`, et un fichier
-   `.json` qui garde la position exacte de la tête. Les personnages et les poses se règlent en haut du script
-   (`POSES`) : `profile` (`r3c3`), `front` (`r3c1`), et `seated` (`seated_poses`) pour ceux qui parlent assis.
+1. **Préparer les kits :** `python3 tools/talk-kit.py [<character> …]`. Il écrit la tête du sprite validé, agrandie et
+   copiée 6 fois dans une grille 3 × 2 (1536 × 1024), dans `<game>/private/talk_kits/<character>_<pose>.png`, et un
+   fichier `.json` qui garde la position exacte de la tête. Les personnages et les poses sont listés dans
+   `<game>/talk-kits.json`, chaque pose nommant son sprite validé, par exemple `{ "grandpa": { "profil":
+   "grandpa/r3c3", "face": "grandpa/r3c1", "assis": "grandpa_seated/r2c1" } }` ; une pose nommée `assis` prend une plus
+   grande part de la silhouette pour la tête.
 2. **Envoyer chaque kit au générateur**, un kit par message, avec le prompt ci-dessous.
 3. **Enregistrer la réponse** à côté du kit, sous le nom `<character>_<pose>_out.png` (ou `_chatgpt.png`).
 4. **Recoller les bouches :** `python3 tools/talk-apply.py <character>_<pose>`. Le script aligne les 6 cases de la
    réponse entre elles, puis la case 1 sur la tête d’origine ; il repère ce qui a changé (bouche, yeux), corrige la
    couleur sur l’anneau autour, et ne recolle que cette zone sur le sprite validé. Sortie :
-   `games/<id>/art/talk_<character>/<pose>/t1.png` … `t6.png` ; `t1` est exactement le sprite validé.
+   `<game>/art/talk_<character>/<pose>/t1.png` … `t6.png` ; `t1` est exactement le sprite validé.
 5. **Vérifier** : seuls la bouche et les yeux doivent bouger. Le script affiche la surface repeinte pour chaque image :
    quelques milliers de pixels, c’est normal ; des dizaines de milliers, une case est mal alignée.
 
@@ -697,14 +706,14 @@ Les raisons de conception derrière ces règles sont dans [Concevoir des énigme
 
 ## Références
 
-- [`tools/prompts.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/prompts.ts), [`tools/cut-sheet.py`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/cut-sheet.py),
-  [`tools/check-alpha.py`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/check-alpha.py), [`tools/pick-bg.py`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/pick-bg.py),
-  [`tools/refs.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/refs.ts), [`tools/assets.py`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/assets.py),
-  [`src/engine/dom/assets.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/dom/assets.ts) (la version `?v=` des URL d’assets).
+- [`tools/prompts.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tools/prompts.ts), [`tools/cut-sheet.py`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tools/cut-sheet.py),
+  [`tools/check-alpha.py`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tools/check-alpha.py), [`tools/pick-bg.py`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tools/pick-bg.py),
+  [`tools/refs.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tools/refs.ts), [`tools/assets.py`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tools/assets.py),
+  [`src/engine/dom/assets.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/engine/dom/assets.ts) (la version `?v=` des URL d’assets).
 - [Outils d’image](FR-Installer-Outils-Images) · [Assets et découpe dans le Studio](FR-Studio-Assets) ·
   [Provenance des assets](FR-Creer-Provenance-Des-Assets) · [Pages de relecture](FR-Creer-Pages-De-Relecture) ·
   [Bruitages](FR-Creer-Bruitages).
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.images.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.images%20(fr%2C%204.5.3))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.images.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.images%20(fr%2C%204.5.4))

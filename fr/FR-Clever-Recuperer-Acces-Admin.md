@@ -30,7 +30,7 @@ ou retiré s’il le faut ; ou, pour Keycloak, son administration retrouvée.
 - **Vérifié sur : non vérifié sur une installation réelle.** La commande d’invitation elle-même a tourné sur le
   déploiement de référence (19 octobre 2026) pour créer le premier owner ; cette reprise n’a pas été exercée.
 
-> **Garantie** · `last-owner-stays` · référencée · exécutée sur `b061c4ae6fbe` · portée relue
+> **Garantie** · `last-owner-stays` · référencée · exécutée sur `47dccf1b4b15` · portée relue
 > Le dernier owner ne peut pas être rétrogradé (409), pas même en acceptant une invitation d’un rôle inférieur pour
 > son propre e-mail.
 
@@ -135,11 +135,11 @@ Une invitation non utilisée expire en 7 jours. Un mauvais owner est rétrograd�
 
 ## Références
 
-- [`studio-server/src/server/auth/store.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/server/auth/store.ts) (les invitations, le dernier
-  owner), [`studio-server/src/server/main.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/server/main.ts) (`invite`).
-- Le test derrière la garantie : [`tests/studio-auth.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tests/studio-auth.test.ts).
+- [`studio-server/src/server/auth/store.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/studio-server/src/server/auth/store.ts) (les invitations, le dernier
+  owner), [`studio-server/src/server/main.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/studio-server/src/server/main.ts) (`invite`).
+- Le test derrière la garantie : [`tests/studio-auth.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tests/studio-auth.test.ts).
 - [Invitations](FR-Equipe-Invitations), [Gérer les membres](FR-Equipe-Membres), [Rôles](FR-Equipe-Roles).
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/clever.admin-recovery.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20clever.admin-recovery%20(fr%2C%204.5.3))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/clever.admin-recovery.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20clever.admin-recovery%20(fr%2C%204.5.4))

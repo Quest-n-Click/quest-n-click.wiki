@@ -84,7 +84,9 @@ On your machine, at the root of the engine repository or of the created project.
 
    The file has one section per sheet to generate, all sharing one STYLE block and one reference sheet
    (`art/_reference.png`, or the hero's validated sheet while it does not exist), and ends with a checklist (see
-   [What `npm run prompts` reads](#prompts)). An assistant gets the same text through the MCP tool `asset_prompts`
+   [What `npm run prompts` reads](#prompts)). Its paths and commands start from the folder you work in: `games/<id>/`,
+   `tools/` and `npm run` in the engine repository; `game/`, `node_modules/@quest-n-click/engine/tools/` and
+   `npx quest-n-click` in a created project. An assistant gets the same text through the MCP tool `asset_prompts`
    (`{ missing?: boolean }`), which also returns the missing image ids as JSON. In the Studio, the **Assets** tab
    shows each sheet's prompt beside its cells, with a **Copy prompt** button.
 
@@ -106,8 +108,8 @@ On your machine, at the root of the engine repository or of the created project.
    ```
 
    ```bash
-   # in the created project
-   python3 node_modules/@quest-n-click/engine/tools/cut-sheet.py <sheet.png> <sheet-id> --out game/art
+   # in the created project, from its folder
+   python3 node_modules/@quest-n-click/engine/tools/cut-sheet.py <sheet.png> <sheet-id>   # → game/art/<sheet-id>/…
    ```
 
    Cut only the new sheet. The cutter writes over a cell that already exists without asking: give `--cells` with the
@@ -130,10 +132,8 @@ On your machine, at the root of the engine repository or of the created project.
 
    It prepares only the images the content references, writes `assets.gen.json`, and reprocesses only what changed.
 
-> **Limit** · `talk-tools-repo`
-> The mouth-kit tools (`tools/talk-kit.py`, `tools/talk-apply.py`, `tools/talk-normalize.py`) write to
-> `games/<id>/private/` and `games/<id>/art/`: they are written for the engine repository's layout. In a created
-> project, cut and place the talking frames by hand, or use the Studio's Assets tab.
+The mouth-kit tools ([talking](#character-talking)) work in both layouts: `python3 tools/talk-kit.py` in the engine
+repository writes under `games/<id>/`, `npx quest-n-click talk-kit` in a created project under `game/`.
 
 <a name="expected-result"></a>
 
@@ -355,7 +355,7 @@ background wider than 640 px down 4× to its art pixels. Switching `artStyle` re
 |---|---|---|
 | `<sheet.png> <sheet-id>` | | The sheet, and the folder its cells go to (how images are referenced: `<sheet-id>/r<row>c<col>`) |
 | `--grid COLSxROWS` | `6x4` | The grid (`3x3`, `2x2` for larger objects) |
-| `--out <dir>` | `games/<GAME>/art` | The art root (a created project: `game/art`) |
+| `--out <dir>` | the game's `art/` | The art root: `games/<GAME>/art`, or `game/art` in a created project |
 | `--cells r1c2,r3c1` | all | Only (re)cut these cells |
 | `--auto` | | No grid: detect each sprite wherever it is; writes `sprite_<row>_<col>.png` and `index.json` |
 | `--tol`, `--min` | 40, 2500 | Auto mode: background colour tolerance, minimum sprite area in px |
@@ -363,9 +363,10 @@ background wider than 640 px down 4× to its art pixels. Switching `artStyle` re
 | `--scale`, `--colors` | 4, 32 | Pixel art: the sheet's scale-up, the colours per cell |
 
 Detection is per figure, not per fixed box: a figure that overflows its cell a little is still captured whole; a cell
-where nothing is found falls back to its fixed rectangle, so every requested cell is written. The game is `GAME`, else
-the game `.cache/game` links to, else `package.json`'s `config.game`; its `site.json` is looked up next to the `--out`
-folder first.
+where nothing is found falls back to its fixed rectangle, so every requested cell is written. The game's folder is
+`GAME_DIR`, else `game/` in a created project (the `quest-n-click` command's `WEB_SCUMM_PROJECT`, or a folder holding
+`game/index.ts`, even beside a stray `games/`; `tools/game_folder.py`), else `games/<GAME>` with `GAME`, else the game `.cache/game` links to, else
+`package.json`'s `config.game`; its `site.json` is looked up next to the `--out` folder first.
 
 <a name="prompts"></a>
 
@@ -388,7 +389,9 @@ What `npm run prompts` reads, from the game module and the art folder:
   furniture and characters (left / center / right from `layout/<room>.json`);
 - **furniture**: props whose image lives in a `furniture_*` folder, and the room's `furniture` list;
 - a **checklist**: reference → hero → other characters → objects → backgrounds → furniture, each with its
-  `python3 tools/cut-sheet.py` command (`--cells` for the missing ones only), then `npm run assets`.
+  cut command (`python3 tools/cut-sheet.py`, in a created project
+  `python3 node_modules/@quest-n-click/engine/tools/cut-sheet.py`; `--cells` for the missing ones only), then
+  `npm run assets`.
 
 <a name="common-rules"></a>
 
@@ -584,19 +587,22 @@ seated_poses.png row N". For two characters in one cell, say "one single figure 
 The body must never change while a character talks: only the mouth moves. Otherwise the character seems to jump from
 pose to pose.
 
-**Recommended method: the mouth kit** (engine repository). The generator is never asked to redraw the character. It
-only supplies mouths, which a script pastes back onto the validated sprite.
+**Recommended method: the mouth kit.** The generator is never asked to redraw the character. It only supplies mouths,
+which a script pastes back onto the validated sprite. Below, `<game>` is the game's folder: `games/<id>/` in the engine
+repository (`python3 tools/talk-kit.py`, `python3 tools/talk-apply.py`), `game/` in a created project (`npx
+quest-n-click talk-kit`, `npx quest-n-click talk-apply`, same arguments).
 
-1. **Prepare the kits:** `python3 tools/talk-kit.py`. It writes the validated sprite's head, enlarged and copied 6 times
-   into a 3 × 2 grid (1536 × 1024), to `games/<id>/private/talk_kits/<character>_<pose>.png`, and a `.json` file that
-   keeps the head's exact position. The characters and poses are set at the top of the script (`POSES`): `profile`
-   (`r3c3`), `front` (`r3c1`), and `seated` (`seated_poses`) for characters who talk while seated.
+1. **Prepare the kits:** `python3 tools/talk-kit.py [<character> …]`. It writes the validated sprite's head, enlarged
+   and copied 6 times into a 3 × 2 grid (1536 × 1024), to `<game>/private/talk_kits/<character>_<pose>.png`, and a
+   `.json` file that keeps the head's exact position. The characters and poses are listed in `<game>/talk-kits.json`,
+   each pose naming its validated sprite, e.g. `{ "grandpa": { "profil": "grandpa/r3c3", "face": "grandpa/r3c1",
+   "assis": "grandpa_seated/r2c1" } }`; a pose named `assis` (seated) takes more of the silhouette as the head.
 2. **Send each kit to the generator**, one kit per message, with the prompt below.
 3. **Save the reply** next to the kit, as `<character>_<pose>_out.png` (or `_chatgpt.png`).
 4. **Paste the mouths back:** `python3 tools/talk-apply.py <character>_<pose>`. The script aligns the reply's 6 cells
    with each other, then cell 1 with the original head; it detects what changed (mouth, eyes), corrects the colour on
    the ring around it, and pastes only that area onto the validated sprite. Output:
-   `games/<id>/art/talk_<character>/<pose>/t1.png` … `t6.png`; `t1` is exactly the validated sprite.
+   `<game>/art/talk_<character>/<pose>/t1.png` … `t6.png`; `t1` is exactly the validated sprite.
 5. **Check**: only the mouth and eyes should move. The script prints the area it repainted for each image: a few
    thousand pixels is normal, tens of thousands means a cell is misaligned.
 
@@ -673,14 +679,14 @@ The design reasons behind these rules are in [Puzzle design](EN-Create-Puzzle-De
 
 ## References
 
-- [`tools/prompts.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/prompts.ts), [`tools/cut-sheet.py`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/cut-sheet.py),
-  [`tools/check-alpha.py`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/check-alpha.py), [`tools/pick-bg.py`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/pick-bg.py),
-  [`tools/refs.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/refs.ts), [`tools/assets.py`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/assets.py),
-  [`src/engine/dom/assets.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/dom/assets.ts) (the `?v=` version on asset URLs).
+- [`tools/prompts.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tools/prompts.ts), [`tools/cut-sheet.py`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tools/cut-sheet.py),
+  [`tools/check-alpha.py`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tools/check-alpha.py), [`tools/pick-bg.py`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tools/pick-bg.py),
+  [`tools/refs.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tools/refs.ts), [`tools/assets.py`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tools/assets.py),
+  [`src/engine/dom/assets.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/engine/dom/assets.ts) (the `?v=` version on asset URLs).
 - [Image toolchain](EN-Install-Image-Toolchain) · [Assets and cutting in the Studio](EN-Studio-Assets) ·
   [Asset provenance](EN-Create-Asset-Provenance) · [Review pages](EN-Create-Review-Pages) ·
   [Sound effects](EN-Create-Sound-Effects).
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.images.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.images%20(en%2C%204.5.3))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.images.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.images%20(en%2C%204.5.4))

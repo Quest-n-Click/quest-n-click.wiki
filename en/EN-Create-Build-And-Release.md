@@ -184,8 +184,10 @@ What goes wrong under a sub-path, with the cache or with a half-uploaded site:
 [Sub-path, cache and service worker, incomplete deploys, going back](EN-Create-Sub-Path-And-Cache).
 
 In the engine repository, `games/<id>/private/` (photos, raw sheets, the sealed ending's configuration) is never
-sent: `.gitignore` excludes it, and nothing in it is copied into `dist/`. A created project's `.gitignore` lists only
-`node_modules`, `dist`, `.cache` and `public/assets`: keep private files outside `game/`, or add them to it.
+sent: `.gitignore` excludes it, and nothing in it is copied into `dist/`. A created project's `.gitignore` lists
+`node_modules`, `dist`, `.cache`, `public/assets` and `game/private` (the raw sheets the art prompts save there); a
+project created by an engine up to 4.5.3 lacks that last line: add it, and keep other private files in
+`game/private/` or outside `game/`.
 
 > **Limit** · `release-proof-not-witness`
 > `npm run build` and `npm run verify` ask the solver for a witness: one way to an ending. Only the release
@@ -262,14 +264,14 @@ deploy the build of an earlier commit; what players' caches and saves do then is
 
 ## References
 
-- [`cli/quest-n-click.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/cli/quest-n-click.mjs): what `build` and `release` run in a created project.
-- [`package.json`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/package.json): `build`, `build:game`, `verify:release`, `verify:commercial`, `prove:game`,
-  `start` in the engine repository; [`scripts/start.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/scripts/start.mjs).
-- [`tools/dist.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/dist.ts): what `dist/` may hold; [`tools/validate.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/validate.ts): the
+- [`cli/quest-n-click.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/cli/quest-n-click.mjs): what `build` and `release` run in a created project.
+- [`package.json`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/package.json): `build`, `build:game`, `verify:release`, `verify:commercial`, `prove:game`,
+  `start` in the engine repository; [`scripts/start.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/scripts/start.mjs).
+- [`tools/dist.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tools/dist.ts): what `dist/` may hold; [`tools/validate.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tools/validate.ts): the
   release and commercial gates.
-- [`vite.config.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/vite.config.ts): the build and the service worker.
+- [`vite.config.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/vite.config.ts): the build and the service worker.
 - [npm scripts](EN-Reference-NPM-Scripts), [The package](EN-Install-Package).
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.build-release.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.build-release%20(en%2C%204.5.3))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.build-release.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.build-release%20(en%2C%204.5.4))

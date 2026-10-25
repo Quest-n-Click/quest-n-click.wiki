@@ -31,7 +31,7 @@ The public module `@quest-n-click/engine/minigames` gives what a plugin needs:
 | `MINIGAME_CSS` | their shared style |
 
 The full signatures are in the [Public API](EN-Engine-Public-API#minigames) and in
-[`src/engine/minigames/types.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/minigames/types.ts).
+[`src/engine/minigames/types.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/engine/minigames/types.ts).
 
 <a name="what-you-get"></a>
 
@@ -223,13 +223,13 @@ story reads it.
 
 ## References
 
-- [`src/engine/minigames/types.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/minigames/types.ts): the contract; the built-in minigames beside
+- [`src/engine/minigames/types.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/engine/minigames/types.ts): the contract; the built-in minigames beside
   it are working examples (`src/engine/minigames/util.ts` holds their helpers, not part of the public API).
-- [`src/engine/dom/presenter.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/dom/presenter.ts): how the player runs a minigame and reads its
+- [`src/engine/dom/presenter.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/engine/dom/presenter.ts): how the player runs a minigame and reads its
   result.
 - [Built-in minigames](EN-Create-Minigames), [Public API](EN-Engine-Public-API#minigames),
   [Custom code](EN-Create-Custom-Code) for custom commands.
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.custom-minigame.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.custom-minigame%20(en%2C%204.5.3))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.custom-minigame.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.custom-minigame%20(en%2C%204.5.4))

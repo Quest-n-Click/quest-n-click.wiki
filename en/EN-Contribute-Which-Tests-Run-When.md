@@ -1,6 +1,6 @@
 # Which tests run when
 
-> [Français](FR-Contribuer-Quels-Tests-Tournent-Quand) · Reference · Published, reviewed by a person · Applies from: 4.5.0
+> [Français](FR-Contribuer-Quels-Tests-Tournent-Quand) · Reference · Published, partly reviewed by a person · Applies from: 4.5.0
 
 Every test suite of the engine repository, the command that runs it, and when CI runs it: on a pull request, on
 `main`, in a candidate, in the release, every night or every week. Read with [CI explained](EN-Contribute-CI), which
@@ -23,8 +23,8 @@ says what each workflow and job is.
 | Suite | Command | What it runs | PR | `main` | Candidate | Release | Nightly | Weekly |
 |---|---|---|---|---|---|---|---|---|
 | Unit (Node) | `npm test` (`test:node`) | every `tests/**/*.test.ts` and the game's `games/<GAME>/tests/`, but the 9 heavy files and the 2 asset files | as coverage; on Node 24 (gate `node24`); on Windows without the POSIX files (gate `windows`) | yes | yes (`release-check:ci`) | yes (`release-check:ci`) | — | — |
-| Coverage | `npm run test:coverage` | the unit suite and the asset tests under V8 coverage, then the floors of `vite.config.ts` and the ratchet | yes (`coverage` job; ratchet warns) | yes (ratchet strict) | yes | yes | — | — |
-| Assets | `npm run test:assets` | `tests/pixel.test.ts`, `tests/studio-assets.test.ts` (Python needed) | inside coverage | inside coverage | inside coverage | inside coverage | — | — |
+| Coverage | `npm run test:coverage` | the unit suite and the asset tests under V8 coverage, then the floors of `vite.config.ts` and the ratchet | in four shards (`unit`), merged by `coverage`, under coverage when product code changed (gate `coverage`; ratchet warns); otherwise the same shards without coverage (4.5.4) | yes (ratchet strict) | yes | yes | — | — |
+| Assets | `npm run test:assets` | `tests/pixel.test.ts`, `tests/studio-assets.test.ts` (Python needed) | in the `unit` shards, with or without coverage (4.5.4) | inside coverage | inside coverage | inside coverage | — | — |
 | Heavy solver | `npm run test:heavy` | 9 files one after the other: `ownership`, `audit`, `canonical`, `memo`, `reference-proof`, `solver-oracle`, `dominance`, `partition`, `checkpoint-matrix` | — | — | three times, each on a new runner (`heavy` ×3) | — | yes (`heavy`) | — |
 | Quality | `npm run quality` | format, code lint, knip, both TypeScript configurations, content lint | yes (`check`) | yes | yes | yes | — | — |
 | Docs truth | `npm run docs:truth` | what the docs claim against the code | yes (`check`) | yes | — | — | — | — |
@@ -92,4 +92,4 @@ To change a command end to end, follow [The dev loop](EN-Contribute-Dev-Loop#cha
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/contribute.which-tests.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.which-tests%20(en%2C%204.5.3))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/contribute.which-tests.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.which-tests%20(en%2C%204.5.4))

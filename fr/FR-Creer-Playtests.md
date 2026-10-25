@@ -87,7 +87,7 @@ minute, notez-le : c'est un Regarder qui manque, un indice vague, ou une sortie 
    famille d'appareil (`ios`, `android` ou `desktop`, rien de plus fin) et les taps manqués de peu : un tap dans le
    vide à moins de 24 px d'une cible, par lieu et par cible. Le testeur l'envoie comme il veut.
 
-> **Garantie** · `session-ids-only` · référencée · exécutée sur `b061c4ae6fbe` · portée relue
+> **Garantie** · `session-ids-only` · référencée · exécutée sur `47dccf1b4b15` · portée relue
 > Une session de playtest partagée porte un horodatage à chaque étape et un journal vide, et une réplique dite par le
 > jeu pendant la partie n'est pas dans le fichier.
 
@@ -209,11 +209,11 @@ dépend.
 
 ## Références
 
-- [`tools/playtests.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/playtests.ts), [`src/engine/tools/playtests.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/tools/playtests.ts)
-- [`tests/playtests.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tests/playtests.test.ts)
+- [`tools/playtests.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tools/playtests.ts), [`src/engine/tools/playtests.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/engine/tools/playtests.ts)
+- [`tests/playtests.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tests/playtests.test.ts)
 - [Vérifier son jeu](FR-Creer-Verifier-Son-Jeu), [Ce que prouve le solveur](FR-Creer-Ce-Que-Prouve-Le-Solveur)
 - [Passes de terrain](FR-Contribuer-Passes-De-Terrain#playtesters), [Confidentialité](FR-Jouer-Confidentialite)
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.playtests.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.playtests%20(fr%2C%204.5.3))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.playtests.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.playtests%20(fr%2C%204.5.4))

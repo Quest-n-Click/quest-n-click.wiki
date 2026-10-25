@@ -156,8 +156,8 @@ Supprimez le clone. Les navigateurs de Playwright restent dans son cache jusqu'�
 - [Préparer sa machine de développement](FR-Contribuer-Poste-De-Developpement), [Boucle de développement](FR-Contribuer-Boucle-De-Developpement),
   [Avant une pull request](FR-Contribuer-Avant-Une-Pull-Request)
 - [Prérequis](FR-Installer-Prerequis), [doctor](FR-Installer-Doctor)
-- [`CONTRIBUTING.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/CONTRIBUTING.md), [`tools/select-game.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/select-game.ts) (comment le jeu est choisi)
+- [`CONTRIBUTING.md`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/CONTRIBUTING.md), [`tools/select-game.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tools/select-game.ts) (comment le jeu est choisi)
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/install.from-repository.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.from-repository%20(fr%2C%204.5.3))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/install.from-repository.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.from-repository%20(fr%2C%204.5.4))

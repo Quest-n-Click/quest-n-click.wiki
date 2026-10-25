@@ -151,8 +151,8 @@ Delete the clone. Playwright's browsers stay in its cache until `npx playwright 
 
 - [Developer setup](EN-Contribute-Developer-Setup), [Dev loop](EN-Contribute-Dev-Loop), [Before a PR](EN-Contribute-Before-A-Pull-Request)
 - [Requirements](EN-Install-Requirements), [doctor](EN-Install-Doctor)
-- [`CONTRIBUTING.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/CONTRIBUTING.md), [`tools/select-game.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/select-game.ts) (how the game is chosen)
+- [`CONTRIBUTING.md`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/CONTRIBUTING.md), [`tools/select-game.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tools/select-game.ts) (how the game is chosen)
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/install.from-repository.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.from-repository%20(en%2C%204.5.3))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/install.from-repository.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.from-repository%20(en%2C%204.5.4))

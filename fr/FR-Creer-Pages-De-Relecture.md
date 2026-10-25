@@ -1,6 +1,6 @@
 # Pages de relecture : valider depuis un téléphone
 
-> [English](EN-Create-Review-Pages) · Référence · Publiée, relue par une personne · S'applique depuis : 4.2.5
+> [English](EN-Create-Review-Pages) · Référence · Publiée, relue en partie par une personne · S'applique depuis : 4.2.5
 
 Cinq pages HTML générées permettent à l’auteur de vérifier le jeu loin de l’ordinateur. Trois reçoivent des
 annotations : le **storyboard**, la **relecture des sprites** et la page de **placement**. Deux sont des images en
@@ -21,6 +21,7 @@ annotations et agit.
 ```
 npm run page:storyboard              # → dist-pages/storyboard.html   (il faut games/<id>/storyboard.json)
 npm run page:storyboard -- --md      # écrit aussi games/<id>/storyboard.md (texte brut pour les agents)
+npm run page:storyboard -- --readonly --out <fichier.html>   # la même histoire, sans notes, à publier à côté du jeu
 npm run page:review                  # → dist-pages/review.html
 npm run page:placement               # → dist-pages/placement.html
 npm run page:world                   # → dist-pages/world   (sans extension .html : --out world.html pour en avoir une)
@@ -51,7 +52,7 @@ au-dessus.
 
 ### Storyboard
 
-`tools/pages/storyboard.ts`, schéma dans [`tools/pages/storyboard-schema.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/pages/storyboard-schema.md).
+`tools/pages/storyboard.ts`, schéma dans [`tools/pages/storyboard-schema.md`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tools/pages/storyboard-schema.md).
 Une section par tableau : le décor du lieu, le but, puis chaque case avec son action, ses répliques (portrait, nom,
 texte), ses sons, et une zone de notes. Les sujets de conversation, les réactions facultatives et les indices suivent.
 Les notes vont dans la collection `notes` (id du document = id de la case ; aussi `general`,
@@ -61,6 +62,12 @@ Les notes vont dans la collection `notes` (id du document = id de la case ; auss
 
 La page refuse un storyboard invalide avec les mêmes phrases que le Studio et l’outil MCP `set_storyboard`. À quoi sert
 le storyboard : [Le storyboard, source de vérité](FR-Creer-Storyboard).
+
+`--readonly` (4.5.4) produit la même histoire pour des lecteurs qui ne doivent pas l’annoter : pas de zone de notes,
+pas de réécritures, rien d’enregistré, et une balise `noindex` pour que les moteurs de recherche l’ignorent. Publiez-la
+à côté du jeu, sous `pages/` (par exemple `dist/pages/storyboard-<secret>.html`, écrite après le build) : le service
+worker du jeu ne répond jamais `pages/` avec le jeu. La page raconte toute l’histoire : donnez-lui une adresse que
+personne ne peut deviner, et ne la liez jamais depuis le jeu.
 
 <a name="review-page"></a>
 
@@ -190,19 +197,19 @@ main ou dans l’éditeur en jeu. La commande affiche chaque changement (`+` ajo
 `<n> room(s) updated in …` (`would change` avec `--dry`). Lancez ensuite `npm run validate` et regardez le lieu
 (`?dev&at=<checkpoint>`).
 
-> **Garantie** · `import-layout-merges` · référencée · exécutée sur `b061c4ae6fbe` · portée relue
+> **Garantie** · `import-layout-merges` · référencée · exécutée sur `47dccf1b4b15` · portée relue
 > `import-layout` remplace les entités exportées, et garde les autres entités et les clés que l’export ne portait pas.
 
 <a name="related"></a>
 
 ## Voir aussi
 
-- Sources : [`tools/pages/`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/pages/storyboard.ts) (`storyboard.ts`, `review.ts`, `placement.ts`,
-  `world.ts`, `puzzles.ts`, `import-layout.ts`, `lib.ts`), [`tests/pages.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tests/pages.test.ts).
+- Sources : [`tools/pages/`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tools/pages/storyboard.ts) (`storyboard.ts`, `review.ts`, `placement.ts`,
+  `world.ts`, `puzzles.ts`, `import-layout.ts`, `lib.ts`), [`tests/pages.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tests/pages.test.ts).
 - [Le storyboard, source de vérité](FR-Creer-Storyboard) · [Images](FR-Creer-Images) ·
   [Placement et scène](FR-Studio-Placement) · [Vérifier dans le Studio](FR-Studio-Verifier) ·
   [Travailler avec une IA](FR-Creer-Travailler-Avec-Une-IA).
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.review-pages.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.review-pages%20(fr%2C%204.5.3))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.review-pages.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.review-pages%20(fr%2C%204.5.4))

@@ -131,7 +131,7 @@ ancienne (`passesFor`) : 13 de la 4.1.18 à la 4.2.0, 21 pour la 4.4.0, 22 à pa
 | `studio-oidc-generic` | Le Studio Server derrière un second fournisseur OpenID Connect (GitLab, D44) : connexion, rôles, un membre révoqué refusé, vérifié par une personne | 4.2.3 |
 | `heroes-two-languages` | L'exemple des héros (`games/heroes`) sur un vrai téléphone, en anglais et en français : la carte, le nom, les répliques et la voix de chaque héros, une sauvegarde reprise | 4.4.0 |
 | `studio-hero-matrix` | La matrice héros × langues du Studio lue par un auteur sur son propre jeu : ce qu'elle montre, ce qui manque, ce qu'elle devrait dire | 4.4.0 |
-| `docs-beginner-reader` | Une personne débutante cherche dans la documentation publiée la réponse à dix vraies questions ([BEGINNER-READER.md](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/acceptance/BEGINNER-READER.md)) : trouvée, absente ou mal comprise, dans sa langue | 4.5.0 |
+| `docs-beginner-reader` | Une personne débutante cherche dans la documentation publiée la réponse à dix vraies questions ([BEGINNER-READER.md](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/docs/dev/acceptance/BEGINNER-READER.md)) : trouvée, absente ou mal comprise, dans sa langue | 4.5.0 |
 
 <a name="playtesters"></a>
 
@@ -160,15 +160,15 @@ Les playtests côté auteur : [Playtests](FR-Creer-Playtests).
 ### La fiche écrite à la main (avant la 4.1.18)
 
 Avant le Field Kit, la fiche d'une release était une copie de
-[`docs/dev/passes/TEMPLATE.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/passes/TEMPLATE.md) remplie à la main avant le tag, « not done » laissé
+[`docs/dev/passes/TEMPLATE.md`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/docs/dev/passes/TEMPLATE.md) remplie à la main avant le tag, « not done » laissé
 là où rien n'avait été fait, et `scripts/release-notes.mjs` mettait le tableau dans les notes de release avec « n of 7
 done ». Le modèle garde ces sept vérifications, et les notes de release les nomment encore quand une release n'a pas
 de fiche du tout :
 
 | # | Passe | Comment | À rapporter |
 |---|---|---|---|
-| 1 | Lecteur d'écran | [SCREEN-READER.md](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/SCREEN-READER.md) : VoiceOver sur iOS ou TalkBack sur Android, une partie de l'écran titre à la première énigme résolue | la ligne de la fiche : appareil, OS, ce qui n'a pas pu être atteint ou n'a pas été lu |
-| 2 | Safari hors ligne | [SAFARI-OFFLINE.md](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/SAFARI-OFFLINE.md) : première visite en ligne, mode avion, un lieu jamais visité, un rechargement | la ligne : versions d'iOS et de Safari, l'étape qui a échoué |
+| 1 | Lecteur d'écran | [SCREEN-READER.md](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/docs/dev/SCREEN-READER.md) : VoiceOver sur iOS ou TalkBack sur Android, une partie de l'écran titre à la première énigme résolue | la ligne de la fiche : appareil, OS, ce qui n'a pas pu être atteint ou n'a pas été lu |
+| 2 | Safari hors ligne | [SAFARI-OFFLINE.md](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/docs/dev/SAFARI-OFFLINE.md) : première visite en ligne, mode avion, un lieu jamais visité, un rechargement | la ligne : versions d'iOS et de Safari, l'étape qui a échoué |
 | 3 | Un vrai téléphone | la scène la plus lourde (le marché de référence, le jardin de la démo) sur un téléphone milieu de gamme, avec le compteur (`?fps`) | le FPS le plus bas vu (≥ 30 voulu), le téléphone |
 | 4 | Testeurs | cinq personnes qui ne connaissent pas les énigmes, chacune sur son téléphone, sans aide | leurs fichiers de session (plus haut), puis `npm run verify:field` |
 | 5 | Voix enregistrées | `npm run voices -- check --release` après l'enregistrement : répliques validées sur répliques avec un id | le compte, les répliques restantes |
@@ -312,13 +312,13 @@ commit qui le retire ; un report avec un seul commit non signé sur son chemin r
 
 ## Références
 
-- [`tools/field/field.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/field/field.ts) (les commandes), [`tools/field/schema.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/field/schema.ts)
-  (ids des passes, statuts, libellés), [`tools/field/bundle.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/field/bundle.ts),
-  [`tools/field/carry.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/field/carry.ts), [`tools/field/tar.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/field/tar.ts) (limites).
-- [`scripts/release-notes.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/scripts/release-notes.mjs) (le compte dans les notes),
-  [`docs/dev/passes/`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/passes/TEMPLATE.md), ADR 0024 (passes reportées), D12, D18.
+- [`tools/field/field.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tools/field/field.ts) (les commandes), [`tools/field/schema.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tools/field/schema.ts)
+  (ids des passes, statuts, libellés), [`tools/field/bundle.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tools/field/bundle.ts),
+  [`tools/field/carry.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tools/field/carry.ts), [`tools/field/tar.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tools/field/tar.ts) (limites).
+- [`scripts/release-notes.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/scripts/release-notes.mjs) (le compte dans les notes),
+  [`docs/dev/passes/`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/docs/dev/passes/TEMPLATE.md), ADR 0024 (passes reportées), D12, D18.
 - [Publier une release](FR-Contribuer-Publier-Une-Release), [Playtests](FR-Creer-Playtests).
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/contribute.field-passes.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.field-passes%20(fr%2C%204.5.3))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/contribute.field-passes.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.field-passes%20(fr%2C%204.5.4))

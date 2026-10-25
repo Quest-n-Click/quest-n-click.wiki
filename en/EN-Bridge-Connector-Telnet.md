@@ -157,7 +157,7 @@ Stop the process (SIGTERM: it reads nothing more, drains, exits 0). If its token
 | Connections per address (`perAddress`) / in all (`maxConnections`) | 3 / 20 |
 | Wrong codes per address (`triesPerAddress` in `triesWindowMs`) | 6 in 10 minutes, across reconnections |
 
-> **Guarantee** · `bridge-telnet-address-limits` · referenced · executed on `b061c4ae6fbe` · scope reviewed
+> **Guarantee** · `bridge-telnet-address-limits` · referenced · executed on `47dccf1b4b15` · scope reviewed
 > One address holds three connections at most, and its wrong codes are counted across reconnections; an unlinked
 > connection is closed.
 
@@ -174,12 +174,12 @@ of them.
 
 ## References
 
-- The code: [`connectors/src/telnet/connector.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/connectors/src/telnet/connector.ts),
-  [`connectors/src/terminal/`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/connectors/src/terminal/guard.ts) (limits, lines, the virtual shell).
-- The threat model: [`docs/dev/threat-models/telnet.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/threat-models/telnet.md).
-- Tested by [`tests/connectors-terminal.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tests/connectors-terminal.test.ts): floods, slow clients, a
+- The code: [`connectors/src/telnet/connector.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/connectors/src/telnet/connector.ts),
+  [`connectors/src/terminal/`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/connectors/src/terminal/guard.ts) (limits, lines, the virtual shell).
+- The threat model: [`docs/dev/threat-models/telnet.md`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/docs/dev/threat-models/telnet.md).
+- Tested by [`tests/connectors-terminal.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tests/connectors-terminal.test.ts): floods, slow clients, a
   thousand connections.
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/bridge.connector-telnet.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20bridge.connector-telnet%20(en%2C%204.5.3))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/bridge.connector-telnet.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20bridge.connector-telnet%20(en%2C%204.5.4))

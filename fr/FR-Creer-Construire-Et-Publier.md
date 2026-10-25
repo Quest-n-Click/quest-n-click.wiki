@@ -190,9 +190,10 @@ Ce qui casse sous un sous-chemin, avec le cache ou avec un site à moitié tél�
 [Sous-chemin, cache et service worker, déploiement incomplet, retour arrière](FR-Creer-Sous-Chemin-Et-Cache).
 
 Dans le dépôt du moteur, `games/<id>/private/` (photos, planches brutes, configuration de la fin scellée) n'est jamais
-envoyé : `.gitignore` l'exclut, et rien de ce dossier n'est copié dans `dist/`. Le `.gitignore` d'un projet créé ne
-liste que `node_modules`, `dist`, `.cache` et `public/assets` : gardez les fichiers privés hors de `game/`, ou
-ajoutez-les-y.
+envoyé : `.gitignore` l'exclut, et rien de ce dossier n'est copié dans `dist/`. Le `.gitignore` d'un projet créé
+liste `node_modules`, `dist`, `.cache`, `public/assets` et `game/private` (les planches brutes que les prompts d'images y
+font ranger) ; un projet créé par un moteur jusqu'à 4.5.3 n'a pas cette dernière ligne : ajoutez-la, et gardez les
+autres fichiers privés dans `game/private/` ou hors de `game/`.
 
 > **Limite** · `release-proof-not-witness`
 > `npm run build` et `npm run verify` demandent au solveur un témoin : un chemin vers une fin. Seule la release
@@ -269,14 +270,14 @@ sauvegardes des joueurs est dans [Retour arrière](FR-Creer-Sous-Chemin-Et-Cache
 
 ## Références
 
-- [`cli/quest-n-click.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/cli/quest-n-click.mjs) : ce que lancent `build` et `release` dans un projet créé.
-- [`package.json`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/package.json) : `build`, `build:game`, `verify:release`, `verify:commercial`, `prove:game`,
-  `start` dans le dépôt du moteur ; [`scripts/start.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/scripts/start.mjs).
-- [`tools/dist.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/dist.ts) : ce que `dist/` peut contenir ; [`tools/validate.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/validate.ts) :
+- [`cli/quest-n-click.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/cli/quest-n-click.mjs) : ce que lancent `build` et `release` dans un projet créé.
+- [`package.json`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/package.json) : `build`, `build:game`, `verify:release`, `verify:commercial`, `prove:game`,
+  `start` dans le dépôt du moteur ; [`scripts/start.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/scripts/start.mjs).
+- [`tools/dist.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tools/dist.ts) : ce que `dist/` peut contenir ; [`tools/validate.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tools/validate.ts) :
   les contrôles de release et commerciaux.
-- [`vite.config.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/vite.config.ts) : la construction et le service worker.
+- [`vite.config.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/vite.config.ts) : la construction et le service worker.
 - [Scripts npm](FR-Reference-Scripts-NPM), [Le paquet](FR-Installer-Paquet).
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.build-release.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.build-release%20(fr%2C%204.5.3))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.build-release.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.build-release%20(fr%2C%204.5.4))

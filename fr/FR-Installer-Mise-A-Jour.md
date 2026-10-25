@@ -120,7 +120,7 @@ Dans le dossier du projet créé, sur votre machine.
 <!-- step: build -->
 7. Construisez : `npm run build`, puis commitez la mise à jour.
 
-> **Garantie** · `migrate-check-says-due` · référencée · exécutée sur `b061c4ae6fbe` · portée relue
+> **Garantie** · `migrate-check-says-due` · référencée · exécutée sur `47dccf1b4b15` · portée relue
 > `migrate --check` sur un jeu encore au schéma d'écriture 2 sort avec le code 1 et dit `authoring schema 2: a
 > migration to 3 is due`.
 
@@ -211,9 +211,9 @@ du serveur lui-même est décrite dans [Mettre à jour le serveur](FR-Clever-Met
   [4.2](FR-Installer-Notes-Mise-A-Jour-4-2), [4.1](FR-Installer-Notes-Mise-A-Jour-4-1), [v3](FR-Installer-Notes-Mise-A-Jour-V3),
   [v2 vers v3](FR-Installer-Notes-Mise-A-Jour-V2-Vers-V3)
 - [Stabilité](FR-Demarrer-Stabilite), [État et sauvegardes](FR-Creer-Etat-Et-Sauvegardes), [Journal des versions](FR-Reference-Journal-Des-Modifications)
-- [`tools/migrate.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/migrate.ts), [`scripts/upgrade-check.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/scripts/upgrade-check.mjs),
-  [`tests/save-v3.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tests/save-v3.test.ts)
+- [`tools/migrate.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tools/migrate.ts), [`scripts/upgrade-check.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/scripts/upgrade-check.mjs),
+  [`tests/save-v3.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tests/save-v3.test.ts)
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/install.upgrade.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.upgrade%20(fr%2C%204.5.3))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/install.upgrade.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.upgrade%20(fr%2C%204.5.4))

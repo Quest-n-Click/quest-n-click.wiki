@@ -3,8 +3,8 @@
 > [English](EN-Contribute-CI) · Référence + dépannage · Publiée, relue en partie par une personne · S'applique depuis : 4.5.0
 
 Ce que GitHub Actions lance sur le dépôt du moteur, pourquoi un job a tourné ou a dit « not needed by the plan », et que
-faire quand l'un d'eux est rouge. Les workflows sont dans [`.github/workflows/`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/.github/workflows/ci.yml) ; le
-plan qui décide de ce que lance une pull request est [`tools/ci-plan.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/ci-plan.ts). Quelle suite de tests
+faire quand l'un d'eux est rouge. Les workflows sont dans [`.github/workflows/`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/.github/workflows/ci.yml) ; le
+plan qui décide de ce que lance une pull request est [`tools/ci-plan.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tools/ci-plan.ts). Quelle suite de tests
 tourne dans quel job, c'est [Quels tests tournent quand](FR-Contribuer-Quels-Tests-Tournent-Quand).
 
 <details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
@@ -44,8 +44,15 @@ tourne dans quel job, c'est [Quels tests tournent quand](FR-Contribuer-Quels-Tes
   `weight -- --release`, `quality:baseline -- --check --dist`, `prove:game`, `audit:deps` quand `package.json` ou le
   fichier de verrouillage a bougé, puis le build à deux entrées (jeu et démo du Studio) que jouent les lignes e2e,
   gardé comme artefact `dist`.
-- `coverage` : la suite unitaire une fois, sous couverture V8 (`test:coverage`), puis le cliquet de couverture : un
-  avertissement sur une pull request, un échec sur `main` et sur un tag ([Le cliquet de couverture](FR-Contribuer-Cliquet-De-Couverture)).
+- `unit` (quatre fragments en même temps) et `coverage` : la suite unitaire et les tests d'assets, à chaque
+  changement, partagés en quatre (`--shard=<i>/4`, 4.5.4). Quand le changement touche le code du produit (la barrière
+  `coverage` du plan : le moteur, un jeu, le Bridge, le Studio et son serveur, la CLI et les paquets, les sauvegardes
+  de référence, les outils d'écriture), chaque fragment tourne sous couverture V8 et garde un rapport blob ;
+  `coverage` fusionne les quatre (`test:merge` : les planchers de `vite.config.ts` sur toute la suite), puis lance le
+  cliquet : un avertissement sur une pull request, un échec sur `main` et sur un tag
+  ([Le cliquet de couverture](FR-Contribuer-Cliquet-De-Couverture)). Sinon (la doc, un workflow, les outils de release et du
+  wiki, des tests seuls), les fragments passent les mêmes fichiers sans couverture (`test:unit`). Dans les deux cas,
+  `coverage`, la vérification que le ruleset exige, est rouge quand un fragment n'est pas vert.
 
 **Le deuxième palier, ce que le changement peut casser.** Chaque job a besoin de `plan` (la plupart aussi de `check`)
 et lit sa barrière dans le plan : il fait son vrai travail, ou une seule étape qui dit « not needed by the plan » et
@@ -53,6 +60,7 @@ réussit.
 
 | Job | Barrière | Lance |
 |---|---|---|
+| `unit` (quatre fragments), `coverage` | `coverage` | les fragments sous couverture, fusionnés, puis le cliquet (épargné : les mêmes fragments sans couverture) |
 | `node-24` | `node24` | la suite unitaire sous Node 24 |
 | `windows` | `windows` | le docteur, les vérifications de types, la suite unitaire sans les fichiers qui supposent POSIX, `build:game`, le serveur de production qui répond |
 | `e2e` (six lignes) | `e2e` | le build de production joué au toucher : Chromium complet, WebKit générique, Chromium et WebKit au clavier, Chromium en français, Chromium avec le peintre Canvas ; avec des étapes de poids, musique, visuel, performance, Studio, accessibilité et PWA sur certaines lignes |
@@ -70,7 +78,8 @@ réussit.
 `full-ci`, la nightly, le candidat et la release.
 
 **`pr-gate`** lit le résultat de chaque job : chacun doit être `success` ; les jobs de mutation peuvent être `skipped`
-là où ils ne tournent pas. C'est la seule vérification qui résume une pull request.
+là où ils ne tournent pas ; `pwa-firefox`, instable jusqu'à la correction de #257, est signalé par un avertissement et
+ne le fait pas échouer (4.5.4). C'est la seule vérification qui résume une pull request.
 
 Plus aucun job ne déploie GitHub Pages (4.5.2, voir [le site](#pages-only)).
 
@@ -96,19 +105,21 @@ l'union de ce que demandent ses fichiers :
 | Un changement de | Ouvre |
 |---|---|
 | `.github/workflows/ci.yml`, `tools/ci-plan.ts`, `package.json`, le fichier de verrouillage, une configuration partagée (`tsconfig*.json`, `vite.config.ts`, `vitest*.ts`, `biome.json`, `knip.json`, `requirements.txt`, `.nvmrc`, `.gitattributes`), la coquille de l'app, `tools/vite/` | tout |
-| `docs/`, `changes/`, `wiki/`, tout `.md`, `LICENSE*`, `.claude/`, `.cursor/`, `clevercloud/`, un autre fichier de `.github/` | le palier rapide seulement |
-| l'exécution Reality | `reality`, `e2e`, `node24`, `windows` |
-| les peintres, le directeur musical | `e2e`, `reference`, `node24`, `windows` |
-| la PWA et le stockage (`boot.ts`, `dom/update`, `offline`, `save-store`, `storage`) | `e2e`, `pwaFirefox`, `upgrade`, `node24`, `windows` |
+| `docs/`, `changes/`, `wiki/`, tout `.md`, `LICENSE*`, `.claude/`, `.cursor/`, `clevercloud/`, un autre fichier de `.github/` | le palier rapide seulement (`check`, et la suite unitaire sans couverture) |
+| l'exécution Reality | `coverage`, `reality`, `e2e`, `node24`, `windows` |
+| les peintres, le directeur musical | `coverage`, `e2e`, `reference`, `node24`, `windows` |
+| la PWA et le stockage (`boot.ts`, `dom/update`, `offline`, `save-store`, `storage`) | `coverage`, `e2e`, `pwaFirefox`, `upgrade`, `node24`, `windows` |
 | tout autre fichier de `src/engine/` (le cœur) | tout |
-| `src/studio/` | `e2e`, `studioHosted`, `node24`, `windows` |
-| `bridge/` | `reality`, `freshInstall`, `node24`, `windows` (et `studioHosted` pour sa couche SQL) |
-| `games/demo/` | `e2e`, `reference`, `node24`, `windows` |
-| `games/reference/`, `games/heroes/` | `reference`, `node24` |
-| `games/_template/`, `cli/`, `scripts/{pack,fresh-install,external-consumer,new-game}.mjs` | `secondGame`, `freshInstall`, `upgrade`, `node24`, `windows` |
+| `src/studio/` | `coverage`, `e2e`, `studioHosted`, `node24`, `windows` |
+| `bridge/` | `coverage`, `reality`, `freshInstall`, `node24`, `windows` (et `studioHosted` pour sa couche SQL) |
+| `games/demo/` | `coverage`, `e2e`, `reference`, `node24`, `windows` |
+| `games/reference/`, `games/heroes/` | `coverage`, `reference`, `node24` |
+| `games/_template/`, `cli/`, `scripts/{pack,fresh-install,external-consumer,new-game}.mjs` | `coverage`, `secondGame`, `freshInstall`, `upgrade`, `node24`, `windows` |
 | `studio-server/` | les barrières de création et `studioHosted` |
-| les autres `tools/` et `scripts/` | les barrières de création (`node24`, `windows`, `secondGame`, `freshInstall`, `upgrade`, `reference`) |
-| `tests/` | `node24`, `windows` |
+| `tools/wiki.ts` et `tools/wiki/` (sauf `docs`, `docs-load`, `glossary`, `manifest`, `page` et `site`, que le Studio et le serveur MCP lisent), `tools/release/`, les outils du dépôt (`tools/mutate.ts`, `tools/changes.ts`, `tools/quality-baseline.ts`…, `scripts/release-notes.mjs`) | le palier rapide seulement (4.5.4) |
+| les autres `tools/` et `scripts/` | les barrières de création (`coverage`, `node24`, `windows`, `secondGame`, `freshInstall`, `upgrade`, `reference`) |
+| les tests du Studio hébergé et ses fichiers de CI (`tests/studio-{server,worker,collab,keycloak,client,diff-captures}.test.ts`, `ops/studio/{ci,keycloak}/`) | `studioHosted` |
+| les autres `tests/` | le palier rapide seulement (4.5.4) |
 | un chemin qu'aucune règle ne connaît | tout |
 
 Une erreur de git lance tout aussi : le plan ne décide jamais qu'il n'a pas besoin d'être vérifié. **`docs`** est vrai
@@ -202,4 +213,4 @@ d'une version est le `quest-n-click-docs-<version>.tar.gz` de sa release. Le sit
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/contribute.ci.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.ci%20(fr%2C%204.5.3))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/contribute.ci.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.ci%20(fr%2C%204.5.4))

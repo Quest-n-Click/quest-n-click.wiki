@@ -26,7 +26,7 @@ The game served by the host of your choice, with its service worker updating cle
 - From 4.2.5.
 - **Verified on: not verified.** The project builds and checks `dist/` on every push, and deploys it to GitHub Pages
   only; no other host is tested by the project. The settings below follow from what the build produces
-  ([`vite.config.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/vite.config.ts)), not from a run on each host.
+  ([`vite.config.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/vite.config.ts)), not from a run on each host.
 
 <a name="prerequisites"></a>
 
@@ -142,10 +142,10 @@ the update banner; see [Going back](EN-Create-Sub-Path-And-Cache#going-back).
 
 ## References
 
-- [`vite.config.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/vite.config.ts): the service worker, its precache and its runtime caches.
-- [`src/engine/dom/assets.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/dom/assets.ts): the assets' addresses and their `?v=`.
+- [`vite.config.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/vite.config.ts): the service worker, its precache and its runtime caches.
+- [`src/engine/dom/assets.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/engine/dom/assets.ts): the assets' addresses and their `?v=`.
 - [Publish on GitHub Pages](EN-Create-GitHub-Pages), [The static game on Clever Cloud](EN-Create-Static-Game-On-Clever).
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.other-hosts.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.other-hosts%20(en%2C%204.5.3))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.other-hosts.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.other-hosts%20(en%2C%204.5.4))

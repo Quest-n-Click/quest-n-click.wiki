@@ -173,9 +173,9 @@ Delete `tools/audio/.furnace/` and `tools/audio/.venv/`; `setup` downloads Furna
 
 - [Music](EN-Create-Music) (the palette, the spec, the workflow), [Sound effects](EN-Create-Sound-Effects)
 - [Requirements](EN-Install-Requirements), [Image toolchain](EN-Install-Image-Toolchain)
-- [`tools/audio/README.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/audio/README.md), [`tools/audio/mdpipe/render.py`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/audio/mdpipe/render.py),
-  [`tools/audio/requirements-audio.txt`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/audio/requirements-audio.txt)
+- [`tools/audio/README.md`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tools/audio/README.md), [`tools/audio/mdpipe/render.py`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tools/audio/mdpipe/render.py),
+  [`tools/audio/requirements-audio.txt`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tools/audio/requirements-audio.txt)
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/install.audio-toolchain.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.audio-toolchain%20(en%2C%204.5.3))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/install.audio-toolchain.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.audio-toolchain%20(en%2C%204.5.4))

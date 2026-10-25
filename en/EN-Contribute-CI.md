@@ -3,8 +3,8 @@
 > [Français](FR-Contribuer-CI) · Reference + troubleshooting · Published, partly reviewed by a person · Applies from: 4.5.0
 
 What GitHub Actions runs on the engine repository, why a job ran or said "not needed by the plan", and what to do when
-one is red. The workflows are in [`.github/workflows/`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/.github/workflows/ci.yml); the plan that decides what a
-pull request runs is [`tools/ci-plan.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/ci-plan.ts). Which test suite runs in which job is
+one is red. The workflows are in [`.github/workflows/`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/.github/workflows/ci.yml); the plan that decides what a
+pull request runs is [`tools/ci-plan.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tools/ci-plan.ts). Which test suite runs in which job is
 [Which tests run when](EN-Contribute-Which-Tests-Run-When).
 
 <details><summary>Audience, context, and the statuses of what this page rests on</summary>
@@ -43,14 +43,21 @@ pull request runs is [`tools/ci-plan.ts`](https://github.com/Quest-n-Click/quest
   bundle, `verify:dist`, the spoiler check, the asset audit), `weight -- --release`, `quality:baseline -- --check
   --dist`, `prove:game`, `audit:deps` when `package.json` or the lockfile moved, then the two-entry build (game and
   Studio demo) that the e2e rows play, kept as the `dist` artifact.
-- `coverage`: the unit suite once, under V8 coverage (`test:coverage`), then the coverage ratchet: a warning on a pull
-  request, a failure on `main` and on a tag ([The coverage ratchet](EN-Contribute-Coverage-Ratchet)).
+- `unit` (four shards at once) and `coverage`: the unit suite and the asset tests, on every change, split in four
+  (`--shard=<i>/4`, 4.5.4). When the change touches product code (the plan's `coverage` gate: the engine, a game, the
+  Bridge, the Studio and its server, the CLI and packages, the golden saves, the authoring tools), each shard runs
+  under V8 coverage and keeps a blob report; `coverage` merges the four (`test:merge`: the floors of `vite.config.ts`
+  on the whole suite), then runs the ratchet: a warning on a pull request, a failure on `main` and on a tag
+  ([The coverage ratchet](EN-Contribute-Coverage-Ratchet)). Otherwise (the docs, a workflow, the release and wiki
+  tools, tests alone) the shards run the same files without coverage (`test:unit`). Either way `coverage`, the check
+  the ruleset requires, is red when a shard is not green.
 
 **The second tier, what the change can break.** Each job needs `plan` (most also `check`) and reads its gate in the
 plan: it runs its real work, or one step that says "not needed by the plan" and succeeds.
 
 | Job | Gate | Runs |
 |---|---|---|
+| `unit` (four shards), `coverage` | `coverage` | the shards under coverage, merged, then the ratchet (spared: the same shards without coverage) |
 | `node-24` | `node24` | the unit suite on Node 24 |
 | `windows` | `windows` | the doctor, the type checks, the unit suite without the files that assume POSIX, `build:game`, the production server answering |
 | `e2e` (six rows) | `e2e` | the production build played by touch: Chromium full, WebKit generic, Chromium and WebKit at the keyboard, Chromium in French, Chromium with the Canvas painter; with weight, music, visual, perf, Studio, accessibility and PWA steps on some rows |
@@ -68,7 +75,8 @@ plan: it runs its real work, or one step that says "not needed by the plan" and 
 the candidate and the release.
 
 **`pr-gate`** reads every job's result: each must be `success`; the mutation jobs may be `skipped` where they do not
-run. It is the one check that sums a pull request up.
+run; `pwa-firefox`, flaky until #257 is fixed, is said as a warning and does not fail it (4.5.4). It is the one check
+that sums a pull request up.
 
 No job deploys GitHub Pages any more (4.5.2, see [the site](#pages-only)).
 
@@ -94,19 +102,21 @@ files ask:
 | A change to | Opens |
 |---|---|
 | `.github/workflows/ci.yml`, `tools/ci-plan.ts`, `package.json`, the lockfile, a shared configuration (`tsconfig*.json`, `vite.config.ts`, `vitest*.ts`, `biome.json`, `knip.json`, `requirements.txt`, `.nvmrc`, `.gitattributes`), the app shell, `tools/vite/` | everything |
-| `docs/`, `changes/`, `wiki/`, any `.md`, `LICENSE*`, `.claude/`, `.cursor/`, `clevercloud/`, another `.github/` file | the fast tier only |
-| the Reality runtime | `reality`, `e2e`, `node24`, `windows` |
-| the painters, the music director | `e2e`, `reference`, `node24`, `windows` |
-| the PWA and the storage (`boot.ts`, `dom/update`, `offline`, `save-store`, `storage`) | `e2e`, `pwaFirefox`, `upgrade`, `node24`, `windows` |
+| `docs/`, `changes/`, `wiki/`, any `.md`, `LICENSE*`, `.claude/`, `.cursor/`, `clevercloud/`, another `.github/` file | the fast tier only (`check`, and the unit suite without coverage) |
+| the Reality runtime | `coverage`, `reality`, `e2e`, `node24`, `windows` |
+| the painters, the music director | `coverage`, `e2e`, `reference`, `node24`, `windows` |
+| the PWA and the storage (`boot.ts`, `dom/update`, `offline`, `save-store`, `storage`) | `coverage`, `e2e`, `pwaFirefox`, `upgrade`, `node24`, `windows` |
 | any other file of `src/engine/` (the core) | everything |
-| `src/studio/` | `e2e`, `studioHosted`, `node24`, `windows` |
-| `bridge/` | `reality`, `freshInstall`, `node24`, `windows` (and `studioHosted` for its SQL layer) |
-| `games/demo/` | `e2e`, `reference`, `node24`, `windows` |
-| `games/reference/`, `games/heroes/` | `reference`, `node24` |
-| `games/_template/`, `cli/`, `scripts/{pack,fresh-install,external-consumer,new-game}.mjs` | `secondGame`, `freshInstall`, `upgrade`, `node24`, `windows` |
+| `src/studio/` | `coverage`, `e2e`, `studioHosted`, `node24`, `windows` |
+| `bridge/` | `coverage`, `reality`, `freshInstall`, `node24`, `windows` (and `studioHosted` for its SQL layer) |
+| `games/demo/` | `coverage`, `e2e`, `reference`, `node24`, `windows` |
+| `games/reference/`, `games/heroes/` | `coverage`, `reference`, `node24` |
+| `games/_template/`, `cli/`, `scripts/{pack,fresh-install,external-consumer,new-game}.mjs` | `coverage`, `secondGame`, `freshInstall`, `upgrade`, `node24`, `windows` |
 | `studio-server/` | the authoring gates and `studioHosted` |
-| other `tools/` and `scripts/` | the authoring gates (`node24`, `windows`, `secondGame`, `freshInstall`, `upgrade`, `reference`) |
-| `tests/` | `node24`, `windows` |
+| `tools/wiki.ts` and `tools/wiki/` (but `docs`, `docs-load`, `glossary`, `manifest`, `page` and `site`, which the Studio and the MCP server read), `tools/release/`, the repository tools (`tools/mutate.ts`, `tools/changes.ts`, `tools/quality-baseline.ts`…, `scripts/release-notes.mjs`) | the fast tier only (4.5.4) |
+| other `tools/` and `scripts/` | the authoring gates (`coverage`, `node24`, `windows`, `secondGame`, `freshInstall`, `upgrade`, `reference`) |
+| the hosted Studio's tests and its CI files (`tests/studio-{server,worker,collab,keycloak,client,diff-captures}.test.ts`, `ops/studio/{ci,keycloak}/`) | `studioHosted` |
+| other `tests/` | the fast tier only (4.5.4) |
 | a path no rule knows | everything |
 
 A git error runs everything too: the plan never decides that it does not need to be checked. **`docs`** is true when
@@ -196,4 +206,4 @@ started (4.5.0 to 4.5.1) are gone.
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/contribute.ci.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.ci%20(en%2C%204.5.3))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/contribute.ci.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.ci%20(en%2C%204.5.4))

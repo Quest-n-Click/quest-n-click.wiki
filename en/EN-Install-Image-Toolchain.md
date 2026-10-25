@@ -84,8 +84,8 @@ At the root of the engine repository, or at the root of the created project. Eac
    ```
 
    ```sh
-   # in a created project: name the output folder, the tool's default is the repository's games/<GAME>/art
-   python3 node_modules/@quest-n-click/engine/tools/cut-sheet.py hero_sheet.png hero --out game/art
+   # in a created project, from its folder: writes game/art/hero/
+   python3 node_modules/@quest-n-click/engine/tools/cut-sheet.py hero_sheet.png hero
    ```
 
    With `"artStyle": "pixel"` in `site.json` (or `--pixel`), the cutter also scales each cell down 4× (`--scale`),
@@ -140,7 +140,7 @@ prepared.
 |---|---|---|
 | `ModuleNotFoundError: No module named 'PIL'` (or `numpy`, `scipy`) | Step 1 not done, or done for another Python | Step 1 with the `python3` that runs the tools; in a created project, `PYTHON=<path>` makes `assets` use another interpreter |
 | `ModuleNotFoundError: No module named 'cv2'` | A talking-mouth tool needs OpenCV, not in `requirements.txt` | Install OpenCV's Python module yourself |
-| The sprites land in `games/<id>/art` of a folder that does not exist | `cut-sheet.py` run in a created project without `--out` | Add `--out game/art` |
+| The sprites land in `games/<id>/art` of a folder that does not exist | `cut-sheet.py` of an engine up to 4.5.3 run in a created project without `--out` | Add `--out game/art`, or update the engine |
 | `warning: missing images: …` | The content names an image with no file | Cut or add it, or fix the name in the content |
 
 <a name="files-changed"></a>
@@ -167,10 +167,11 @@ rebuilt from the sources by `npm run assets` at any time.
 grid), `tools/talk-apply.py` pastes the generated mouths back onto the sprite, and `tools/talk-normalize.py` makes one
 row of a talking sheet match the validated sprite. The last two import OpenCV (`cv2`).
 
-> **Limit** · `talk-tools-repository-layout`
-> `talk-kit.py` and `talk-apply.py` read and write `games/<GAME>/…` from the current folder (`games/<id>/talk-kits.json`,
-> `games/<id>/private/talk_kits/`): they work in the engine repository's layout only, not in a created project.
-> `talk-normalize.py` takes every path as an argument and works anywhere.
+`talk-kit.py` and `talk-apply.py` read `<game>/talk-kits.json` and write `<game>/private/talk_kits/` and
+`<game>/art/talk_<character>/`, where `<game>` is the game's folder, found as the other tools find it: `$GAME_DIR` when
+set, `game/` in a created project, `games/<id>/` in the engine repository. In a created project, run them as
+`npx quest-n-click talk-kit`, `talk-apply` and `talk-normalize` (same arguments), and add `game/private/` to the
+project's `.gitignore`: the kits are working files. `talk-normalize.py` takes every path as an argument.
 
 <a name="references"></a>
 
@@ -178,10 +179,10 @@ row of a talking sheet match the validated sprite. The last two import OpenCV (`
 
 - [Images](EN-Create-Images) (the pipeline, `sources.json`, the art style), [Sound effects](EN-Create-Sound-Effects)
 - [Requirements](EN-Install-Requirements#python), [Audio toolchain](EN-Install-Audio-Toolchain)
-- [`tools/cut-sheet.py`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/cut-sheet.py), [`tools/assets.py`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/assets.py),
-  [`tools/check-alpha.py`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/check-alpha.py), [`tools/pick-bg.py`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/pick-bg.py),
-  [`requirements.txt`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/requirements.txt)
+- [`tools/cut-sheet.py`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tools/cut-sheet.py), [`tools/assets.py`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tools/assets.py),
+  [`tools/check-alpha.py`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tools/check-alpha.py), [`tools/pick-bg.py`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tools/pick-bg.py),
+  [`requirements.txt`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/requirements.txt)
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/install.image-toolchain.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.image-toolchain%20(en%2C%204.5.3))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/install.image-toolchain.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.image-toolchain%20(en%2C%204.5.4))

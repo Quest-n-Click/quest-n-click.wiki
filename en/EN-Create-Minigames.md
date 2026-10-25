@@ -4,7 +4,7 @@
 
 The engine ships eight minigames. A game plays one with the `minigame` command; when it ends, the commands in `then`
 run. This page lists each one, its gesture and its parameters, as the 4.4.0 code reads them
-([`src/engine/minigames/`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/minigames)). To write your own, see
+([`src/engine/minigames/`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/engine/minigames)). To write your own, see
 [A custom minigame](EN-Create-Custom-Minigame).
 
 <details><summary>Audience, context, and the statuses of what this page rests on</summary>
@@ -20,7 +20,7 @@ run. This page lists each one, its gesture and its parameters, as the 4.4.0 code
 Each minigame declares its contract: `required` params, `textParams` (the player-visible strings, extracted for
 translation) and `bindings` (the params that name an image or a sound: `validate` checks they exist, e.g. `stroke`'s
 `sfx`, `cables`' `sfx.ring` / `sfx.stamp`, `scratch`'s `ticket` and `sfx`). Their metadata is in
-[`src/engine/minigames/meta.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/minigames/meta.ts).
+[`src/engine/minigames/meta.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/engine/minigames/meta.ts).
 
 > Where the commands run: this page writes them for the engine repository (`npm run validate`, `npm run solve`,
 > with `GAME=<id>` in front for another game than the default). In a created project, the same tools are
@@ -41,7 +41,7 @@ that are missing (`minigame "pipes": missing required param "tank"`), and an unk
 | `pick` | Tap the right image | **`rounds`** `[{ prompt, options: [image…], answer }]`, `decoy` (a trick image), `decoyLine`, `wrongLine`, `background` |
 | `hide` | Find the right hiding spot | **`spots`** `[{ img, x, y, h, reply, found }]`, `bg` (background image), `answer` (index of the right one; default the last spot) |
 | `runner` | Top of the screen: jump, bottom: duck | **`hero`** `{ run: [images], jump, slide, stumble, h, slideH }`, `buddy` (same shape, a second runner behind), **`chaser`** `{ frames: [images], fps, x, speed, h }`, **`obstacles`** `{ jump, duck }` (jumped over on the ground, ducked under when suspended), **`bg`** (scrolling background), `seconds` (20), `stumble` (line shown on a stumble) |
-| `cables` | Pull a plug: its cable wiggles through the knot; drag it onto the right socket | **`board`** (a 4-socket panel), **`knot`**, **`plugs`** `{ color: image }` (free color ids, 4 at most), `sockets` (order of the colors on the panel, top to bottom), `tints` `{ color: css }`, `gags` (`lamp`, `phone`, `toaster`, `windows`; a gag missing its images or text is dropped), `lampOn`, `lampOff`, `phone`, `toaster`, `windowsText`, `sfx: { ring, stamp }`, `helpAfter` (4), `background` |
+| `cables` | Pull a plug: its cable wiggles through the knot; drag it onto the right socket | **`board`** (a 4-socket panel), **`knot`**, **`plugs`** `{ color: image }` (free color ids, 4 at most), `sockets` (order of the colors on the panel, top to bottom), `tints` `{ color: css }`, `gags` (`lamp`, `phone`, `toaster`, `windows`; a gag missing its images or text is dropped), `lampOn`, `lampOff`, `phone`, `toaster`, `windowsText`, `sfx: { ring, stamp }`, `helpAfter` (4), `tipDeg` (direction of the plug's tip in its image, degrees, 0 = right, 90 = down; 120), `socketX` / `socketY` (where the sockets are on the board image, as fractions of its width and height, `socketY` top to bottom; 0.25 and `[0.18, 0.38, 0.59, 0.785]`), `plugInset` (how far left of its socket a connected plug's centre sits, so long pins end on the socket; 4), `background` |
 | `scratch` | Scratch a ticket | **`ticket`** (image), `text`, `color`, `sfx` (sound while scratching), `threshold` (0.55 of the surface), `cover` (text printed on the silver layer), `hold` (3200 ms shown once revealed), `background`, `skippable`; used by the sealed ending via `ending.scratch` |
 | `code-wheel` | Turn two discs, read the window, type the answer | **`actors`** `[{ id, label, img? }]` (3 to 11, an odd number), **`symbols`** (as many), **`answers`** (as many, all different), `mode` (`parody`), `tries` (3), `seed`, and the texts `question`, `wrong`, `pass`, `win`, `fail`, `list`, `turnLeft`, `turnRight` |
 
@@ -187,4 +187,4 @@ prints it. Everything about it, its proof and the speedrun rules: [Remix](EN-Cre
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.minigames.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.minigames%20(en%2C%204.5.3))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.minigames.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.minigames%20(en%2C%204.5.4))

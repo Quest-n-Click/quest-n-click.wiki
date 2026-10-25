@@ -82,15 +82,15 @@ In the browser: the **Assistant** button in the top bar, or the `a` key when no 
 
 ## How it works
 
-- **One tool registry.** [`tools/studio/tools.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/studio/tools.ts) defines every tool (name, description,
+- **One tool registry.** [`tools/studio/tools.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tools/studio/tools.ts) defines every tool (name, description,
   schema, handler over a backend); the MCP server and the Assistant both use it, so the Assistant has the MCP server's
   tools: `list_rooms`, `get_room`, `set_text`, `set_value`, `add_entity`, `set_layout`, `get_storyboard`,
   `set_storyboard`, `get_notes`, `add_note`, `validate`, `solve`, `screenshot`, `read_doc`, `run_tests`,
   `asset_prompts` and the others ([MCP tools](EN-Studio-MCP-Tools)).
 - **The relay** (local Studio). The page posts the conversation to `POST /__studio/api/assistant/chat` with
   `{ provider: { kind, baseUrl, model, apiKey? }, messages: [{ role, content }], context }` (a body of 4 MB at most).
-  The relay ([`tools/studio/assistant.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/studio/assistant.ts), loop in
-  [`tools/studio/assistant-loop.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/studio/assistant-loop.ts)) builds a system prompt from `AGENTS.md`,
+  The relay ([`tools/studio/assistant.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tools/studio/assistant.ts), loop in
+  [`tools/studio/assistant-loop.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tools/studio/assistant-loop.ts)) builds a system prompt from `AGENTS.md`,
   the game (rooms, characters, items, checkpoints) and the current selection with its texts. It calls the model, runs
   the tool calls on the game files, and streams server-sent events back: `{ type: 'text', delta }`,
   `{ type: 'tool_call', id, name, args }`, `{ type: 'tool_result', id, name, result, isError? }` (result cut at 4 KB in
@@ -113,10 +113,10 @@ In the browser: the **Assistant** button in the top bar, or the `a` key when no 
 | A provider's answer | 8 MB | `the provider's answer exceeds 8 MB` |
 | Redirects | none followed | `<url> answered with a redirect (…): refused, a provider must answer at its own address` |
 
-> **Guarantee** · `provider-no-redirect` · referenced · executed on `b061c4ae6fbe` · scope reviewed
+> **Guarantee** · `provider-no-redirect` · referenced · executed on `47dccf1b4b15` · scope reviewed
 > A provider call that gets a redirect is refused: a redirect could send the request, and the key, to another host.
 
-> **Guarantee** · `provider-answer-cap` · referenced · executed on `b061c4ae6fbe` · scope reviewed
+> **Guarantee** · `provider-answer-cap` · referenced · executed on `47dccf1b4b15` · scope reviewed
 > A provider's answer is read up to a cap, and refused beyond it.
 
 <a name="custom-provider"></a>
@@ -136,7 +136,7 @@ private and link-local addresses in both IP families, `.local`, `.internal`), an
 credentials. See [Local and LAN security](EN-Studio-Security) and
 [`WEB_SCUMM_ALLOW_CUSTOM_PROVIDER`](EN-Reference-Environment-Variables#web-scumm-allow-custom-provider).
 
-> **Guarantee** · `custom-provider-opt-in` · referenced · executed on `b061c4ae6fbe` · scope reviewed
+> **Guarantee** · `custom-provider-opt-in` · referenced · executed on `47dccf1b4b15` · scope reviewed
 > The presets and Ollama on this machine are allowed; any other address needs the opt-in. Even with it, a plain-HTTP
 > link-local address (the cloud metadata one) stays blocked.
 
@@ -224,10 +224,10 @@ The model's writes go through the Studio's operations: undo them from the header
 
 ## References
 
-- [`src/studio/assistant.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/studio/assistant.ts) (the drawer), [`tools/studio/assistant.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/studio/assistant.ts)
-  (the relay), [`tools/studio/assistant-loop.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/studio/assistant-loop.ts) (the loop, shared with the demo).
+- [`src/studio/assistant.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/studio/assistant.ts) (the drawer), [`tools/studio/assistant.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tools/studio/assistant.ts)
+  (the relay), [`tools/studio/assistant-loop.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tools/studio/assistant-loop.ts) (the loop, shared with the demo).
 - [Working with an AI](EN-Create-Working-With-An-AI), [Local and LAN security](EN-Studio-Security).
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/studio.assistant.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.assistant%20(en%2C%204.5.3))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/studio.assistant.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.assistant%20(en%2C%204.5.4))

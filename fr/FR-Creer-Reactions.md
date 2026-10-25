@@ -49,7 +49,7 @@ règles écrites et les réponses de repli.
 ## Quand rien n'est écrit
 
 Le moteur cherche une réponse dans cet ordre, et s'arrête à la première trouvée
-([`src/engine/core/interactions.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/core/interactions.ts)) :
+([`src/engine/core/interactions.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/engine/core/interactions.ts)) :
 
 1. une règle de la salle (`on`), puis une règle du jeu (`rules.on`), dont le verbe, `a`, `b` et la condition
    correspondent ;
@@ -89,7 +89,7 @@ la cible (vide s'il n'y en a pas), `{name}` par le nom de ce qui est visé. `{ob
 trois mêmes sous leurs noms de la 4.0 : tout jeu écrit avec eux continue de marcher. Le `item` d'une réaction par sorte
 la limite à un objet utilisé ou donné.
 
-> **Garantie** · `fallback-order` · référencée · exécutée sur `b061c4ae6fbe` · portée relue
+> **Garantie** · `fallback-order` · référencée · exécutée sur `47dccf1b4b15` · portée relue
 > Sans règle écrite, une réaction par sorte répond quand l'une correspond. Un objet donné à un personnage qui refuse
 > reçoit son refus, pas la réponse de repli du verbe. Le reste reçoit la réponse de repli.
 
@@ -123,7 +123,7 @@ sauvegarde, sous l'id stable de la chose.
 ## Un double tap : le verbe que le joueur veut dire
 
 Sur un téléphone, un simple tap marche jusqu'à une chose ; un double tap agit dessus sans choisir de verbe
-([`src/engine/core/default-verb.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/core/default-verb.ts)) :
+([`src/engine/core/default-verb.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/engine/core/default-verb.ts)) :
 
 - on passe une sortie (son premier verbe que le jeu possède) ;
 - on parle à un personnage ;
@@ -224,8 +224,8 @@ sans menu de réglages. Rien ne se passe non plus pendant le générique.
 - `on`, `rules.on`, `rules.kinds`, `rules.fallbacks`, `refuse`, `defaultVerb`, `onTap`, `input.exitOnTap`,
   `VerbDef.key`.
 - [Commandes](FR-Creer-Commandes-Du-Jeu), [conditions](FR-Creer-Conditions), [sorties](FR-Creer-Sorties),
-  [la référence du DSL](FR-Creer-Reference-DSL), [ADR 0006, le double tap](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0006-double-tap-default-verb.md).
+  [la référence du DSL](FR-Creer-Reference-DSL), [ADR 0006, le double tap](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/docs/dev/adr/0006-double-tap-default-verb.md).
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.reactions.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.reactions%20(fr%2C%204.5.3))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.reactions.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.reactions%20(fr%2C%204.5.4))

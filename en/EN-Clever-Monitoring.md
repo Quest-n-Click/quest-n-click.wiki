@@ -64,7 +64,7 @@ scraper: on a machine of yours that reaches `https://studio.example.fr`.
    where any request without the game's session is refused before its path is read (401, "open the game from the
    Studio").
 
-> **Guarantee** · `metrics-token-required` · referenced · executed on `b061c4ae6fbe` · scope reviewed
+> **Guarantee** · `metrics-token-required` · referenced · executed on `47dccf1b4b15` · scope reviewed
 > `/metrics` answers only to `Authorization: Bearer <STUDIO_METRICS_TOKEN>`: without the token or with another, a
 > 401, the token compared in constant time.
 
@@ -182,13 +182,13 @@ OpenTelemetry is not supported (it was left for later in 4.2.3, and 4.4.0 did no
 
 ## References
 
-- [`studio-server/src/server/metrics.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/server/metrics.ts),
-  [`studio-server/src/server/http.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/studio-server/src/server/http.ts); the test:
-  [`tests/studio-metrics.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tests/studio-metrics.test.ts).
+- [`studio-server/src/server/metrics.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/studio-server/src/server/metrics.ts),
+  [`studio-server/src/server/http.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/studio-server/src/server/http.ts); the test:
+  [`tests/studio-metrics.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tests/studio-metrics.test.ts).
 - [`STUDIO_METRICS_TOKEN`](EN-Reference-Environment-Variables#studio-metrics-token); for members:
   [Health and metrics routes](EN-Team-Health-And-Metrics).
-- [`docs/dev/QUALIF-4.2.3-REFERENCE.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/QUALIF-4.2.3-REFERENCE.md) §2.
+- [`docs/dev/QUALIF-4.2.3-REFERENCE.md`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/docs/dev/QUALIF-4.2.3-REFERENCE.md) §2.
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/clever.monitoring.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20clever.monitoring%20(en%2C%204.5.3))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/clever.monitoring.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20clever.monitoring%20(en%2C%204.5.4))

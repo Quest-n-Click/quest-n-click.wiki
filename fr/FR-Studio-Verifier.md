@@ -148,9 +148,9 @@ Aucun dans le jeu. Les captures vont dans `.cache/studio/`.
 
 ## Références
 
-- [`src/studio/check.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/studio/check.ts) ; les outils du moteur dans [`src/engine/tools/`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/tools).
+- [`src/studio/check.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/studio/check.ts) ; les outils du moteur dans [`src/engine/tools/`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/engine/tools).
 - [Vérifier son jeu](FR-Creer-Verifier-Son-Jeu), [Options du solveur](FR-Creer-Options-Du-Solveur), [Outils MCP](FR-Studio-Outils-MCP).
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/studio.check.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.check%20(fr%2C%204.5.3))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/studio.check.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.check%20(fr%2C%204.5.4))

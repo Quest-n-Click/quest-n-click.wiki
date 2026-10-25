@@ -4,7 +4,7 @@
 
 Le moteur fournit huit mini-jeux. Un jeu en lance un avec la commande `minigame` ; quand il se termine, les commandes
 de `then` s’exécutent. Cette page liste chacun, son geste et ses paramètres, tels que le code de la 4.4.0 les lit
-([`src/engine/minigames/`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/minigames)). Pour écrire le vôtre, voir
+([`src/engine/minigames/`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/engine/minigames)). Pour écrire le vôtre, voir
 [Un mini-jeu sur mesure](FR-Creer-Mini-Jeu-Sur-Mesure).
 
 <details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
@@ -20,7 +20,7 @@ de `then` s’exécutent. Cette page liste chacun, son geste et ses paramètres,
 Chaque mini-jeu déclare son contrat : les params `required`, `textParams` (les chaînes visibles par le joueur,
 extraites pour la traduction) et `bindings` (les params qui nomment une image ou un son : `validate` vérifie qu’ils
 existent, par exemple `sfx` de `stroke`, `sfx.ring` / `sfx.stamp` de `cables`, `ticket` et `sfx` de `scratch`). Leurs
-métadonnées sont dans [`src/engine/minigames/meta.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/minigames/meta.ts).
+métadonnées sont dans [`src/engine/minigames/meta.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/engine/minigames/meta.ts).
 
 > Où lancer les commandes : cette page les écrit pour le dépôt du moteur (`npm run validate`, `npm run solve`, précédées
 > de `GAME=<id>` pour un autre jeu que celui par défaut). Dans un projet créé, les mêmes outils sont
@@ -41,7 +41,7 @@ Tous les mini-jeux sauf `pick` et `code-wheel` acceptent `intro` (une consigne d
 | `pick` | Toucher la bonne image | **`rounds`** `[{ prompt, options: [image…], answer }]`, `decoy` (image piège), `decoyLine`, `wrongLine`, `background` |
 | `hide` | Trouver la bonne cachette | **`spots`** `[{ img, x, y, h, reply, found }]`, `bg` (image de fond), `answer` (index de la bonne ; par défaut la dernière) |
 | `runner` | Haut de l’écran : sauter, bas : se baisser | **`hero`** `{ run: [images], jump, slide, stumble, h, slideH }`, `buddy` (même forme, second coureur derrière), **`chaser`** `{ frames: [images], fps, x, speed, h }`, **`obstacles`** `{ jump, duck }` (à sauter au sol, à éviter en se baissant), **`bg`** (décor qui défile), `seconds` (20), `stumble` (phrase quand on trébuche) |
-| `cables` | Tirer une fiche : son câble gigote dans le nœud ; la glisser sur la bonne prise | **`board`** (panneau de 4 prises), **`knot`**, **`plugs`** `{ couleur: image }` (ids de couleur libres, 4 au plus), `sockets` (ordre des couleurs sur le panneau, de haut en bas), `tints` `{ couleur: css }`, `gags` (`lamp`, `phone`, `toaster`, `windows` ; un gag sans ses images ou son texte est retiré), `lampOn`, `lampOff`, `phone`, `toaster`, `windowsText`, `sfx: { ring, stamp }`, `helpAfter` (4), `background` |
+| `cables` | Tirer une fiche : son câble gigote dans le nœud ; la glisser sur la bonne prise | **`board`** (panneau de 4 prises), **`knot`**, **`plugs`** `{ couleur: image }` (ids de couleur libres, 4 au plus), `sockets` (ordre des couleurs sur le panneau, de haut en bas), `tints` `{ couleur: css }`, `gags` (`lamp`, `phone`, `toaster`, `windows` ; un gag sans ses images ou son texte est retiré), `lampOn`, `lampOff`, `phone`, `toaster`, `windowsText`, `sfx: { ring, stamp }`, `helpAfter` (4), `tipDeg` (direction de la pointe de la fiche dans son image, en degrés, 0 = droite, 90 = bas ; 120), `socketX` / `socketY` (où sont les prises sur l'image du panneau, en fractions de sa largeur et de sa hauteur, `socketY` de haut en bas ; 0.25 et `[0.18, 0.38, 0.59, 0.785]`), `plugInset` (de combien le centre d'une fiche branchée se tient à gauche de sa prise, pour que des broches longues finissent sur la prise ; 4), `background` |
 | `scratch` | Gratter un ticket | **`ticket`** (image), `text`, `color`, `sfx` (bruit pendant qu’on gratte), `threshold` (0,55 de la surface), `cover` (texte imprimé sur la couche argentée), `hold` (3200 ms d’affichage une fois révélé), `background`, `skippable` ; utilisé par la fin scellée via `ending.scratch` |
 | `code-wheel` | Tourner deux disques, lire la fenêtre, donner la réponse | **`actors`** `[{ id, label, img? }]` (de 3 à 11, en nombre impair), **`symbols`** (autant), **`answers`** (autant, toutes différentes), `mode` (`parody`), `tries` (3), `seed`, et les textes `question`, `wrong`, `pass`, `win`, `fail`, `list`, `turnLeft`, `turnRight` |
 
@@ -192,4 +192,4 @@ l’imprime. Tout le reste, sa preuve et les règles de speedrun : [Remix](FR-Cr
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.minigames.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.minigames%20(fr%2C%204.5.3))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.minigames.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.minigames%20(fr%2C%204.5.4))

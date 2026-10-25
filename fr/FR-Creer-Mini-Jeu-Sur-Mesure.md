@@ -31,7 +31,7 @@ Le module public `@quest-n-click/engine/minigames` donne ce qu’il faut à un g
 | `MINIGAME_CSS` | leur style commun |
 
 Les signatures complètes sont dans l’[API publique](FR-Moteur-API-Publique#minigames) et dans
-[`src/engine/minigames/types.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/minigames/types.ts).
+[`src/engine/minigames/types.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/engine/minigames/types.ts).
 
 <a name="what-you-get"></a>
 
@@ -225,13 +225,13 @@ effet tant que l’histoire ne le lit pas.
 
 ## Références
 
-- [`src/engine/minigames/types.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/minigames/types.ts) : le contrat ; les mini-jeux intégrés à côté
+- [`src/engine/minigames/types.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/engine/minigames/types.ts) : le contrat ; les mini-jeux intégrés à côté
   sont des exemples qui marchent (`src/engine/minigames/util.ts` contient leurs aides, hors de l’API publique).
-- [`src/engine/dom/presenter.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/dom/presenter.ts) : comment le lecteur lance un mini-jeu et lit son
+- [`src/engine/dom/presenter.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/engine/dom/presenter.ts) : comment le lecteur lance un mini-jeu et lit son
   résultat.
 - [Mini-jeux intégrés](FR-Creer-Mini-Jeux), [API publique](FR-Moteur-API-Publique#minigames),
   [Code sur mesure](FR-Creer-Code-Sur-Mesure) pour les commandes sur mesure.
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.custom-minigame.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.custom-minigame%20(fr%2C%204.5.3))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.custom-minigame.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.custom-minigame%20(fr%2C%204.5.4))

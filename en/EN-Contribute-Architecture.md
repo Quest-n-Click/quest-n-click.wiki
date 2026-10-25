@@ -3,7 +3,7 @@
 > [Français](FR-Contribuer-Architecture) · Explanation · Published, partly reviewed by a person · Applies from: 4.1.15
 
 How quest'n'click is put together, for someone reading its code for the first time. The [Code tour](EN-Contribute-Code-Tour)
-is the same map walked in order, half an hour with the code open; [`docs/dev/adr/`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/README.md)
+is the same map walked in order, half an hour with the code open; [`docs/dev/adr/`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/docs/dev/adr/README.md)
 explains the decisions that look surprising without their context ([Decisions and ADRs](EN-Contribute-Decisions)).
 
 <details><summary>Audience, context, and the statuses of what this page rests on</summary>
@@ -37,7 +37,7 @@ src/engine/dom/      the player: App, the Presenter, the room view, audio, input
 src/studio/, tools/  the Studio (browser UI, its server and MCP), the command line
 ```
 
-What each folder may import is written in [`src/engine/BOUNDARIES.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/BOUNDARIES.md) and checked by
+What each folder may import is written in [`src/engine/BOUNDARIES.md`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/engine/BOUNDARIES.md) and checked by
 `tests/boundaries.test.ts`: the core imports neither the DOM nor the tools; the player never imports the solver, the
 validator or the Studio statically; the tools never import the DOM; no cycle of static imports anywhere. The full table
 is [Import boundaries](EN-Contribute-Import-Boundaries).
@@ -99,7 +99,7 @@ verb selected picks `use`).
 
 ## A game is data
 
-A game is a `GameDef` ([`src/engine/core/types.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/core/types.ts), split by subject in
+A game is a `GameDef` ([`src/engine/core/types.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/engine/core/types.ts), split by subject in
 `src/engine/core/types/`): rooms, verbs, items, characters, rules (`{ verb, a, b, if, do }`), scripts, listeners,
 dialogues, a map, an ending. There is no function in it, so it can be validated (`src/engine/tools/validate.ts`),
 saved, diffed and solved. Code a game needs (a custom command, a minigame) is trusted code declared beside the content
@@ -193,14 +193,14 @@ between minor versions.
 
 ## Decisions and ADRs
 
-- [ADR 0002](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0002-declarative-content.md) declarative content;
-  [ADR 0003](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0003-solver-runs-the-engine.md) the solver runs the engine;
-  [ADR 0004](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0004-session-unit-of-reproduction.md) the session is the unit of reproduction;
-  [ADR 0005](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0005-indexeddb-read-back.md) IndexedDB read back;
-  [ADR 0007](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0007-biscuit-and-signed-events.md) Biscuit and signed events;
-  [ADR 0011](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/docs/dev/adr/0011-scene-frame-intents-journal.md) scene frame, intents, journal.
+- [ADR 0002](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/docs/dev/adr/0002-declarative-content.md) declarative content;
+  [ADR 0003](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/docs/dev/adr/0003-solver-runs-the-engine.md) the solver runs the engine;
+  [ADR 0004](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/docs/dev/adr/0004-session-unit-of-reproduction.md) the session is the unit of reproduction;
+  [ADR 0005](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/docs/dev/adr/0005-indexeddb-read-back.md) IndexedDB read back;
+  [ADR 0007](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/docs/dev/adr/0007-biscuit-and-signed-events.md) Biscuit and signed events;
+  [ADR 0011](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/docs/dev/adr/0011-scene-frame-intents-journal.md) scene frame, intents, journal.
 - The full index: [Decisions and ADRs](EN-Contribute-Decisions).
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/contribute.architecture.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.architecture%20(en%2C%204.5.3))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/contribute.architecture.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.architecture%20(en%2C%204.5.4))

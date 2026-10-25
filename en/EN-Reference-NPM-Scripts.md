@@ -1,6 +1,6 @@
 # npm scripts
 
-> [Français](FR-Reference-Scripts-NPM) · Reference · Published, reviewed by a person · Applies from: 4.5.0
+> [Français](FR-Reference-Scripts-NPM) · Reference · Published, partly reviewed by a person · Applies from: 4.5.0
 
 Every `npm run` script of the engine repository, and every script a project made with `quest-n-click create` gets.
 Each script has its own section: link to it as `reference.npm-scripts.md#verify-game` (the name in lowercase, `:`
@@ -47,8 +47,8 @@ own lines (what an MCP client needs for `npm run -s mcp`).
 > The scripts of the engine repository are not in a created project: there, `npm run validate` does not exist, use
 > `npx quest-n-click validate` (or `npm run quest-n-click -- validate`).
 
-The sections below are generated from `package.json`, from [`cli/create.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/cli/create.mjs) and from the
-descriptions of [`wiki/data/npm-scripts.json`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/wiki/data/npm-scripts.json) (`npm run wiki -- generate
+The sections below are generated from `package.json`, from [`cli/create.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/cli/create.mjs) and from the
+descriptions of [`wiki/data/npm-scripts.json`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/wiki/data/npm-scripts.json) (`npm run wiki -- generate
 reference.npm-scripts`): a script added without a description, or a description whose script is gone, fails
 `npm run wiki -- check`.
 
@@ -213,10 +213,10 @@ Writes the art review page: every cell of every sheet of `games/<id>/art/` as a 
 
 #### `npm run page:storyboard`
 
-Writes `games/<id>/storyboard.json` as a phone-friendly page with a notes box under every panel (`--md` also writes `games/<id>/storyboard.md`, the plain text sub-agents read, the same text as the Studio's Markdown export) ([create.review-pages](EN-Create-Review-Pages)).
+Writes `games/<id>/storyboard.json` as a phone-friendly page with a notes box under every panel (`--md` also writes `games/<id>/storyboard.md`, the plain text sub-agents read, the same text as the Studio's Markdown export; `--readonly` leaves out the notes and saving, to publish beside the game) ([create.review-pages](EN-Create-Review-Pages)).
 
 - Runs: `tsx --tsconfig tsconfig.json tools/pages/storyboard.ts`
-- Usage: `npm run page:storyboard [-- --out <dir|file.html>] [--md]`
+- Usage: `npm run page:storyboard [-- --out <dir|file.html>] [--md] [--readonly]`
 
 <a name="page-world"></a>
 
@@ -548,9 +548,9 @@ Runs `test:node`: the engine's and tools' Node tests and the selected game's, th
 
 #### `npm run test:assets`
 
-The Python-backed image and asset-pipeline tests (`tests/pixel.test.ts`, `tests/studio-assets.test.ts`).
+The Python-backed image and asset-pipeline tests (`tests/pixel.test.ts`, `tests/studio-assets.test.ts`, `tests/talk-tools.test.ts`).
 
-- Runs: `vitest run tests/pixel.test.ts tests/studio-assets.test.ts`
+- Runs: `vitest run tests/pixel.test.ts tests/studio-assets.test.ts tests/talk-tools.test.ts`
 
 <a name="test-coverage"></a>
 
@@ -567,6 +567,14 @@ The suite under V8 coverage (heavy tests excluded), against the floors of `vite.
 The CPU-bound solver tests (abstraction audits, canonical owner, memo and ownership proofs, the reference chapter's proof, dominance, partition, checkpoint matrix), one file at a time: nightly, minutes each.
 
 - Runs: `vitest run --no-file-parallelism tests/ownership.test.ts tests/audit.test.ts tests/canonical.test.ts tests/memo.test.ts tests/reference-proof.test.ts tests/solver-oracle.test.ts tests/dominance.test.ts tests/partition.test.ts tests/checkpoint-matrix.test.ts`
+
+<a name="test-merge"></a>
+
+#### `npm run test:merge`
+
+Merges the blob reports of the shards (`.vitest/blob`) under coverage: one report, the floors of `vite.config.ts` applied to the whole suite, the summary the ratchet reads (CI's `coverage` job, 4.5.4). Locally, clear `.vitest/blob` before the shards: a blob left there is merged too.
+
+- Runs: `vitest --merge-reports --coverage`
 
 <a name="test-mutation-core"></a>
 
@@ -613,9 +621,17 @@ One mutation set (4.1.16): a run's envelope and `h0`, the recorder and the verif
 
 #### `npm run test:node`
 
-The unit suite without the Python-bound tests (`tests/pixel.test.ts`, `tests/studio-assets.test.ts`) and the CPU-bound ones (`test:heavy`'s files); `npm run check` runs it, the heavy ones run nightly.
+The unit suite without the Python-bound tests (`tests/pixel.test.ts`, `tests/studio-assets.test.ts`, `tests/talk-tools.test.ts`) and the CPU-bound ones (`test:heavy`'s files); `npm run check` runs it, the heavy ones run nightly.
 
-- Runs: `vitest run --exclude tests/pixel.test.ts --exclude tests/studio-assets.test.ts --exclude tests/ownership.test.ts --exclude tests/audit.test.ts --exclude tests/canonical.test.ts --exclude tests/memo.test.ts --exclude tests/reference-proof.test.ts --exclude tests/solver-oracle.test.ts --exclude tests/dominance.test.ts --exclude tests/partition.test.ts --exclude tests/checkpoint-matrix.test.ts`
+- Runs: `vitest run --exclude tests/pixel.test.ts --exclude tests/studio-assets.test.ts --exclude tests/talk-tools.test.ts --exclude tests/ownership.test.ts --exclude tests/audit.test.ts --exclude tests/canonical.test.ts --exclude tests/memo.test.ts --exclude tests/reference-proof.test.ts --exclude tests/solver-oracle.test.ts --exclude tests/dominance.test.ts --exclude tests/partition.test.ts --exclude tests/checkpoint-matrix.test.ts`
+
+<a name="test-unit"></a>
+
+#### `npm run test:unit`
+
+The files of `test:coverage` (the unit suite and the asset tests, heavy tests excluded) without the instrumentation: CI's `unit` job when the plan's `coverage` gate is off, one shard each (`-- --shard=<i>/4`, 4.5.4).
+
+- Runs: `vitest run --exclude tests/ownership.test.ts --exclude tests/audit.test.ts --exclude tests/canonical.test.ts --exclude tests/memo.test.ts --exclude tests/reference-proof.test.ts --exclude tests/solver-oracle.test.ts --exclude tests/dominance.test.ts --exclude tests/partition.test.ts --exclude tests/checkpoint-matrix.test.ts`
 
 <a name="tsc"></a>
 
@@ -971,6 +987,15 @@ The README's quick start as a reader copies it (4.1.19): the block under "## Sta
 - Runs: `node scripts/readme-quickstart.mjs`
 - Usage: `npm run readme-quickstart -- --tarballs=<dir> | --published`
 
+<a name="script-release"></a>
+
+#### `npm run release`
+
+The release in two commands (4.5.4): `<x.y.z>` after the release pull request's merge waits for its candidate, signs and pushes the tag, follows the release and approves the npm packages with 2FA ([contribute.releasing](EN-Contribute-Releasing#release-command)); `prepare` makes the branch `release/<version>` with every generated file (version, CHANGELOG and LOG from the fragments, upgrade notes' section, transition pages, golden save, reference run, passes sheet and passIssues, README line, quality baseline), `TODO(release)` where prose is needed, one commit and the pull request; `check` says what is left before merging ([contribute.releasing](EN-Contribute-Releasing#prepare)).
+
+- Runs: `tsx tools/release/prepare.ts`
+- Usage: `npm run release -- <x.y.z> [--key=<key.pub>] [--start-candidate] [--dry-run] | prepare <x.y.z> --name="<name>" [--date=YYYY-MM-DD] [--no-pr] [--dry-run] | check <x.y.z>`
+
 <a name="release-check"></a>
 
 #### `npm run release-check`
@@ -1309,4 +1334,4 @@ The engine's command itself, for every other command (`doctor`, `validate`, `sol
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/reference.npm-scripts.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20reference.npm-scripts%20(en%2C%204.5.3))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/reference.npm-scripts.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20reference.npm-scripts%20(en%2C%204.5.4))

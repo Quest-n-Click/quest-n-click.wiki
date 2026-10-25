@@ -1,6 +1,6 @@
 # Musique en stems
 
-> [English](EN-Create-Music) · Procédure + référence · Publiée, relue par une personne · S'applique depuis : 4.2.5
+> [English](EN-Create-Music) · Procédure + référence · Publiée, relue en partie par une personne · S'applique depuis : 4.2.5
 
 Un jeu nomme ses morceaux par id dans `audio.music` et les joue avec `titleScreen.music`, le `music` d’un lieu ou la
 commande `music`. Cette page dit d’où viennent ces fichiers : la chaîne audio du dépôt du moteur transforme un MIDI en
@@ -85,7 +85,7 @@ Les autres sous-commandes : `analyze <fichier.mid> [--dump N] [--drums N]`, `tra
    (`games/demo/audio/projects/swan-theme/compose.py` écrit `source.mid`) : aucune transcription dont hériter, donc
    CC BY 4.0, et un jeu peut être vendu avec (3.7 ; le thème d’avant venait d’un MIDI en CC BY-NC). Les licences en
    général : [Licences et crédits](FR-Contribuer-Licences-Et-Credits).
-2. **Une seule palette.** [`tools/audio/palette.json`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/audio/palette.json) contient les patches FM, les
+2. **Une seule palette.** [`tools/audio/palette.json`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tools/audio/palette.json) contient les patches FM, les
    enveloppes PSG, le kit de batterie DAC et les cibles de mix. Chaque projet et chaque bruitage s’y construisent. Un
    son manquant est un nouveau patch dans la palette (avec un `desc`), jamais un patch ad hoc dans un spec ; un patch
    dont dépendent des morceaux livrés ne se modifie pas (on en ajoute un, ou on incrémente `version`).
@@ -141,7 +141,7 @@ Les autres sous-commandes : `analyze <fichier.mid> [--dump N] [--drums N]`, `tra
    | NOISE | noise | charleys, charley ouvert, crash |
 
    Famille GM → palette : cuivres → `lead_brass` ; cor / trombone / tuba → `horn_section` ; cordes / nappes →
-   `bright_strings` ou `soft_pad` ; piano → `e_piano` ; mailloches / cloches → `bell` ; orgue → `organ` ; guitare
+   `bright_strings` ou `soft_pad` ; piano → `e_piano` ; mailloches / cloches → `bell` ; orgue → `organ` (un orgue à tirettes doux, pour les accords) ou `church_organ` (un grand orgue à tuyaux qui porte une mélodie) ; guitare
    saturée → `power_guitar` (lui donner l’octave basse : elle ajoute l’octave et la quinte) ; guitare claire →
    `muted_pluck` ; basse → `slap_bass` (chargée) ou `finger_bass` (tenue) ; lead synthé → `synth_lead` ; coups
    d’orchestre → `orch_hit`.
@@ -242,7 +242,7 @@ Des stems faits à la main sont bienvenus ; `npm run validate -- --release` les 
 doit avoir la même fréquence, les mêmes canaux et le même nombre d’échantillons, la boucle doit finir dans les
 fichiers, et `pcmBytes` doit être leur poids décodé (1 % de marge pour le remplissage d’un encodeur).
 
-> **Garantie** · `stems-consistent` · référencée · exécutée sur `b061c4ae6fbe` · portée relue
+> **Garantie** · `stems-consistent` · référencée · exécutée sur `47dccf1b4b15` · portée relue
 > Le contrôle des stems signale des stems qui se décaleraient : une fréquence, un nombre de canaux ou une longueur
 > différents, chaque écart nommé.
 
@@ -285,7 +285,7 @@ un autre lieu avec le même morceau garde la musique et ne change que le mix. `n
 tempo, les stems et conditions des états, et que le mix unique existe. L’onglet Musique du Studio joue une partition et
 le mix de chaque état ([Studio : musique](FR-Studio-Musique)).
 
-> **Garantie** · `score-first-state-wins` · référencée · exécutée sur `b061c4ae6fbe` · portée relue
+> **Garantie** · `score-first-state-wins` · référencée · exécutée sur `47dccf1b4b15` · portée relue
 > Le mix est le premier état dont la condition tient, dans l’ordre écrit ; quand aucun ne tient, tous les stems jouent.
 
 <a name="transitions"></a>
@@ -325,7 +325,7 @@ audio: {
 ### Qui entend les stems, qui entend le mix unique
 
 Le mix unique de `audio.music` reste toujours : le directeur ne joue les stems que là où ils tiennent
-([`src/engine/dom/director.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/dom/director.ts), `directorFits`) :
+([`src/engine/dom/director.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/engine/dom/director.ts), `directorFits`) :
 
 - pas de Web Audio (`AudioContext`) : le mix unique ;
 - le navigateur demande d’économiser les données (Save-Data) : le mix unique ;
@@ -396,10 +396,10 @@ une.
 
 ## Références
 
-- [`tools/audio/mdpipe/__main__.py`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/audio/mdpipe/__main__.py), [`tools/audio/mdpipe/stems.py`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/audio/mdpipe/stems.py), [`tools/audio/palette.json`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/tools/audio/palette.json)
-- [`src/engine/core/types/audio.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/core/types/audio.ts), [`src/engine/core/score.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/core/score.ts), [`src/engine/tools/stems.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b061c4ae6fbeb0be47a11ba8a442ba7e23ecb0a1/src/engine/tools/stems.ts)
+- [`tools/audio/mdpipe/__main__.py`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tools/audio/mdpipe/__main__.py), [`tools/audio/mdpipe/stems.py`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tools/audio/mdpipe/stems.py), [`tools/audio/palette.json`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tools/audio/palette.json)
+- [`src/engine/core/types/audio.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/engine/core/types/audio.ts), [`src/engine/core/score.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/engine/core/score.ts), [`src/engine/tools/stems.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/engine/tools/stems.ts)
 - [Bruitages](FR-Creer-Bruitages), [Voix](FR-Creer-Voix), [Outils audio](FR-Installer-Outils-Audio)
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.music.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.music%20(fr%2C%204.5.3))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.music.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.music%20(fr%2C%204.5.4))
