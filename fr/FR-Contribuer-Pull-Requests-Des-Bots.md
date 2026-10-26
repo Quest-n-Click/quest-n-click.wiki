@@ -133,10 +133,10 @@ Dependabot la repropose ensuite, sauf si elle est ignorée dans `.github/dependa
 
 ## Références
 
-- [`.github/dependabot.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/.github/dependabot.yml), [`docs/dev/LOG.md`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/docs/dev/LOG.md) (#169, les pull
+- [`.github/dependabot.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/.github/dependabot.yml), [`docs/dev/LOG.md`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/docs/dev/LOG.md) (#169, les pull
   requests du 11 octobre 2026).
 - [La CI expliquée](FR-Contribuer-CI), [Publier une release](FR-Contribuer-Publier-Une-Release), [Paquets npm](FR-Contribuer-Paquets-NPM).
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/contribute.bot-prs.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.bot-prs%20(fr%2C%204.5.4))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/contribute.bot-prs.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.bot-prs%20(fr%2C%204.5.5))

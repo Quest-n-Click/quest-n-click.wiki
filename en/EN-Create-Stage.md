@@ -44,7 +44,7 @@ stage: {
 
 An old room is a stage of one backdrop (`decor`) and one walk zone (`walk`, named `main`): nothing to rewrite.
 
-> **Guarantee** · `stage-not-state` · referenced · executed on `47dccf1b4b15` · scope reviewed
+> **Guarantee** · `stage-not-state` · referenced · executed on `301f199dc2e3` · scope reviewed
 > Layers, lights and a transition on every room of the sample game change nothing the solver reports: the same
 > verdict, the same number of states, the same number of softlocks.
 
@@ -52,7 +52,7 @@ An old room is a stage of one backdrop (`decor`) and one walk zone (`walk`, name
 
 ## In the room: `stage`
 
-The types are in [src/engine/core/types/stage.ts](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/engine/core/types/stage.ts).
+The types are in [src/engine/core/types/stage.ts](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/src/engine/core/types/stage.ts).
 
 ### `layers`
 
@@ -168,4 +168,4 @@ Layers, masks, lights, particles, transitions, several walk zones and links, the
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.stage.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.stage%20(en%2C%204.5.4))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.stage.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.stage%20(en%2C%204.5.5))

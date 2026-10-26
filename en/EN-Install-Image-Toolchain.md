@@ -179,10 +179,10 @@ project's `.gitignore`: the kits are working files. `talk-normalize.py` takes ev
 
 - [Images](EN-Create-Images) (the pipeline, `sources.json`, the art style), [Sound effects](EN-Create-Sound-Effects)
 - [Requirements](EN-Install-Requirements#python), [Audio toolchain](EN-Install-Audio-Toolchain)
-- [`tools/cut-sheet.py`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tools/cut-sheet.py), [`tools/assets.py`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tools/assets.py),
-  [`tools/check-alpha.py`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tools/check-alpha.py), [`tools/pick-bg.py`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tools/pick-bg.py),
-  [`requirements.txt`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/requirements.txt)
+- [`tools/cut-sheet.py`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tools/cut-sheet.py), [`tools/assets.py`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tools/assets.py),
+  [`tools/check-alpha.py`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tools/check-alpha.py), [`tools/pick-bg.py`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tools/pick-bg.py),
+  [`requirements.txt`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/requirements.txt)
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/install.image-toolchain.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.image-toolchain%20(en%2C%204.5.4))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/install.image-toolchain.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.image-toolchain%20(en%2C%204.5.5))

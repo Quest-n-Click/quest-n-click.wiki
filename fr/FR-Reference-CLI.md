@@ -109,7 +109,7 @@ Les outils du moteur pour un projet de jeu qui a installé le paquet (3.9 ; appe
 
 - Paquet : `@quest-n-click/engine`.
 - Où : dans le dossier d'un projet créé (`npx quest-n-click <commande>`, ou par les scripts npm du projet). Le projet est le dossier de travail (`WEB_SCUMM_PROJECT` le désigne à chaque outil) : il contient `game/`, `public/`, `dist/` et `.cache/` ; le moteur dans `node_modules/@quest-n-click/engine` est lu, jamais écrit.
-- Source : [`cli/quest-n-click.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/cli/quest-n-click.mjs), [`tools/speedrun/verify.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tools/speedrun/verify.ts).
+- Source : [`cli/quest-n-click.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/cli/quest-n-click.mjs), [`tools/speedrun/verify.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tools/speedrun/verify.ts).
 
 <a name="quest-n-click-help"></a>
 
@@ -375,7 +375,7 @@ Le paquet `@quest-n-click/create` dépend du moteur de la même version et lance
 
 - Paquet : `@quest-n-click/create`.
 - Où : n'importe où : le dossier du nouveau projet est créé là où vous la lancez (`npm init @quest-n-click my-game`).
-- Source : [`cli/create.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/cli/create.mjs).
+- Source : [`cli/create.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/cli/create.mjs).
 
 <a name="create-usage"></a>
 
@@ -403,7 +403,7 @@ Le Reality Bridge de référence seul (4.1.1 ; ses commandes de store en 4.1.10)
 
 - Paquet : `@quest-n-click/bridge`.
 - Où : sur la machine qui fait tourner le Bridge, dans le dossier qui contient son répertoire (`--dir`, par défaut `.cache/bridge`). Dans le dépôt du moteur, `npm run bridge -- <commande>` ; dans un projet, `npx quest-n-click bridge <commande>`, ou le paquet autonome pour un jeu construit.
-- Source : [`bridge/src/cli.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/bridge/src/cli.ts), [`bridge/src/cli-store.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/bridge/src/cli-store.ts).
+- Source : [`bridge/src/cli.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/bridge/src/cli.ts), [`bridge/src/cli-store.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/bridge/src/cli-store.ts).
 
 <a name="bridge-init"></a>
 
@@ -600,7 +600,7 @@ Un connecteur du monde extérieur, dans son propre processus (4.1.9, expériment
 
 - Paquet : `@quest-n-click/connectors`.
 - Où : sur une machine à côté du Bridge, dans le dossier de son fichier de configuration (ses chemins sont relatifs à ce fichier). Depuis le dépôt du moteur : `npm run connector -- <id> --config <fichier.json>`.
-- Source : [`connectors/src/run.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/connectors/src/run.ts), [`connectors/src/registry.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/connectors/src/registry.ts).
+- Source : [`connectors/src/run.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/connectors/src/run.ts), [`connectors/src/registry.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/connectors/src/registry.ts).
 
 | Option | Signifie |
 |---|---|
@@ -653,7 +653,7 @@ Le Studio Server (4.2.1) : un jeu, plusieurs personnes, en ligne. La commande la
 
 - Paquet : `@quest-n-click/studio-server`.
 - Où : sur la machine du Studio Server (une application Clever Cloud, ou la vôtre), à côté du moteur de la même version (`npm install quest-n-click-<v>.tgz quest-n-click-studio-server-<v>.tgz`) ; dans le dépôt du moteur, `npm run studio-server -- <commande>`. `login` et `token` se lancent sur votre propre machine.
-- Source : [`studio-server/src/server/main.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/studio-server/src/server/main.ts), [`studio-server/src/ops/backup-bucket.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/studio-server/src/ops/backup-bucket.ts).
+- Source : [`studio-server/src/server/main.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/studio-server/src/server/main.ts), [`studio-server/src/ops/backup-bucket.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/studio-server/src/ops/backup-bucket.ts).
 
 <a name="studio-server-serve"></a>
 
@@ -817,7 +817,7 @@ L'application de traitement du Studio Server (4.2.1, ADR 0028) : elle exécute l
 
 - Paquet : `@quest-n-click/studio-server`.
 - Où : sur sa propre machine (une application Clever Cloud à part), sans aucun secret de la plateforme ; dans le dépôt du moteur, `npm run studio-worker`.
-- Source : [`studio-server/src/worker/main.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/studio-server/src/worker/main.ts).
+- Source : [`studio-server/src/worker/main.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/studio-server/src/worker/main.ts).
 
 <a name="studio-worker-usage"></a>
 
@@ -837,4 +837,4 @@ Utilisation : `quest-n-click-studio-worker`
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/reference.cli.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20reference.cli%20(fr%2C%204.5.4))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/reference.cli.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20reference.cli%20(fr%2C%204.5.5))

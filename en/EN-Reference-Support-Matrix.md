@@ -4,7 +4,7 @@
 
 What the automated gates run, and what only people check. The first table is the support matrix as the project keeps
 it by hand; the sections after it are generated from the status registry,
-[`docs/dev/contracts.json`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/docs/dev/contracts.json) (`npm run wiki -- generate reference.support-matrix`): for
+[`docs/dev/contracts.json`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/docs/dev/contracts.json) (`npm run wiki -- generate reference.support-matrix`): for
 each product surface, five statuses kept apart. What "stable" and "experimental" promise is explained in
 [start.stability](EN-Start-Stability); how a person's pass is run, in [contribute.field-passes](EN-Contribute-Field-Passes).
 
@@ -20,7 +20,7 @@ each product surface, five statuses kept apart. What "stable" and "experimental"
 
 Since 4.1.9 CI runs every row below on `main` and on every tag. A pull request runs the fast tier (lint, types, the
 unit suite, the sample game's build and proof) and only the rows its change can affect, as
-[`tools/ci-plan.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tools/ci-plan.ts) classifies the diff: a docs-only pull request opens no browser, no Windows
+[`tools/ci-plan.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tools/ci-plan.ts) classifies the diff: a docs-only pull request opens no browser, no Windows
 runner and no Node 24 ([contribute.ci](EN-Contribute-CI)).
 
 | | Checked by CI (on `main` and tags; on a pull request when its change can affect it) | Checked by people (not yet done) |
@@ -60,8 +60,8 @@ surface shows the same five statuses in its header.
 
 - Contract: **stable** (`content-format`).
 - Environments CI verifies (support matrix of 4.4.0, 2026-10-23): Node 22 and 24 on Ubuntu; Windows (windows-latest): the unit suite but six POSIX files.
-- Automated checks: ci:plan gates `node24`, `windows`, `secondGame`, `freshInstall`, `upgrade`, `reference`; CI and candidate jobs `check`, `coverage`, `second-game`, `upgrade`; test files [`tests/validate-stage.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tests/validate-stage.test.ts), [`tests/solver-contract.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tests/solver-contract.test.ts), [`tests/save-v3.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tests/save-v3.test.ts), [`tests/hero-choice.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tests/hero-choice.test.ts).
-- Checks by people (states from [`docs/dev/passes/4.4.0.md`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/docs/dev/passes/4.4.0.md)):
+- Automated checks: ci:plan gates `node24`, `windows`, `secondGame`, `freshInstall`, `upgrade`, `reference`; CI and candidate jobs `check`, `coverage`, `second-game`, `upgrade`; test files [`tests/validate-stage.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tests/validate-stage.test.ts), [`tests/solver-contract.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tests/solver-contract.test.ts), [`tests/save-v3.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tests/save-v3.test.ts), [`tests/hero-choice.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tests/hero-choice.test.ts).
+- Checks by people (states from [`docs/dev/passes/4.4.0.md`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/docs/dev/passes/4.4.0.md)):
   - `heroes-two-languages`: not run yet, [#237](https://github.com/Quest-n-Click/quest-n-click/issues/237).
 - Known limits: the `[!LIMIT]` blocks of the pages that name this surface in the manifest (`surfaces`).
 
@@ -71,7 +71,7 @@ surface shows the same five statuses in its header.
 
 - Contract: **stable** (`public-api`).
 - Environments CI verifies (support matrix of 4.4.0, 2026-10-23): Node 22 and 24 on Ubuntu.
-- Automated checks: ci:plan gates `node24`, `freshInstall`; CI and candidate jobs `check`, `external-consumer`; test files [`tests/api-surface.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tests/api-surface.test.ts), [`tests/api-doc.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tests/api-doc.test.ts).
+- Automated checks: ci:plan gates `node24`, `freshInstall`; CI and candidate jobs `check`, `external-consumer`; test files [`tests/api-surface.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tests/api-surface.test.ts), [`tests/api-doc.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tests/api-doc.test.ts).
 - Checks by people: none asked.
 - Known limits: the `[!LIMIT]` blocks of the pages that name this surface in the manifest (`surfaces`).
 
@@ -81,8 +81,8 @@ surface shows the same five statuses in its header.
 
 - Contract: **stable** (`player-dom`).
 - Environments CI verifies (support matrix of 4.4.0, 2026-10-23): Chromium on the desktop, mouse and keyboard; Chromium and WebKit at a phone's size, touch and keyboard (emulated); axe-core on every screen (not a WCAG claim).
-- Automated checks: ci:plan gates `e2e`; CI and candidate jobs `e2e`; test files [`tests/dom/a11y.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tests/dom/a11y.test.ts), [`tests/dom/presenter.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tests/dom/presenter.test.ts).
-- Checks by people (states from [`docs/dev/passes/4.4.0.md`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/docs/dev/passes/4.4.0.md)):
+- Automated checks: ci:plan gates `e2e`; CI and candidate jobs `e2e`; test files [`tests/dom/a11y.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tests/dom/a11y.test.ts), [`tests/dom/presenter.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tests/dom/presenter.test.ts).
+- Checks by people (states from [`docs/dev/passes/4.4.0.md`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/docs/dev/passes/4.4.0.md)):
   - `phone-both-renderers`: not run yet, [#83](https://github.com/Quest-n-Click/quest-n-click/issues/83).
   - `code-wheel-human`: not run yet, [#78](https://github.com/Quest-n-Click/quest-n-click/issues/78).
   - `blind-playtesters`: not run yet, [#76](https://github.com/Quest-n-Click/quest-n-click/issues/76).
@@ -94,8 +94,8 @@ surface shows the same five statuses in its header.
 
 - Contract: **experimental** (`player-canvas`).
 - Environments CI verifies (support matrix of 4.4.0, 2026-10-23): Chromium in CI, the same game drawn and played.
-- Automated checks: ci:plan gates `e2e`; CI and candidate jobs `e2e`; test files [`tests/dom/render-canvas.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tests/dom/render-canvas.test.ts), [`tests/dom/renderer-contract.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tests/dom/renderer-contract.test.ts).
-- Checks by people (states from [`docs/dev/passes/4.4.0.md`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/docs/dev/passes/4.4.0.md)):
+- Automated checks: ci:plan gates `e2e`; CI and candidate jobs `e2e`; test files [`tests/dom/render-canvas.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tests/dom/render-canvas.test.ts), [`tests/dom/renderer-contract.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tests/dom/renderer-contract.test.ts).
+- Checks by people (states from [`docs/dev/passes/4.4.0.md`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/docs/dev/passes/4.4.0.md)):
   - `phone-both-renderers`: not run yet, [#83](https://github.com/Quest-n-Click/quest-n-click/issues/83).
 - Known limits: the `[!LIMIT]` blocks of the pages that name this surface in the manifest (`surfaces`).
 
@@ -105,8 +105,8 @@ surface shows the same five statuses in its header.
 
 - Contract: **stable** (`pwa`).
 - Environments CI verifies (support matrix of 4.4.0, 2026-10-23): Chromium, WebKit and Firefox: installed, updated after a durable save, reinstalled; Offline in Chromium and Firefox.
-- Automated checks: ci:plan gates `e2e`, `pwaFirefox`; CI and candidate jobs `e2e`, `pwa-firefox`; test files [`tests/offline.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tests/offline.test.ts).
-- Checks by people (states from [`docs/dev/passes/4.4.0.md`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/docs/dev/passes/4.4.0.md)):
+- Automated checks: ci:plan gates `e2e`, `pwaFirefox`; CI and candidate jobs `e2e`, `pwa-firefox`; test files [`tests/offline.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tests/offline.test.ts).
+- Checks by people (states from [`docs/dev/passes/4.4.0.md`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/docs/dev/passes/4.4.0.md)):
   - `safari-ios-offline-update`: not run yet, [#86](https://github.com/Quest-n-Click/quest-n-click/issues/86).
   - `firefox-real-offline`: not run yet, [#80](https://github.com/Quest-n-Click/quest-n-click/issues/80).
 - Known limits: the `[!LIMIT]` blocks of the pages that name this surface in the manifest (`surfaces`).
@@ -117,7 +117,7 @@ surface shows the same five statuses in its header.
 
 - Contract: **stable** (`bridge-local`).
 - Environments CI verifies (support matrix of 4.4.0, 2026-10-23): Node 22.13+ with node:sqlite, on Ubuntu; Chromium and WebKit end to end.
-- Automated checks: ci:plan gates `reality`; CI and candidate jobs `reality`, `reality-xcheck`; test files [`tests/bridge-store.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tests/bridge-store.test.ts), [`tests/bridge-backup.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tests/bridge-backup.test.ts).
+- Automated checks: ci:plan gates `reality`; CI and candidate jobs `reality`, `reality-xcheck`; test files [`tests/bridge-store.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tests/bridge-store.test.ts), [`tests/bridge-backup.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tests/bridge-backup.test.ts).
 - Checks by people: none asked.
 - Known limits: the `[!LIMIT]` blocks of the pages that name this surface in the manifest (`surfaces`).
 
@@ -127,8 +127,8 @@ surface shows the same five statuses in its header.
 
 - Contract: **experimental** (`bridge-distributed`).
 - Environments CI verifies (support matrix of 4.4.0, 2026-10-23): Postgres 16 in CI; The qualification profile: HTTPS, three instances (ops/qualify/).
-- Automated checks: ci:plan gates `reality`; CI and candidate jobs `bridge-postgres`, `deployment-smoke`; test files [`tests/bridge-postgres-isolation.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tests/bridge-postgres-isolation.test.ts).
-- Checks by people (states from [`docs/dev/passes/4.4.0.md`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/docs/dev/passes/4.4.0.md)):
+- Automated checks: ci:plan gates `reality`; CI and candidate jobs `bridge-postgres`, `deployment-smoke`; test files [`tests/bridge-postgres-isolation.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tests/bridge-postgres-isolation.test.ts).
+- Checks by people (states from [`docs/dev/passes/4.4.0.md`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/docs/dev/passes/4.4.0.md)):
   - `bridge-postgres-https`: not run yet, [#77](https://github.com/Quest-n-Click/quest-n-click/issues/77).
 - Known limits: the `[!LIMIT]` blocks of the pages that name this surface in the manifest (`surfaces`).
 
@@ -138,8 +138,8 @@ surface shows the same five statuses in its header.
 
 - Contract: **experimental** (`connectors`).
 - Environments CI verifies (support matrix of 4.4.0, 2026-10-23): Node 22 on Ubuntu (Telnet and SSH not on Windows).
-- Automated checks: ci:plan gates `reality`; CI and candidate jobs `connectors`, `connector-archive-e2e`; test files [`tests/connectors-sdk.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tests/connectors-sdk.test.ts), [`tests/connectors-email.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tests/connectors-email.test.ts), [`tests/connectors-ssh.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tests/connectors-ssh.test.ts).
-- Checks by people (states from [`docs/dev/passes/4.4.0.md`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/docs/dev/passes/4.4.0.md)):
+- Automated checks: ci:plan gates `reality`; CI and candidate jobs `connectors`, `connector-archive-e2e`; test files [`tests/connectors-sdk.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tests/connectors-sdk.test.ts), [`tests/connectors-email.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tests/connectors-email.test.ts), [`tests/connectors-ssh.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tests/connectors-ssh.test.ts).
+- Checks by people (states from [`docs/dev/passes/4.4.0.md`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/docs/dev/passes/4.4.0.md)):
   - `connectors-real-security`: not run yet, [#79](https://github.com/Quest-n-Click/quest-n-click/issues/79).
 - Known limits: the `[!LIMIT]` blocks of the pages that name this surface in the manifest (`surfaces`).
 
@@ -149,8 +149,8 @@ surface shows the same five statuses in its header.
 
 - Contract: **stable** (`speedrun-remix`).
 - Environments CI verifies (support matrix of 4.4.0, 2026-10-23): Replays in four runtimes (cross-runtime).
-- Automated checks: ci:plan gates `e2e`; CI and candidate jobs `cross-runtime`, `e2e`; test files [`tests/speedrun-verify.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tests/speedrun-verify.test.ts), [`tests/remix-worlds.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tests/remix-worlds.test.ts).
-- Checks by people (states from [`docs/dev/passes/4.4.0.md`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/docs/dev/passes/4.4.0.md)):
+- Automated checks: ci:plan gates `e2e`; CI and candidate jobs `cross-runtime`, `e2e`; test files [`tests/speedrun-verify.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tests/speedrun-verify.test.ts), [`tests/remix-worlds.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tests/remix-worlds.test.ts).
+- Checks by people (states from [`docs/dev/passes/4.4.0.md`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/docs/dev/passes/4.4.0.md)):
   - `runs-real-players`: not run yet, [#85](https://github.com/Quest-n-Click/quest-n-click/issues/85).
   - `run-resume-power-cycle`: not run yet, [#84](https://github.com/Quest-n-Click/quest-n-click/issues/84).
   - `mystery-deployed`: not run yet, [#82](https://github.com/Quest-n-Click/quest-n-click/issues/82).
@@ -164,8 +164,8 @@ surface shows the same five statuses in its header.
 
 - Contract: **stable** (`voices-music`).
 - Environments CI verifies (support matrix of 4.4.0, 2026-10-23): The music director in Chromium and WebKit.
-- Automated checks: ci:plan gates `e2e`; CI and candidate jobs `e2e`; test files [`tests/voices.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tests/voices.test.ts), [`tests/voice-locale.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tests/voice-locale.test.ts).
-- Checks by people (states from [`docs/dev/passes/4.4.0.md`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/docs/dev/passes/4.4.0.md)):
+- Automated checks: ci:plan gates `e2e`; CI and candidate jobs `e2e`; test files [`tests/voices.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tests/voices.test.ts), [`tests/voice-locale.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tests/voice-locale.test.ts).
+- Checks by people (states from [`docs/dev/passes/4.4.0.md`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/docs/dev/passes/4.4.0.md)):
   - `voices-listening`: not run yet, [#87](https://github.com/Quest-n-Click/quest-n-click/issues/87).
 - Known limits: the `[!LIMIT]` blocks of the pages that name this surface in the manifest (`surfaces`).
 
@@ -175,8 +175,8 @@ surface shows the same five statuses in its header.
 
 - Contract: **stable** (`archives-install`).
 - Environments CI verifies (support matrix of 4.4.0, 2026-10-23): Installed outside the repository on Ubuntu (Node 22 and 24), macOS and Windows.
-- Automated checks: ci:plan gates `freshInstall`; CI and candidate jobs `external-consumer`, `fresh-install`; test files [`tests/pack-locks.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tests/pack-locks.test.ts).
-- Checks by people (states from [`docs/dev/passes/4.4.0.md`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/docs/dev/passes/4.4.0.md)):
+- Automated checks: ci:plan gates `freshInstall`; CI and candidate jobs `external-consumer`, `fresh-install`; test files [`tests/pack-locks.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tests/pack-locks.test.ts).
+- Checks by people (states from [`docs/dev/passes/4.4.0.md`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/docs/dev/passes/4.4.0.md)):
   - `archive-human-install`: not run yet, [#75](https://github.com/Quest-n-Click/quest-n-click/issues/75).
 - Known limits: the `[!LIMIT]` blocks of the pages that name this surface in the manifest (`surfaces`).
 
@@ -186,8 +186,8 @@ surface shows the same five statuses in its header.
 
 - Contract: **stable** (`studio-local`).
 - Environments CI verifies (support matrix of 4.4.0, 2026-10-23): Chromium end to end (the Studio's checks); Windows: the unit suite only.
-- Automated checks: ci:plan gates `e2e`, `windows`; CI and candidate jobs `e2e`, `windows`; test files [`tests/hero-matrix.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tests/hero-matrix.test.ts), [`tests/studio-assistant.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tests/studio-assistant.test.ts).
-- Checks by people (states from [`docs/dev/passes/4.4.0.md`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/docs/dev/passes/4.4.0.md)):
+- Automated checks: ci:plan gates `e2e`, `windows`; CI and candidate jobs `e2e`, `windows`; test files [`tests/hero-matrix.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tests/hero-matrix.test.ts), [`tests/studio-assistant.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tests/studio-assistant.test.ts).
+- Checks by people (states from [`docs/dev/passes/4.4.0.md`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/docs/dev/passes/4.4.0.md)):
   - `studio-hero-matrix`: not run yet, [#238](https://github.com/Quest-n-Click/quest-n-click/issues/238).
 - Known limits: the `[!LIMIT]` blocks of the pages that name this surface in the manifest (`surfaces`).
 
@@ -197,8 +197,8 @@ surface shows the same five statuses in its header.
 
 - Contract: **experimental** (`studio-server`).
 - Environments CI verifies (support matrix of 4.4.0, 2026-10-23): Postgres, S3 and Keycloak in CI; Chromium and Firefox (job studio-hosted); WebKit on macOS, by hand only.
-- Automated checks: ci:plan gates `studioHosted`; CI and candidate jobs `studio-hosted`, `studio-install-smoke`; test files [`tests/studio-server.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tests/studio-server.test.ts), [`tests/studio-backup.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tests/studio-backup.test.ts), [`tests/studio-collab.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tests/studio-collab.test.ts).
-- Checks by people (states from [`docs/dev/passes/4.4.0.md`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/docs/dev/passes/4.4.0.md)):
+- Automated checks: ci:plan gates `studioHosted`; CI and candidate jobs `studio-hosted`, `studio-install-smoke`; test files [`tests/studio-server.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tests/studio-server.test.ts), [`tests/studio-backup.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tests/studio-backup.test.ts), [`tests/studio-collab.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tests/studio-collab.test.ts).
+- Checks by people (states from [`docs/dev/passes/4.4.0.md`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/docs/dev/passes/4.4.0.md)):
   - `studio-hosted`: not run yet, [#149](https://github.com/Quest-n-Click/quest-n-click/issues/149).
   - `studio-collab`: not run yet, [#150](https://github.com/Quest-n-Click/quest-n-click/issues/150).
   - `studio-preview`: not run yet, [#166](https://github.com/Quest-n-Click/quest-n-click/issues/166).
@@ -213,8 +213,8 @@ surface shows the same five statuses in its header.
 
 - Contract: **experimental** (`documentation`).
 - Environments CI verifies (support matrix of 4.4.0, 2026-10-23): none named.
-- Automated checks: CI and candidate jobs `check`, `external-consumer`; test files [`tests/wiki-manifest.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tests/wiki-manifest.test.ts), [`tests/wiki-check.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tests/wiki-check.test.ts), [`tests/wiki-access.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tests/wiki-access.test.ts), [`tests/wiki-proofs.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tests/wiki-proofs.test.ts), [`tests/wiki-acceptance.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tests/wiki-acceptance.test.ts), [`tests/mcp-docs.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tests/mcp-docs.test.ts).
-- Checks by people (states from [`docs/dev/passes/4.4.0.md`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/docs/dev/passes/4.4.0.md)):
+- Automated checks: CI and candidate jobs `check`, `external-consumer`; test files [`tests/wiki-manifest.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tests/wiki-manifest.test.ts), [`tests/wiki-check.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tests/wiki-check.test.ts), [`tests/wiki-access.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tests/wiki-access.test.ts), [`tests/wiki-proofs.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tests/wiki-proofs.test.ts), [`tests/wiki-acceptance.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tests/wiki-acceptance.test.ts), [`tests/mcp-docs.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tests/mcp-docs.test.ts).
+- Checks by people (states from [`docs/dev/passes/4.4.0.md`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/docs/dev/passes/4.4.0.md)):
   - `docs-beginner-reader`: not asked of this version.
 - Known limits: the `[!LIMIT]` blocks of the pages that name this surface in the manifest (`surfaces`).
 
@@ -222,4 +222,4 @@ surface shows the same five statuses in its header.
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/reference.support-matrix.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20reference.support-matrix%20(en%2C%204.5.4))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/reference.support-matrix.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20reference.support-matrix%20(en%2C%204.5.5))

@@ -82,7 +82,7 @@ The other subcommands: `analyze <file.mid> [--dump N] [--drums N]`, `transcribe 
    written out for the project by a script (`games/demo/audio/projects/swan-theme/compose.py` writes `source.mid`):
    no transcription to inherit from, so it is CC BY 4.0 and a game may be sold with it (3.7; the theme before it came
    from a CC BY-NC MIDI). Licences in general: [Licences and credits](EN-Contribute-Licences-And-Credits).
-2. **One palette.** [`tools/audio/palette.json`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tools/audio/palette.json) holds the FM patches, the PSG
+2. **One palette.** [`tools/audio/palette.json`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tools/audio/palette.json) holds the FM patches, the PSG
    envelopes, the DAC drum kit and the mix targets. Every project and every sound effect builds from it. A missing
    sound is a new patch in the palette (with a `desc`), never an ad-hoc patch in one spec; a patch that shipped tracks
    rely on is not edited (add one, or bump `version`).
@@ -235,7 +235,7 @@ Stems made by hand are welcome; `npm run validate -- --release` measures them wi
 the same rate, channels and number of samples, the loop must end inside them, and `pcmBytes` must be what they decode
 to (1 % of slack for an encoder's padding).
 
-> **Guarantee** · `stems-consistent` · referenced · executed on `47dccf1b4b15` · scope reviewed
+> **Guarantee** · `stems-consistent` · referenced · executed on `301f199dc2e3` · scope reviewed
 > The stem check reports stems that would drift apart: a different rate, number of channels or length, each mismatch
 > named.
 
@@ -278,7 +278,7 @@ music going and only changes the mix. `npm run validate` checks the stems, the t
 conditions, and that the single mix exists. The Studio's Music tab plays a score and each state's mix
 ([Studio: music](EN-Studio-Music)).
 
-> **Guarantee** · `score-first-state-wins` · referenced · executed on `47dccf1b4b15` · scope reviewed
+> **Guarantee** · `score-first-state-wins` · referenced · executed on `301f199dc2e3` · scope reviewed
 > The mix is the first state whose condition holds, in the order written; when none holds, every stem plays.
 
 <a name="transitions"></a>
@@ -317,7 +317,7 @@ audio: {
 ### Who hears the stems, who hears the single mix
 
 The single mix in `audio.music` always stays: the director plays the stems only where they fit
-([`src/engine/dom/director.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/engine/dom/director.ts), `directorFits`):
+([`src/engine/dom/director.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/src/engine/dom/director.ts), `directorFits`):
 
 - no Web Audio (`AudioContext`): the single mix;
 - the browser asks to save data (Save-Data): the single mix;
@@ -386,10 +386,10 @@ holds the committed versions: `git checkout -- games/<id>/audio/music/<file>.mp3
 
 ## References
 
-- [`tools/audio/mdpipe/__main__.py`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tools/audio/mdpipe/__main__.py), [`tools/audio/mdpipe/stems.py`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tools/audio/mdpipe/stems.py), [`tools/audio/palette.json`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tools/audio/palette.json)
-- [`src/engine/core/types/audio.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/engine/core/types/audio.ts), [`src/engine/core/score.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/engine/core/score.ts), [`src/engine/tools/stems.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/engine/tools/stems.ts)
+- [`tools/audio/mdpipe/__main__.py`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tools/audio/mdpipe/__main__.py), [`tools/audio/mdpipe/stems.py`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tools/audio/mdpipe/stems.py), [`tools/audio/palette.json`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tools/audio/palette.json)
+- [`src/engine/core/types/audio.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/src/engine/core/types/audio.ts), [`src/engine/core/score.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/src/engine/core/score.ts), [`src/engine/tools/stems.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/src/engine/tools/stems.ts)
 - [Sound effects](EN-Create-Sound-Effects), [Voices](EN-Create-Voices), [Audio toolchain](EN-Install-Audio-Toolchain)
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.music.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.music%20(en%2C%204.5.4))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.music.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.music%20(en%2C%204.5.5))

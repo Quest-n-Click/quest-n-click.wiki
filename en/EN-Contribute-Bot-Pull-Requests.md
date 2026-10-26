@@ -126,10 +126,10 @@ proposes it again unless it is ignored in `.github/dependabot.yml`.
 
 ## References
 
-- [`.github/dependabot.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/.github/dependabot.yml), [`docs/dev/LOG.md`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/docs/dev/LOG.md) (#169, the
+- [`.github/dependabot.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/.github/dependabot.yml), [`docs/dev/LOG.md`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/docs/dev/LOG.md) (#169, the
   pull requests of 11 October 2026).
 - [CI explained](EN-Contribute-CI), [Releasing](EN-Contribute-Releasing), [npm packages](EN-Contribute-NPM-Packages).
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/contribute.bot-prs.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.bot-prs%20(en%2C%204.5.4))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/contribute.bot-prs.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.bot-prs%20(en%2C%204.5.5))

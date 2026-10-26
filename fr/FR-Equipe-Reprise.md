@@ -137,7 +137,7 @@ fin. Si l'instance redémarre pendant un job, l'état du job est perdu ; son bai
 5. **Une sauvegarde faite dans un autre contenu** demande avant d'être reprise : **Resume here** (elle peut se jouer
    bizarrement si cette révision a retiré ce dont la sauvegarde parle), **Restart**, ou **Stay in revision N** (la
    révision propre de la sauvegarde) ; Échap annule
-   ([ADR 0026](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/docs/dev/adr/0026-saves-across-revisions.md)).
+   ([ADR 0026](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/docs/dev/adr/0026-saves-across-revisions.md)).
 6. **L'onglet Check** marque ses résultats comme périmés dès que la tête a avancé : relancez la vérification.
 
 > **Limite** · `no-offline-editing`
@@ -168,4 +168,4 @@ tête.
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/team.recovery.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20team.recovery%20(fr%2C%204.5.4))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/team.recovery.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20team.recovery%20(fr%2C%204.5.5))

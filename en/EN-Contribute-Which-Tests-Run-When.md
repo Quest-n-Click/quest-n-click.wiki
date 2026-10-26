@@ -66,6 +66,11 @@ sets, on the tag's commit ([Releasing](EN-Contribute-Releasing)).
 `npm run test:assets`, `npm run verify:game`, `npm run quality:baseline -- --check`; `npm run release-check:local`
 chains most of it. Run one suite at a time.
 
+One test runs on CI only: the Telnet connector's stress test in `tests/connectors-terminal.test.ts` (a thousand
+connections at once), which macOS's default limits fail on a developer's machine. It is skipped unless `CI` is set,
+as GitHub Actions does on every job; `TELNET_STRESS=1 npx vitest run tests/connectors-terminal.test.ts` runs it
+locally.
+
 <a name="find-the-test-of-a-thing"></a>
 
 ## Find the test of a thing
@@ -92,4 +97,4 @@ To change a command end to end, follow [The dev loop](EN-Contribute-Dev-Loop#cha
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/contribute.which-tests.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.which-tests%20(en%2C%204.5.4))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/contribute.which-tests.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.which-tests%20(en%2C%204.5.5))

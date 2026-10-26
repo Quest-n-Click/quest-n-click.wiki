@@ -2,7 +2,7 @@
 
 > [English](EN-Reference-Changelog) · Référence · Publiée, relue par une personne · S'applique depuis : 4.5.0
 
-Ce qui a changé dans chaque version de quest-n-click tient dans un seul fichier, [`CHANGELOG.md`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/CHANGELOG.md),
+Ce qui a changé dans chaque version de quest-n-click tient dans un seul fichier, [`CHANGELOG.md`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/CHANGELOG.md),
 à la racine du dépôt, en anglais. Cette page ne le recopie pas : elle dit où le lire et comment le lire.
 
 <details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
@@ -15,7 +15,7 @@ Ce qui a changé dans chaque version de quest-n-click tient dans un seul fichier
 
 ## Où le lire
 
-- Dans le dépôt : [`CHANGELOG.md`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/CHANGELOG.md), la version la plus récente en premier, une section
+- Dans le dépôt : [`CHANGELOG.md`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/CHANGELOG.md), la version la plus récente en premier, une section
   `## <version> — <date>` par version.
 - Sur GitHub : les notes de chaque version, sur <https://github.com/Quest-n-Click/quest-n-click/releases>.
 - Pas dans le paquet npm : un moteur installé (`node_modules/quest-n-click/`) ne contient pas `CHANGELOG.md`.
@@ -38,10 +38,10 @@ Ce qui a changé dans chaque version de quest-n-click tient dans un seul fichier
 
 Dans le dépôt du moteur, une branche qui modifie le code écrit ses lignes du journal dans un fragment,
 `changes/<slug>.md` ; elles sont rassemblées sous `Unreleased` dans `CHANGELOG.md` quand la branche arrive sur
-`main` (`npm run changes -- --assemble`, [`tools/changes.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tools/changes.ts)). Jusqu’à une version, ce que
+`main` (`npm run changes -- --assemble`, [`tools/changes.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tools/changes.ts)). Jusqu’à une version, ce que
 `main` contient au-delà de la dernière version est dans `changes/` et dans ce bloc `Unreleased`. Comment on publie une
 version : [contribute.releasing](FR-Contribuer-Publier-Une-Release).
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/reference.changelog.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20reference.changelog%20(fr%2C%204.5.4))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/reference.changelog.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20reference.changelog%20(fr%2C%204.5.5))

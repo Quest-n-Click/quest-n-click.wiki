@@ -106,7 +106,7 @@ something your save names, two cases:
 
 See [Stability and support](EN-Start-Stability#saves), and for an author [State and saves](EN-Create-State-And-Saves).
 
-> **Guarantee** · `play-save-refused-untouched` · referenced · executed on `47dccf1b4b15` · scope reviewed
+> **Guarantee** · `play-save-refused-untouched` · referenced · executed on `301f199dc2e3` · scope reviewed
 > A save of another game, a corrupt one, or one whose current room no longer exists is refused, and the game you are
 > playing is left as it was.
 
@@ -188,10 +188,10 @@ room or an unknown active player is rejected without changing the current sessio
 
 - [Stability and support](EN-Start-Stability#saves): which saves load in which versions.
 - [Privacy](EN-Play-Privacy#device): what stays on the device.
-- The code: [`src/engine/core/save.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/engine/core/save.ts),
-  [`src/engine/dom/save-store.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/engine/dom/save-store.ts),
-  [`src/engine/dom/menus.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/engine/dom/menus.ts).
+- The code: [`src/engine/core/save.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/src/engine/core/save.ts),
+  [`src/engine/dom/save-store.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/src/engine/dom/save-store.ts),
+  [`src/engine/dom/menus.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/src/engine/dom/menus.ts).
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/play.saves.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20play.saves%20(en%2C%204.5.4))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/play.saves.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20play.saves%20(en%2C%204.5.5))

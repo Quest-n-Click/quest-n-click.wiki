@@ -28,7 +28,7 @@ The engine repository. The baseline dates from 4.1.0 "Clarity" (frozen before th
 "ratcheted" report from 4.1.3; the READMEs' figures from 4.1.8; the README's install section from 4.1.20; `heroes` in
 the measured games from 4.4.0.
 
-What it measures, as of 4.4.0 ([`tools/quality-baseline.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tools/quality-baseline.ts)):
+What it measures, as of 4.4.0 ([`tools/quality-baseline.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tools/quality-baseline.ts)):
 
 | Part | What is frozen | Rule |
 |---|---|---|
@@ -140,10 +140,10 @@ golden saves, n test declarations, first visit n KB` and exit code 0.
 
 ## References
 
-- [`tools/quality-baseline.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tools/quality-baseline.ts), [`tests/quality-baseline.json`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tests/quality-baseline.json).
+- [`tools/quality-baseline.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tools/quality-baseline.ts), [`tests/quality-baseline.json`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tests/quality-baseline.json).
 - [Before a pull request](EN-Contribute-Before-A-Pull-Request#steps), [The dev loop](EN-Contribute-Dev-Loop),
   [Benchmarks](EN-Contribute-Benchmarks).
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/contribute.quality-baseline.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.quality-baseline%20(en%2C%204.5.4))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/contribute.quality-baseline.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.quality-baseline%20(en%2C%204.5.5))

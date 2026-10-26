@@ -42,8 +42,8 @@ Keep `root.key` where the Bridge is not, if you can: a Bridge that only serves d
 A connector's token is minted by `grant` from the root key. Its authority block names the game, the sources, the
 signals, the players (or any player of the game), the Bridge's audience, the tenant (from 4.1.10), whether it may
 confirm pairing codes (`--pair`), and an expiry to the second (refused from that second on). The Bridge checks each
-proposal against [`bridge/policy/propose.datalog`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/bridge/policy/propose.datalog), and each pairing confirmation
-against [`pair.datalog`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/bridge/policy/pair.datalog), within 200 ms of Biscuit's run time.
+proposal against [`bridge/policy/propose.datalog`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/bridge/policy/propose.datalog), and each pairing confirmation
+against [`pair.datalog`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/bridge/policy/pair.datalog), within 200 ms of Biscuit's run time.
 
 - A connector can attenuate its own token (fewer players, an earlier expiry) before handing it on; it can never widen
   it.
@@ -53,7 +53,7 @@ against [`pair.datalog`](https://github.com/Quest-n-Click/quest-n-click/blob/47d
 - An address that fails 60 authentications in a minute has every request refused for a while (429).
 - Biscuit only says who may propose. A connector checks what it claims itself: a badge's proof, an email's sender.
 
-> **Guarantee** · `bridge-bad-token-before-player` · referenced · executed on `47dccf1b4b15` · scope reviewed
+> **Guarantee** · `bridge-bad-token-before-player` · referenced · executed on `301f199dc2e3` · scope reviewed
 > A bad token is refused before an unknown player is named, and an address out of failed authentications waits.
 
 <a name="signatures"></a>
@@ -163,14 +163,14 @@ its own, but it is not a secret the page can keep from itself.
 
 ## Decisions and ADRs
 
-- [ADR 0007](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/docs/dev/adr/0007-biscuit-and-signed-events.md): Biscuit authorises a connector; a signature attests
-  an event (D15, D16; the measures in [`docs/dev/reality-spike.md`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/docs/dev/reality-spike.md)).
-- [ADR 0010](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/docs/dev/adr/0010-signal-v2.md): a signed signal names the context it was signed for.
-- The threat models: [`docs/dev/THREAT-MODEL.md`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/docs/dev/THREAT-MODEL.md),
-  [`docs/dev/threat-models/constellation.md`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/docs/dev/threat-models/constellation.md).
-- The code: [`bridge/src/biscuit.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/bridge/src/biscuit.ts), [`bridge/src/policy.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/bridge/src/policy.ts),
-  [`bridge/src/sign.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/bridge/src/sign.ts), [`src/engine/reality/protocol.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/engine/reality/protocol.ts).
+- [ADR 0007](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/docs/dev/adr/0007-biscuit-and-signed-events.md): Biscuit authorises a connector; a signature attests
+  an event (D15, D16; the measures in [`docs/dev/reality-spike.md`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/docs/dev/reality-spike.md)).
+- [ADR 0010](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/docs/dev/adr/0010-signal-v2.md): a signed signal names the context it was signed for.
+- The threat models: [`docs/dev/THREAT-MODEL.md`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/docs/dev/THREAT-MODEL.md),
+  [`docs/dev/threat-models/constellation.md`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/docs/dev/threat-models/constellation.md).
+- The code: [`bridge/src/biscuit.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/bridge/src/biscuit.ts), [`bridge/src/policy.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/bridge/src/policy.ts),
+  [`bridge/src/sign.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/bridge/src/sign.ts), [`src/engine/reality/protocol.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/src/engine/reality/protocol.ts).
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/bridge.security.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20bridge.security%20(en%2C%204.5.4))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/bridge.security.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20bridge.security%20(en%2C%204.5.5))

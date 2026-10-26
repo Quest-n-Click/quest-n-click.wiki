@@ -19,8 +19,8 @@ Ce qu'un jeu, une page hôte et les tests d'un jeu peuvent importer du moteur : 
 ## Le contrat
 
 Depuis la 4.0, un jeu, une page hôte et les tests d'un jeu utilisent les modules d'entrée et la commande
-`quest-n-click`. Leurs noms sont le contrat : [`tests/api-surface.json`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tests/api-surface.json) les liste,
-[`tests/api-surface.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tests/api-surface.test.ts) échoue quand l'un change sans la documentation, et
+`quest-n-click`. Leurs noms sont le contrat : [`tests/api-surface.json`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tests/api-surface.json) les liste,
+[`tests/api-surface.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tests/api-surface.test.ts) échoue quand l'un change sans la documentation, et
 [start.stability.md](FR-Demarrer-Stabilite) dit comment un changement se fait (annoncé dans le CHANGELOG, puis retiré à la
 version majeure suivante). Tout le reste de `src/engine` est interne et peut changer à chaque release ; l'alias
 `@engine/*` y mène toujours, sans cette promesse.
@@ -28,7 +28,7 @@ version majeure suivante). Tout le reste de `src/engine` est interne et peut cha
 - **Dans un projet créé**, les entrées sont `@quest-n-click/engine/content`, `@quest-n-click/engine/player`,
   `@quest-n-click/engine/minigames`, `@quest-n-click/engine/testing` et, depuis la 4.1.1, `@quest-n-click/engine/reality` (les `exports` du
   paquet).
-- **Dans le dépôt du moteur**, les mêmes noms mènent à [`src/engine/api/`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/engine/api).
+- **Dans le dépôt du moteur**, les mêmes noms mènent à [`src/engine/api/`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/src/engine/api).
 - Les anciens noms `web-scumm/content` et les autres (avant la 4.2.5, décision D47) se résolvaient pendant toute la
   4.2.x et disparaissent en 4.3.0 : `quest-n-click migrate` les renomme.
 - Le `web-scumm-save` de l'enveloppe de sauvegarde et les autres chaînes `format` des fichiers sont des identifiants de
@@ -162,7 +162,7 @@ propre transport implémente `WorldSignalPort`. Ce qu'un jeu déclare et comment
 - **Schéma d'écriture** : `schemaVersion: 3` dans `defineGame` ; `quest-n-click migrate` (dans un projet créé) y amène
   un jeu plus ancien.
 - **Sauvegardes** : l'enveloppe `web-scumm-save` schéma 3 ; chaque sauvegarde de la lignée 3.x se charge en 4.x
-  ([`tests/save-v3.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tests/save-v3.test.ts) en garde une par release).
+  ([`tests/save-v3.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tests/save-v3.test.ts) en garde une par release).
 - **Studio et MCP** : les outils de `npm run mcp` sont décrits par leurs schémas
   ([studio.mcp-tools.md](FR-Studio-Outils-MCP)) ; leurs noms et leurs arguments obligatoires et facultatifs sont dans
   `tests/api-surface.json` (`mcp`) : un outil retiré ou un argument obligatoire ajouté est un changement d'API comme un
@@ -174,7 +174,7 @@ propre transport implémente `WorldSignalPort`. Ce qu'un jeu déclare et comment
 ## Signatures
 
 Une table par entrée, une ligne par export, lues dans les sources avec le compilateur TypeScript
-([`tools/api-doc.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tools/api-doc.ts)) : la signature (une plus large est coupée à 160 caractères : la page est
+([`tools/api-doc.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tools/api-doc.ts)) : la signature (une plus large est coupée à 160 caractères : la page est
 une carte, la source est le territoire), la stabilité déclarée, et la première phrase du commentaire de la
 déclaration, en anglais comme l'écrit la source. Pour la régénérer, dans le dépôt du moteur, depuis son dossier racine :
 
@@ -185,7 +185,7 @@ npm run wiki -- generate engine.api
 
 `npm run wiki -- check` échoue quand elle est en retard sur le code, ou quand un export n'a ni description ni
 stabilité. `npx tsx tools/api-doc.ts` (`--check` pour seulement vérifier) la réécrit, comme
-`npm run wiki -- generate engine.api`, et [`tests/api-doc.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tests/api-doc.test.ts) la vérifie.
+`npm run wiki -- generate engine.api`, et [`tests/api-doc.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tests/api-doc.test.ts) la vérifie.
 
 <!-- generated:begin -->
 
@@ -466,4 +466,4 @@ stabilité. `npx tsx tools/api-doc.ts` (`--check` pour seulement vérifier) la r
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/engine.api.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20engine.api%20(fr%2C%204.5.4))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/engine.api.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20engine.api%20(fr%2C%204.5.5))

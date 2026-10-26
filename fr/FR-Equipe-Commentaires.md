@@ -26,7 +26,7 @@ résout et rouvre ; et les anciennes notes de `notes.json` reprises en commentai
 ## Contexte et versions
 
 Un Studio hébergé (le Studio Server), depuis la 4.2.3. Le Studio local a des notes (`notes.json`), pas de commentaires.
-Le code est [`studio-server/src/server/comments.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/studio-server/src/server/comments.ts).
+Le code est [`studio-server/src/server/comments.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/studio-server/src/server/comments.ts).
 
 <a name="prerequisites"></a>
 
@@ -101,7 +101,7 @@ Chaque commentaire a `id`, `anchor` (`''` pour le jeu), `rev` (la révision où 
 - **Gardés par le Studio** : dans sa base et dans ses sauvegardes, jamais dans un fichier du jeu ; aucun fichier du jeu
   n'est écrit, donc un commentaire ne demande aucun pan et n'est jamais refusé par une 423.
 
-> **Garantie** · `comment-author-edits` · référencée · exécutée sur `47dccf1b4b15` · portée relue
+> **Garantie** · `comment-author-edits` · référencée · exécutée sur `301f199dc2e3` · portée relue
 > Seul son auteur change le texte d'un commentaire ; un fil se résout d'un bloc ; un reviewer ne résout que ses propres
 > fils.
 
@@ -147,8 +147,8 @@ Un fil résolu par erreur se rouvre. Un texte se corrige par son auteur. Rien d'
 
 - [Rôles et actions](FR-Equipe-Roles#matrix-comments).
 - [Les notes du Studio local](FR-Studio-Notes).
-- [`tests/studio-comments.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tests/studio-comments.test.ts).
+- [`tests/studio-comments.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tests/studio-comments.test.ts).
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/team.comments.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20team.comments%20(fr%2C%204.5.4))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/team.comments.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20team.comments%20(fr%2C%204.5.5))

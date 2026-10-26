@@ -20,7 +20,7 @@ They describe the format the engine reads. You never need to touch the engine (`
 one folder, `games/<id>/` in the engine repository, `game/` in a project made with `quest-n-click create`
 ([layout of both](EN-Create-Project-Layout)).
 
-The full types, with their comments, are in [`src/engine/core/types.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/engine/core/types.ts), which
+The full types, with their comments, are in [`src/engine/core/types.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/src/engine/core/types.ts), which
 re-exports the files of `src/engine/core/types/` (split by subject in 4.1.0). Your editor offers them as autocomplete.
 The generated [DSL reference](EN-Create-DSL-Reference) lists every command and condition.
 
@@ -72,7 +72,7 @@ id, not the line's position (`npm run ids -- --lines`).
 
 `npm run ids -- --write --map` writes those ids into an existing game, with the migration step its saves need; how
 to rename an id later without breaking saves is on [state and saves](EN-Create-State-And-Saves#renaming-an-id).
-`compileGame(source)` ([`src/engine/core/define.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/engine/core/define.ts)) clones and normalises the
+`compileGame(source)` ([`src/engine/core/define.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/src/engine/core/define.ts)) clones and normalises the
 authoring source once; a v3 result is frozen, so a tool that tries to change it fails at once. The engine, the
 validator, the solver, the replay and the puzzle tools all consume that same compiled representation. Read the
 [v2 → v3 upgrade notes](EN-Install-Upgrade-Notes-V2-To-V3) before converting an existing game.
@@ -113,12 +113,12 @@ need. Writing ids is extra work; `npm run ids -- --write` does most of it.
 
 ## Decisions and ADRs
 
-- [ADR 0002, content is data; the code a game needs is trusted and named](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/docs/dev/adr/0002-declarative-content.md)
-- [ADR 0003, the solver runs the real engine](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/docs/dev/adr/0003-solver-runs-the-engine.md)
-- [ADR 0026, saves across revisions](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/docs/dev/adr/0026-saves-across-revisions.md)
-- Source: [`src/engine/core/content-ids.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/engine/core/content-ids.ts) (the stable ids),
-  [`src/engine/core/define.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/engine/core/define.ts) (`compileGame`).
+- [ADR 0002, content is data; the code a game needs is trusted and named](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/docs/dev/adr/0002-declarative-content.md)
+- [ADR 0003, the solver runs the real engine](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/docs/dev/adr/0003-solver-runs-the-engine.md)
+- [ADR 0026, saves across revisions](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/docs/dev/adr/0026-saves-across-revisions.md)
+- Source: [`src/engine/core/content-ids.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/src/engine/core/content-ids.ts) (the stable ids),
+  [`src/engine/core/define.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/src/engine/core/define.ts) (`compileGame`).
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.principles.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.principles%20(en%2C%204.5.4))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.principles.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.principles%20(en%2C%204.5.5))

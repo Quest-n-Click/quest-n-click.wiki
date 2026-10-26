@@ -39,7 +39,7 @@ configuration.
 
 - [Domaines et TLS](FR-Clever-Domaines-Et-TLS) : vous connaissez `publicUrl` (`https://studio.exemple.fr`).
 - `clever-tools` connecté, et `openssl` sur votre machine.
-- Le dépôt du moteur, pour [`ops/studio/keycloak/realm.json`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/ops/studio/keycloak/realm.json).
+- Le dépôt du moteur, pour [`ops/studio/keycloak/realm.json`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/ops/studio/keycloak/realm.json).
 
 <a name="where-to-run"></a>
 
@@ -178,12 +178,12 @@ invitations ([Changer de domaine ou de fournisseur OIDC](FR-Clever-Changer-De-Do
 
 ## Références
 
-- Le realm de test : [`ops/studio/keycloak/realm.json`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/ops/studio/keycloak/realm.json) ; les vérifications du
-  fournisseur : [`studio-server/src/server/auth/oidc.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/studio-server/src/server/auth/oidc.ts).
-- [ADR 0027](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/docs/dev/adr/0027-studio-oidc-sessions-tokens.md) ;
+- Le realm de test : [`ops/studio/keycloak/realm.json`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/ops/studio/keycloak/realm.json) ; les vérifications du
+  fournisseur : [`studio-server/src/server/auth/oidc.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/studio-server/src/server/auth/oidc.ts).
+- [ADR 0027](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/docs/dev/adr/0027-studio-oidc-sessions-tokens.md) ;
   [`STUDIO_OIDC_CLIENT_SECRET`](FR-Reference-Variables-D-Environnement#studio-oidc-client-secret).
 - Un autre fournisseur : [OIDC générique et GitLab](FR-Clever-OIDC-Generique).
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/clever.keycloak.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20clever.keycloak%20(fr%2C%204.5.4))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/clever.keycloak.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20clever.keycloak%20(fr%2C%204.5.5))

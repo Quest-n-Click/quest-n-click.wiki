@@ -130,11 +130,11 @@ Un changement de statut, de comédien ou de note s'annule depuis l'en-tête pend
 
 ## Références
 
-- [`src/studio/voices.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/studio/voices.ts), [`src/studio/hero-matrix.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/studio/hero-matrix.ts),
-  [`src/engine/tools/hero-matrix.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/engine/tools/hero-matrix.ts), [`tools/voices.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tools/voices.ts).
+- [`src/studio/voices.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/src/studio/voices.ts), [`src/studio/hero-matrix.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/src/studio/hero-matrix.ts),
+  [`src/engine/tools/hero-matrix.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/src/engine/tools/hero-matrix.ts), [`tools/voices.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tools/voices.ts).
 - Les routes `GET voices[/:lang]`, `PUT voices/:lang/:id`, `GET voices/:lang/csv` et `GET hero-matrix`
   (`{ langs, flags, columns, rows, truncated? }`) : [API du Studio](FR-Studio-API).
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/studio.voices-matrix.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.voices-matrix%20(fr%2C%204.5.4))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/studio.voices-matrix.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.voices-matrix%20(fr%2C%204.5.5))

@@ -65,7 +65,7 @@ entities but no rule, a close line, a character not in that room), `missing` (th
 everything is in the game", "~" partly, "✗" missing), the **Storyboard coverage** panel of the Check tab, the MCP tool
 `storyboard_coverage`, and `npm run page:storyboard`.
 
-> **Guarantee** · `storyboard-coverage-reports-missing` · referenced · executed on `47dccf1b4b15` · scope reviewed
+> **Guarantee** · `storyboard-coverage-reports-missing` · referenced · executed on `301f199dc2e3` · scope reviewed
 > A panel whose room, speaker, line or sound the game lacks is reported missing, not marked as in the game.
 
 > **Limit** · `coverage-is-textual`
@@ -77,7 +77,7 @@ everything is in the game", "~" partly, "✗" missing), the **Storyboard coverag
 
 ## Write it as the storyboard
 
-The schema is [`tools/pages/storyboard-schema.md`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tools/pages/storyboard-schema.md). The habits that make it
+The schema is [`tools/pages/storyboard-schema.md`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tools/pages/storyboard-schema.md). The habits that make it
 useful:
 
 - **One board per room**, in play order, with its `goal`. The sample game has `opening`, `house`, `garden`, `market`,
@@ -150,15 +150,15 @@ languages or voices are involved.
 
 ## Decisions and references
 
-- [`tools/pages/storyboard-schema.md`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tools/pages/storyboard-schema.md),
-  [`tools/pages/storyboard-data.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tools/pages/storyboard-data.ts) (normalisation and `storyboardProblems`),
-  [`src/engine/tools/coverage.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/engine/tools/coverage.ts) (coverage),
-  [`tests/coverage.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tests/coverage.test.ts),
-  [`tests/diagnostics-parity.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tests/diagnostics-parity.test.ts).
-- One normalisation and one diagnostic for every reader since 4.1.0 ([`CHANGELOG.md`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/CHANGELOG.md)).
+- [`tools/pages/storyboard-schema.md`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tools/pages/storyboard-schema.md),
+  [`tools/pages/storyboard-data.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tools/pages/storyboard-data.ts) (normalisation and `storyboardProblems`),
+  [`src/engine/tools/coverage.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/src/engine/tools/coverage.ts) (coverage),
+  [`tests/coverage.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tests/coverage.test.ts),
+  [`tests/diagnostics-parity.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tests/diagnostics-parity.test.ts).
+- One normalisation and one diagnostic for every reader since 4.1.0 ([`CHANGELOG.md`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/CHANGELOG.md)).
 - [Storyboard in the Studio](EN-Studio-Storyboard) · [Review pages](EN-Create-Review-Pages) ·
   [Puzzle design](EN-Create-Puzzle-Design) · [Working with an AI](EN-Create-Working-With-An-AI).
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.storyboard.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.storyboard%20(en%2C%204.5.4))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.storyboard.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.storyboard%20(en%2C%204.5.5))

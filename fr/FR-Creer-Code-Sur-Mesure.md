@@ -28,7 +28,7 @@ export const commands: CustomCommands = {
 // dans une règle ou un script :  { custom: 'sparkle', args: { ms: 1200 } }
 ```
 
-Une commande sur mesure a deux parties ([`src/engine/core/custom.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/engine/core/custom.ts)) :
+Une commande sur mesure a deux parties ([`src/engine/core/custom.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/src/engine/core/custom.ts)) :
 
 - **`effects`** dit ce que la commande fait au jeu, en commandes ordinaires. Elles s'exécutent en premier, dans le
   navigateur **et** dans le solveur : une commande sur mesure ne casse donc jamais `npm run solve` ni la sauvegarde.
@@ -41,7 +41,7 @@ Une commande qui ne change rien dit `pure: true`. Le validateur refuse un `{ cus
 n'exporte pas, et une commande qui ne déclare ni `effects` ni `pure` ; il vérifie les commandes de `effects` comme
 toutes les autres.
 
-> **Garantie** · `custom-effects-everywhere` · référencée · exécutée sur `47dccf1b4b15` · portée relue
+> **Garantie** · `custom-effects-everywhere` · référencée · exécutée sur `301f199dc2e3` · portée relue
 > Les `effects` déclarés d'une commande sur mesure s'appliquent pareil dans le moteur et dans le solveur ; son `run` ne
 > tourne que quand on demande au moteur de l'exécuter.
 
@@ -98,7 +98,7 @@ reproduire ; le code garde ce que seul un navigateur sait faire, dessiner.
 Le code est de confiance : il est livré avec le jeu et haché dans son empreinte (`trustedExtensions`, si bien qu'un
 changement du code d'une commande sur mesure est vu comme tel). Sur un Studio hébergé, le code du jeu, commandes sur
 mesure comprises, tourne dans un worker séparé qui ne détient aucun secret de la plateforme
-([ADR 0028](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/docs/dev/adr/0028-studio-content-execution.md)).
+([ADR 0028](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/docs/dev/adr/0028-studio-content-execution.md)).
 
 <a name="alternatives"></a>
 
@@ -120,10 +120,10 @@ explore. Certaines idées demandent une commande sur mesure là où trois lignes
 
 ## Décisions et ADR
 
-- [ADR 0002, le contenu est une donnée ; le code dont un jeu a besoin est de confiance et nommé](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/docs/dev/adr/0002-declarative-content.md)
-- [ADR 0003, le solveur fait tourner le vrai moteur](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/docs/dev/adr/0003-solver-runs-the-engine.md)
-- [ADR 0028, où un Studio hébergé exécute le code du jeu](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/docs/dev/adr/0028-studio-content-execution.md)
+- [ADR 0002, le contenu est une donnée ; le code dont un jeu a besoin est de confiance et nommé](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/docs/dev/adr/0002-declarative-content.md)
+- [ADR 0003, le solveur fait tourner le vrai moteur](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/docs/dev/adr/0003-solver-runs-the-engine.md)
+- [ADR 0028, où un Studio hébergé exécute le code du jeu](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/docs/dev/adr/0028-studio-content-execution.md)
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.custom-code.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.custom-code%20(fr%2C%204.5.4))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.custom-code.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.custom-code%20(fr%2C%204.5.5))

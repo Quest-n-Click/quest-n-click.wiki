@@ -31,7 +31,7 @@ Le module public `@quest-n-click/engine/minigames` donne ce qu’il faut à un g
 | `MINIGAME_CSS` | leur style commun |
 
 Les signatures complètes sont dans l’[API publique](FR-Moteur-API-Publique#minigames) et dans
-[`src/engine/minigames/types.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/engine/minigames/types.ts).
+[`src/engine/minigames/types.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/src/engine/minigames/types.ts).
 
 <a name="what-you-get"></a>
 
@@ -124,7 +124,8 @@ dans le dépôt du moteur.
 <!-- step: declare-contract -->
 2. **Déclarer ce que lisent les outils.** `required` : les params qu’un `{ minigame }` doit donner, sinon le
    validateur le refuse. `textParams` : les chemins pointés des chaînes visibles par le joueur dans `params` (`*`
-   parcourt chaque élément d’un tableau ou valeur d’un objet, comme dans `rounds.*.prompt`). `bindings` : les params
+   parcourt chaque élément d’un tableau ou valeur d’un objet, comme dans `rounds.*.prompt`) ; `npm run i18n -- extract`
+   les écrit dans les fichiers de langue, comme ceux des mini-jeux intégrés (4.5.5). `bindings` : les params
    qui nomment une image (`images`) ou un son de `audio.sfx` (`sfx`), dont le validateur vérifie l’existence. Tout
    param texte qui a la forme d’un id d’image (`dossier/nom`) est aussi vérifié comme image.
 
@@ -173,12 +174,6 @@ dans le dépôt du moteur.
 > `minigame.<id>`. Mettez l’effet du mini-jeu sur la partie dans `then` (ou dans les commandes qui suivent), jamais
 > dans `run` : la sauvegarde, le solveur et la rediffusion ne connaissent que les commandes.
 
-> **Limite** · `custom-minigame-i18n-extract`
-> `npm run i18n -- extract` (`npx quest-n-click i18n extract`) écrit les textes des params des mini-jeux intégrés, pas
-> ceux d’un mini-jeu propre au jeu : en 4.4.0 il lit le jeu sans les `minigames` de son module. Ses `textParams` sont
-> appliqués quand le lecteur charge une traduction, mais c’est à vous d’ajouter leurs chemins au fichier de langue, et
-> une extraction suivante peut les ranger en `_stale`.
-
 > **Limite** · `custom-minigame-random`
 > `ctx.random` (un tirage dans le flux `minigame:<id>` de la partie, le même pour la même graine) est fourni par le
 > lecteur du moteur et peut manquer sous un autre hôte. Préférez-le à `Math.random` quand une disposition ou un
@@ -225,13 +220,13 @@ effet tant que l’histoire ne le lit pas.
 
 ## Références
 
-- [`src/engine/minigames/types.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/engine/minigames/types.ts) : le contrat ; les mini-jeux intégrés à côté
+- [`src/engine/minigames/types.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/src/engine/minigames/types.ts) : le contrat ; les mini-jeux intégrés à côté
   sont des exemples qui marchent (`src/engine/minigames/util.ts` contient leurs aides, hors de l’API publique).
-- [`src/engine/dom/presenter.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/engine/dom/presenter.ts) : comment le lecteur lance un mini-jeu et lit son
+- [`src/engine/dom/presenter.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/src/engine/dom/presenter.ts) : comment le lecteur lance un mini-jeu et lit son
   résultat.
 - [Mini-jeux intégrés](FR-Creer-Mini-Jeux), [API publique](FR-Moteur-API-Publique#minigames),
   [Code sur mesure](FR-Creer-Code-Sur-Mesure) pour les commandes sur mesure.
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.custom-minigame.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.custom-minigame%20(fr%2C%204.5.4))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.custom-minigame.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.custom-minigame%20(fr%2C%204.5.5))

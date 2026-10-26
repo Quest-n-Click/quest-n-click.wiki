@@ -141,10 +141,10 @@ rotation; they hold no content to delete, and a `playerId` in them is pseudonymo
 - [The Reality Bridge: what it is](EN-Bridge-What-It-Is), [Guarantees](EN-Bridge-Guarantees),
   [Install and run the Bridge](EN-Bridge-Install-And-Run#retention).
 - [Saves](EN-Play-Saves), [Speedrun for players](EN-Play-Speedrun).
-- The code: [`bridge/src/server.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/bridge/src/server.ts) (the admin routes),
-  [`bridge/src/cli-store.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/bridge/src/cli-store.ts) (`compact`, `tenant`),
-  [`src/engine/dom/reality-ui.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/engine/dom/reality-ui.ts) (the link on the device).
+- The code: [`bridge/src/server.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/bridge/src/server.ts) (the admin routes),
+  [`bridge/src/cli-store.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/bridge/src/cli-store.ts) (`compact`, `tenant`),
+  [`src/engine/dom/reality-ui.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/src/engine/dom/reality-ui.ts) (the link on the device).
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/play.privacy.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20play.privacy%20(en%2C%204.5.4))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/play.privacy.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20play.privacy%20(en%2C%204.5.5))

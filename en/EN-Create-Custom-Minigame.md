@@ -31,7 +31,7 @@ The public module `@quest-n-click/engine/minigames` gives what a plugin needs:
 | `MINIGAME_CSS` | their shared style |
 
 The full signatures are in the [Public API](EN-Engine-Public-API#minigames) and in
-[`src/engine/minigames/types.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/engine/minigames/types.ts).
+[`src/engine/minigames/types.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/src/engine/minigames/types.ts).
 
 <a name="what-you-get"></a>
 
@@ -123,7 +123,8 @@ On your machine, in the created project's folder (`npx quest-n-click …`) or in
 <!-- step: declare-contract -->
 2. **Declare what the tools read.** `required`: the params a `{ minigame }` must give, or the validator refuses it.
    `textParams`: dot paths of the player-visible strings in `params` (`*` visits every item of an array or value of
-   an object, as in `rounds.*.prompt`). `bindings`: the params that name an image (`images`) or a sound of
+   an object, as in `rounds.*.prompt`); `npm run i18n -- extract` writes them to the locale files, as it does the
+   built-in minigames' (4.5.5). `bindings`: the params that name an image (`images`) or a sound of
    `audio.sfx` (`sfx`), which the validator checks exist. Any string param shaped like an image id
    (`folder/name`) is checked as an image too.
 
@@ -172,12 +173,6 @@ On your machine, in the created project's folder (`npx quest-n-click …`) or in
 > Put the minigame's effect on the game in `then` (or in the commands after it), never inside `run`: the save, the
 > solver and the replay only know the commands.
 
-> **Limit** · `custom-minigame-i18n-extract`
-> `npm run i18n -- extract` (`npx quest-n-click i18n extract`) writes the texts of the built-in minigames' params, not
-> those of a game's own minigame: as of 4.4.0 it reads the game without its module's `minigames`. Its `textParams`
-> are applied when the player loads a translation, but you add their paths to the locale file yourself, and a later
-> extract may park them as `_stale`.
-
 > **Limit** · `custom-minigame-random`
 > `ctx.random` (a draw from the run's `minigame:<id>` stream, the same for the same seed) is given by the engine's
 > player and may be absent under another host. Use it rather than `Math.random` when a layout or a timing should
@@ -223,13 +218,13 @@ story reads it.
 
 ## References
 
-- [`src/engine/minigames/types.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/engine/minigames/types.ts): the contract; the built-in minigames beside
+- [`src/engine/minigames/types.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/src/engine/minigames/types.ts): the contract; the built-in minigames beside
   it are working examples (`src/engine/minigames/util.ts` holds their helpers, not part of the public API).
-- [`src/engine/dom/presenter.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/engine/dom/presenter.ts): how the player runs a minigame and reads its
+- [`src/engine/dom/presenter.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/src/engine/dom/presenter.ts): how the player runs a minigame and reads its
   result.
 - [Built-in minigames](EN-Create-Minigames), [Public API](EN-Engine-Public-API#minigames),
   [Custom code](EN-Create-Custom-Code) for custom commands.
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.custom-minigame.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.custom-minigame%20(en%2C%204.5.4))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.custom-minigame.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.custom-minigame%20(en%2C%204.5.5))

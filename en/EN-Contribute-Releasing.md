@@ -4,7 +4,7 @@
 
 How a version of quest'n'click is made, for the maintainer: a candidate run on main, a signed tag that names it, a
 release that publishes that run's files and nothing rebuilt, then a read-back. The commands are
-`npm run ship -- …` ([`tools/release/ship.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tools/release/ship.mjs)); every one writes its PID to
+`npm run ship -- …` ([`tools/release/ship.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tools/release/ship.mjs)); every one writes its PID to
 `.cache/pids/ship-<command>.pid` (`SHIP_PIDS` chooses the folder): to stop one, stop that PID, not a pattern.
 
 <details><summary>Audience, context, and the statuses of what this page rests on</summary>
@@ -66,30 +66,59 @@ npm run release -- prepare 4.5.4 --name="Simple release"   # --dry-run lists the
 
 It refuses, before writing anything: a version that is not `x.y.z` greater than `package.json`'s, uncommitted changes,
 another branch, a shallow clone, a `main` that is not the organisation's (behind or ahead, or no remote names the
-organisation's repository), no fragment in `changes/`, a new minor whose upgrade-notes page does not exist yet, and,
-unless `--no-pr`, no place to push (your fork: `origin` when it is one, else the only fork among the remotes; the
+organisation's repository), no fragment in `changes/`, a new minor whose upgrade-notes page does not exist yet, a
+release name the files cannot hold as written (4.5.5, #348: one with `( ) [ ] " « » \` \ $ < > |`, which the README's
+release link, the CHANGELOG's quotes or the command it prints would break), a newest passes sheet without its
+`<!-- field:begin -->` marker (the table it copies starts there), and, unless `--no-pr`, no place to push (your fork: `origin` when it is one, else the only fork among the remotes; the
 organisation's repository when no fork is a remote, a branch, never `main`) or a `gh` that is not signed in. Then, on the
 branch `release/<version>`, it runs what a release branch did by hand, in this order: the version
 (`npm version --no-git-tag-version`), the CHANGELOG section and the LOG entries from the fragments
 (`npm run changes -- --assemble`, which makes its own `## Unreleased` and folds a `.log.md` alone), the LOG's release
-entry, the upgrade notes' section (en and fr), the transition pages, the golden save (listed in
+entry, the branches' pending acks folded into `wiki/translations.json` and `wiki/reviews.json` (`npm run wiki -- acks
+--fold`; what no longer holds its text is printed, and repeated in the stop), the upgrade notes' section (en and fr), the transition pages, the golden save (listed in
 `tests/fixtures/saves/index.json`), the reference run, the passes sheet and `passIssues`, the README's current-release
-line (the previous summary kept under "Over …"), the quality baseline; one commit, then the pull request.
+line (the previous summary kept under "Over …"), the quality baseline; one commit, the docs' human gates, then the pull
+request.
 
 If a step fails, it stops and says what to do: before the commit, nothing was pushed (`git reset --hard`, `git clean`,
 back to `main`, the branch deleted: it prints the commands); after it, it prints the `git push` and `gh pr create` to
 run by hand.
 
 It writes no prose: each place a sentence is needed carries `TODO(release)` (the CHANGELOG's intro, the LOG's release
-entry, the upgrade notes, the README, the passes sheet). Write them on the branch, record the translation pairs that
-changed (`npm run wiki -- check` prints each command), then:
+entry, the upgrade notes, the README, the passes sheet). A `TODO(release)` quoted as code, in backticks or a fenced
+block, is a quotation and not a marker (4.5.5, #364): a CHANGELOG bullet about the markers, copied into the upgrade
+notes, is never counted as one to write.
+
+Before it pushes (from 4.5.5), it checks what the release pull request's CI would fail on: a `TODO(release)` left (the
+same markers `check` counts) and the docs' human gates (`wiki -- check --publish --reviews-only`, a claim or a pair
+still to be read by a person). When anything is left, it stops there and exits 1: nothing pushed, no pull request, the
+branch committed in your checkout. One stop lists it all: each `TODO(release)` with its file, line and brief, then each
+review with its command. On the local branch, write the prose yourself or ask your AI assistant to write it, with
+those markers as the brief, and read the diff; record the translation pairs that changed (`npm run wiki -- check`
+prints each command); a person reads each claim or pair and types its review command (`prepare` never writes prose
+and never records a review, and calls no AI). Commit, then run the same
+`npm run release -- prepare <version> --name="…"` again. On `release/<version>`, with `package.json` at the version,
+the prepared commit on the branch and nothing uncommitted, it resumes there: when nothing is left, it pushes and opens
+the pull request, so its CI runs once. Any other state of that branch is refused, with how to start again from `main`.
+To see the reviews earlier, run `npm run release -- check <version>` on `main`: its docs' human gates item lists the
+claims and pairs still to review (the items about the release itself fail there, as they should before `prepare`).
+
+When it pushes (from 4.5.5), it also starts the warm-up of `main`'s mutation cache,
+`gh workflow run nightly --repo <the organisation's repository> --ref main -f jobs=mutation`, and prints the run's link
+(the pull request's body says it too): the release commit moves only version fields, which the mutation sets' input
+hashes leave out, so the cache filled while the pull request is in review is the one the candidate its merge starts
+reads. A dispatch refused (rights, `gh`) is a warning with that command to run by hand, never a failure. `--no-pr`
+pushes nothing and starts nothing; it prints the command for when you open the pull request.
+
+To check the branch at any point:
 
 ```sh
 npm run release -- check 4.5.4
 ```
 
-It says, item by item, whether `package.json` is at the version, the CHANGELOG has its section, a `TODO(release)` is
-left, `npm run wiki -- check` warns, the docs' human gates hold (`wiki -- check --publish --reviews-only`: a claim or a
+It says, item by item, whether `package.json` is at the version, the CHANGELOG has its section, the passes sheet
+`docs/dev/passes/<version>.md` and the golden save (its entry in `tests/fixtures/saves/index.json` and its file) are
+there (4.5.5, #348), a `TODO(release)` is left, `npm run wiki -- check` warns, the docs' human gates hold (`wiki -- check --publish --reviews-only`: a claim or a
 pair a person must read, each printed with its command), and the quality baseline holds. The release pull request's
 CI runs it too, with the version its branch names: merge when every item is ✔, and the merge starts the candidate.
 
@@ -107,15 +136,54 @@ It refuses first what would fail later (`package.json` not at the version, anoth
 not the organisation's, no CHANGELOG section, no SSH signing key, `gh` or `npm` not signed in, an npm user who is not
 an owner). Then it finds the candidate the merge started on that commit (`--start-candidate` starts one when there is
 none) and waits for it (about 90 minutes), saying how many jobs are done and which run at each change and every five
-minutes, re-running its failed jobs once; then `ship tag … --sign`: main's `ci`, the signed tag pushed to the
+minutes, re-running its failed jobs once (the whole run when it was cancelled before any job failed). Once is the
+run's: its attempt number says it was re-run, by the command or by hand, so a relaunch never re-runs it a second time
+(4.5.5, #348); the same holds for `ship`'s re-run of main's `ci`. An attempt still going after 3 hours stops the
+command, with the run's link and the same command to resume; then `ship tag … --sign`: main's `ci`, the signed tag pushed to the
 organisation's repository; then it follows the release run job by job until `release` and `npm-stage` succeed (the
 documentation's jobs are said, never waited on: a docs problem never holds back npm), verifies the release's files,
 and approves the npm packages the release staged, each with your 2FA in your terminal, the engine first; then one
 summary. The release commit is where `package.json` became the version on main (or the tag's, once pushed), so what is
 merged meanwhile does not move it. If it stops, run it again: a green candidate is not waited for again, a tag already
-pushed is followed, a package already on npm is not approved again; a release run that failed (its `release` or
+pushed is followed, a release `ship verify` already passed on is not verified again (4.5.5, #343: the same tag,
+release and asset digests, the release immutable, as recorded in `.cache/release/v<version>.verified.json`;
+`--reverify` verifies it anyway), a package already on npm is not approved again; a release run that failed (its `release` or
 `npm-stage` job) is re-run first (`gh run rerun <id> --failed`, the command prints it). A pre-release (`-rc.N`) is
 tagged by hand (`ship tag`, below). The chain below is what it runs, for when a step has to be done by hand.
+
+Its preflight also checks the docs' human gates on the release commit itself (4.5.5, #339), in a temporary worktree
+of that commit, since `main` may already be ahead of it. A claim or a pair merged after the release pull request's CI
+ran shows there, before anything is waited for, and no longer at `docs-publish` an hour after the tag (4.5.4's
+`import-layout-merges`). That commit's tree can no longer take a review, so the command stops with each pending item,
+its command, and the one way on: `npm run release -- <version> --docs-revision` releases as usual, npm included, and
+the docs follow as a revision once the release is out:
+
+```sh
+# in the engine repository
+git switch -c docs/<version> v<version>
+# record each review the stop listed (they land in changes/<version>.acks.json), commit
+git push <the organisation's remote> docs/<version>
+gh workflow run docs-publish --ref docs/<version> -f mode=revision -f version=<version>
+```
+
+When the release merge's own `ci` on main is red for a reason fixed only after it, the release cannot stand on it:
+`release.yml` wants main's `ci` green on the tagged commit (`tools/release/main-ci.mjs`). 4.5.5 was the case: its
+merge's `windows` job failed, fixed by #368 merged after it (4.5.6, #369). `--commit=<sha>` names a later commit of
+main to release on instead, used everywhere the release commit is (the docs' gates, the candidate, `ship tag`, the
+release run):
+
+```sh
+gh workflow run candidate.yml --repo Quest-n-Click/quest-n-click --ref main -f sha=<sha>   # if none ran on it
+npm run release -- 4.5.5 --commit=<sha>
+```
+
+The command finds a candidate by its run's commit, and a run started by hand on `main` records main's head at that
+moment, whatever `sha` says: start it while `<sha>` is main's head (or name main's head as `<sha>`).
+
+It is refused, with what to do, when it is not a SHA the checkout knows, not on main's first-parent line, not at the
+version in `package.json`, not the release merge or a commit after it, or when the tag is already out on another
+commit. The command says which commit it uses and, when it is not the release merge, that it is not; each stop's
+command to run again keeps `--commit`. Without it, nothing changes.
 
 <a name="the-chain"></a>
 
@@ -136,7 +204,14 @@ tagged by hand (`ship tag`, below). The chain below is what it runs, for when a 
    run started on main, by hand (`workflow_dispatch`) or by a release's merge (`push`), may be named by a tag; a pull
    request labelled `full-ci` runs it too, as information only. It ends with the documentation's publication check on
    its own test report, as a warning: a docs problem never holds back the release (the release pull request's CI
-   already ran its human gates, `npm run release -- check`).
+   already ran its human gates, `npm run release -- check`, and the release command runs them again on the release
+   commit, [above](#release-command)).
+
+   Its mutation shards reuse the reports the nightly saved on `main` (4.5.5, #329): only the sets whose inputs moved
+   since run again, the others take a minute or two each. A change every set reads (the lockfile, `vite.config.ts`)
+   moves them all: `prepare` starts the warm-up when it pushes the release pull request ([above](#prepare)); for
+   another candidate, warm the cache by hand after the last merge with
+   `gh workflow run nightly --ref main -f jobs=mutation` (the mutation jobs only, reusing what is already cached).
 
 <!-- step: tag -->
 2. **A tag that names it.**
@@ -283,7 +358,7 @@ npm run ship -- tag 4.2.0-rc.2 <sha> --candidate=<run> --sign
 npm run ship -- preflight-stable --candidate=<run> [--version=4.2.0]
 ```
 
-It signs nothing, publishes nothing and changes no setting ([`tools/release/preflight.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tools/release/preflight.mjs)).
+It signs nothing, publishes nothing and changes no setting ([`tools/release/preflight.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tools/release/preflight.mjs)).
 It says, one check at a time, `ok`, `missing` (a step still to take) or `blocked` (something wrong):
 
 - the signing key, local and registered;
@@ -363,13 +438,13 @@ release run. A tag not yet released can be left alone and a new candidate tagged
 
 ## References
 
-- [`tools/release/ship.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tools/release/ship.mjs), [`tools/release/candidate.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tools/release/candidate.mjs),
-  [`tools/release/artifacts.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tools/release/artifacts.mjs), [`tools/release/preflight.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tools/release/preflight.mjs),
-  [`tools/release/signing.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tools/release/signing.mjs), [`tools/release/main-ci.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tools/release/main-ci.mjs).
-- [`.github/workflows/release.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/.github/workflows/release.yml), [`.github/workflows/candidate.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/.github/workflows/candidate.yml).
+- [`tools/release/ship.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tools/release/ship.mjs), [`tools/release/candidate.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tools/release/candidate.mjs),
+  [`tools/release/artifacts.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tools/release/artifacts.mjs), [`tools/release/preflight.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tools/release/preflight.mjs),
+  [`tools/release/signing.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tools/release/signing.mjs), [`tools/release/main-ci.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tools/release/main-ci.mjs).
+- [`.github/workflows/release.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/.github/workflows/release.yml), [`.github/workflows/candidate.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/.github/workflows/candidate.yml).
 - D30, D37, D38, D55; ADR 0024. [Field passes](EN-Contribute-Field-Passes), [npm packages](EN-Contribute-NPM-Packages),
   [Stability and support](EN-Start-Stability#releases).
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/contribute.releasing.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.releasing%20(en%2C%204.5.4))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/contribute.releasing.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.releasing%20(en%2C%204.5.5))

@@ -113,7 +113,7 @@ une version plus récente d’un jeu n’a plus quelque chose que votre sauvegar
 
 Voir [Stabilité et support](FR-Demarrer-Stabilite#saves), et pour un auteur [État et sauvegardes](FR-Creer-Etat-Et-Sauvegardes).
 
-> **Garantie** · `play-save-refused-untouched` · référencée · exécutée sur `47dccf1b4b15` · portée relue
+> **Garantie** · `play-save-refused-untouched` · référencée · exécutée sur `301f199dc2e3` · portée relue
 > La sauvegarde d’un autre jeu, une sauvegarde abîmée, ou une sauvegarde dont la salle courante n’existe plus est
 > refusée, et la partie en cours reste telle quelle.
 
@@ -197,10 +197,10 @@ toucher à la session en cours. Le sujet complet, avec le type `Migration` :
 
 - [Stabilité et support](FR-Demarrer-Stabilite#saves) : quelles sauvegardes se chargent dans quelles versions.
 - [Confidentialité](FR-Jouer-Confidentialite#device) : ce qui reste sur l’appareil.
-- Le code : [`src/engine/core/save.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/engine/core/save.ts),
-  [`src/engine/dom/save-store.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/engine/dom/save-store.ts),
-  [`src/engine/dom/menus.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/engine/dom/menus.ts).
+- Le code : [`src/engine/core/save.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/src/engine/core/save.ts),
+  [`src/engine/dom/save-store.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/src/engine/dom/save-store.ts),
+  [`src/engine/dom/menus.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/src/engine/dom/menus.ts).
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/play.saves.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20play.saves%20(fr%2C%204.5.4))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/play.saves.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20play.saves%20(fr%2C%204.5.5))

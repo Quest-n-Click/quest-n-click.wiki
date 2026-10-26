@@ -64,8 +64,8 @@ restaure le jeu jusqu’à sa dernière révision expédiée ([exercice de resta
    clever env set --alias my-game-studio STUDIO_BACKUP_KEEP 14      # facultatif ; 14 en son absence
    ```
 
-   Le [`clevercloud/cron.json`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/clevercloud/cron.json) du dépôt lance
-   [`ops/studio/backup-cron.sh`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/ops/studio/backup-cron.sh) chaque jour à 03:17 UTC. Clever Cloud installe les
+   Le [`clevercloud/cron.json`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/clevercloud/cron.json) du dépôt lance
+   [`ops/studio/backup-cron.sh`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/ops/studio/backup-cron.sh) chaque jour à 03:17 UTC. Clever Cloud installe les
    tâches d’un dépôt sur chaque application et chaque instance déployée depuis lui : le script ne fait donc rien si
    l’application ne définit pas `STUDIO_BACKUP_CRON=1`, et rien sur une autre instance que la numéro 0
    (`INSTANCE_NUMBER`). Il lance alors `npm run -s studio-server -- backup --to-bucket --keep "${STUDIO_BACKUP_KEEP:-14}"`.
@@ -112,7 +112,7 @@ restaure le jeu jusqu’à sa dernière révision expédiée ([exercice de resta
    `backups/` seule ne restaure rien. Le bucket contient les trois ensemble : une sauvegarde survit à la perte de la
    base, pas à celle du bucket ou de ses identifiants.
 
-> **Garantie** · `backup-keep-own-only` · référencée · exécutée sur `47dccf1b4b15` · portée relue
+> **Garantie** · `backup-keep-own-only` · référencée · exécutée sur `301f199dc2e3` · portée relue
 > `--keep n` ne supprime que les sauvegardes que cette commande a écrites (les clés `backups/<date>-r<révision>.json`)
 > au-delà des n plus récentes, celle qui vient d’être écrite comptant pour l’une d’elles : jamais un autre objet du
 > bucket, ni un fichier d’un autre nom sous `backups/`.
@@ -224,14 +224,14 @@ contre la base d’un exercice : il supprimerait des blobs que la production nom
 
 ## Références
 
-- [`studio-server/src/ops/backup.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/studio-server/src/ops/backup.ts) (ce qui est gardé, et pourquoi),
-  [`studio-server/src/ops/backup-bucket.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/studio-server/src/ops/backup-bucket.ts),
-  [`studio-server/src/ops/gc.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/studio-server/src/ops/gc.ts),
-  [`ops/studio/backup-cron.sh`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/ops/studio/backup-cron.sh), [`clevercloud/cron.json`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/clevercloud/cron.json).
+- [`studio-server/src/ops/backup.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/studio-server/src/ops/backup.ts) (ce qui est gardé, et pourquoi),
+  [`studio-server/src/ops/backup-bucket.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/studio-server/src/ops/backup-bucket.ts),
+  [`studio-server/src/ops/gc.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/studio-server/src/ops/gc.ts),
+  [`ops/studio/backup-cron.sh`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/ops/studio/backup-cron.sh), [`clevercloud/cron.json`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/clevercloud/cron.json).
 - [`STUDIO_BACKUP_CRON`](FR-Reference-Variables-D-Environnement#studio-backup-cron),
   [`STUDIO_BACKUP_KEEP`](FR-Reference-Variables-D-Environnement#studio-backup-keep).
 - [Rétention](FR-Clever-Retention), [Exercice de restauration](FR-Clever-Exercice-De-Restauration), [RPO et RTO](FR-Clever-RPO-Et-RTO).
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/clever.backups.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20clever.backups%20(fr%2C%204.5.4))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/clever.backups.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20clever.backups%20(fr%2C%204.5.5))

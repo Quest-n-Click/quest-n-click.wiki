@@ -1,6 +1,6 @@
 # Voices: per language and per hero
 
-> [Français](FR-Creer-Voix) · How-to + reference + explanation · Published, reviewed by a person · Applies from: 4.4.0
+> [Français](FR-Creer-Voix) · How-to + reference + explanation · Published, partly reviewed by a person · Applies from: 4.4.0
 
 A spoken line plays a recorded clip when the game has one for it. This page says how a line finds its clip, how a
 translated game gets its own recordings, how a line whose words change with the hero is recorded once per value, what
@@ -28,7 +28,7 @@ plays when a clip is missing, and what the browser and an offline player allow. 
 The files live in `games/<id>/audio/voice/` in the engine repository, `game/audio/voice/` in a created project;
 `npm run assets` encodes them (64 kb/s, mono) into `public/assets/audio/voices/`.
 
-> **Guarantee** · `voice-keyed-then-plain` · referenced · executed on `47dccf1b4b15` · scope reviewed
+> **Guarantee** · `voice-keyed-then-plain` · referenced · executed on `301f199dc2e3` · scope reviewed
 > A line with switches plays its keyed clip for the flags as they stand, else its plain id.
 
 With a flag still unset, it plays the plain id only.
@@ -68,7 +68,7 @@ player picks ([Translations](EN-Create-Translations)):
 > voiced in the game's language; it shows for its reading time. Record every line of that language, or leave the
 > language without a map.
 
-> **Guarantee** · `voices-by-language` · referenced · executed on `47dccf1b4b15` · scope reviewed
+> **Guarantee** · `voices-by-language` · referenced · executed on `301f199dc2e3` · scope reviewed
 > A translated game plays `audio.voicesByLang[lang]` in place of `audio.voices`, under the same line ids.
 
 Since 4.4.0 `npm run assets` ships the clips of `voicesByLang` too (before, only `audio.voices` was encoded and a
@@ -124,18 +124,15 @@ Browsers refuse sound before the player's first gesture on the page. The engine 
 `touchend` or `keydown`; choosing New game or Continue on the title screen is one, so the first room's lines can be
 heard.
 
-A line the game has **no** clip for shows for its reading time. A line that **has** a clip which cannot play ends as
-soon as the clip gives up, without the reading time:
+A line the game has **no** clip for shows for its reading time. A line that **has** a clip which cannot play shows
+for its reading time too, as if it had no clip (since 4.5.5; before, its bubble closed at once):
 
 - before the first gesture;
 - with the sounds off in the pause menu, or the voice volume at 0 in Settings;
 - when the file fails to load or to play (missing from `public/assets/audio/voices/`, offline and not cached).
 
-> **Limit** · `voiced-line-without-sound`
-> In 4.4.0 a voiced line whose clip cannot play does not fall back to the reading time: the speech bubble closes at
-> once ([`src/engine/dom/speech.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/engine/dom/speech.ts)). A player who turns the sounds off in a voiced
-> game reads those lines only in a conversation's transcript and the screen reader's live region. Ship every clip you
-> declare.
+A clip that fails after a while leaves the rest of the reading time, not a whole one more. A clip that plays sets the
+line's length, and a tap still skips it ([`src/engine/dom/speech.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/src/engine/dom/speech.ts)).
 
 <a name="offline"></a>
 
@@ -269,10 +266,10 @@ on screen until the clip ends.
 
 ## References
 
-- [`src/engine/core/voice-key.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/engine/core/voice-key.ts), [`src/engine/tools/voices.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/engine/tools/voices.ts), [`tools/voices.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tools/voices.ts), [`src/engine/tools/validate/voices.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/engine/tools/validate/voices.ts)
-- [`src/engine/dom/audio.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/engine/dom/audio.ts) (the first gesture), [`src/engine/dom/offline.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/engine/dom/offline.ts)
+- [`src/engine/core/voice-key.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/src/engine/core/voice-key.ts), [`src/engine/tools/voices.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/src/engine/tools/voices.ts), [`tools/voices.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tools/voices.ts), [`src/engine/tools/validate/voices.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/src/engine/tools/validate/voices.ts)
+- [`src/engine/dom/audio.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/src/engine/dom/audio.ts) (the first gesture), [`src/engine/dom/offline.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/src/engine/dom/offline.ts)
 - ADR 0022 (voices by value), [Translations](EN-Create-Translations), [Heroes](EN-Create-Heroes)
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.voices.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.voices%20(en%2C%204.5.4))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.voices.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.voices%20(en%2C%204.5.5))

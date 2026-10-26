@@ -1,6 +1,6 @@
 # Governance
 
-> [Français](FR-Contribuer-Gouvernance) · Explanation · Published, reviewed by a person · Applies from: 4.4.0
+> [Français](FR-Contribuer-Gouvernance) · Explanation · Published, partly reviewed by a person · Applies from: 4.4.0
 
 Who decides in quest'n'click, how a decision is recorded, and what a person must do that no assistant or test can do
 for them. The project has one maintainer, @wanoo; most of its code is written by AI assistants and reviewed by
@@ -17,7 +17,7 @@ gates, by a second reading and by that maintainer.
 ## Why it works this way
 
 **One person decides, in writing.** The maintainer arbitrates every disagreement (D3). A decision is a dated line in
-[`docs/dev/DECISIONS.md`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/docs/dev/DECISIONS.md), written by the assistant who received it and never without a
+[`docs/dev/DECISIONS.md`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/docs/dev/DECISIONS.md), written by the assistant who received it and never without a
 human decision, with the maintainer's own words quoted, often in French with the English beside them. The exchange that
 leads to it lives in `docs/dev/LOG.md`, committed, in English (D3). A decision that would look surprising without its
 context also gets an architecture decision record in `docs/dev/adr/` ([Decisions and ADRs](EN-Contribute-Decisions)).
@@ -55,13 +55,13 @@ assistant never writes an approved carry attestation on its own. « tu peux sign
 | `tests/quality-baseline.json`, `tests/api-surface.json`, `docs/dev/mutants.json`, `vite.config.ts`, `.github/` | The maintainer, through `.github/CODEOWNERS` (the frozen behaviour, the public surface, the named mutation survivors, the coverage floors, the workflows) |
 | A plan, a release, a non-trivial branch | A second context, then the maintainer |
 | A field pass | The person who made it, then the maintainer, who closes its issue |
-| A translation pair or a claim's scope in the wiki | Recorded in `wiki/translations.json` / `wiki/reviews.json` with who read it, a person or an AI ([Writing documentation](EN-Contribute-Writing-Documentation#reviews)) |
+| A translation pair or a claim's scope in the wiki | Recorded in `wiki/translations.json` / `wiki/reviews.json` with who read it (on a branch, in its pending `changes/<slug>.acks.json`, folded in at the release), a person or an AI ([Writing documentation](EN-Contribute-Writing-Documentation#reviews)) |
 
 <a name="charter"></a>
 
 ## The charter of v3
 
-[`docs/dev/CHARTER.md`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/docs/dev/CHARTER.md) set the rules when v3 was co-developed by two AI assistants, Claude
+[`docs/dev/CHARTER.md`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/docs/dev/CHARTER.md) set the rules when v3 was co-developed by two AI assistants, Claude
 and Codex, with the maintainer arbitrating. Its rules, in short:
 
 1. **Roles**: two assistants, same rules; the human arbitrates, every disagreement ends as a line in `DECISIONS.md`.
@@ -100,10 +100,10 @@ and Codex, with the maintainer arbitrating. Its rules, in short:
 ## Decisions and ADRs
 
 - D3 (arbitration, the exchange in English), D9 (cadence), D12 (passes reported), D18 and D38 (what "stable" needs),
-  D30 and D37 (signatures), D50 (the documentation): [`docs/dev/DECISIONS.md`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/docs/dev/DECISIONS.md).
-- [ADR 0024](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/docs/dev/adr/0024-pass-surfaces-and-carry-attestations.md): a pass is bound to its surface, and
+  D30 and D37 (signatures), D50 (the documentation): [`docs/dev/DECISIONS.md`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/docs/dev/DECISIONS.md).
+- [ADR 0024](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/docs/dev/adr/0024-pass-surfaces-and-carry-attestations.md): a pass is bound to its surface, and
   carried only by a signed attestation.
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/contribute.governance.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.governance%20(en%2C%204.5.4))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/contribute.governance.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.governance%20(en%2C%204.5.5))

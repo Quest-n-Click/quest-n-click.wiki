@@ -24,12 +24,12 @@ repository", this is the difference it means.
 
 ## A created project
 
-`quest-n-click create <folder> ["Title"] [--engine=<npm spec>]` ([`cli/create.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/cli/create.mjs)) refuses a
+`quest-n-click create <folder> ["Title"] [--engine=<npm spec>]` ([`cli/create.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/cli/create.mjs)) refuses a
 folder that exists and is not empty, then writes:
 
 | Path | What |
 |---|---|
-| `game/` | the template game ([`games/_template`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/games/_template)), with `__ID__` and `__TITLE__` replaced; the template's own `tests/` is left out |
+| `game/` | the template game ([`games/_template`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/games/_template)), with `__ID__` and `__TITLE__` replaced; the template's own `tests/` is left out |
 | `game/provenance.json` | one entry saying every image is a placeholder drawn from shapes: a release refuses it until each file is replaced and reviewed (`npx quest-n-click provenance --lock`) |
 | `public/` | the page's icons, its preview image (`og.png`) and the full font the engine falls back to; `public/assets/` is written by `npm run assets`, not committed |
 | `package.json` | `"config": { "game": "<id>" }`, the dependency on the engine (`^<version>`, or `--engine`), and the scripts below |
@@ -100,7 +100,7 @@ game's `minigames`, `extraImages` (images to prepare even when no content refere
 ## Which scripts exist where
 
 A created project's `package.json` has eight scripts. Each calls the engine's command, `quest-n-click`, with the
-project's folder as the working folder ([`cli/quest-n-click.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/cli/quest-n-click.mjs)):
+project's folder as the working folder ([`cli/quest-n-click.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/cli/quest-n-click.mjs)):
 
 | In the created project | Runs | In the engine repository |
 |---|---|---|
@@ -195,4 +195,4 @@ game. Verb ids are free (the game's `verbs`); four have a meaning for the engine
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.project-layout.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.project-layout%20(en%2C%204.5.4))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.project-layout.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.project-layout%20(en%2C%204.5.5))

@@ -179,9 +179,9 @@ organisation `quest-n-click` owns the five scoped names; from 4.5.2 CI stages th
 - `npm run locks` (the Bridge's and connectors' locks, `scripts/locks/`; a lock that no longer fits stops `pack`)
 - [Install from the release archive](EN-Install-From-Archive), [Command line](EN-Reference-CLI),
   [npm packages](EN-Contribute-NPM-Packages)
-- [`scripts/pack.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/scripts/pack.mjs), [`scripts/fresh-install.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/scripts/fresh-install.mjs),
-  [`scripts/external-consumer.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/scripts/external-consumer.mjs)
+- [`scripts/pack.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/scripts/pack.mjs), [`scripts/fresh-install.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/scripts/fresh-install.mjs),
+  [`scripts/external-consumer.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/scripts/external-consumer.mjs)
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/install.package.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.package%20(en%2C%204.5.4))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/install.package.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.package%20(en%2C%204.5.5))

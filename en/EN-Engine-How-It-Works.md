@@ -22,7 +22,7 @@ particular game: a game is a content folder that the engine reads.
 
 - **In the engine repository**, games live in `games/<id>/`. The current game is, in this order: the `GAME`
   environment variable; else the game `.cache/game` points to (set by `npm run game` or `npm run new-game`); else
-  `package.json` → `"config": { "game" }`; else `demo` ([`tools/game.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tools/game.ts)).
+  `package.json` → `"config": { "game" }`; else `demo` ([`tools/game.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tools/game.ts)).
 - **In a created project** (the `quest-n-click` command), the game's sources are in the project's `game/` folder and
   the engine is the installed package, never written to.
 
@@ -32,13 +32,13 @@ See [Layout of a project](EN-Create-Project-Layout) and [The working loop](EN-Cr
 
 ## A game is data
 
-A game is a `GameDef` ([`src/engine/core/types.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/engine/core/types.ts), split by subject in
+A game is a `GameDef` ([`src/engine/core/types.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/src/engine/core/types.ts), split by subject in
 `src/engine/core/types/`): rooms, verbs, items, characters, rules (`{ verb, a, b, if, do }`), scripts, listeners,
 dialogues, a map, an ending. There is no function in it, so it can be validated
-([`src/engine/tools/validate.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/engine/tools/validate.ts), `npm run validate`), saved, diffed and solved
+([`src/engine/tools/validate.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/src/engine/tools/validate.ts), `npm run validate`), saved, diffed and solved
 (`npm run solve`). Code a game needs (a custom command, a minigame) is trusted code declared beside the content and
-reached by name ([`core/custom.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/engine/core/custom.ts), `src/engine/minigames/`).
-`compileGame` ([`src/engine/core/define.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/engine/core/define.ts)) freezes the content and gives every
+reached by name ([`core/custom.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/src/engine/core/custom.ts), `src/engine/minigames/`).
+`compileGame` ([`src/engine/core/define.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/src/engine/core/define.ts)) freezes the content and gives every
 rule, choice, topic, listener and script step a stable id: saves, sessions and the solver speak in those ids. See
 [Custom code](EN-Create-Custom-Code) and [File formats](EN-Engine-File-Formats).
 
@@ -46,10 +46,10 @@ rule, choice, topic, listener and script step a stable id: saves, sessions and t
 
 ## Bootstrap
 
-[`src/engine/boot.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/engine/boot.ts)
+[`src/engine/boot.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/src/engine/boot.ts)
 `bootGame({ game, layouts, manifest, minigames, commands, locales, version, dev, sw })` is what a page does to start a
 game: the language, the fonts, the verified save store (early errors are kept until the `App` can show them), the
-`App`, `window.__game`, the dev tools, the title, the service worker. [`src/main.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/main.ts) calls it; a
+`App`, `window.__game`, the dev tools, the title, the service worker. [`src/main.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/src/main.ts) calls it; a
 game that embeds the engine calls it too ([Upgrade notes, v3: a game that embeds the engine](EN-Install-Upgrade-Notes-V3#embedded-engine)). `pickLanguage`, `waitFonts` and
 `openStore` are exported for a page that needs another order. The full signature is on
 [Public API](EN-Engine-Public-API).
@@ -60,7 +60,7 @@ game that embeds the engine calls it too ([Upgrade notes, v3: a game that embeds
 
 - **Phone (touchscreen), landscape**: the scene on the left; on the right, a column with the 9 verbs in a 3×3 grid,
   the inventory over 3 columns, and the Map / Pause / Sound icons. The sentence shows at the bottom of the scene. The
-  column fits the screen's height inside the safe areas ([`dom/side-fit.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/engine/dom/side-fit.ts)): on a
+  column fits the screen's height inside the safe areas ([`dom/side-fit.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/src/engine/dom/side-fit.ts)): on a
   short screen the inventory's slots stop being square first, then the verbs come down to 44 px, and the icons always
   stay in sight.
 - **Desktop (a mouse, a screen of at least 720 × 450)**: the classic SCUMM layout. The scene takes the top; the
@@ -68,7 +68,7 @@ game that embeds the engine calls it too ([Upgrade notes, v3: a game that embeds
   right, the 3 icons in a column. Conversation choices and the place list take the spot of the verbs and the
   inventory.
 
-The choice is made automatically (`App.layout`, [`dom/shell.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/engine/dom/shell.ts)): the desktop layout
+The choice is made automatically (`App.layout`, [`dom/shell.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/src/engine/dom/shell.ts)): the desktop layout
 needs a fine pointer (`pointer: fine`) and a content box of at least 720 × 450 once the safe areas are taken out. It is
 made again whenever the window is resized.
 
@@ -76,19 +76,19 @@ made again whenever the window is resized.
 
 ## The scene: a model and a painter
 
-[`dom/room.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/engine/dom/room.ts) (`RoomView`) is the scene model of a room: who is where, which image of
+[`dom/room.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/src/engine/dom/room.ts) (`RoomView`) is the scene model of a room: who is where, which image of
 which pose, depth, walking, mouths and blinks, fades, the camera, and the hit test (the smallest visible target under
 the finger). It hands each entity to a painter as a finished sprite (`SpriteSpec` in
-[`dom/renderer.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/engine/dom/renderer.ts): image, feet position, size, depth, mirror, rotation, opacity,
+[`dom/renderer.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/src/engine/dom/renderer.ts): image, feet position, size, depth, mirror, rotation, opacity,
 glow, shadow) and never asks the painter anything back, so two painters cannot disagree on what a tap touches.
 
-**The DOM painter** ([`dom/render-dom.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/engine/dom/render-dom.ts)) is the reference (D10): an `<img>`
+**The DOM painter** ([`dom/render-dom.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/src/engine/dom/render-dom.ts)) is the reference (D10): an `<img>`
 per sprite, the z-index for depth, a CSS translation for the camera. `RoomView.still()` stops every animation on a
 fixed picture (first frames, mouths closed, the camera at rest): `npm run e2e:visual` compares each room of the sample
 game, still, with its reference in `tests/visual/demo/` (a CI gate; `--update` rewrites the references after a wanted
 change). The DOM painter draws layers, parallax and polygon occluders (the backdrop clipped at the occluder's depth).
 
-**The Canvas 2D painter** ([`dom/render-canvas.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/engine/dom/render-canvas.ts)): one `<canvas>` the size
+**The Canvas 2D painter** ([`dom/render-canvas.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/src/engine/dom/render-canvas.ts)): one `<canvas>` the size
 of the viewport, held in place while the room under it moves with the camera, repainted on the next frame after a
 change.
 
@@ -123,7 +123,7 @@ DOM, above the canvas.
 
 ADR 0011 and decision D21 (4.1.11): rendering is not a source of state. Three contracts carry it.
 
-**The scene frame.** [`scene/frame.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/engine/scene/frame.ts) `sceneFrame(state, layouts, anim)` is a pure
+**The scene frame.** [`scene/frame.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/src/engine/scene/frame.ts) `sceneFrame(state, layouts, anim)` is a pure
 function that returns an immutable `SceneFrame` in logical units: the camera; the layers (the backdrop, the stage
 layers, the occluders, the props); the characters (where they stand, which way they face, whether they speak or walk,
 their sprite); the targets with their hit polygons precomputed (the layout's polygon, else the box of what is drawn,
@@ -135,25 +135,25 @@ frame, so the semantic DOM layer (buttons, focus, keyboard, screen reader) follo
 states, to what it was before the frame existed.
 
 **The renderer.** `Renderer` (`mount`, `render(frame)`, `onIntent`, `unmount`) is what draws a frame. The DOM and
-Canvas painters are wrapped as one ([`dom/frame-renderer.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/engine/dom/frame-renderer.ts)): an unchanged
+Canvas painters are wrapped as one ([`dom/frame-renderer.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/src/engine/dom/frame-renderer.ts)): an unchanged
 frame is skipped by its hash, a new room is painted whole, a changed frame by its differences.
-[`scene/null-renderer.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/engine/scene/null-renderer.ts) draws nothing, for tests and headless runs. The
+[`scene/null-renderer.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/src/engine/scene/null-renderer.ts) draws nothing, for tests and headless runs. The
 render loop, the screen-to-scene conversion and the presentation animations (walk cycles, mouths, particles) belong
 to the renderer side; the engine knows no frame. A painter never imports the engine (`tests/boundaries.test.ts`).
 
 **Intentions.** An `Intent` is the only thing that goes back: `act` (a verb on a target, an item on it), `walk` (a
 point of the floor), `pick` (a choice), `skip`, `open` (the map, the bag, the menu). The input layer
-([`dom/input.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/engine/dom/input.ts)) makes them from taps, keys and clicks and gives them to the presenter
-([`dom/presenter.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/engine/dom/presenter.ts) `intent()`), which applies the engine's
-([`scene/intent.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/engine/scene/intent.ts)) and answers its own. `App` composes the engine, the presenter
+([`dom/input.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/src/engine/dom/input.ts)) makes them from taps, keys and clicks and gives them to the presenter
+([`dom/presenter.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/src/engine/dom/presenter.ts) `intent()`), which applies the engine's
+([`scene/intent.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/src/engine/scene/intent.ts)) and answers its own. `App` composes the engine, the presenter
 and the room view's renderer. The same clicks on the DOM and on the Canvas painter record the same session and the
 same journal, at device pixel ratios 1, 2 and 3, on a phone and a desktop screen, with and without reduced motion
 (`tests/dom/intent-equivalence.test.ts`).
 
-> **Guarantee** · `same-clicks-same-session` · referenced · executed on `47dccf1b4b15` · scope reviewed
+> **Guarantee** · `same-clicks-same-session` · referenced · executed on `301f199dc2e3` · scope reviewed
 > The same clicks on the DOM painter and on the Canvas painter record the same session and the same journal.
 
-**The semantic journal.** `Engine.journal` ([`core/journal.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/engine/core/journal.ts)) numbers what
+**The semantic journal.** `Engine.journal` ([`core/journal.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/src/engine/core/journal.ts)) numbers what
 happened, in ids:
 
 | Event | When |
@@ -175,7 +175,7 @@ not know is refused (it is not the interface's bus). `since(seq)` gives the even
 (`tests/journal.test.ts`: the sample game, the reference chapter, 200 generated games); a session file carries it,
 `npm run replay` prints it and fails when the replay's differs, and the dev panel lists the latest events.
 
-[`core/objectives.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/engine/core/objectives.ts) checks every objective's `done` at each save and just
+[`core/objectives.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/src/engine/core/objectives.ts) checks every objective's `done` at each save and just
 before an ending, and emits `objectiveCompleted` the first time one holds, never again in the session, after the flag
 that completed it and before the autosave's `saveMade`. A slot on `saveMade` and `loadMade` waits for a save that is
 part of the session. See [Chapters and objectives](EN-Create-Chapters).
@@ -184,7 +184,7 @@ part of the session. See [Chapters and objectives](EN-Create-Chapters).
 
 ## Walking and motions
 
-[`dom/walk.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/engine/dom/walk.ts) walks a character over its room's walk zones (`walkZones`: one polygon
+[`dom/walk.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/src/engine/dom/walk.ts) walks a character over its room's walk zones (`walkZones`: one polygon
 with holes each, its own depth scale and camera zoom) and the links between them (`walkLinks`: walk, stairs, ladder,
 jump, teleport, with a duration, an animation and a facing): the fewest links first, then the shortest path inside
 each zone.
@@ -192,13 +192,13 @@ each zone.
 - A link's condition is DSL (`RoomDef.stage.links[id].if`), read when the walk is planned. A closed link stops the
   walk at its foot with its `locked` line, and the action that asked for the walk still runs: `npm run lint` warns
   (`walk-link-gate`) when a rule behind such a walk does not check the condition itself.
-- The route between zones belongs to the core since 4.1.11 ([`core/motion.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/engine/core/motion.ts)
+- The route between zones belongs to the core since 4.1.11 ([`core/motion.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/src/engine/core/motion.ts)
   `zoneRoute`, pure: breadth first, a one-way link forward only, a closed link named as what blocks); the walker walks
   it.
 - `core/motion.ts` gives `launch`, `spring`, `path` and `follow` as closed forms of time: the same flight at any frame
   rate, nothing simulated, nothing logical inside. A character keeps where its motion ends, like `place`.
 - The Studio's Rooms tab draws masks, zones and their links on the backdrop
-  ([`src/studio/rooms-stage.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/studio/rooms-stage.ts)). The validator refuses a mask polygon that closes
+  ([`src/studio/rooms-stage.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/src/studio/rooms-stage.ts)). The validator refuses a mask polygon that closes
   no surface and, in a room of several zones, a zone no link joins.
 
 How to draw them: [Geometry](EN-Create-Geometry); when something is visible but cannot be reached:
@@ -208,7 +208,7 @@ How to draw them: [Geometry](EN-Create-Geometry); when something is visible but 
 
 ## Assets: one graph
 
-[`src/engine/core/asset-graph.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/engine/core/asset-graph.ts) says which files each part of the game
+[`src/engine/core/asset-graph.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/src/engine/core/asset-graph.ts) says which files each part of the game
 needs, from the content:
 
 - the title: backdrop, logo, music, video, the column's icons, the bag at the start;
@@ -227,9 +227,9 @@ the prediction.
 **Fonts.** The default fonts go through the bundler, with hashed names, so the service worker's precache takes them
 from the HTTP cache instead of downloading them again. The interface font, Galmuri11 (since 4.3.0), is a proportional
 pixel font close to the LucasArts dialogue fonts, shipped as a Latin subset (125 KB,
-[`tools/subset-font.py`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tools/subset-font.py)) with a `size-adjust` that gives its capitals the height
+[`tools/subset-font.py`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tools/subset-font.py)) with a `size-adjust` that gives its capitals the height
 DotGothic16's had. DotGothic16, the default until 4.2.5, stays behind every interface family (`fontStack` in
-[`dom/fonts.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/engine/dom/fonts.ts)): its own Latin subset (118 KB) answers the few symbols Galmuri11
+[`dom/fonts.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/src/engine/dom/fonts.ts)): its own Latin subset (118 KB) answers the few symbols Galmuri11
 lacks, and the full font (2 MB, mostly Japanese) is a face whose `unicode-range` covers only the rest, so a browser
 fetches it, and caches it, only for a character outside the subsets. See [Skin and fonts](EN-Create-Skin-And-Fonts).
 
@@ -237,13 +237,13 @@ fetches it, and caches it, only for a character outside the subsets. See [Skin a
 
 ## Music: a director and its stems
 
-[`dom/director.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/engine/dom/director.ts) plays a score (`audio.scores`, since 3.5) on Web Audio from
+[`dom/director.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/src/engine/dom/director.ts) plays a score (`audio.scores`, since 3.5) on Web Audio from
 decoded buffers: every stem starts at the same instant of the audio clock and loops over the same window, so they stay
 sample-locked; a change of the game's state moves stem gains on the next bar (or beat), crossfaded, scheduled ahead on
-the audio thread. [`core/score.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/engine/core/score.ts) decides what and when, without a sound card: the
+the audio thread. [`core/score.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/src/engine/core/score.ts) decides what and when, without a sound card: the
 mix per state, the grid through the loop, the ramps.
 
-**Stems or the single mix.** [`dom/audio.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/engine/dom/audio.ts) hands a scored track to the director
+**Stems or the single mix.** [`dom/audio.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/src/engine/dom/audio.ts) hands a scored track to the director
 where it fits: Web Audio, no Save-Data, more than 2 GB of memory and 2 cores; on a browser that does not tell its
 memory (Safari), only when the scores decode to 128 MB at most (`pcmBytes`). Elsewhere it plays the single mix with
 Howler. The URL parameter `?music=mix|stems` forces one. Voices and one-off tracks duck the score like the mix.
@@ -285,7 +285,7 @@ How to write a score: [Music in stems](EN-Create-Music).
 
 ## Cache and responsiveness
 
-**The service worker** (vite-plugin-pwa / Workbox, configured in [`vite.config.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/vite.config.ts)) keeps the
+**The service worker** (vite-plugin-pwa / Workbox, configured in [`vite.config.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/vite.config.ts)) keeps the
 app shell cached from the first visit. Images, sounds, videos and the full fonts are kept on first use (cache first),
 then served without the network; music is served in chunks (range requests) from the cache. The sealed ending's file
 (`data/`) is always requested from the network first. A new version never activates on its own: the game asks the
@@ -352,15 +352,15 @@ offline and renders a room never visited (Chromium; WebKit cannot navigate offli
 
 ## Decisions and ADRs
 
-- [ADR 0001, DOM renderer](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/docs/dev/adr/0001-dom-renderer.md)
-- [ADR 0002, declarative content](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/docs/dev/adr/0002-declarative-content.md)
-- [ADR 0011, scene frame, intents, journal](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/docs/dev/adr/0011-scene-frame-intents-journal.md) (D21)
-- [ADR 0012, Canvas backend](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/docs/dev/adr/0012-canvas-backend.md)
-- [ADR 0014, objectives](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/docs/dev/adr/0014-objectives.md)
-- [Decisions](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/docs/dev/DECISIONS.md) (D10: a Canvas painter beside the DOM reference, Phaser out)
+- [ADR 0001, DOM renderer](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/docs/dev/adr/0001-dom-renderer.md)
+- [ADR 0002, declarative content](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/docs/dev/adr/0002-declarative-content.md)
+- [ADR 0011, scene frame, intents, journal](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/docs/dev/adr/0011-scene-frame-intents-journal.md) (D21)
+- [ADR 0012, Canvas backend](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/docs/dev/adr/0012-canvas-backend.md)
+- [ADR 0014, objectives](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/docs/dev/adr/0014-objectives.md)
+- [Decisions](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/docs/dev/DECISIONS.md) (D10: a Canvas painter beside the DOM reference, Phaser out)
 - To write a game: [Your first game](EN-Create-First-Game); the commands: [npm scripts](EN-Reference-NPM-Scripts); the
   prompts for consistent art: [Images](EN-Create-Images).
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/engine.how-it-works.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20engine.how-it-works%20(en%2C%204.5.4))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/engine.how-it-works.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20engine.how-it-works%20(en%2C%204.5.5))

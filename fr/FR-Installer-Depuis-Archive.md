@@ -245,9 +245,9 @@ les remonte ou les imbrique (`scripts/studio-install-smoke.mjs`). Le déploiemen
 
 - [Prérequis](FR-Installer-Prerequis), [Référence du paquet](FR-Installer-Paquet), [Mettre à jour](FR-Installer-Mise-A-Jour)
 - [Votre premier jeu](FR-Creer-Premier-Jeu), [Jouer en ligne](FR-Demarrer-Jouer-En-Ligne)
-- [`cli/create.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/cli/create.mjs) (ce qu'écrit `create`), [`scripts/readme-quickstart.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/scripts/readme-quickstart.mjs)
+- [`cli/create.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/cli/create.mjs) (ce qu'écrit `create`), [`scripts/readme-quickstart.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/scripts/readme-quickstart.mjs)
   (le démarrage rapide rejoué par chaque candidat)
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/install.from-archive.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.from-archive%20(fr%2C%204.5.4))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/install.from-archive.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.from-archive%20(fr%2C%204.5.5))

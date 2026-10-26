@@ -1,6 +1,6 @@
 # Conventions
 
-> [Français](FR-Contribuer-Conventions) · Reference · Published, reviewed by a person · Applies from: 4.5.0
+> [Français](FR-Contribuer-Conventions) · Reference · Published, partly reviewed by a person · Applies from: 4.5.0
 
 The names, titles and files a contribution to the engine repository follows, so that issues, branches, pull requests
 and the CHANGELOG read the same way whoever wrote them. Each section is one convention, with what checks it.
@@ -106,9 +106,13 @@ npm run changes -- --check [--base=origin/main]
   fragment and without a CHANGELOG edit: `✖ this branch changes the code and carries no fragment: write
   changes/<slug>.md (### Fixed | ### Changes | ### Breaking, then the bullets)…`. CI's `check` job runs it on pull
   requests. A change to `docs/`, `wiki/` or `tests/` alone needs no fragment.
-- A heading other than the three (`### Added`, for instance) is refused: `a fragment's heading is one of ### Breaking |
-  ### Fixed | ### Changes`. Text before the first heading is refused too: `a fragment starts with its heading`.
-  Nothing is filed silently.
+- It also reads every fragment in `changes/`, the branch's and the others, as `--assemble` will (4.5.5, #335): a
+  heading other than the three (`### Added`, for instance), text before the first heading, or a `.log.md` that does
+  not open on `## <title>` is refused with its file and line: `✖ changes/<slug>.md:5: "### Fixes" is not a fragment
+  heading: ### Breaking | ### Fixed | ### Changes`. `--assemble` refuses the same, so a fragment the release would
+  stop on fails the pull request that adds it. Nothing is filed silently.
+- A bare `TODO(release)` in a fragment is refused too (4.5.5, #364): it would land in the CHANGELOG or the LOG as a
+  marker the release must write, and never could. Quote it in backticks, as code.
 - A release branch is the exception: it assembles the fragments and edits the CHANGELOG itself.
 - `changes/README.md` is not a fragment.
 
@@ -192,4 +196,4 @@ else is reviewed by the gates.
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/contribute.conventions.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.conventions%20(en%2C%204.5.4))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/contribute.conventions.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.conventions%20(en%2C%204.5.5))

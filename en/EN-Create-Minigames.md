@@ -4,7 +4,7 @@
 
 The engine ships eight minigames. A game plays one with the `minigame` command; when it ends, the commands in `then`
 run. This page lists each one, its gesture and its parameters, as the 4.4.0 code reads them
-([`src/engine/minigames/`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/engine/minigames)). To write your own, see
+([`src/engine/minigames/`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/src/engine/minigames)). To write your own, see
 [A custom minigame](EN-Create-Custom-Minigame).
 
 <details><summary>Audience, context, and the statuses of what this page rests on</summary>
@@ -20,7 +20,7 @@ run. This page lists each one, its gesture and its parameters, as the 4.4.0 code
 Each minigame declares its contract: `required` params, `textParams` (the player-visible strings, extracted for
 translation) and `bindings` (the params that name an image or a sound: `validate` checks they exist, e.g. `stroke`'s
 `sfx`, `cables`' `sfx.ring` / `sfx.stamp`, `scratch`'s `ticket` and `sfx`). Their metadata is in
-[`src/engine/minigames/meta.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/engine/minigames/meta.ts).
+[`src/engine/minigames/meta.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/src/engine/minigames/meta.ts).
 
 > Where the commands run: this page writes them for the engine repository (`npm run validate`, `npm run solve`,
 > with `GAME=<id>` in front for another game than the default). In a created project, the same tools are
@@ -187,4 +187,4 @@ prints it. Everything about it, its proof and the speedrun rules: [Remix](EN-Cre
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.minigames.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.minigames%20(en%2C%204.5.4))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.minigames.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.minigames%20(en%2C%204.5.5))

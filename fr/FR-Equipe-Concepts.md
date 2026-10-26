@@ -21,7 +21,7 @@ dire, pourquoi il existe, et où on le croise. Le code et l'interface sont en an
 Plusieurs personnes modifient une même copie vivante d'un jeu en même temps. Pour chaque changement, le serveur doit
 répondre à trois questions : est-il bien arrivé (et une seule fois), quelle version chacun regarde-t-il, et qui a le
 droit d'écrire quoi en ce moment. Chaque concept ci-dessous répond à l'une d'elles
-([ADR 0025](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/docs/dev/adr/0025-studio-server.md)).
+([ADR 0025](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/docs/dev/adr/0025-studio-server.md)).
 
 <a name="transaction"></a>
 
@@ -55,7 +55,7 @@ La **révision de base** est celle qu'un éditeur a lue avant d'écrire. Le Stud
 ## Pan
 
 Chaque fichier du jeu appartient à exactement un **pan**, décidé par son chemin
-([`studio-server/src/ops/spans.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/studio-server/src/ops/spans.ts)) :
+([`studio-server/src/ops/spans.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/studio-server/src/ops/spans.ts)) :
 
 | Pan | Fichiers |
 |---|---|
@@ -162,10 +162,10 @@ complète est dans [Rôles et actions](FR-Equipe-Roles).
 
 ## Décisions et ADR
 
-- [ADR 0025](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/docs/dev/adr/0025-studio-server.md) : transactions, un propriétaire par fichier, révisions.
-- [ADR 0026](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/docs/dev/adr/0026-saves-across-revisions.md) : les sauvegardes d'une révision à l'autre.
+- [ADR 0025](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/docs/dev/adr/0025-studio-server.md) : transactions, un propriétaire par fichier, révisions.
+- [ADR 0026](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/docs/dev/adr/0026-saves-across-revisions.md) : les sauvegardes d'une révision à l'autre.
 - [Ce qui tourne où](FR-Equipe-Ce-Qui-Tourne-Ou) : les morceaux qui portent tout cela.
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/team.concepts.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20team.concepts%20(fr%2C%204.5.4))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/team.concepts.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20team.concepts%20(fr%2C%204.5.5))

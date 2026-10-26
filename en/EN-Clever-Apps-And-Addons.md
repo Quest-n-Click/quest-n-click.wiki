@@ -165,9 +165,9 @@ Nothing holds data yet. Delete what you created with `clever addon delete` and `
   [`CELLAR_ADDON_KEY_SECRET`](EN-Reference-Environment-Variables#cellar-addon-key-secret),
   [`APP_FOLDER`](EN-Reference-Environment-Variables#app-folder).
 - Next: [Domains and TLS](EN-Clever-Domains-And-TLS), then [Configuration](EN-Clever-Configuration).
-- The measures: [`docs/dev/QUALIF-4.2.3-REFERENCE.md`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/docs/dev/QUALIF-4.2.3-REFERENCE.md); the runtime:
-  [`docs/dev/SPIKE-4.2.1-CLEVER.md`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/docs/dev/SPIKE-4.2.1-CLEVER.md).
+- The measures: [`docs/dev/QUALIF-4.2.3-REFERENCE.md`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/docs/dev/QUALIF-4.2.3-REFERENCE.md); the runtime:
+  [`docs/dev/SPIKE-4.2.1-CLEVER.md`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/docs/dev/SPIKE-4.2.1-CLEVER.md).
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/clever.apps-addons.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20clever.apps-addons%20(en%2C%204.5.4))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/clever.apps-addons.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20clever.apps-addons%20(en%2C%204.5.5))

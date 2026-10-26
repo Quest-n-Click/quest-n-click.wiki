@@ -4,7 +4,7 @@
 
 Chaque outil qu’un assistant IA peut appeler sur un jeu quest-n-click : le serveur MCP local, le MCP distant d’un Studio
 hébergé et l’Assistant du Studio servent tous le même registre,
-[`tools/studio/tools.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tools/studio/tools.ts). Les sections des outils ci-dessous sont générées depuis ce
+[`tools/studio/tools.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tools/studio/tools.ts). Les sections des outils ci-dessous sont générées depuis ce
 registre (`npm run wiki -- generate studio.mcp-tools`) ; le client MCP, lui, reçoit la description anglaise du code.
 
 <details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
@@ -22,7 +22,7 @@ registre (`npm run wiki -- generate studio.mcp-tools`) ; le client MCP, lui, re�
 - **Serveur MCP local, dépôt du moteur.** Depuis la racine du dépôt du moteur, `npm run -s mcp` lance le serveur sur
   stdio pour le jeu courant (`GAME=<id>`, ou `GAME_DIR=<dossier>` ; par défaut `package.json` → `config.game`). Son nom
   de serveur est `quest-n-click` ; il utilise le SDK `@modelcontextprotocol/sdk` 1.x
-  ([`tools/mcp/server.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tools/mcp/server.ts)). Mettez `-s` dans la configuration d’un client : sans lui, npm
+  ([`tools/mcp/server.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tools/mcp/server.ts)). Mettez `-s` dans la configuration d’un client : sans lui, npm
   écrit sa bannière `> quest-n-click mcp` sur stdout, ce que les clients stricts refusent. La configuration de chaque
   client : [studio.mcp-setup](FR-Studio-Configurer-MCP).
 - **Serveur MCP local, projet créé.** Depuis le dossier du projet, `npx quest-n-click mcp` (la commande
@@ -55,9 +55,9 @@ serveur continue de tourner.
 
 | Backend | Outils absents |
 |---|---|
-| Serveur local (`npm run mcp`, `quest-n-click mcp`, l’Assistant du serveur de dev) : [`tools/studio/backend.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tools/studio/backend.ts) | aucun |
-| Un Studio hébergé (`npm run mcp -- --server <url>`, `/mcp`) : [`tools/studio/http-backend.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tools/studio/http-backend.ts) | `screenshot`, `search_docs`, `list_docs`, `read_doc`, `run_tests`, `asset_prompts`, `speedrun_verify` |
-| L’Assistant de la démo, dans le navigateur : [`src/studio/assistant.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/studio/assistant.ts) | chaque outil qui requiert une capacité, sauf les outils de documentation quand l’instantané de la démo contient les pages ; `set_value` répond qu’il lui faut le serveur de dev |
+| Serveur local (`npm run mcp`, `quest-n-click mcp`, l’Assistant du serveur de dev) : [`tools/studio/backend.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tools/studio/backend.ts) | aucun |
+| Un Studio hébergé (`npm run mcp -- --server <url>`, `/mcp`) : [`tools/studio/http-backend.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tools/studio/http-backend.ts) | `screenshot`, `search_docs`, `list_docs`, `read_doc`, `run_tests`, `asset_prompts`, `speedrun_verify` |
+| L’Assistant de la démo, dans le navigateur : [`src/studio/assistant.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/src/studio/assistant.ts) | chaque outil qui requiert une capacité, sauf les outils de documentation quand l’instantané de la démo contient les pages ; `set_value` répond qu’il lui faut le serveur de dev |
 
 > **Limite** · `demo-writes`
 > Dans la démo, les outils n’écrivent que dans la copie du visiteur, dans son navigateur, et `set_value` est refusé :
@@ -535,4 +535,4 @@ Le serveur local donne aussi deux ressources, en JSON : `webscumm://game` (comme
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/studio.mcp-tools.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.mcp-tools%20(fr%2C%204.5.4))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/studio.mcp-tools.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.mcp-tools%20(fr%2C%204.5.5))

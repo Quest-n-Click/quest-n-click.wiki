@@ -1004,6 +1004,7 @@
 - `PWD` → [Environment variables](EN-Reference-Environment-Variables)
 - `Python 3` → [Requirements](EN-Install-Requirements)
 - `PYTHON` → [Environment variables](EN-Reference-Environment-Variables)
+- `QNC_RELEASE_CLOCK` → [Environment variables](EN-Reference-Environment-Variables)
 - `QUALIFY_APP` → [Environment variables](EN-Reference-Environment-Variables)
 - `QUALIFY_BUILD` → [Environment variables](EN-Reference-Environment-Variables)
 - `QUALIFY_DATA` → [Environment variables](EN-Reference-Environment-Variables)

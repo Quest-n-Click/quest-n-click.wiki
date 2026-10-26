@@ -1,6 +1,6 @@
 # Conditions
 
-> [English](EN-Create-Conditions) · Référence · Publiée, relue par une personne · S'applique depuis : 4.3.0
+> [English](EN-Create-Conditions) · Référence · Publiée, relue en partie par une personne · S'applique depuis : 4.3.0
 
 Une condition est une donnée : une chaîne pour un drapeau, un objet pour le reste, imbriqués avec `not`, `all` et
 `any`. Les règles (`if`), les commandes `if`, les sorties, les sujets, les indices (`until`), `visible`, les scripts
@@ -33,7 +33,7 @@ prennent tous une. La forme exacte de chaque condition est aussi dans la [réfé
 | `{ actorIn: ['grandpa', 'house'] }` | le personnage mobile est dans cette salle ([faire bouger les personnages](FR-Creer-Deplacer-Personnages)). |
 | `{ player: 'laverne' }` | ce personnage est celui que le joueur contrôle maintenant ([héros](FR-Creer-Heros)). |
 
-Le code est [`src/engine/core/cond.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/engine/core/cond.ts). L'explication de règle du Studio montre quelle
+Le code est [`src/engine/core/cond.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/src/engine/core/cond.ts). L'explication de règle du Studio montre quelle
 partie d'une condition échoue, et pourquoi ([explication de règle](FR-Studio-Explication-Des-Regles)).
 
 ```room-example
@@ -72,18 +72,19 @@ partie d'une condition échoue, et pourquoi ([explication de règle](FR-Studio-E
 
 `{ seen: clé }` lit ce que la sauvegarde retient de ce qui n'arrive qu'une fois : un sujet entendu, un écouteur `once`
 déclenché, une option `once` choisie. Dans un jeu en schéma 3, les clés sont faites des ids stables
-([`src/engine/core/keys.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/engine/core/keys.ts)) :
+([`src/engine/core/keys.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/src/engine/core/keys.ts)) :
 
 | Chose | Clé en schéma 3 | Clé sans ids (schéma 2) |
 |---|---|---|
 | Un sujet de conversation | `topic.<id du sujet>` | `<salle>.<acteur>.<index>` (par exemple `house.grandma.0`) |
 | Un écouteur `once` | `event.<id de l'écouteur>` | `event.<salle ou game>.<index>` |
 | Une option `once` d'un `choice` | `choice.<id de l'option>` | `choice.<salle>.<texte>` |
+| Un signal Reality appliqué une fois | `reality.<id du signal>` | la même |
 
-> **Limite** · `seen-key-v3`
-> Dans un jeu en schéma 3, `{ seen: 'house.grandma.0' }` (la forme par position que montraient d'anciennes pages)
-> n'est jamais vraie : un sujet qui a un id est noté `topic.<id>`. Le validateur ne vérifie pas les clés de `seen` :
-> une clé fausse est fausse en silence.
+`npm run validate` refuse une clé `seen` que rien n'enregistre : une clé fausse n'est jamais fausse en silence. Quand
+la clé est l'ancienne place d'une chose qui a maintenant un id (dans un jeu en schéma 3, `{ seen: 'house.grandma.0' }`,
+la forme par position que montraient d'anciennes pages), l'erreur donne la clé à écrire (`topic.<id>`). Les clés
+qu'un checkpoint marque comme vues sont vérifiées de la même façon.
 
 <a name="flags"></a>
 
@@ -101,10 +102,10 @@ gardé) : le journal ne reprend jamais un objectif accompli ([chapitres et objec
 
 ## Identifiants liés
 
-- `Cond` dans [`src/engine/core/types/content.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/engine/core/types/content.ts) ; `check` et `explainCond`
+- `Cond` dans [`src/engine/core/types/content.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/src/engine/core/types/content.ts) ; `check` et `explainCond`
   dans `cond.ts`.
 - [Réactions](FR-Creer-Reactions), [commandes](FR-Creer-Commandes-Du-Jeu), [la référence du DSL](FR-Creer-Reference-DSL).
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.conditions.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.conditions%20(fr%2C%204.5.4))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.conditions.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.conditions%20(fr%2C%204.5.5))

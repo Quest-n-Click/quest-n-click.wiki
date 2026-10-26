@@ -1,6 +1,6 @@
 # Mutation testing
 
-> [Français](FR-Contribuer-Tests-De-Mutation) · How-to + explanation · Published, reviewed by a person · Applies from: 4.3.1
+> [Français](FR-Contribuer-Tests-De-Mutation) · How-to + explanation · Published, partly reviewed by a person · Applies from: 4.3.1
 
 Lines run by a test are not a proof: mutation testing asks whether the tests tell a right result from a wrong one. This
 page says how quest'n'click does it, and what to do when a mutant survives your change.
@@ -27,7 +27,7 @@ Each mutant changes one thing in a source file: a comparison or a logical operat
 run against it, and one of them must fail. A mutant that survives is a **missing test**, or an **equivalent mutant**
 that no input can tell from the original.
 
-The tool is [`tools/mutate.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tools/mutate.ts), written for the project in 4.1.0 "Clarity": Stryker 10 did not
+The tool is [`tools/mutate.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tools/mutate.ts), written for the project in 4.1.0 "Clarity": Stryker 10 did not
 activate its mutants under Vitest here (739 of 749 survived, an emptied block included), so each mutant is run as plain
 source. The file is restored after each mutant, and on exit (Ctrl-C included).
 
@@ -57,7 +57,7 @@ terms since 4.1.20; thirteen gated sets as of 4.4.0.
 | `studio-workshop` | personal undo, health by revision, previews, builds, prepared assets, backup, journal shipped and collection | 4.2.3 |
 | `voices` | voices by value: a line's clip keys, the recording table and its CSV, the validator's check; the solver's sentences | 4.3.1 |
 
-The sets and the test files that judge each one are in [`tools/mutation-sets.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tools/mutation-sets.ts)
+The sets and the test files that judge each one are in [`tools/mutation-sets.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tools/mutation-sets.ts)
 (`SETS`, `TESTS`, `GATED`); `MEASURED` (sets that report without gating) is empty since 4.2.1. Where each runs is in
 [Which tests run when](EN-Contribute-Which-Tests-Run-When#suites): a pull request labelled `full-ci`, every night (from scratch),
 the candidate and the release.
@@ -167,7 +167,9 @@ The tool writes the source file it mutates: do not edit it while a run is going.
 ## Expected result, and how to check it
 
 `✔ n/m mutants killed, k survivors explained, 0 not; report in .cache/mutation/…`, and exit code 0. In CI, the set's
-`mutation (<set>)` jobs and `mutation-merge` are green.
+`mutation (<set>)` jobs and `mutation-merge` are green. On `main`, a shard's report is cached under its set's input
+hash: the nightly saves each shard it measured fresh and passed, the candidate restores it and runs again only the
+shards whose inputs moved since (4.5.5).
 
 <a name="common-errors"></a>
 
@@ -201,12 +203,12 @@ modified; `git restore <file>` puts it back.
 
 ## References
 
-- [`docs/dev/MUTANTS.md`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/docs/dev/MUTANTS.md), the named survivors explained;
-  [`docs/dev/mutants.json`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/docs/dev/mutants.json), the list the gate reads.
-- [`tools/mutate.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tools/mutate.ts), [`tools/mutation-sets.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tools/mutation-sets.ts),
-  [`tools/mutation-shards.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tools/mutation-shards.ts), [`vitest.mutation.config.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/vitest.mutation.config.ts).
+- [`docs/dev/MUTANTS.md`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/docs/dev/MUTANTS.md), the named survivors explained;
+  [`docs/dev/mutants.json`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/docs/dev/mutants.json), the list the gate reads.
+- [`tools/mutate.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tools/mutate.ts), [`tools/mutation-sets.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tools/mutation-sets.ts),
+  [`tools/mutation-shards.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tools/mutation-shards.ts), [`vitest.mutation.config.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/vitest.mutation.config.ts).
 - [The coverage ratchet](EN-Contribute-Coverage-Ratchet), [CI explained](EN-Contribute-CI).
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/contribute.mutation-testing.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.mutation-testing%20(en%2C%204.5.4))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/contribute.mutation-testing.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.mutation-testing%20(en%2C%204.5.5))

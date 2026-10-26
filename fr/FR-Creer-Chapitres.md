@@ -147,7 +147,7 @@ entrées) et la version des règles. `validate` le vérifie ; le guide est
 
 Pourquoi les objectifs sont une primitive à part (un checkpoint est un point de départ, un drapeau dit un fait, aucun
 ne dit qu’un joueur a fini quelque chose) et quand le moteur les accomplit :
-[ADR 0014](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/docs/dev/adr/0014-objectives.md).
+[ADR 0014](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/docs/dev/adr/0014-objectives.md).
 
 <a name="related"></a>
 
@@ -160,4 +160,4 @@ ne dit qu’un joueur a fini quelque chose) et quand le moteur les accomplit :
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.chapters.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.chapters%20(fr%2C%204.5.4))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.chapters.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.chapters%20(fr%2C%204.5.5))

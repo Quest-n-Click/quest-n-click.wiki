@@ -1,6 +1,6 @@
 # Voix : par langue et par héros
 
-> [English](EN-Create-Voices) · Procédure + référence + explication · Publiée, relue par une personne · S'applique depuis : 4.4.0
+> [English](EN-Create-Voices) · Procédure + référence + explication · Publiée, relue en partie par une personne · S'applique depuis : 4.4.0
 
 Une réplique dite joue un clip enregistré quand le jeu en a un pour elle. Cette page explique comment une réplique
 trouve son clip, comment un jeu traduit reçoit ses propres enregistrements, comment une réplique dont les mots changent
@@ -29,7 +29,7 @@ renvoie.
 Les fichiers sont dans `games/<id>/audio/voice/` dans le dépôt du moteur, `game/audio/voice/` dans un projet créé ;
 `npm run assets` les encode (64 kb/s, mono) dans `public/assets/audio/voices/`.
 
-> **Garantie** · `voice-keyed-then-plain` · référencée · exécutée sur `47dccf1b4b15` · portée relue
+> **Garantie** · `voice-keyed-then-plain` · référencée · exécutée sur `301f199dc2e3` · portée relue
 > Une réplique à aiguillages joue son clip par valeur pour les flags tels qu’ils sont, sinon son id seul.
 
 Avec un flag pas encore posé, elle joue l’id seul.
@@ -69,7 +69,7 @@ le joueur ([Traductions](FR-Creer-Traductions)) :
 > manque n’est pas dite dans la langue du jeu ; elle s’affiche pour son temps de lecture. Enregistrez toutes les
 > répliques de cette langue, ou laissez la langue sans table.
 
-> **Garantie** · `voices-by-language` · référencée · exécutée sur `47dccf1b4b15` · portée relue
+> **Garantie** · `voices-by-language` · référencée · exécutée sur `301f199dc2e3` · portée relue
 > Un jeu traduit joue `audio.voicesByLang[lang]` à la place de `audio.voices`, sous les mêmes ids de répliques.
 
 Depuis la 4.4.0, `npm run assets` publie aussi les clips de `voicesByLang` (avant, seul `audio.voices` était encodé et
@@ -131,18 +131,17 @@ Les navigateurs refusent le son avant le premier geste du joueur sur la page. Le
 répliques du premier lieu peuvent s’entendre.
 
 Une réplique pour laquelle le jeu n’a **pas** de clip s’affiche pour son temps de lecture. Une réplique qui **a** un
-clip qui ne peut pas jouer se termine dès que le clip renonce, sans temps de lecture :
+clip qui ne peut pas jouer s’affiche aussi pour son temps de lecture, comme si elle n’avait pas de clip (depuis 4.5.5 ;
+avant, sa bulle se fermait aussitôt) :
 
 - avant le premier geste ;
 - avec les sons coupés dans le menu pause, ou le volume des voix à 0 dans Réglages ;
 - quand le fichier ne se charge pas ou ne joue pas (absent de `public/assets/audio/voices/`, hors ligne et pas en
   cache).
 
-> **Limite** · `voiced-line-without-sound`
-> En 4.4.0, une réplique doublée dont le clip ne peut pas jouer ne retombe pas sur le temps de lecture : la bulle se
-> ferme aussitôt ([`src/engine/dom/speech.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/engine/dom/speech.ts)). Un joueur qui coupe les sons dans un
-> jeu doublé ne lit ces répliques que dans la transcription d’une conversation et la zone annoncée par le lecteur
-> d’écran. Livrez chaque clip que vous déclarez.
+Un clip qui échoue au bout d’un moment laisse le reste du temps de lecture, pas un temps entier de plus. Un clip qui
+joue donne sa durée à la réplique, et un toucher la passe toujours
+([`src/engine/dom/speech.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/src/engine/dom/speech.ts)).
 
 <a name="offline"></a>
 
@@ -277,10 +276,10 @@ et `git checkout -- <fichier>` l’annule. `npm run voices -- status` et `export
 
 ## Références
 
-- [`src/engine/core/voice-key.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/engine/core/voice-key.ts), [`src/engine/tools/voices.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/engine/tools/voices.ts), [`tools/voices.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/tools/voices.ts), [`src/engine/tools/validate/voices.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/engine/tools/validate/voices.ts)
-- [`src/engine/dom/audio.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/engine/dom/audio.ts) (le premier geste), [`src/engine/dom/offline.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/47dccf1b4b157d628605f87d7a89ba0270ad4283/src/engine/dom/offline.ts)
+- [`src/engine/core/voice-key.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/src/engine/core/voice-key.ts), [`src/engine/tools/voices.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/src/engine/tools/voices.ts), [`tools/voices.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tools/voices.ts), [`src/engine/tools/validate/voices.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/src/engine/tools/validate/voices.ts)
+- [`src/engine/dom/audio.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/src/engine/dom/audio.ts) (le premier geste), [`src/engine/dom/offline.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/src/engine/dom/offline.ts)
 - ADR 0022 (les voix par valeur), [Traductions](FR-Creer-Traductions), [Héros](FR-Creer-Heros)
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.voices.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.voices%20(fr%2C%204.5.4))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.voices.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.voices%20(fr%2C%204.5.5))
