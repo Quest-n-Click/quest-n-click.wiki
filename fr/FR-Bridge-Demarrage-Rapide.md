@@ -237,4 +237,4 @@ the garden, a lamp glows. ». Chaque connecteur a sa page : [Telnet](FR-Bridge-C
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/bridge.quick-start.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20bridge.quick-start%20(fr%2C%204.5.5))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/bridge.quick-start.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20bridge.quick-start%20(fr%2C%204.5.6))

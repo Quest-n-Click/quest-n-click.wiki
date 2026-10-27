@@ -3,7 +3,7 @@
 > [Français](FR-Studio-Outils-MCP) · Reference · Published, reviewed by a person · Applies from: 4.5.0
 
 Every tool an AI assistant can call on a quest-n-click game: the local MCP server, the remote MCP of a hosted Studio
-and the Studio's Assistant all serve the same registry, [`tools/studio/tools.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tools/studio/tools.ts). The
+and the Studio's Assistant all serve the same registry, [`tools/studio/tools.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/tools/studio/tools.ts). The
 tool sections below are generated from that registry (`npm run wiki -- generate studio.mcp-tools`): the English text is
 the description an MCP client receives, word for word.
 
@@ -22,7 +22,7 @@ the description an MCP client receives, word for word.
 - **Local MCP server, engine repository.** From the root of the engine repository, `npm run -s mcp` starts the server
   over stdio for the current game (`GAME=<id>`, or `GAME_DIR=<folder>`; by default `package.json` → `config.game`).
   Its server name is `quest-n-click`; it uses the SDK `@modelcontextprotocol/sdk` 1.x
-  ([`tools/mcp/server.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tools/mcp/server.ts)). Use `-s` in a client's configuration: without it, npm prints its
+  ([`tools/mcp/server.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/tools/mcp/server.ts)). Use `-s` in a client's configuration: without it, npm prints its
   `> quest-n-click mcp` banner on stdout, and strict clients reject it. Setting up each client:
   [studio.mcp-setup](EN-Studio-MCP-Setup).
 - **Local MCP server, created project.** From the project's folder, `npx quest-n-click mcp` (the
@@ -53,9 +53,9 @@ broken edit…) is a tool error with its message, never a crash: the server keep
 
 | Backend | Tools left out |
 |---|---|
-| Local server (`npm run mcp`, `quest-n-click mcp`, the dev server's Assistant): [`tools/studio/backend.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tools/studio/backend.ts) | none |
-| A hosted Studio (`npm run mcp -- --server <url>`, `/mcp`): [`tools/studio/http-backend.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tools/studio/http-backend.ts) | `screenshot`, `search_docs`, `list_docs`, `read_doc`, `run_tests`, `asset_prompts`, `speedrun_verify` |
-| The demo's Assistant, in the browser: [`src/studio/assistant.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/src/studio/assistant.ts) | every tool that needs an ability, except the documentation tools when the demo's snapshot holds the pages; `set_value` answers that it needs the dev server |
+| Local server (`npm run mcp`, `quest-n-click mcp`, the dev server's Assistant): [`tools/studio/backend.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/tools/studio/backend.ts) | none |
+| A hosted Studio (`npm run mcp -- --server <url>`, `/mcp`): [`tools/studio/http-backend.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/tools/studio/http-backend.ts) | `screenshot`, `search_docs`, `list_docs`, `read_doc`, `run_tests`, `asset_prompts`, `speedrun_verify` |
+| The demo's Assistant, in the browser: [`src/studio/assistant.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/src/studio/assistant.ts) | every tool that needs an ability, except the documentation tools when the demo's snapshot holds the pages; `set_value` answers that it needs the dev server |
 
 > **Limit** · `demo-writes`
 > In the demo, the tools write to the visitor's copy in the browser only, and `set_value` is refused: structured
@@ -532,4 +532,4 @@ The local server also gives two resources, as JSON: `webscumm://game` (the same 
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/studio.mcp-tools.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.mcp-tools%20(en%2C%204.5.5))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/studio.mcp-tools.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.mcp-tools%20(en%2C%204.5.6))

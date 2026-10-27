@@ -107,7 +107,7 @@ membres ni invitations.
   `invitation-refused` avec la raison (`the invitation is not valid`, `the invitation is for another verified email`,
   ou `the last owner stays an owner`).
 
-> **Garantie** · `invitation-once-verified-email` · référencée · exécutée sur `301f199dc2e3` · portée relue
+> **Garantie** · `invitation-once-verified-email` · référencée · exécutée sur `b44e7ba85533` · portée relue
 > Une invitation ne sert qu'une fois, et seulement à une personne dont l'email vérifié est celui qu'elle nomme.
 
 > **Limite** · `invitation-no-revoke`
@@ -147,9 +147,9 @@ n'aurait pas dû entrer se retire au même endroit.
 ## Références
 
 - [Rôles et actions](FR-Equipe-Roles), [Gérer les membres](FR-Equipe-Membres).
-- [`studio-server/src/server/auth/store.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/studio-server/src/server/auth/store.ts) (`invite`, `accept`).
-- [ADR 0027](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/docs/dev/adr/0027-studio-oidc-sessions-tokens.md).
+- [`studio-server/src/server/auth/store.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/studio-server/src/server/auth/store.ts) (`invite`, `accept`).
+- [ADR 0027](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/docs/dev/adr/0027-studio-oidc-sessions-tokens.md).
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/team.invitations.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20team.invitations%20(fr%2C%204.5.5))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/team.invitations.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20team.invitations%20(fr%2C%204.5.6))

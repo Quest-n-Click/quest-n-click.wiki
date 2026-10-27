@@ -1,6 +1,6 @@
 # Upgrade notes: v2 to v3
 
-> [Français](FR-Installer-Notes-Mise-A-Jour-V2-Vers-V3) · Reference · Published, reviewed by a person · Applies from: 3.0.0
+> [Français](FR-Installer-Notes-Mise-A-Jour-V2-Vers-V3) · Reference · Published, partly reviewed by a person · Applies from: 3.0.0
 
 These are the notes written for 3.0.0, when v3 broke the authoring contract once (authoring schema 2 to 3). They are
 kept, unchanged, for a game still on authoring schema 2: a game written before 3.0.0, or a 4.1.x game that never
@@ -60,7 +60,10 @@ It names things after their content (`house.open-pantry`, `house.grandma.where-i
 `house.open-pantry.once`, `clock.wait`), uniquely across the game, deterministically. What it needs on every room
 and game `Rule`, `TalkTopic`, `Choice`, `EventRule`, `once` / `nth` / `cycle` / `random` block: an `id`; on every
 script: one `stepIds` entry per top-level command. Lists built by code (a spread, a `.map(...)`) are skipped and
-reported with the id the engine expects: add it in the generator. Then the three lines by hand in `game.ts`:
+reported with the id the engine expects: add it in the generator. In the same sources, a `{ seen: key }` condition
+or a checkpoint's `seen` key that names the old place of one of them (`house.grandma.0`, `event.house.2`,
+`choice.house.<text>`) becomes the key the engine records once it has an id (`topic.<id>`, `event.<id>`,
+`choice.<id>`), the pair `renameSeen` gives the saves; the dry run lists each one. Then the three lines by hand in `game.ts`:
 `schemaVersion: 3`, `saveVersion` + 1, `migrations: [idsMigration]` with `import idsMigration from
 './ids.migration.json'`. `npm run validate` refuses a v3 game with a missing or duplicate id; `npm run ids` can run
 again at any time (it never renames twice). Generated exit rules receive deterministic ids automatically.
@@ -174,4 +177,4 @@ verdict (`Witness status:` / `Proof status:`), everything else is unchanged.
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/install.upgrade-notes-v2-to-v3.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.upgrade-notes-v2-to-v3%20(en%2C%204.5.5))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/install.upgrade-notes-v2-to-v3.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.upgrade-notes-v2-to-v3%20(en%2C%204.5.6))

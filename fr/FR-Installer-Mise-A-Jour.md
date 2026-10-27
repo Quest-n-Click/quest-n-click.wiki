@@ -18,13 +18,13 @@ dépôt du moteur et pour un jeu sur un Studio hébergé.
 
 ```bash
 # dans le projet créé
-npm install https://github.com/Quest-n-Click/quest-n-click/releases/download/v<version>/quest-n-click-<version>.tgz
+npm install @quest-n-click/engine@<version>
 npx quest-n-click migrate
 npm run verify
 ```
 
-Une fois le moteur sur npm, la première ligne devient `npm install @quest-n-click/engine@<version>`. Lisez d'abord les notes de
-mise à jour de chaque version franchie ; le reste de cette page est la même procédure avec ses vérifications.
+Sans le registre, la première ligne installe plutôt l'archive de la release (étape 2). Lisez d'abord les notes de mise
+à jour de chaque version franchie ; le reste de cette page est la même procédure avec ses vérifications.
 
 <a name="what-you-get"></a>
 
@@ -76,15 +76,16 @@ Dans le dossier du projet créé, sur votre machine.
    ```
 
 <!-- step: install-new-engine -->
-2. Installez le nouveau moteur, depuis npm à partir de la 4.5.2 (`npm install @quest-n-click/engine@<version>`,
-   [Installer depuis npm](FR-Installer-Depuis-NPM)) ou depuis l'archive de la release :
+2. Installez le nouveau moteur depuis npm ([Installer depuis npm](FR-Installer-Depuis-NPM)) :
 
    ```bash
    # dans le projet créé
-   npm install https://github.com/Quest-n-Click/quest-n-click/releases/download/v4.4.0/quest-n-click-4.4.0.tgz
+   npm install @quest-n-click/engine@<version>
    ```
 
-   Une fois le moteur sur npm, cette étape devient `npm install @quest-n-click/engine@<version>`.
+   Ou depuis l'archive de sa release, pour une version d'avant la 4.5.2 ou sans le registre
+   ([Installer depuis l'archive de la release](FR-Installer-Depuis-Archive)) :
+   `npm install https://github.com/Quest-n-Click/quest-n-click/releases/download/v<version>/quest-n-click-<version>.tgz`.
 
 <!-- step: migrate -->
 3. Amenez les sources au format du moteur installé. `--check` dit d'abord ce qui est dû et n'écrit rien :
@@ -120,7 +121,7 @@ Dans le dossier du projet créé, sur votre machine.
 <!-- step: build -->
 7. Construisez : `npm run build`, puis commitez la mise à jour.
 
-> **Garantie** · `migrate-check-says-due` · référencée · exécutée sur `301f199dc2e3` · portée relue
+> **Garantie** · `migrate-check-says-due` · référencée · exécutée sur `b44e7ba85533` · portée relue
 > `migrate --check` sur un jeu encore au schéma d'écriture 2 sort avec le code 1 et dit `authoring schema 2: a
 > migration to 3 is due`.
 
@@ -156,7 +157,7 @@ avec 0. `npm run verify` passe. Une ancienne sauvegarde se charge et se joue.
 
 | Symptôme | Cause | Correction |
 |---|---|---|
-| `npm error 404 Not Found - GET https://registry.npmjs.org/quest-n-click` | `npm install @quest-n-click/engine@<version>` : pas sur npm | Installez l'URL de l'archive (étape 2) |
+| `npm error notarget No matching version found for quest-n-click@…` | Le nom sans scope, que npm ne garde que comme pointeur : le moteur est `@quest-n-click/engine` depuis la 4.5.2 | `npm uninstall quest-n-click`, puis l'étape 2 ([Dépannage de l'installation](FR-Installer-Depannage#npm-404)) |
 | ✖ tsconfig.json has baseUrl, which TypeScript 7 refuses: a migration is due | Un projet fait avant la 4.1.8 | `npx quest-n-click migrate` |
 | `✖  still under the former name web-scumm: …` | Un projet fait avant la 4.2.5 | `npx quest-n-click migrate`, puis `npm install` ([Venir de web-scumm](FR-Installer-Depuis-Web-Scumm)) |
 | `✖  [<id>] authoring schema <n> is newer than this engine's (3): install a newer quest-n-click` | Le jeu a été écrit pour un moteur plus récent | Installez ce moteur-là, pas un plus ancien |
@@ -211,9 +212,9 @@ du serveur lui-même est décrite dans [Mettre à jour le serveur](FR-Clever-Met
   [4.2](FR-Installer-Notes-Mise-A-Jour-4-2), [4.1](FR-Installer-Notes-Mise-A-Jour-4-1), [v3](FR-Installer-Notes-Mise-A-Jour-V3),
   [v2 vers v3](FR-Installer-Notes-Mise-A-Jour-V2-Vers-V3)
 - [Stabilité](FR-Demarrer-Stabilite), [État et sauvegardes](FR-Creer-Etat-Et-Sauvegardes), [Journal des versions](FR-Reference-Journal-Des-Modifications)
-- [`tools/migrate.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tools/migrate.ts), [`scripts/upgrade-check.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/scripts/upgrade-check.mjs),
-  [`tests/save-v3.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tests/save-v3.test.ts)
+- [`tools/migrate.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/tools/migrate.ts), [`scripts/upgrade-check.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/scripts/upgrade-check.mjs),
+  [`tests/save-v3.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/tests/save-v3.test.ts)
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/install.upgrade.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.upgrade%20(fr%2C%204.5.5))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/install.upgrade.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.upgrade%20(fr%2C%204.5.6))

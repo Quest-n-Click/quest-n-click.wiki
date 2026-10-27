@@ -1,6 +1,6 @@
 # Notes de mise à jour : v2 vers v3
 
-> [English](EN-Install-Upgrade-Notes-V2-To-V3) · Référence · Publiée, relue par une personne · S'applique depuis : 3.0.0
+> [English](EN-Install-Upgrade-Notes-V2-To-V3) · Référence · Publiée, relue en partie par une personne · S'applique depuis : 3.0.0
 
 Ces notes ont été écrites pour la 3.0.0, quand la v3 a cassé une fois le contrat d'écriture (schéma d'écriture 2 vers
 3). Elles sont conservées telles quelles pour un jeu encore au schéma d'écriture 2 : un jeu écrit avant la 3.0.0, ou un
@@ -62,7 +62,11 @@ Il nomme d'après le contenu (`house.open-pantry`, `house.grandma.where-is-the-k
 `clock.wait`), de façon unique dans le jeu et déterministe. Ce qu'il pose : un `id` sur chaque `Rule` de lieu ou
 globale, `TalkTopic`, `Choice`, `EventRule`, bloc `once` / `nth` / `cycle` / `random` ; sur chaque script, une entrée
 `stepIds` par commande de premier niveau. Les listes construites par du code (un spread, un `.map(...)`) sont sautées
-et rapportées avec l'id attendu par le moteur : ajoutez-le dans le générateur. Puis trois lignes à la main dans
+et rapportées avec l'id attendu par le moteur : ajoutez-le dans le générateur. Dans ces mêmes sources, une
+condition `{ seen: clé }` ou une clé `seen` de checkpoint qui nomme l'ancienne place de l'un d'eux (`house.grandma.0`,
+`event.house.2`, `choice.house.<texte>`) devient la clé que le moteur enregistre une fois l'id posé (`topic.<id>`,
+`event.<id>`, `choice.<id>`), la paire que `renameSeen` donne aux sauvegardes ; l'essai à blanc les liste une à une.
+Puis trois lignes à la main dans
 `game.ts` : `schemaVersion: 3`, `saveVersion` + 1, `migrations: [idsMigration]` avec `import idsMigration from
 './ids.migration.json'`. `npm run validate` refuse un jeu v3 avec un id manquant ou en double ; `npm run ids` se
 relance à volonté (rien n'est renommé deux fois). Les règles de sortie générées reçoivent des ids déterministes.
@@ -181,4 +185,4 @@ après le verdict (`Witness status:` / `Proof status:`), rien d'autre ne change.
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/install.upgrade-notes-v2-to-v3.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.upgrade-notes-v2-to-v3%20(fr%2C%204.5.5))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/install.upgrade-notes-v2-to-v3.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.upgrade-notes-v2-to-v3%20(fr%2C%204.5.6))

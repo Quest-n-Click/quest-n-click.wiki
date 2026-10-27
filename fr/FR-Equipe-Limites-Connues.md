@@ -43,7 +43,7 @@ actuel. Chaque limite dit où elle s'applique ; les pages liées donnent le dét
 > L'aperçu de chaque révision est gardé, sans expiration : `gc` ne ramasse jamais un blob qu'un aperçu nomme. La base
 > `/preview/<rev>/` est écrite dans la page et son code, si bien que peu de fichiers sont partagés d'une révision à
 > l'autre (moins de 1 Mo de code par révision pour le jeu de démo : un chiffre de conception, pas une mesure, tiré
-> [du spike d'aperçu de la 4.2.2](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/docs/dev/SPIKE-4.2.2-PREVIEW.md), 18 octobre 2026).
+> [du spike d'aperçu de la 4.2.2](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/docs/dev/SPIKE-4.2.2-PREVIEW.md), 18 octobre 2026).
 
 > **Limite** · `game-frame-idle`
 > Un cadre de jeu resté inactif au-delà de sa session de jeu de 15 minutes ne montre plus rien de neuf : « Reload
@@ -175,4 +175,4 @@ actuel. Chaque limite dit où elle s'applique ; les pages liées donnent le dét
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/team.limits.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20team.limits%20(fr%2C%204.5.5))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/team.limits.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20team.limits%20(fr%2C%204.5.6))

@@ -84,15 +84,15 @@ Pour Ollama, les commandes `ollama` se lancent sur votre machine.
 
 ## Comment ça marche
 
-- **Un seul registre d'outils.** [`tools/studio/tools.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tools/studio/tools.ts) définit chaque outil (nom,
+- **Un seul registre d'outils.** [`tools/studio/tools.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/tools/studio/tools.ts) définit chaque outil (nom,
   description, schéma, handler sur un backend) ; le serveur MCP et l'Assistant s'en servent tous deux, donc
   l'Assistant a les outils du serveur MCP : `list_rooms`, `get_room`, `set_text`, `set_value`, `add_entity`,
   `set_layout`, `get_storyboard`, `set_storyboard`, `get_notes`, `add_note`, `validate`, `solve`, `screenshot`,
   `read_doc`, `run_tests`, `asset_prompts` et les autres ([Outils MCP](FR-Studio-Outils-MCP)).
 - **Le relais** (Studio local). La page envoie la conversation à `POST /__studio/api/assistant/chat` avec
   `{ provider: { kind, baseUrl, model, apiKey? }, messages: [{ role, content }], context }` (un corps de 4 Mo au plus).
-  Le relais ([`tools/studio/assistant.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tools/studio/assistant.ts), boucle dans
-  [`tools/studio/assistant-loop.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tools/studio/assistant-loop.ts)) construit un prompt système à partir
+  Le relais ([`tools/studio/assistant.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/tools/studio/assistant.ts), boucle dans
+  [`tools/studio/assistant-loop.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/tools/studio/assistant-loop.ts)) construit un prompt système à partir
   d'`AGENTS.md`, du jeu (lieux, personnages, objets, checkpoints) et de la sélection courante avec ses textes. Il
   appelle le modèle, exécute les appels d'outils sur les fichiers du jeu, et renvoie des événements SSE :
   `{ type: 'text', delta }`, `{ type: 'tool_call', id, name, args }`, `{ type: 'tool_result', id, name, result,
@@ -115,11 +115,11 @@ Pour Ollama, les commandes `ollama` se lancent sur votre machine.
 | La réponse d'un fournisseur | 8 Mo | `the provider's answer exceeds 8 MB` |
 | Redirections | aucune suivie | `<url> answered with a redirect (…): refused, a provider must answer at its own address` |
 
-> **Garantie** · `provider-no-redirect` · référencée · exécutée sur `301f199dc2e3` · portée relue
+> **Garantie** · `provider-no-redirect` · référencée · exécutée sur `b44e7ba85533` · portée relue
 > Un appel au fournisseur qui reçoit une redirection est refusé : une redirection pourrait envoyer la requête, et la
 > clé, vers un autre hôte.
 
-> **Garantie** · `provider-answer-cap` · référencée · exécutée sur `301f199dc2e3` · portée relue
+> **Garantie** · `provider-answer-cap` · référencée · exécutée sur `b44e7ba85533` · portée relue
 > La réponse d'un fournisseur est lue jusqu'à un plafond, et refusée au-delà.
 
 <a name="custom-provider"></a>
@@ -140,7 +140,7 @@ Même alors, un fournisseur personnalisé doit être en HTTPS et ne peut pas vis
 [Sécurité en local et en réseau local](FR-Studio-Securite) et
 [`WEB_SCUMM_ALLOW_CUSTOM_PROVIDER`](FR-Reference-Variables-D-Environnement#web-scumm-allow-custom-provider).
 
-> **Garantie** · `custom-provider-opt-in` · référencée · exécutée sur `301f199dc2e3` · portée relue
+> **Garantie** · `custom-provider-opt-in` · référencée · exécutée sur `b44e7ba85533` · portée relue
 > Les préréglages et Ollama sur cette machine sont permis ; toute autre adresse demande l'autorisation. Même avec elle,
 > une adresse link-local en HTTP simple (celle des métadonnées du cloud) reste bloquée.
 
@@ -232,10 +232,10 @@ avec git.
 
 ## Références
 
-- [`src/studio/assistant.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/src/studio/assistant.ts) (le tiroir), [`tools/studio/assistant.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tools/studio/assistant.ts)
-  (le relais), [`tools/studio/assistant-loop.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tools/studio/assistant-loop.ts) (la boucle, partagée avec la démo).
+- [`src/studio/assistant.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/src/studio/assistant.ts) (le tiroir), [`tools/studio/assistant.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/tools/studio/assistant.ts)
+  (le relais), [`tools/studio/assistant-loop.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/tools/studio/assistant-loop.ts) (la boucle, partagée avec la démo).
 - [Travailler avec une IA](FR-Creer-Travailler-Avec-Une-IA), [Sécurité en local et en réseau local](FR-Studio-Securite).
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/studio.assistant.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.assistant%20(fr%2C%204.5.5))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/studio.assistant.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.assistant%20(fr%2C%204.5.6))

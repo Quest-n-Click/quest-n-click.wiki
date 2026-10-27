@@ -680,14 +680,14 @@ The design reasons behind these rules are in [Puzzle design](EN-Create-Puzzle-De
 
 ## References
 
-- [`tools/prompts.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tools/prompts.ts), [`tools/cut-sheet.py`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tools/cut-sheet.py),
-  [`tools/check-alpha.py`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tools/check-alpha.py), [`tools/pick-bg.py`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tools/pick-bg.py),
-  [`tools/refs.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tools/refs.ts), [`tools/assets.py`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tools/assets.py),
-  [`src/engine/dom/assets.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/src/engine/dom/assets.ts) (the `?v=` version on asset URLs).
+- [`tools/prompts.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/tools/prompts.ts), [`tools/cut-sheet.py`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/tools/cut-sheet.py),
+  [`tools/check-alpha.py`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/tools/check-alpha.py), [`tools/pick-bg.py`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/tools/pick-bg.py),
+  [`tools/refs.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/tools/refs.ts), [`tools/assets.py`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/tools/assets.py),
+  [`src/engine/dom/assets.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/src/engine/dom/assets.ts) (the `?v=` version on asset URLs).
 - [Image toolchain](EN-Install-Image-Toolchain) · [Assets and cutting in the Studio](EN-Studio-Assets) ·
   [Asset provenance](EN-Create-Asset-Provenance) · [Review pages](EN-Create-Review-Pages) ·
   [Sound effects](EN-Create-Sound-Effects).
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.images.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.images%20(en%2C%204.5.5))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.images.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.images%20(en%2C%204.5.6))

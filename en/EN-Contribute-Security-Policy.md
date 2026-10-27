@@ -3,7 +3,7 @@
 > [Français](FR-Contribuer-Politique-De-Securite) · Reference · Published, partly reviewed by a person · Applies from: 4.2.5
 
 How to report a vulnerability in quest'n'click, which versions get a fix, and what the development tools trust and do
-not trust. The repository's [`SECURITY.md`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/SECURITY.md) says the same in English; this page is its reference,
+not trust. The repository's [`SECURITY.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/SECURITY.md) says the same in English; this page is its reference,
 in both languages. The security of a hosted Studio is its own page ([Clever Cloud security](EN-Clever-Security)), and
 the Reality Bridge's too ([Bridge security](EN-Bridge-Security)).
 
@@ -57,7 +57,7 @@ A fix for an older line is made on a branch from its last tag and released as a 
 - `npm run studio:lan` and `npm run dev:lan` are explicit LAN modes: they generate a **one-session capability token**,
   require **same-origin writes** and print the authorised URL.
 
-> **Guarantee** · `lan-token-required` · referenced · executed on `301f199dc2e3` · scope reviewed
+> **Guarantee** · `lan-token-required` · referenced · executed on `b44e7ba85533` · scope reviewed
 > On the LAN, the Studio refuses a request without the session's token, and a write from another origin. The test covers
 > the Studio's request check; it does not cover what a browser on the same network can read.
 
@@ -92,7 +92,7 @@ would run their program.
   refused, in both IP families, including bracketed and IPv4-mapped IPv6 forms. A URL holding credentials is refused.
 - A provider call **never follows a redirect**, **times out after 60 s** and reads **at most 8 MB** of answer.
 
-> **Guarantee** · `policy-provider-no-redirect` · referenced · executed on `301f199dc2e3` · scope reviewed
+> **Guarantee** · `policy-provider-no-redirect` · referenced · executed on `b44e7ba85533` · scope reviewed
 > A provider that answers with a redirect is refused with an error.
 
 ### Constraints
@@ -124,4 +124,4 @@ answered in [Licences and credits](EN-Contribute-Licences-And-Credits) (`CREDITS
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/contribute.security-policy.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.security-policy%20(en%2C%204.5.5))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/contribute.security-policy.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.security-policy%20(en%2C%204.5.6))

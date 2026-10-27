@@ -35,7 +35,7 @@
 - Mon bail a expiré et quelqu'un a pris ma salle → [Reprendre après un bail perdu, une déconnexion ou un aperçu périmé](FR-Equipe-Reprise)
 - Mon jeu marche en local mais pas sous un sous-chemin → [Sous-chemin, cache et service worker, déploiement incomplet, retour arrière](FR-Creer-Sous-Chemin-Et-Cache)
 - Mon personnage s'arrête avant d'atteindre un objet → [Un objet est visible mais inaccessible](FR-Creer-Visible-Mais-Inaccessible)
-- npm install répond 404 pour quest-n-click → [Dépannage de l'installation](FR-Installer-Depannage)
+- npm install ne trouve aucune version de quest-n-click → [Dépannage de l'installation](FR-Installer-Depannage)
 - npm run doctor signale un outil manquant → [doctor : vérifier sa machine](FR-Installer-Doctor)
 - Pourquoi la vue du jeu montre une révision plus ancienne ? → [Reprendre après un bail perdu, une déconnexion ou un aperçu périmé](FR-Equipe-Reprise)
 - Pourquoi mon enregistrement est refusé avec 409 ? → [Écriture refusée sur le Studio hébergé : révision de base périmée (409)](FR-Equipe-Ecriture-Refusee-409)

@@ -49,7 +49,7 @@ In the browser, on the Assets tab. **Prepare assets** runs `npm run assets` for 
 ## The Assets tab
 
 The tab lists everything under `games/<id>/art/` and `audio/` against what the game references
-([`tools/refs.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tools/refs.ts)), with the prompts of `npm run prompts` ([`tools/prompts.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tools/prompts.ts)).
+([`tools/refs.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/tools/refs.ts)), with the prompts of `npm run prompts` ([`tools/prompts.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/tools/prompts.ts)).
 
 - **Tree** (left): Characters (one entry per sprite sheet, named after the character whose poses it holds), Objects,
   Backgrounds, Furniture, Talk kits, Sounds (music, sound effects). Badges: **red** = cells the game references
@@ -76,7 +76,7 @@ The tab lists everything under `games/<id>/art/` and `audio/` against what the g
 
 <!-- step: upload-sheet -->
 2. **Upload generated sheet…** sends the image with the sheet's id and grid (6 × 4 by default). It is saved under
-   `private/sheets/<sheetId>-<time>.<ext>` and cut by [`tools/cut-sheet.py`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tools/cut-sheet.py) into
+   `private/sheets/<sheetId>-<time>.<ext>` and cut by [`tools/cut-sheet.py`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/tools/cut-sheet.py) into
    `art/<sheetId>/`. If cells of that sheet exist already, a dialog lists them, each with a **recut** box: unticked,
    the cell is kept and only the new cells are cut. The cut result is shown. For a sheet that has no folder yet, use
    **Upload sheet into a new sheet id…** in the toolbar.
@@ -91,7 +91,7 @@ The tab lists everything under `games/<id>/art/` and `audio/` against what the g
    next to it is what it would process. Afterwards the Rooms view reloads. A replaced cell shows in the game once
    prepared.
 
-> **Guarantee** · `no-silent-recut` · referenced · executed on `301f199dc2e3` · scope reviewed
+> **Guarantee** · `no-silent-recut` · referenced · executed on `b44e7ba85533` · scope reviewed
 > An upload that would recut existing cells without naming them is refused with 409 and the list of those cells. An
 > upload that names a cell recuts only that cell, and the old file is kept as `<name>_v<N>` first.
 
@@ -152,8 +152,8 @@ time.
 
 ## References
 
-- Server side: [`tools/studio/assets.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tools/studio/assets.ts) (mounted at `/__studio/api/assets`), the
-  cutting in [`tools/studio/cut.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tools/studio/cut.ts). The tab: [`src/studio/assets.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/src/studio/assets.ts)
+- Server side: [`tools/studio/assets.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/tools/studio/assets.ts) (mounted at `/__studio/api/assets`), the
+  cutting in [`tools/studio/cut.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/tools/studio/cut.ts). The tab: [`src/studio/assets.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/src/studio/assets.ts)
   with its model, IO and views beside it (`assets-model.ts`, `assets-io.ts`, `assets-view.ts`, `assets-sheets.ts`,
   `assets-decors.ts`, `assets-sounds.ts`); the Storyboard and Rooms tabs are laid out the same way since 4.1.8, every
   file under 800 lines.
@@ -161,4 +161,4 @@ time.
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/studio.assets.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.assets%20(en%2C%204.5.5))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/studio.assets.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.assets%20(en%2C%204.5.6))

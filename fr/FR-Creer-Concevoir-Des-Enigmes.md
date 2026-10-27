@@ -296,7 +296,7 @@ preuve.
 
 ## Décisions et références
 
-- Le jeu d’exemple : [`games/demo/`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/games/demo/game.ts) (`game.ts`, `rooms/`, `cast.ts`, `rules.ts`,
+- Le jeu d’exemple : [`games/demo/`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/games/demo/game.ts) (`game.ts`, `rooms/`, `cast.ts`, `rules.ts`,
   `storyboard.json`).
 - Tester un jeu comme un joueur, et la liste à cocher avant de partager le lien : [Playtests](FR-Creer-Playtests),
   [Vérifier son jeu](FR-Creer-Verifier-Son-Jeu).
@@ -305,4 +305,4 @@ preuve.
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.puzzle-design.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.puzzle-design%20(fr%2C%204.5.5))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.puzzle-design.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.puzzle-design%20(fr%2C%204.5.6))

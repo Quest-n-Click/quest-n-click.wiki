@@ -85,7 +85,7 @@ They are counts and durations: no path, no name, no author, no content. They liv
 restart starts them again from zero (a counter reset, which Prometheus' `rate` reads as such). The worker's own queue
 is not measured from the worker: the Studio's side of it is.
 
-> **Guarantee** · `metrics-404-without-token` · referenced · executed on `301f199dc2e3` · scope reviewed
+> **Guarantee** · `metrics-404-without-token` · referenced · executed on `b44e7ba85533` · scope reviewed
 > Without `STUDIO_METRICS_TOKEN` configured there is no `/metrics` route: it answers 404.
 
 > **Limit** · `no-opentelemetry`
@@ -137,9 +137,9 @@ The verdict is kept with its revision and sent on the live stream (`health` even
 
 - `STUDIO_METRICS_TOKEN`: [Environment variables](EN-Reference-Environment-Variables#studio-metrics-token).
 - [Monitoring](EN-Clever-Monitoring): suggested alerts. [Redeploys](EN-Clever-Redeploys).
-- [`studio-server/src/server/metrics.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/studio-server/src/server/metrics.ts),
-  [`studio-server/src/server/health.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/studio-server/src/server/health.ts).
+- [`studio-server/src/server/metrics.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/studio-server/src/server/metrics.ts),
+  [`studio-server/src/server/health.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/studio-server/src/server/health.ts).
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/team.health-metrics.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20team.health-metrics%20(en%2C%204.5.5))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/team.health-metrics.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20team.health-metrics%20(en%2C%204.5.6))

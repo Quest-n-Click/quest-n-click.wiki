@@ -47,8 +47,8 @@ own lines (what an MCP client needs for `npm run -s mcp`).
 > The scripts of the engine repository are not in a created project: there, `npm run validate` does not exist, use
 > `npx quest-n-click validate` (or `npm run quest-n-click -- validate`).
 
-The sections below are generated from `package.json`, from [`cli/create.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/cli/create.mjs) and from the
-descriptions of [`wiki/data/npm-scripts.json`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/wiki/data/npm-scripts.json) (`npm run wiki -- generate
+The sections below are generated from `package.json`, from [`cli/create.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/cli/create.mjs) and from the
+descriptions of [`wiki/data/npm-scripts.json`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/wiki/data/npm-scripts.json) (`npm run wiki -- generate
 reference.npm-scripts`): a script added without a description, or a description whose script is gone, fails
 `npm run wiki -- check`.
 
@@ -282,7 +282,7 @@ Translations: `extract` writes `games/<id>/locales/<lang>.json` (the base langua
 
 #### `npm run ids`
 
-Stable ids (schema 3) for rules, topics, listeners, choices, once/nth/cycle/random blocks and script steps. Without flags, a dry run. `--write`: into the sources (`rooms/*.ts`, `rules.ts`, `game.ts`), translation keys renamed; `--map`: `ids.migration.json` and `ids.paths.json`, and the manual steps printed; `--lines`: also every say / toast / guide object, list line, hint and kind reaction (translations and voices follow it); `--lines=all`: plain strings too, required for a translated or voiced release.
+Stable ids (schema 3) for rules, topics, listeners, choices, once/nth/cycle/random blocks and script steps. Without flags, a dry run. `--write`: into the sources (`rooms/*.ts`, `rules.ts`, `game.ts`), translation keys renamed, and a `{ seen: key }` condition or a checkpoint's `seen` key that names the old place of a topic, `once` listener or `once` choice option rewritten to its id-based key (the dry run lists each one); `--map`: `ids.migration.json` and `ids.paths.json`, and the manual steps printed; `--lines`: also every say / toast / guide object, list line, hint and kind reaction (translations and voices follow it); `--lines=all`: plain strings too, required for a translated or voiced release.
 
 - Runs: `tsx tools/ids.ts`
 - Usage: `npm run ids [-- --write] [--map] [--lines | --lines=all]`
@@ -1262,7 +1262,7 @@ The documentation's source in `wiki/` (4.5.0, `tools/wiki.ts`): `check` validate
 
 ## Scripts of a created project
 
-Written by `quest-n-click create` (or `npm init @quest-n-click`) into the new project's `package.json`. Run them from the project's folder, after `npm install`: each calls the `quest-n-click` command of the installed engine.
+Written by `quest-n-click create` (or `npm init @quest-n-click`) into the new project's `package.json`. Run them from the project's folder, after `npm install`: each calls the `quest-n-click` command of the installed engine, except `test`, which runs the game's tests with vitest.
 
 <a name="project-dev"></a>
 
@@ -1321,6 +1321,15 @@ Written by `quest-n-click create` (or `npm init @quest-n-click`) into the new pr
 
 - Runs: `quest-n-click preview`
 
+<a name="project-test"></a>
+
+#### `npm run test`
+
+`vitest run`: the game's tests in `game/tests` (`vitest.config.ts`). The one `create` writes checks that the game can be finished from a new game and that a save reads back as written; add your own next to it, with `@quest-n-click/engine/testing` ([engine.api](EN-Engine-Public-API)).
+
+- Runs: `vitest run`
+- Usage: `npm test`
+
 <a name="project-quest-n-click"></a>
 
 #### `npm run quest-n-click`
@@ -1334,4 +1343,4 @@ The engine's command itself, for every other command (`doctor`, `validate`, `sol
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/reference.npm-scripts.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20reference.npm-scripts%20(en%2C%204.5.5))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/reference.npm-scripts.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20reference.npm-scripts%20(en%2C%204.5.6))

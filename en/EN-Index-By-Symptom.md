@@ -23,7 +23,7 @@
 - My lease ran out and someone took my room → [Recovering after a lost lease, a disconnection or a stale preview](EN-Team-Recovery)
 - My new image does not show in the game → [Images: prompts, cutting sheets, transparency, scale](EN-Create-Images)
 - My save will not load → [Player troubleshooting](EN-Play-Troubleshooting)
-- npm install answers 404 for quest-n-click → [Install troubleshooting](EN-Install-Troubleshooting)
+- npm install finds no version of quest-n-click → [Install troubleshooting](EN-Install-Troubleshooting)
 - npm run doctor reports a missing tool → [doctor: checking your machine](EN-Install-Doctor)
 - Players still see the old version after I deployed → [Sub-path, cache and service worker, incomplete deploys, going back](EN-Create-Sub-Path-And-Cache)
 - Safari does not keep the session cookie → [Clever Cloud troubleshooting](EN-Clever-Troubleshooting)

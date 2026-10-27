@@ -72,8 +72,8 @@ et voit ses erreurs avant qu'une personne les voie. Chaque résultat reste relis
 ## Étapes
 
 <!-- step: read-agents -->
-1. **Faites lire d'abord [`AGENTS.md`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/AGENTS.md) à l'assistant.** Il ne dépend d'aucun fournisseur : tout
-   assistant le lit. [`CLAUDE.md`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/CLAUDE.md) y renvoie pour Claude Code, avec ce qui lui est propre (les skills,
+1. **Faites lire d'abord [`AGENTS.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/AGENTS.md) à l'assistant.** Il ne dépend d'aucun fournisseur : tout
+   assistant le lit. [`CLAUDE.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/CLAUDE.md) y renvoie pour Claude Code, avec ce qui lui est propre (les skills,
    le MCP par `.mcp.json`). `AGENTS.md` contient :
    - les fichiers qu'un assistant modifie et qui modifie chacun (le storyboard d'abord ; les pièces surtout par l'IA ;
      les layouts jamais à la main, mais par le Studio ou la page de placement ; `notes.json` partagé par les deux) ;
@@ -173,11 +173,11 @@ Tout ce qu'écrit l'assistant est dans Git et dans l'annulation du Studio : `git
 
 ## Références
 
-- [`AGENTS.md`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/AGENTS.md), [`CLAUDE.md`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/CLAUDE.md), [`.mcp.json`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/.mcp.json).
+- [`AGENTS.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/AGENTS.md), [`CLAUDE.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/CLAUDE.md), [`.mcp.json`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/.mcp.json).
 - [Travailler avec une IA sur un jeu](FR-Creer-Travailler-Avec-Une-IA), [Outils MCP](FR-Studio-Outils-MCP),
   [Configurer le MCP local](FR-Studio-Configurer-MCP).
 - [Gouvernance](FR-Contribuer-Gouvernance), [Avant une pull request](FR-Contribuer-Avant-Une-Pull-Request).
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/contribute.ai-agents.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.ai-agents%20(fr%2C%204.5.5))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/contribute.ai-agents.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.ai-agents%20(fr%2C%204.5.6))

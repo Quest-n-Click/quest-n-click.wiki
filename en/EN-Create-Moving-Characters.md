@@ -151,7 +151,7 @@ kept in the save.
    ```
 
    The dungeon has a loose brick back to the hall. The whole game is a test fixture,
-   [`tests/fixtures/classics.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tests/fixtures/classics.ts) (`mansion`), and the mechanic is described on
+   [`tests/fixtures/classics.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/tests/fixtures/classics.ts) (`mansion`), and the mechanic is described on
    [classic mechanics](EN-Create-Classic-Mechanics#nurse-on-patrol).
 
 <!-- step: checkpoints -->
@@ -172,7 +172,7 @@ kept in the save.
 > No condition reads where a character stands inside a room, nor its line of sight. Model "the guard is at the door"
 > with a flag the script sets, and "the guard is in this room" with `{ actorIn }`.
 
-> **Guarantee** · `patrol-turn-by-turn` · referenced · executed on `301f199dc2e3` · scope reviewed
+> **Guarantee** · `patrol-turn-by-turn` · referenced · executed on `b44e7ba85533` · scope reviewed
 > A patrolling character moved by a script catches the hero turn by turn: when the hero enters her room, or when she
 > enters his.
 
@@ -186,7 +186,7 @@ kept in the save.
 - `npm run solve` finishes, and its path shows the script's turns as steps (`Script edna_patrols`): the solver waits
   for the patrol to move, then acts.
 
-> **Guarantee** · `patrol-solved` · referenced · executed on `301f199dc2e3` · scope reviewed
+> **Guarantee** · `patrol-solved` · referenced · executed on `b44e7ba85533` · scope reviewed
 > The solver proves the patrolling nurse's game: it lets her script run and waits for her to leave.
 
 <a name="common-errors"></a>
@@ -224,10 +224,10 @@ Removing a script or renaming its steps changes what an old save holds: add a mi
 
 - [Scripts and events](EN-Create-Scripts-Events), [flags, variables and events](EN-Create-Flags-Variables-Events),
   [conditions](EN-Create-Conditions), [classic mechanics](EN-Create-Classic-Mechanics).
-- [`src/engine/core/movement.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/src/engine/core/movement.ts),
-  [`src/engine/core/script-runtime.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/src/engine/core/script-runtime.ts),
-  [`tests/classics.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tests/classics.test.ts).
+- [`src/engine/core/movement.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/src/engine/core/movement.ts),
+  [`src/engine/core/script-runtime.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/src/engine/core/script-runtime.ts),
+  [`tests/classics.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/tests/classics.test.ts).
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.moving-characters.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.moving-characters%20(en%2C%204.5.5))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.moving-characters.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.moving-characters%20(en%2C%204.5.6))

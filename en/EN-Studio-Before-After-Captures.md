@@ -27,7 +27,7 @@ For each room the diff names, two pictures (before, after) drawn by the real eng
 
 The local Studio only (`npm run studio`, engine repository or created project), from 4.4.0.
 
-> **Guarantee** · `captures-local-only` · referenced · executed on `301f199dc2e3` · scope reviewed
+> **Guarantee** · `captures-local-only` · referenced · executed on `b44e7ba85533` · scope reviewed
 > A hosted Studio (it runs the game in a worker, which has no browser) answers the diff's captures with `{ unavailable:
 > true }` instead of captures.
 
@@ -116,10 +116,10 @@ PNGs under `.cache/studio/<game>-diff-<from>-<to>/`; nothing in the game.
 
 ## References
 
-- [`studio-server/src/ops/diff-captures.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/studio-server/src/ops/diff-captures.ts),
-  [`tools/studio/diff-rooms.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tools/studio/diff-rooms.ts), [`src/studio/diff-captures-view.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/src/studio/diff-captures-view.ts).
+- [`studio-server/src/ops/diff-captures.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/studio-server/src/ops/diff-captures.ts),
+  [`tools/studio/diff-rooms.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/tools/studio/diff-rooms.ts), [`src/studio/diff-captures-view.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/src/studio/diff-captures-view.ts).
 - The route `GET diff/<from>..<to>/captures`: [Studio API](EN-Studio-API).
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/studio.captures.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.captures%20(en%2C%204.5.5))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/studio.captures.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.captures%20(en%2C%204.5.6))

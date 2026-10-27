@@ -26,7 +26,7 @@ The game's files in a folder of your repository, one commit per push, each autho
 ## Context and versions
 
 A hosted Studio (the Studio Server), from 4.2.3 (D44: a deploy key, one repository per instance). The code is
-[`studio-server/src/server/git.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/studio-server/src/server/git.ts). Pushing and importing are an owner's; the
+[`studio-server/src/server/git.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/studio-server/src/server/git.ts). Pushing and importing are an owner's; the
 state is a reviewer's.
 
 <a name="prerequisites"></a>
@@ -109,7 +109,7 @@ import are in the Studio, the **Play** tab, panel **Git**, or through the API wi
 - **Git runs apart**: an environment of its own (no platform secret), the key in a file for one command, the clone in
   `workDir/git`, made again when the disk is new.
 
-> **Guarantee** · `git-never-forced` · referenced · executed on `301f199dc2e3` · scope reviewed
+> **Guarantee** · `git-never-forced` · referenced · executed on `b44e7ba85533` · scope reviewed
 > A push to a branch that moved since the Studio's last push is refused, and the branch is left as it was.
 
 > **Limit** · `git-limits`
@@ -159,10 +159,10 @@ rewritten by the Studio: revert it in Git if needed.
 
 ## References
 
-- [`tests/studio-git.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tests/studio-git.test.ts).
+- [`tests/studio-git.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/tests/studio-git.test.ts).
 - [Exporting the game and leaving the installation](EN-Clever-Export-And-Leave).
 - [Roles and actions](EN-Team-Roles#matrix-owner).
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/team.game-in-git.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20team.game-in-git%20(en%2C%204.5.5))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/team.game-in-git.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20team.game-in-git%20(en%2C%204.5.6))

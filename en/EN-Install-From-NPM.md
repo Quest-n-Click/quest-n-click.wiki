@@ -40,9 +40,8 @@ one command are the project's.
 
 > **Limit** · `npm-owners-only`
 > A package under one of these names published by someone other than the organisation's owners is not the project's:
-> do not install it. The unscoped names were unpublished on 24 October 2026, to be republished as pointers (and
-> `create-quest-n-click` as a relay) by the maintainers: until then, `npx create-quest-n-click` finds nothing, and
-> `npm init @quest-n-click` is the command.
+> do not install it. The unscoped names were unpublished on 24 October 2026, then republished by the maintainers as
+> pointers, and `create-quest-n-click` as a relay.
 
 <a name="prerequisites"></a>
 
@@ -80,11 +79,11 @@ On your machine, from the folder that will contain the project; then inside the 
 
    ```bash
    # in the folder that will contain the project
-   npm init @quest-n-click my-game "My Game"     # or: npx quest-n-click create my-game "My Game"
+   npm init @quest-n-click my-game "My Game"     # or: npx @quest-n-click/create my-game "My Game"
    ```
 
-   Once the maintainers republish it, `npx create-quest-n-click my-game "My Game"` works too: the unscoped
-   `create-quest-n-click` is a relay that runs `@quest-n-click/create`, the same thing.
+   `npx create-quest-n-click my-game "My Game"` works too: the unscoped `create-quest-n-click` is a relay that runs
+   `@quest-n-click/create`, the same thing.
 
    Without `--engine`, `create` writes the dependency `"@quest-n-click/engine": "^<version>"`, which npm resolves from
    the registry.
@@ -115,7 +114,6 @@ Step 1 prints the maintainers and the repository; step 2 ends with
 | Symptom | Cause | Fix |
 |---|---|---|
 | `npm view @quest-n-click/engine dist-tags` names only `bootstrap` (and npm's `0.0.0-stage` placeholder) | Not the registry you expect, or a mirror behind it | Check `npm config get registry`, or [install from the release archive](EN-Install-From-Archive) |
-| `npx create-quest-n-click` answers 404 | The relay is not republished yet | `npm init @quest-n-click my-game` |
 | `npm view` shows a maintainer who is not an owner of the organisation | A name taken by someone else | Do not install it; report it on the project's issues |
 | `npm warn deprecated quest-n-click@0.0.1: …` | An unscoped name of 4.5.1 and before, now a pointer | Install `@quest-n-click/engine` instead |
 
@@ -163,9 +161,9 @@ was the first release on npm. The details are on [npm packages](EN-Contribute-NP
 - [npm packages](EN-Contribute-NPM-Packages) (the maintainer's procedure), [Releasing](EN-Contribute-Releasing)
 - npm's documentation: [staged publishing](https://docs.npmjs.com/staged-publishing),
   [dual-use policy](https://docs.npmjs.com/policies/dual-use/)
-- [`.github/workflows/nightly.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/.github/workflows/nightly.yml) (the `npm-names` job),
-  [`.github/workflows/release.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/.github/workflows/release.yml) (the `npm-stage` job)
+- [`.github/workflows/nightly.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/.github/workflows/nightly.yml) (the `npm-names` job),
+  [`.github/workflows/release.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/.github/workflows/release.yml) (the `npm-stage` job)
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/install.from-npm.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.from-npm%20(en%2C%204.5.5))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/install.from-npm.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.from-npm%20(en%2C%204.5.6))

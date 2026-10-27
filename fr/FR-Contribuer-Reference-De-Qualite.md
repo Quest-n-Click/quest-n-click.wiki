@@ -28,7 +28,7 @@ Le dépôt du moteur. La référence date de la 4.1.0 « Clarity » (figée avan
 rapport « ratcheted » de la 4.1.3 ; les chiffres des README de la 4.1.8 ; la section d'installation du README de la
 4.1.20 ; `heroes` parmi les jeux mesurés de la 4.4.0.
 
-Ce qu'elle mesure, en 4.4.0 ([`tools/quality-baseline.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tools/quality-baseline.ts)) :
+Ce qu'elle mesure, en 4.4.0 ([`tools/quality-baseline.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/tools/quality-baseline.ts)) :
 
 | Partie | Ce qui est figé | Règle |
 |---|---|---|
@@ -141,10 +141,10 @@ n golden saves, n test declarations, first visit n KB` et le code de sortie 0.
 
 ## Références
 
-- [`tools/quality-baseline.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tools/quality-baseline.ts), [`tests/quality-baseline.json`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tests/quality-baseline.json).
+- [`tools/quality-baseline.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/tools/quality-baseline.ts), [`tests/quality-baseline.json`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/tests/quality-baseline.json).
 - [Avant une pull request](FR-Contribuer-Avant-Une-Pull-Request#steps), [La boucle de développement](FR-Contribuer-Boucle-De-Developpement),
   [Mesures de performance](FR-Contribuer-Mesures-De-Performance).
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/contribute.quality-baseline.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.quality-baseline%20(fr%2C%204.5.5))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/contribute.quality-baseline.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.quality-baseline%20(fr%2C%204.5.6))

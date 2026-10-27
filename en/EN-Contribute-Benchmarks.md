@@ -21,7 +21,7 @@ do not. The first tables were measured on 3 October 2026 (v2.3.0) on a laptop; e
 npm run bench -- --rooms=40 --players=3 --items=30 --flags=100 --npcs=5 --scripts=10 --topics=40 --max=200000
 ```
 
-This generates a game of that size ([`src/engine/tools/stress.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/src/engine/tools/stress.ts)) and times every
+This generates a game of that size ([`src/engine/tools/stress.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/src/engine/tools/stress.ts)) and times every
 tool on it: validate, solve (global and per chapter, plain and with the partial-order reduction), the content report,
 the world and puzzle graphs, text extraction and translation, a save migration. The game is a chain: each room's item
 opens the next room's lock, playable characters take over at chapter boundaries, walkers patrol pairs of rooms and emit
@@ -29,7 +29,7 @@ events, clocks tick in every other room, topics chain flags, trinkets go into bi
 to the current version, a checkpoint with goals ends each chapter, two invariants watch the first item. No art: the
 layouts are rectangles. A ten-room version runs in `tests/bench.test.ts`.
 
-The other modes of [`tools/bench.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tools/bench.ts):
+The other modes of [`tools/bench.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/tools/bench.ts):
 
 | Flag | What it adds |
 |---|---|
@@ -45,7 +45,7 @@ The 4.1.13 proof matrix has its own command, run nightly, never on a pull reques
 npm run prove:matrix -- --only=c11,o21 --time=600 --max=10000000 --mem=4096 --json=matrix.json
 ```
 
-It proves each of the twelve instances of [PROOF-MATRIX.md](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/docs/dev/PROOF-MATRIX.md) in its own process under
+It proves each of the twelve instances of [PROOF-MATRIX.md](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/docs/dev/PROOF-MATRIX.md) in its own process under
 the published budgets, prints one row per instance and exits 1 only on a false verdict (`proved` where a softlock is
 expected, or the reverse, or a search error); an instance out of budget is `unknown` (truncated), never `proved`.
 `--representation=objects|compact`, `--checkpoint-dir=<dir>` and `--workers=N` are passed on to the solver.
@@ -84,7 +84,7 @@ hashed every flag, every item and every script position: the ten-room version of
 "looked at" flags and trinkets, hit the 20 000-state limit after 54 seconds without finishing.
 
 v2.1 asks the puzzle graph what can still change the outcome (`liveness` in
-[`src/engine/tools/puzzle.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/src/engine/tools/puzzle.ts)): rooms, places, players, the end and the chapter goals
+[`src/engine/tools/puzzle.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/src/engine/tools/puzzle.ts)): rooms, places, players, the end and the chapter goals
 are live; an action is live when one of its effects reaches something live; a thing (item, flag, prop, character
 position, event) is live when a live action reads it. The rest is left out of the state and out of the actions tried:
 a flag only its own setter reads (a "looked at" marker), a trinket no gate needs, a clock nobody reads, a walker nobody
@@ -156,7 +156,7 @@ said). They explain why the solver works the way it does today.
 Two actions that touch different things commute: taking the rope then the coin, or the coin then the rope, land on the
 same state. The solver already merges the states (one hash); what it still paid was the orders in between: k
 independent pickups before a door are 2^k states when the search cannot finish (a proof of a dead end, a truncated
-run). `npm run solve -- --por=sleep|stubborn` ([`src/engine/tools/por.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/src/engine/tools/por.ts)) uses what the
+run). `npm run solve -- --por=sleep|stubborn` ([`src/engine/tools/por.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/src/engine/tools/por.ts)) uses what the
 engine recorded while each action ran (what it read, what it changed, in the state's dimensions) and, for the actions a
 condition still holds back, what the puzzle graph says they need:
 
@@ -431,7 +431,7 @@ With the proof cache warm, the demo's global proof answers in 0.17 s and its cha
 
 ### 3.3.1: the abstractions audited (5 October 2026)
 
-`npm run solve -- --audit-abstractions` ([`src/engine/tools/audit.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/src/engine/tools/audit.ts)) proves the
+`npm run solve -- --audit-abstractions` ([`src/engine/tools/audit.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/src/engine/tools/audit.ts)) proves the
 selected game twice: with the abstractions, every memo hit run anyway and compared, and with all of them off. It fails
 (exit 1) on any difference in the verdict, the broken invariants, whether softlocks exist, or the flags, rooms and
 places reached; it says `partial` (exit 2) when the explicit search does not fit the budget, because then the verdicts
@@ -497,7 +497,7 @@ a laptop.
 
 ### 3.5: proof workers (5 October 2026)
 
-`npm run solve -- --prove --workers=N` ([`src/engine/tools/solve-pool.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/src/engine/tools/solve-pool.ts)): the
+`npm run solve -- --prove --workers=N` ([`src/engine/tools/solve-pool.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/src/engine/tools/solve-pool.ts)): the
 search takes a batch of nodes from its frontier (64 by default, best first, `--batch`), each node goes to whichever
 worker thread is free, and the expansions come back to be merged in the batch's order. An expansion reads nothing of the
 search (no `seen`, no frontier): it is the node's tries run on the engine, built from the game and the options alone
@@ -660,7 +660,7 @@ pointed to), and counting the traffic between workers.
 
 ### 4.1.13: the proof matrix, a compact store, checkpoints (7 October 2026)
 
-[`docs/dev/PROOF-MATRIX.md`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/docs/dev/PROOF-MATRIX.md) fixes the class of games the solver is measured on, before
+[`docs/dev/PROOF-MATRIX.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/docs/dev/PROOF-MATRIX.md) fixes the class of games the solver is measured on, before
 any code of 4.1.13: twelve generated games (`matrixGame`, `tests/gen/random-game.ts`) of 20 to 40 rooms and three
 playable characters, six constrained and six open, with crossed key puzzles, dialogues, a script and an event per zone,
 free trinkets and a furnace. Budget per instance: 10 000 000 states, 10 minutes on the maintainer's Mac (Apple M5, Node
@@ -729,9 +729,9 @@ state (the profile's `shared` line counts them); the result is the same for 1, 2
 
 - [What the solver proves](EN-Create-What-The-Solver-Proves), [Solver options](EN-Create-Solver-Options),
   [Which tests run when](EN-Contribute-Which-Tests-Run-When) (the nightly heavy tests, the corpus, the proof matrix).
-- [`tools/bench.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tools/bench.ts), [`tools/prove-matrix.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tools/prove-matrix.ts),
-  [`docs/dev/PROOF-MATRIX.md`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/docs/dev/PROOF-MATRIX.md), [`docs/dev/PROOF-PROFILE.md`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/docs/dev/PROOF-PROFILE.md).
+- [`tools/bench.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/tools/bench.ts), [`tools/prove-matrix.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/tools/prove-matrix.ts),
+  [`docs/dev/PROOF-MATRIX.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/docs/dev/PROOF-MATRIX.md), [`docs/dev/PROOF-PROFILE.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/docs/dev/PROOF-PROFILE.md).
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/contribute.benchmarks.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.benchmarks%20(en%2C%204.5.5))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/contribute.benchmarks.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.benchmarks%20(en%2C%204.5.6))

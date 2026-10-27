@@ -105,7 +105,7 @@ keeps the two in step (the same sections, links, steps and blocks): the first-ro
 ([The working loop](EN-Create-Working-Loop)), every command ([npm scripts](EN-Reference-NPM-Scripts)), moving to a new
 version ([Upgrade](EN-Install-Upgrade)), and where the project comes from ([Roadmap](EN-Start-Roadmap)). What changed
 in each release is in the [changelog](EN-Reference-Changelog). The development documentation (decisions, ADRs, plans,
-each release's passes) stays in [`docs/dev`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/docs/dev/DECISIONS.md), in English: public, written for maintainers.
+each release's passes) stays in [`docs/dev`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/docs/dev/DECISIONS.md), in English: public, written for maintainers.
 
 <a name="current-release"></a>
 
@@ -135,4 +135,4 @@ passes: only its stable surfaces are promised ([Stability and support](EN-Start-
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/index.faq.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20index.faq%20(en%2C%204.5.5))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/index.faq.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20index.faq%20(en%2C%204.5.6))

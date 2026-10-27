@@ -27,9 +27,9 @@ quoi.
 
 Un Studio hébergé (le Studio Server) avec un fournisseur OpenID Connect, depuis la 4.2.1. Toutes les actions de cette
 page reviennent à un owner. Les routes sont dans
-[`studio-server/src/server/auth/routes.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/studio-server/src/server/auth/routes.ts) et
-[`auth/store.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/studio-server/src/server/auth/store.ts) ; le panneau est
-[`src/studio/members.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/src/studio/members.ts).
+[`studio-server/src/server/auth/routes.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/studio-server/src/server/auth/routes.ts) et
+[`auth/store.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/studio-server/src/server/auth/store.ts) ; le panneau est
+[`src/studio/members.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/src/studio/members.ts).
 
 <a name="prerequisites"></a>
 
@@ -147,7 +147,7 @@ changement de mot de passe chez le fournisseur. Le journal d'audit note `session
 - **Le dernier owner ne peut pas être retiré** (409 `the last owner stays an owner`).
 - Pour revenir, la personne a besoin d'une nouvelle invitation.
 
-> **Garantie** · `owner-last-owner-and-removal` · référencée · exécutée sur `301f199dc2e3` · portée relue
+> **Garantie** · `owner-last-owner-and-removal` · référencée · exécutée sur `b44e7ba85533` · portée relue
 > Le dernier owner ne peut pas être rétrogradé (409), et un membre retiré perd l'accès à sa requête suivante, session
 > comme jetons d'accès plus anciens.
 
@@ -162,7 +162,7 @@ désactive un compte, ses sessions prennent fin à la vérification suivante, en
 back-channel du fournisseur met fin aux sessions qu'elle nomme aussitôt. Si le fournisseur reste injoignable plus de
 15 minutes, les sessions sont suspendues (503) jusqu'à ce qu'il réponde de nouveau. Retirer quelqu'un dans le Studio
 est immédiat ; le désactiver chez le fournisseur l'arrête sur tous les services à la fois. Voir
-[ADR 0027](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/docs/dev/adr/0027-studio-oidc-sessions-tokens.md).
+[ADR 0027](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/docs/dev/adr/0027-studio-oidc-sessions-tokens.md).
 
 <a name="audit-log"></a>
 
@@ -256,8 +256,8 @@ owners n'est pas possible par ces routes ; si le compte de l'owner est perdu che
 ## Références
 
 - [Rôles et actions](FR-Equipe-Roles), [Invitations](FR-Equipe-Invitations).
-- [ADR 0027](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/docs/dev/adr/0027-studio-oidc-sessions-tokens.md) : l'identité, la révocation en R = 15 min.
+- [ADR 0027](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/docs/dev/adr/0027-studio-oidc-sessions-tokens.md) : l'identité, la révocation en R = 15 min.
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/team.members.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20team.members%20(fr%2C%204.5.5))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/team.members.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20team.members%20(fr%2C%204.5.6))

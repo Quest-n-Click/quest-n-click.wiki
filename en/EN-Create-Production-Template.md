@@ -1,6 +1,6 @@
 # Production template
 
-> [Français](FR-Creer-Modele-De-Production) · Reference · Published, reviewed by a person · Applies from: 4.0.0
+> [Français](FR-Creer-Modele-De-Production) · Reference · Published, partly reviewed by a person · Applies from: 4.0.0
 
 The production plan is a document you write for one game, to hand as-is to an orchestrator that launches sub-agents
 in parallel: every work package (WP) is autonomous, owns its files, and checks itself. This page is the template,
@@ -25,8 +25,8 @@ part by part, then the whole of it to copy. It is the plan used for the first ga
   packages with owned files, ordering, final checklist, sub-agent prompt, a model per package.
 - **Context.** The template is written for the engine repository: paths `games/<id>/…`, `src/engine/…`, and the
   scripts `npm test` and `npm run audit`. In a created project, the game is in `game/`, there is no engine package to
-  change (no WP-A), and the checks are `npm run verify` (validate, solve, translation status, lint, playtests) and
-  `npm run build`; see [Layout of a created project](EN-Create-Project-Layout).
+  change (no WP-A), and the checks are `npm run verify` (validate, solve, translation status, lint, playtests),
+  `npm test` (the game's own tests, `game/tests`) and `npm run build`; see [Layout of a created project](EN-Create-Project-Layout).
 
 <a name="header"></a>
 
@@ -218,4 +218,4 @@ Full e2e playthrough with screenshots, fixes, build, deploy, checklist of §6.
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.production-template.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.production-template%20(en%2C%204.5.5))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.production-template.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.production-template%20(en%2C%204.5.6))

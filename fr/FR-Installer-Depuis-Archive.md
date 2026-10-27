@@ -156,7 +156,7 @@ sans erreur (validation, solveur, état des traductions, lint, playtests).
 
 | Symptôme | Cause | Correction |
 |---|---|---|
-| `npm error 404 Not Found - GET https://registry.npmjs.org/quest-n-click` à `npm install` | Le projet a été créé sans `--engine=$T` : sa dépendance vaut `^<version>`, cherchée sur npm, où le moteur n'est pas publié | Recréez-le avec `--engine=$T`, ou lancez `npm install $T` dans le projet |
+| `npm error notarget No matching version found for quest-n-click@^<version>` à `npm install` | Le projet a été créé par une archive de la 4.5.1 ou d'avant sans `--engine=$T` : sa dépendance, le `quest-n-click` sans scope, n'est qu'un pointeur sur npm | Recréez-le avec `--engine=$T`, ou lancez `npm install $T` dans le projet ([Dépannage de l'installation](FR-Installer-Depannage#npm-404)) |
 | `my-game exists and is not empty` | `create` n'écrit jamais dans un dossier qui contient des fichiers | Choisissez un autre nom de dossier, ou videz-le |
 | `npm warn EBADENGINE Unsupported engine` | Node plus ancien que 22.12 | Installez Node 22.12 ou plus récent ([Prérequis](FR-Installer-Prerequis#node)) |
 | `npm run assets` échoue sur `import PIL` | Les modules Python manquent | Étape 4 |
@@ -245,9 +245,9 @@ les remonte ou les imbrique (`scripts/studio-install-smoke.mjs`). Le déploiemen
 
 - [Prérequis](FR-Installer-Prerequis), [Référence du paquet](FR-Installer-Paquet), [Mettre à jour](FR-Installer-Mise-A-Jour)
 - [Votre premier jeu](FR-Creer-Premier-Jeu), [Jouer en ligne](FR-Demarrer-Jouer-En-Ligne)
-- [`cli/create.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/cli/create.mjs) (ce qu'écrit `create`), [`scripts/readme-quickstart.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/scripts/readme-quickstart.mjs)
+- [`cli/create.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/cli/create.mjs) (ce qu'écrit `create`), [`scripts/readme-quickstart.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/scripts/readme-quickstart.mjs)
   (le démarrage rapide rejoué par chaque candidat)
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/install.from-archive.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.from-archive%20(fr%2C%204.5.5))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/install.from-archive.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.from-archive%20(fr%2C%204.5.6))

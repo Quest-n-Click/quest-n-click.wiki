@@ -82,7 +82,7 @@ Development, asset and browser-test prerequisites are ready.
 Cet exemple montre une limite de la sonde : Pillow 12.3.0 passe, alors que `requirements.txt` épingle la 13.0.0.
 `doctor` vérifie que les modules s'importent, pas leur version.
 
-> **Garantie** · `doctor-optional-not-fatal` · référencée · exécutée sur `301f199dc2e3` · portée relue
+> **Garantie** · `doctor-optional-not-fatal` · référencée · exécutée sur `b44e7ba85533` · portée relue
 > Un Python, un module Python, un ffmpeg ou un WebKit absent est signalé avec sa correction et ne fait pas échouer
 > `doctor` ; un Node 22 ou un Chromium absent, si. Avec `--release`, Python, ses modules et ffmpeg deviennent requis, et
 > WebKit reste optionnel. Le test lance les vérifications avec des sondes qu'il injecte, pas sur une vraie machine.
@@ -161,4 +161,4 @@ arrivée avec la 4.1.1, `--release` avec la 4.1.8.
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/install.doctor.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.doctor%20(fr%2C%204.5.5))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/install.doctor.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.doctor%20(fr%2C%204.5.6))

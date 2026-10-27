@@ -4,9 +4,9 @@
 
 Ce que quest'n'click promet, surface par surface, jusqu’où chaque promesse est prouvée, comment les versions la font
 évoluer, et combien de temps une version est suivie. À la 4.4.0 (22 octobre 2026). Les sources uniques sont
-[`docs/dev/contracts.json`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/docs/dev/contracts.json) (le registre des statuts),
+[`docs/dev/contracts.json`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/docs/dev/contracts.json) (le registre des statuts),
 cette page (la politique : le registre cite son tableau des surfaces, et `tests/contracts.test.ts` vérifie les citations) et la fiche
-des passes humaines de la release, [`docs/dev/passes/4.4.0.md`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/docs/dev/passes/4.4.0.md).
+des passes humaines de la release, [`docs/dev/passes/4.4.0.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/docs/dev/passes/4.4.0.md).
 
 <details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
 
@@ -46,7 +46,7 @@ risque.
 **Le DSL** ([Référence du DSL](FR-Creer-Reference-DSL#stability)) : depuis la 4.1.12, ses noms et leurs sens sont stables
 (D22) ; en changer un est une rupture livrée avec la migration des jeux fournis et des sauvegardes. Ce qui pouvait
 encore grandir jusqu’à la 4.1.15, ce qui est gelé depuis, et pourquoi chaque primitive proposée a été admise ou refusée
-sont dans [`docs/dev/DSL-STABILITY.md`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/docs/dev/DSL-STABILITY.md). Une nouvelle primitive entre avec une courte
+sont dans [`docs/dev/DSL-STABILITY.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/docs/dev/DSL-STABILITY.md). Une nouvelle primitive entre avec une courte
 décision écrite et atteint le moteur, le validateur, le solveur, le rejeu, le Studio, le MCP et la référence du DSL
 (`tests/propagation.test.ts` le vérifie).
 
@@ -184,7 +184,7 @@ promue : ce que la 4.2.0 promettait est resté, et ce qui est venu après est ex
   `studio-hosted` (Postgres, S3, Keycloak) ne les fait pas tourner.
 - **Exploitation** : les métriques, la sauvegarde quotidienne vers le bucket et le guide d’exploitation ont tourné une
   fois sur l’organisation de test de Clever Cloud, pas sous une charge de production ; leurs chiffres sont dans
-  [`docs/dev/QUALIF-4.2.3-REFERENCE.md`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/docs/dev/QUALIF-4.2.3-REFERENCE.md) (sur les plus petits plans : une
+  [`docs/dev/QUALIF-4.2.3-REFERENCE.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/docs/dev/QUALIF-4.2.3-REFERENCE.md) (sur les plus petits plans : une
   restauration avec son rejeu en une minute environ, rien de perdu ; un p95 de prévisualisation de 44 s, pas les 5 s
   visées ; des écritures refusées 10 à 16 s lors d’un redéploiement, environ 2,5 min lors du premier vers la 4.2.3).
   Le jeu de mutation `studio-workshop` est bloquant depuis la 4.2.3.
@@ -236,7 +236,7 @@ format du contenu et ses outils, le lecteur de jeu sur Chromium d’ordinateur e
 sur SQLite. **Limité** : le lecteur DOM sur téléphone et au lecteur d’écran, la PWA Safari, Firefox (la PWA
 seulement), speedrun et Remix, voix et musique, les quatre archives de packages installées par une personne.
 **Expérimental** : le peintre Canvas, le profil `distributed`, les quatre connecteurs. **Partiel** : le Studio sous
-Windows. Chacun ne change qu’avec sa passe faite sur un candidat ([GO / NO-GO 4.2](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/docs/dev/GO-NO-GO-4.2.md)).
+Windows. Chacun ne change qu’avec sa passe faite sur un candidat ([GO / NO-GO 4.2](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/docs/dev/GO-NO-GO-4.2.md)).
 La promesse SemVer de l’API publique n’est pas touchée. La 4.2.0 a rétabli le **SemVer strict** : à partir d’elle, une
 mineure ajoute et une majeure retire.
 
@@ -298,10 +298,10 @@ peuvent vérifier est indiqué dans ses notes. Comment on fait une release : [Pu
 
 - [Matrice de support](FR-Reference-Matrice-De-Support), [Feuille de route](FR-Demarrer-Feuille-De-Route),
   [Passes humaines](FR-Contribuer-Passes-De-Terrain).
-- [`docs/dev/contracts.json`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/docs/dev/contracts.json), [`docs/dev/surfaces.json`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/docs/dev/surfaces.json),
-  [`docs/dev/passes/4.4.0.md`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/docs/dev/passes/4.4.0.md), [`docs/dev/DECISIONS.md`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/docs/dev/DECISIONS.md)
+- [`docs/dev/contracts.json`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/docs/dev/contracts.json), [`docs/dev/surfaces.json`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/docs/dev/surfaces.json),
+  [`docs/dev/passes/4.4.0.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/docs/dev/passes/4.4.0.md), [`docs/dev/DECISIONS.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/docs/dev/DECISIONS.md)
   (D14, D18, D22, D38, D40, D46, D47, D48).
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/start.stability.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20start.stability%20(fr%2C%204.5.5))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/start.stability.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20start.stability%20(fr%2C%204.5.6))

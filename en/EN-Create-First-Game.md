@@ -65,18 +65,15 @@ found before release ([translations](EN-Create-Translations)).
 
 <a name="from-the-template"></a>
 
-### 1. A game from the release archive (two minutes)
+### 1. A game from npm (two minutes)
 
 <!-- step: create -->
-The packages are not on the npm registry yet, so a game starts from the archive each GitHub release attaches
-([install from the release archive](EN-Install-From-Archive)). Take the latest version from
-<https://github.com/Quest-n-Click/quest-n-click/releases/latest> and, in an empty folder of your choice:
+In an empty folder of your choice, `npm init @quest-n-click` creates the project from the latest release on npm
+([install from npm](EN-Install-From-NPM)):
 
 ```sh
 # in the folder that will contain the project: makes the folder my-game
-V=4.5.0             # the version of the release you take
-T=https://github.com/Quest-n-Click/quest-n-click/releases/download/v$V/quest-n-click-$V.tgz
-npx --package=$T quest-n-click create my-game "My Game" --engine=$T
+npm init @quest-n-click my-game "My Game"
 cd my-game
 npm install
 python3 -m pip install --require-hashes -r node_modules/@quest-n-click/engine/requirements.txt
@@ -84,8 +81,9 @@ npm run assets      # the placeholder art into public/assets
 npm run dev         # http://127.0.0.1:5173/: a garden, a bucket, a gate
 ```
 
-The packages are on npm from 4.5.2: `npm init @quest-n-click my-game "My Game"` creates the same project from the
-registry, without an archive URL ([install from npm](EN-Install-From-NPM)).
+`npm init` writes the project's files; `npm install` then installs the engine into it. Without the registry
+(offline, or a build pinned to a release's file), each GitHub release also attaches the engine as an archive that
+creates the same project ([install from the release archive](EN-Install-From-Archive)).
 
 Or, in the engine repository, the same template becomes `games/lamp`, set as the current game (`.cache/game`):
 
@@ -191,6 +189,7 @@ npm test           # the engine's tests and your game's walkthrough (games/lamp/
 npx quest-n-click validate
 npx quest-n-click solve
 npm run verify     # validate, solve, i18n status, lint, playtests
+npm test           # game/tests/game.test.ts: the game can be finished, a save reads back as written
 ```
 
 `solve` stops at the first way to the end it finds: another path may still lead the player into a dead end.
@@ -243,4 +242,4 @@ That is the loop: tell it in the storyboard, write the rule, place it, check, pl
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.first-game.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.first-game%20(en%2C%204.5.5))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.first-game.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.first-game%20(en%2C%204.5.6))

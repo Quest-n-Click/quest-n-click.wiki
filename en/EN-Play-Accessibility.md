@@ -73,7 +73,7 @@ checked". **It is not a WCAG conformance claim.**
 
 > **Limit** · `no-screen-reader-pass`
 > No person has played a quest'n'click game with a screen reader for a release yet. The checklist exists
-> ([`docs/dev/SCREEN-READER.md`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/docs/dev/SCREEN-READER.md): VoiceOver on iOS or TalkBack on Android, the
+> ([`docs/dev/SCREEN-READER.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/docs/dev/SCREEN-READER.md): VoiceOver on iOS or TalkBack on Android, the
 > title, a room, an action, an item, a conversation, the map, the pause menu, a minigame, the ending), and the support
 > matrix lists a VoiceOver or NVDA pass under "checked by people (not yet done)". As of 4.4.0, the people's passes
 > that read this surface, `phone-both-renderers` ([#83](https://github.com/Quest-n-Click/quest-n-click/issues/83)),
@@ -104,11 +104,11 @@ screen, your device, browser and assistive technology, and what you heard or cou
 ## References
 
 - [Stability and support](EN-Start-Stability): the player's statuses, its passes.
-- The code: [`src/engine/dom/a11y.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/src/engine/dom/a11y.ts) (the focus trap, arrow navigation),
-  [`src/engine/dom/input.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/src/engine/dom/input.ts) (the keys),
-  [`tests/dom/minigames-keyboard.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tests/dom/minigames-keyboard.test.ts) (five minigames won with key
+- The code: [`src/engine/dom/a11y.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/src/engine/dom/a11y.ts) (the focus trap, arrow navigation),
+  [`src/engine/dom/input.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/src/engine/dom/input.ts) (the keys),
+  [`tests/dom/minigames-keyboard.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/tests/dom/minigames-keyboard.test.ts) (five minigames won with key
   events).
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/play.accessibility.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20play.accessibility%20(en%2C%204.5.5))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/play.accessibility.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20play.accessibility%20(en%2C%204.5.6))

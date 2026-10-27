@@ -41,9 +41,8 @@ vous vérifiez en une commande qu'ils sont ceux du projet.
 
 > **Limite** · `npm-owners-only`
 > Un paquet sous l'un de ces noms publié par un autre que les propriétaires de l'organisation n'est pas celui du
-> projet : ne l'installez pas. Les noms sans scope ont été dépubliés le 24 octobre 2026, pour être republiés comme
-> pointeurs (et `create-quest-n-click` comme relais) par les mainteneurs : d'ici là, `npx create-quest-n-click` ne
-> trouve rien, et la commande est `npm init @quest-n-click`.
+> projet : ne l'installez pas. Les noms sans scope ont été dépubliés le 24 octobre 2026, puis republiés par les
+> mainteneurs comme pointeurs, et `create-quest-n-click` comme relais.
 
 <a name="prerequisites"></a>
 
@@ -83,11 +82,11 @@ Sur votre machine, depuis le dossier qui contiendra le projet ; puis dans le pro
 
    ```bash
    # dans le dossier qui contiendra le projet
-   npm init @quest-n-click my-game "Mon jeu"     # ou : npx quest-n-click create my-game "Mon jeu"
+   npm init @quest-n-click my-game "Mon jeu"     # ou : npx @quest-n-click/create my-game "Mon jeu"
    ```
 
-   Une fois que les mainteneurs l'ont republié, `npx create-quest-n-click my-game "Mon jeu"` marche aussi : le
-   `create-quest-n-click` sans scope est un relais qui lance `@quest-n-click/create`, la même chose.
+   `npx create-quest-n-click my-game "Mon jeu"` marche aussi : le `create-quest-n-click` sans scope est un relais qui
+   lance `@quest-n-click/create`, la même chose.
 
    Sans `--engine`, `create` écrit la dépendance `"@quest-n-click/engine": "^<version>"`, que npm résout depuis le
    registre.
@@ -119,7 +118,6 @@ versions.
 | Symptôme | Cause | Correction |
 |---|---|---|
 | `npm view @quest-n-click/engine dist-tags` ne nomme que `bootstrap` (et la version d’attente `0.0.0-stage` de npm) | Pas le registre attendu, ou un miroir derrière lui | Vérifiez `npm config get registry`, ou [installez depuis l'archive de la release](FR-Installer-Depuis-Archive) |
-| `npx create-quest-n-click` répond 404 | Le relais n'est pas encore republié | `npm init @quest-n-click my-game` |
 | `npm view` montre un mainteneur qui n'est pas propriétaire de l'organisation | Un nom pris par un tiers | Ne l'installez pas ; signalez-le dans les issues du projet |
 | `npm warn deprecated quest-n-click@0.0.1: …` | Un nom sans scope de la 4.5.1 et avant, désormais un pointeur | Installez `@quest-n-click/engine` à la place |
 
@@ -168,9 +166,9 @@ les approuve, et la 4.5.2 a été la première release sur npm. Le détail est d
 - [Paquets npm](FR-Contribuer-Paquets-NPM) (la procédure du mainteneur), [Publier une release](FR-Contribuer-Publier-Une-Release)
 - La documentation de npm : [staged publishing](https://docs.npmjs.com/staged-publishing),
   [politique dual-use](https://docs.npmjs.com/policies/dual-use/)
-- [`.github/workflows/nightly.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/.github/workflows/nightly.yml) (le job `npm-names`),
-  [`.github/workflows/release.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/.github/workflows/release.yml) (le job `npm-stage`)
+- [`.github/workflows/nightly.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/.github/workflows/nightly.yml) (le job `npm-names`),
+  [`.github/workflows/release.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/.github/workflows/release.yml) (le job `npm-stage`)
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/install.from-npm.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.from-npm%20(fr%2C%204.5.5))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/install.from-npm.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.from-npm%20(fr%2C%204.5.6))

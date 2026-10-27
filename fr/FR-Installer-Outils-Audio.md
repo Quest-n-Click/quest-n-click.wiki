@@ -175,9 +175,9 @@ Supprimez `tools/audio/.furnace/` et `tools/audio/.venv/` ; `setup` retéléchar
 
 - [Musique](FR-Creer-Musique) (la palette, la spec, la démarche), [Bruitages](FR-Creer-Bruitages)
 - [Prérequis](FR-Installer-Prerequis), [Outils pour les images](FR-Installer-Outils-Images)
-- [`tools/audio/README.md`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tools/audio/README.md), [`tools/audio/mdpipe/render.py`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tools/audio/mdpipe/render.py),
-  [`tools/audio/requirements-audio.txt`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tools/audio/requirements-audio.txt)
+- [`tools/audio/README.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/tools/audio/README.md), [`tools/audio/mdpipe/render.py`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/tools/audio/mdpipe/render.py),
+  [`tools/audio/requirements-audio.txt`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/tools/audio/requirements-audio.txt)
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/install.audio-toolchain.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.audio-toolchain%20(fr%2C%204.5.5))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/install.audio-toolchain.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.audio-toolchain%20(fr%2C%204.5.6))

@@ -47,8 +47,8 @@ les lignes de npm lui-même (ce dont un client MCP a besoin avec `npm run -s mcp
 > Les scripts du dépôt du moteur n’existent pas dans un projet créé : là, `npm run validate` n’existe pas, utilisez
 > `npx quest-n-click validate` (ou `npm run quest-n-click -- validate`).
 
-Les sections ci-dessous sont générées depuis `package.json`, depuis [`cli/create.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/cli/create.mjs) et depuis
-les descriptions de [`wiki/data/npm-scripts.json`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/wiki/data/npm-scripts.json) (`npm run wiki -- generate
+Les sections ci-dessous sont générées depuis `package.json`, depuis [`cli/create.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/cli/create.mjs) et depuis
+les descriptions de [`wiki/data/npm-scripts.json`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/wiki/data/npm-scripts.json) (`npm run wiki -- generate
 reference.npm-scripts`) : un script ajouté sans description, ou une description dont le script a disparu, fait
 échouer `npm run wiki -- check`.
 
@@ -282,7 +282,7 @@ Traductions : `extract` écrit `games/<id>/locales/<lang>.json` (le fichier de r
 
 #### `npm run ids`
 
-Des ids stables (schéma 3) pour les règles, sujets, écouteurs, choix, blocs once/nth/cycle/random et étapes de script. Sans option, un essai à blanc. `--write` : dans les sources (`rooms/*.ts`, `rules.ts`, `game.ts`), clés de traduction renommées ; `--map` : `ids.migration.json` et `ids.paths.json`, et les étapes manuelles affichées ; `--lines` : aussi chaque objet say / toast / guide, ligne de liste, indice et réaction par genre (traductions et voix s’y rattachent) ; `--lines=all` : les chaînes simples aussi, exigé pour une version traduite ou doublée.
+Des ids stables (schéma 3) pour les règles, sujets, écouteurs, choix, blocs once/nth/cycle/random et étapes de script. Sans option, un essai à blanc. `--write` : dans les sources (`rooms/*.ts`, `rules.ts`, `game.ts`), clés de traduction renommées, et une condition `{ seen: clé }` ou une clé `seen` de checkpoint qui nomme l'ancienne place d'un sujet, d'un écouteur `once` ou d'une option de choix `once` réécrite avec sa clé par id (l'essai à blanc les liste une à une) ; `--map` : `ids.migration.json` et `ids.paths.json`, et les étapes manuelles affichées ; `--lines` : aussi chaque objet say / toast / guide, ligne de liste, indice et réaction par genre (traductions et voix s’y rattachent) ; `--lines=all` : les chaînes simples aussi, exigé pour une version traduite ou doublée.
 
 - Lance : `tsx tools/ids.ts`
 - Utilisation : `npm run ids [-- --write] [--map] [--lines | --lines=all]`
@@ -1262,7 +1262,7 @@ La source de la documentation dans `wiki/` (4.5.0, `tools/wiki.ts`) : `check` va
 
 ## Scripts d’un projet créé
 
-Écrits par `quest-n-click create` (ou `npm init @quest-n-click`) dans le `package.json` du nouveau projet. À lancer depuis le dossier du projet, après `npm install` : chacun appelle la commande `quest-n-click` du moteur installé.
+Écrits par `quest-n-click create` (ou `npm init @quest-n-click`) dans le `package.json` du nouveau projet. À lancer depuis le dossier du projet, après `npm install` : chacun appelle la commande `quest-n-click` du moteur installé, sauf `test`, qui lance les tests du jeu avec vitest.
 
 <a name="project-dev"></a>
 
@@ -1321,6 +1321,15 @@ La source de la documentation dans `wiki/` (4.5.0, `tools/wiki.ts`) : `check` va
 
 - Lance : `quest-n-click preview`
 
+<a name="project-test"></a>
+
+#### `npm run test`
+
+`vitest run` : les tests du jeu dans `game/tests` (`vitest.config.ts`). Celui qu’écrit `create` vérifie que le jeu se termine depuis une nouvelle partie et qu’une sauvegarde se relit telle qu’écrite ; ajoutez les vôtres à côté, avec `@quest-n-click/engine/testing` ([engine.api](FR-Moteur-API-Publique)).
+
+- Lance : `vitest run`
+- Utilisation : `npm test`
+
 <a name="project-quest-n-click"></a>
 
 #### `npm run quest-n-click`
@@ -1334,4 +1343,4 @@ La commande du moteur elle-même, pour toutes les autres (`doctor`, `validate`, 
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/reference.npm-scripts.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20reference.npm-scripts%20(fr%2C%204.5.5))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/reference.npm-scripts.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20reference.npm-scripts%20(fr%2C%204.5.6))

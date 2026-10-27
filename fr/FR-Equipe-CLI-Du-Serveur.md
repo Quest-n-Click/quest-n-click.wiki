@@ -4,7 +4,7 @@
 
 `studio-server` est l'unique commande du Studio Server : elle sert, importe et exporte le jeu, invite le premier owner,
 connecte la CLI, sauvegarde, restaure et ramasse. Cette page liste chaque sous-commande de
-[`studio-server/src/server/main.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/studio-server/src/server/main.ts), ses options, ce qu'elle affiche et son
+[`studio-server/src/server/main.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/studio-server/src/server/main.ts), ses options, ce qu'elle affiche et son
 code de sortie.
 
 <details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
@@ -120,7 +120,7 @@ serveur sert.
 - Un dossier qui existe et n'est pas vide : `export: an empty or new folder is required` (code 2).
 - Un contenu qui ne correspond pas à la tête : une erreur qui nomme le fichier (code 1).
 
-> **Garantie** · `export-same-files` · référencée · exécutée sur `301f199dc2e3` · portée relue
+> **Garantie** · `export-same-files` · référencée · exécutée sur `b44e7ba85533` · portée relue
 > Un jeu importé, puis exporté à sa tête, sort avec un manifeste des empreintes de ses fichiers, et chaque fichier
 > exporté correspond à son empreinte dans le manifeste.
 
@@ -266,8 +266,8 @@ archives. Il n'a pas de sous-commande ; il lit `WORKER_PUBLIC_KEY` (ou `WORKER_P
 ## Identifiants liés
 
 - [Routes de santé et de métriques](FR-Equipe-Sante-Et-Metriques), [Rôles et actions](FR-Equipe-Roles).
-- [`tests/studio-server.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tests/studio-server.test.ts) (`import, serve, export through the command`).
+- [`tests/studio-server.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/tests/studio-server.test.ts) (`import, serve, export through the command`).
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/team.server-cli.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20team.server-cli%20(fr%2C%204.5.5))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/team.server-cli.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20team.server-cli%20(fr%2C%204.5.6))

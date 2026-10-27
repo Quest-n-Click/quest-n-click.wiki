@@ -50,7 +50,7 @@ le Studio.
 ## L'onglet Assets
 
 L'onglet liste tout ce qui se trouve sous `games/<id>/art/` et `audio/` face à ce que le jeu référence
-([`tools/refs.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tools/refs.ts)), avec les prompts de `npm run prompts` ([`tools/prompts.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tools/prompts.ts)).
+([`tools/refs.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/tools/refs.ts)), avec les prompts de `npm run prompts` ([`tools/prompts.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/tools/prompts.ts)).
 
 - **Arbre** (à gauche) : Characters (une entrée par planche de sprites, nommée d'après le personnage dont elle porte
   les poses), Objects, Backgrounds, Furniture, Talk kits, Sounds (musiques, bruitages). Pastilles : **rouge** = cases
@@ -79,7 +79,7 @@ L'onglet liste tout ce qui se trouve sous `games/<id>/art/` et `audio/` face à 
 
 <!-- step: upload-sheet -->
 2. **Upload generated sheet…** envoie l'image avec l'id et la grille de la planche (6 × 4 par défaut). Elle est
-   enregistrée sous `private/sheets/<sheetId>-<heure>.<ext>` et découpée par [`tools/cut-sheet.py`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tools/cut-sheet.py)
+   enregistrée sous `private/sheets/<sheetId>-<heure>.<ext>` et découpée par [`tools/cut-sheet.py`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/tools/cut-sheet.py)
    dans `art/<sheetId>/`. Si des cases de cette planche existent déjà, une boîte de dialogue les liste, chacune avec
    une case **recut** : décochée, la case est gardée et seules les nouvelles cases sont découpées. Le résultat de la
    découpe s'affiche. Pour une planche qui n'a pas encore de dossier, utilisez **Upload sheet into a new sheet id…**
@@ -95,7 +95,7 @@ L'onglet liste tout ce qui se trouve sous `games/<id>/art/` et `audio/` face à 
    tiroir ; le nombre à côté est ce qu'elle traiterait. Ensuite la vue Rooms se recharge. Une case remplacée apparaît
    dans le jeu une fois préparée.
 
-> **Garantie** · `no-silent-recut` · référencée · exécutée sur `301f199dc2e3` · portée relue
+> **Garantie** · `no-silent-recut` · référencée · exécutée sur `b44e7ba85533` · portée relue
 > Un envoi qui redécouperait des cases existantes sans les nommer est refusé avec 409 et la liste de ces cases. Un
 > envoi qui nomme une case ne redécoupe que cette case, et l'ancien fichier est d'abord gardé en `<nom>_v<N>`.
 
@@ -158,8 +158,8 @@ Un fichier remplacé est gardé en `<nom>_v<N>` : recopiez-le sur la case, ou pa
 
 ## Références
 
-- Côté serveur : [`tools/studio/assets.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tools/studio/assets.ts) (monté sur `/__studio/api/assets`), la
-  découpe dans [`tools/studio/cut.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tools/studio/cut.ts). L'onglet : [`src/studio/assets.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/src/studio/assets.ts)
+- Côté serveur : [`tools/studio/assets.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/tools/studio/assets.ts) (monté sur `/__studio/api/assets`), la
+  découpe dans [`tools/studio/cut.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/tools/studio/cut.ts). L'onglet : [`src/studio/assets.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/src/studio/assets.ts)
   avec son modèle, ses entrées-sorties et ses vues à côté (`assets-model.ts`, `assets-io.ts`, `assets-view.ts`,
   `assets-sheets.ts`, `assets-decors.ts`, `assets-sounds.ts`) ; les onglets Storyboard et Rooms sont découpés de même
   depuis la 4.1.8, chaque fichier sous 800 lignes.
@@ -167,4 +167,4 @@ Un fichier remplacé est gardé en `<nom>_v<N>` : recopiez-le sur la case, ou pa
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/studio.assets.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.assets%20(fr%2C%204.5.5))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/studio.assets.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.assets%20(fr%2C%204.5.6))

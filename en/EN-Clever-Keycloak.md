@@ -38,7 +38,7 @@ verified email. Its issuer, `https://<keycloak host>/realms/web-scumm`, goes in 
 
 - [Domains and TLS](EN-Clever-Domains-And-TLS): you know `publicUrl` (`https://studio.example.fr`).
 - `clever-tools` logged in, and `openssl` on your machine.
-- The engine repository, for [`ops/studio/keycloak/realm.json`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/ops/studio/keycloak/realm.json).
+- The engine repository, for [`ops/studio/keycloak/realm.json`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/ops/studio/keycloak/realm.json).
 
 <a name="where-to-run"></a>
 
@@ -171,12 +171,12 @@ one (a new `sub`): the Studio sees new users, who need new invitations
 
 ## References
 
-- The test realm: [`ops/studio/keycloak/realm.json`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/ops/studio/keycloak/realm.json); the provider's checks:
-  [`studio-server/src/server/auth/oidc.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/studio-server/src/server/auth/oidc.ts).
-- [ADR 0027](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/docs/dev/adr/0027-studio-oidc-sessions-tokens.md);
+- The test realm: [`ops/studio/keycloak/realm.json`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/ops/studio/keycloak/realm.json); the provider's checks:
+  [`studio-server/src/server/auth/oidc.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/studio-server/src/server/auth/oidc.ts).
+- [ADR 0027](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/docs/dev/adr/0027-studio-oidc-sessions-tokens.md);
   [`STUDIO_OIDC_CLIENT_SECRET`](EN-Reference-Environment-Variables#studio-oidc-client-secret).
 - Another provider: [Generic OIDC and GitLab](EN-Clever-Generic-OIDC).
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/clever.keycloak.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20clever.keycloak%20(en%2C%204.5.5))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/clever.keycloak.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20clever.keycloak%20(en%2C%204.5.6))

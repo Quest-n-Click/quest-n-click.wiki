@@ -85,7 +85,7 @@ created project reads it (`read_doc`, `search_docs`, `list_docs`).
 
 The archive `create-quest-n-click-<version>.tgz`. One file, `index.mjs`, the command `create-quest-n-click`, which runs
 `quest-n-click create` from the engine it depends on (`@quest-n-click/engine` at the same version):
-`npm init @quest-n-click my-game "My Game"` once on npm (or `npx @quest-n-click/create my-game "My Game"`).
+`npm init @quest-n-click my-game "My Game"` (or `npx @quest-n-click/create my-game "My Game"`).
 `npx create-quest-n-click my-game` still works and runs the same thing: the unscoped `create-quest-n-click` is a relay,
 published on a maintainer's account, whose command imports `@quest-n-click/create/index.mjs`. So this package keeps
 `index.mjs` at its root and no `exports` map.
@@ -179,9 +179,9 @@ organisation `quest-n-click` owns the five scoped names; from 4.5.2 CI stages th
 - `npm run locks` (the Bridge's and connectors' locks, `scripts/locks/`; a lock that no longer fits stops `pack`)
 - [Install from the release archive](EN-Install-From-Archive), [Command line](EN-Reference-CLI),
   [npm packages](EN-Contribute-NPM-Packages)
-- [`scripts/pack.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/scripts/pack.mjs), [`scripts/fresh-install.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/scripts/fresh-install.mjs),
-  [`scripts/external-consumer.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/scripts/external-consumer.mjs)
+- [`scripts/pack.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/scripts/pack.mjs), [`scripts/fresh-install.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/scripts/fresh-install.mjs),
+  [`scripts/external-consumer.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/scripts/external-consumer.mjs)
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/install.package.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.package%20(en%2C%204.5.5))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/install.package.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.package%20(en%2C%204.5.6))

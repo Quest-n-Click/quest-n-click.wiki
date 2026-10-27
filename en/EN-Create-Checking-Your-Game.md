@@ -1,6 +1,6 @@
 # Checking your game
 
-> [Français](FR-Creer-Verifier-Son-Jeu) · How-to · Published, reviewed by a person · Applies from: 4.3.0
+> [Français](FR-Creer-Verifier-Son-Jeu) · How-to · Published, partly reviewed by a person · Applies from: 4.3.0
 
 Four commands tell you most of what is wrong with a game before anyone plays it: `validate` checks the content,
 `solve` finds a way to the ending, `lint` reads the puzzle graph for what a player would trip on, and `solve --prove`
@@ -208,6 +208,7 @@ equivalent when there is one; "—" means the created project has none.
 | Engine repository | Created project | What it does |
 |---|---|---|
 | `npm run verify:game` | `npm run verify` | Engine repository: validate, the witness, the witness by chapters, the variants (`verify:variants`), the translation status, the lint, the playtests. Created project: validate, solve, `i18n status`, lint, playtests. |
+| `npm test` | `npm test` | Created project: vitest on `game/tests`; the test `create` writes finishes the game from a new game and reads a save back as written ([layout of a created project](EN-Create-Project-Layout#created-project)). Engine repository: the Node tests, the selected game's `tests/` among them. |
 | `npm run prove:game` | — (`npm run release` runs `solve --prove` and `solve-reality`) | The global proof, the proof by chapters and every Reality world; fails on a softlock or a truncation. |
 | `npm run build:game` | `npm run build` | The game's gates, the bundle, `verify:dist`, then (engine repository) the spoiler check and the asset audit. No type-check, no unit suite. |
 | `npm run build` | `npm run build` | Engine repository: `check` (type-check and Node tests), then `build:game`. |
@@ -278,7 +279,7 @@ npm run e2e -- http://localhost:5173/
 `npm run e2e` takes the solver's path (`npm run solve -- --json`, its `steps`) and taps through it. It passes only when
 the solver's run is `solved` (its exit code, status and steps are checked) **and** the engine itself reports the
 ending (`state.done`): a truncated or unsolved game is a failure, never "the best path replayed anyway".
-[`games/demo/e2e.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/games/demo/e2e.mjs) is the example of a game-specific e2e script: it starts from the
+[`games/demo/e2e.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/games/demo/e2e.mjs) is the example of a game-specific e2e script: it starts from the
 title screen, plays the pipes and pick minigames and the sealed ending's scratch ticket for real instead of skipping
 them, then checks the final card.
 
@@ -286,7 +287,7 @@ them, then checks the final card.
 > A created project has no `test` or `e2e` command: its checks are `verify`, `build` and `release`. The browser e2e
 > and the visual, accessibility, performance and music checks run in the engine repository.
 
-**In CI** (the engine repository's [`.github/workflows/ci.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/.github/workflows/ci.yml)): every push to
+**In CI** (the engine repository's [`.github/workflows/ci.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/.github/workflows/ci.yml)): every push to
 `main`, every tag and every pull request runs `npm run build:game` (the game's gates, the bundle, the spoiler and asset
 audits) and `npm run prove:game` on the sample game; the heavier jobs (the production e2e in several browsers, the
 keyboard and French playthroughs, a second game made from the template…) run when [`ci:plan`](EN-Contribute-CI) says
@@ -362,12 +363,12 @@ Nothing to undo: a check does not change the game. To start from a clean slate, 
 
 ## References
 
-- [`tools/validate.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tools/validate.ts), [`tools/solve.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tools/solve.ts), [`tools/lint.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tools/lint.ts),
-  [`cli/quest-n-click.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/cli/quest-n-click.mjs)
+- [`tools/validate.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/tools/validate.ts), [`tools/solve.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/tools/solve.ts), [`tools/lint.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/tools/lint.ts),
+  [`cli/quest-n-click.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/cli/quest-n-click.mjs)
 - [What the solver proves](EN-Create-What-The-Solver-Proves), [Solver options](EN-Create-Solver-Options), [Playtests](EN-Create-Playtests)
 - [The Studio's Check tab](EN-Studio-Check), [MCP tools](EN-Studio-MCP-Tools)
 - [npm scripts](EN-Reference-NPM-Scripts), [CLIs](EN-Reference-CLI)
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.checking.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.checking%20(en%2C%204.5.5))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.checking.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.checking%20(en%2C%204.5.6))

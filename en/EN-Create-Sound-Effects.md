@@ -18,7 +18,7 @@ is the reference of the recipes that synthesise them from the shared Mega Drive 
 
 The sound effects follow the rules of the music ([Music in stems](EN-Create-Music#rules)), the ones that concern them:
 
-- **One palette.** Every effect builds from [`tools/audio/palette.json`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/tools/audio/palette.json), the same
+- **One palette.** Every effect builds from [`tools/audio/palette.json`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/tools/audio/palette.json), the same
   FM patches, PSG envelopes and noise as the music, so a door and the theme sound like one game. A missing sound is a
   new patch in the palette (with a `desc`), never an ad-hoc patch; a patch shipped sounds rely on is not edited (add
   one, or bump `version`).
@@ -77,7 +77,7 @@ instrument`, `<id>: event at row <r> beyond length <rows>`, `<id>: <ch> row <r>:
 
 ## The sample game's vocabulary
 
-The sample game's [`sfx.json`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/games/demo/audio/sfx.json) covers the usual vocabulary of an adventure game:
+The sample game's [`sfx.json`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/games/demo/audio/sfx.json) covers the usual vocabulary of an adventure game:
 `click`, `select`, `success`, `error`, `door_open`, `door_close`, `latch`, `coins`, `cloth`, `paper`, `ring`, `drop`,
 `bell`, `glass`, `metal`, `shuffle`, `chips`, `pluck`, `bong`. Copy it into a new game and keep the ids: the sample
 games' content uses them, so rules you copy from them keep their sound.
@@ -132,4 +132,4 @@ The image side of `sources.json` (patterns, `overrides`) is on [Images](EN-Creat
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.sound-effects.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.sound-effects%20(en%2C%204.5.5))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.sound-effects.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.sound-effects%20(en%2C%204.5.6))

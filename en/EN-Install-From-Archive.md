@@ -150,7 +150,7 @@ without an error (validate, solve, translations status, lint, playtests).
 
 | Symptom | Cause | Fix |
 |---|---|---|
-| `npm error 404 Not Found - GET https://registry.npmjs.org/quest-n-click` at `npm install` | The project was created without `--engine=$T`: its dependency is `^<version>`, looked up on npm, where the engine is not published | Create it again with `--engine=$T`, or run `npm install $T` in the project |
+| `npm error notarget No matching version found for quest-n-click@^<version>` at `npm install` | The project was created by an archive of 4.5.1 or before without `--engine=$T`: its dependency, the unscoped `quest-n-click`, is only a pointer on npm | Create it again with `--engine=$T`, or run `npm install $T` in the project ([Install troubleshooting](EN-Install-Troubleshooting#npm-404)) |
 | `my-game exists and is not empty` | `create` never writes into a folder that holds files | Pick another folder name, or empty it |
 | `npm warn EBADENGINE Unsupported engine` | Node older than 22.12 | Install Node 22.12 or newer ([Requirements](EN-Install-Requirements#node)) |
 | `npm run assets` fails on `import PIL` | The Python modules are missing | Step 4 |
@@ -235,9 +235,9 @@ archives in an empty folder and serves a game from them, its dependencies found 
 
 - [Requirements](EN-Install-Requirements), [Package reference](EN-Install-Package), [Upgrade](EN-Install-Upgrade)
 - [Your first game](EN-Create-First-Game), [Play online](EN-Start-Play-Online)
-- [`cli/create.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/cli/create.mjs) (what `create` writes), [`scripts/readme-quickstart.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/scripts/readme-quickstart.mjs)
+- [`cli/create.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/cli/create.mjs) (what `create` writes), [`scripts/readme-quickstart.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/scripts/readme-quickstart.mjs)
   (the quick start replayed by each candidate)
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/install.from-archive.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.from-archive%20(en%2C%204.5.5))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/install.from-archive.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.from-archive%20(en%2C%204.5.6))

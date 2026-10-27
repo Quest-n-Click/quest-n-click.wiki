@@ -86,7 +86,7 @@ Le serveur MCP d'un projet créé la lit (`read_doc`, `search_docs`, `list_docs`
 
 L'archive `create-quest-n-click-<version>.tgz`. Un seul fichier, `index.mjs`, la commande `create-quest-n-click`, qui
 lance `quest-n-click create` depuis le moteur dont il dépend (`@quest-n-click/engine` à la même version) :
-`npm init @quest-n-click my-game "Mon jeu"` une fois sur npm (ou `npx @quest-n-click/create my-game "Mon jeu"`).
+`npm init @quest-n-click my-game "Mon jeu"` (ou `npx @quest-n-click/create my-game "Mon jeu"`).
 `npx create-quest-n-click my-game` marche toujours et lance la même chose : le `create-quest-n-click` sans scope est un
 relais, publié sur le compte d'un mainteneur, dont la commande importe `@quest-n-click/create/index.mjs`. Ce paquet
 garde donc `index.mjs` à sa racine et aucune carte `exports`.
@@ -182,9 +182,9 @@ propriétaire approuve avec sa 2FA, et la 4.5.2 a été la première publiée) :
   arrête `pack`)
 - [Installer depuis l'archive de la release](FR-Installer-Depuis-Archive), [Ligne de commande](FR-Reference-CLI),
   [Paquets npm](FR-Contribuer-Paquets-NPM)
-- [`scripts/pack.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/scripts/pack.mjs), [`scripts/fresh-install.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/scripts/fresh-install.mjs),
-  [`scripts/external-consumer.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/301f199dc2e38aa35a552a22ef87fd1e0f1f50f7/scripts/external-consumer.mjs)
+- [`scripts/pack.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/scripts/pack.mjs), [`scripts/fresh-install.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/scripts/fresh-install.mjs),
+  [`scripts/external-consumer.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/scripts/external-consumer.mjs)
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/install.package.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.package%20(fr%2C%204.5.5))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/install.package.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.package%20(fr%2C%204.5.6))

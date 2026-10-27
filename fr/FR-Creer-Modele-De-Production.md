@@ -1,6 +1,6 @@
 # Modèle de production
 
-> [English](EN-Create-Production-Template) · Référence · Publiée, relue par une personne · S'applique depuis : 4.0.0
+> [English](EN-Create-Production-Template) · Référence · Publiée, relue en partie par une personne · S'applique depuis : 4.0.0
 
 Le plan de production est un document qu'on écrit pour un jeu, à transmettre tel quel à un orchestrateur qui lance des
 sous-agents en parallèle : chaque lot de travail (WP) est autonome, possède ses fichiers et se vérifie lui-même. Cette
@@ -25,8 +25,8 @@ avec ce moteur ([Travailler avec une IA](FR-Creer-Travailler-Avec-Une-IA#sub-age
   sujet, état, lots avec leurs fichiers, ordre, checklist finale, prompt de sous-agent, un modèle par lot.
 - **Contexte.** Le modèle est écrit pour le dépôt du moteur : chemins `games/<id>/…`, `src/engine/…`, et les scripts
   `npm test` et `npm run audit`. Dans un projet créé, le jeu est dans `game/`, il n'y a pas de paquet moteur à modifier
-  (pas de WP-A), et les vérifications sont `npm run verify` (validate, solve, état des traductions, lint, playtests)
-  et `npm run build` ; voir [Organisation d'un projet créé](FR-Creer-Organisation-Projet).
+  (pas de WP-A), et les vérifications sont `npm run verify` (validate, solve, état des traductions, lint, playtests),
+  `npm test` (les tests du jeu, `game/tests`) et `npm run build` ; voir [Organisation d'un projet créé](FR-Creer-Organisation-Projet).
 
 <a name="header"></a>
 
@@ -220,4 +220,4 @@ Partie complète en e2e avec captures d'écran, corrections, build, déploiement
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.production-template.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.production-template%20(fr%2C%204.5.5))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.production-template.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.production-template%20(fr%2C%204.5.6))
