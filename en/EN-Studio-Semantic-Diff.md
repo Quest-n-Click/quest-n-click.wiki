@@ -101,10 +101,10 @@ None: the diff only reads the journal. The game's `private/` folder is left out 
 
 ## References
 
-- [`tools/studio/semantic-diff.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/tools/studio/semantic-diff.ts), [`src/studio/diff-panel.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/src/studio/diff-panel.ts),
-  the `diff` operation of [`studio-server/src/ops/core.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/studio-server/src/ops/core.ts).
+- [`tools/studio/semantic-diff.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/tools/studio/semantic-diff.ts), [`src/studio/diff-panel.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/src/studio/diff-panel.ts),
+  the `diff` operation of [`studio-server/src/ops/core.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/studio-server/src/ops/core.ts).
 - The route `GET diff/<from>..<to>`: [Studio API](EN-Studio-API).
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/studio.semantic-diff.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.semantic-diff%20(en%2C%204.5.6))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/studio.semantic-diff.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.semantic-diff%20(en%2C%204.6.0))

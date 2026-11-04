@@ -157,14 +157,14 @@ tenant.
 
 ## References
 
-- The routing: [`bridge/src/server.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/bridge/src/server.ts); one tenant's configuration:
-  [`bridge/src/config.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/bridge/src/config.ts); the stores:
-  [`bridge/src/store-async.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/bridge/src/store-async.ts).
-- [ADR 0009](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/docs/dev/adr/0009-reality-store.md), [ADR 0010](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/docs/dev/adr/0010-signal-v2.md), the threat
-  model [`docs/dev/threat-models/constellation.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/docs/dev/threat-models/constellation.md).
-- Tested by [`tests/bridge-tenancy.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/tests/bridge-tenancy.test.ts) and
-  [`tests/bridge-fanout.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/tests/bridge-fanout.test.ts).
+- The routing: [`bridge/src/server.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/bridge/src/server.ts); one tenant's configuration:
+  [`bridge/src/config.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/bridge/src/config.ts); the stores:
+  [`bridge/src/store-async.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/bridge/src/store-async.ts).
+- [ADR 0009](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/docs/dev/adr/0009-reality-store.md), [ADR 0010](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/docs/dev/adr/0010-signal-v2.md), the threat
+  model [`docs/dev/threat-models/constellation.md`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/docs/dev/threat-models/constellation.md).
+- Tested by [`tests/bridge-tenancy.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/tests/bridge-tenancy.test.ts) and
+  [`tests/bridge-fanout.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/tests/bridge-fanout.test.ts).
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/bridge.multi-tenant.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20bridge.multi-tenant%20(en%2C%204.5.6))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/bridge.multi-tenant.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20bridge.multi-tenant%20(en%2C%204.6.0))

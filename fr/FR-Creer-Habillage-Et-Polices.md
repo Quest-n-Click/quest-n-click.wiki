@@ -1,6 +1,6 @@
 # Habillage et polices
 
-> [English](EN-Create-Skin-And-Fonts) · Référence · Publiée, relue par une personne · S'applique depuis : 4.3.0
+> [English](EN-Create-Skin-And-Fonts) · Référence · Publiée, relue en partie par une personne · S'applique depuis : 4.3.0
 
 L’habillage, c’est tout ce que le moteur affiche ou joue sans que votre contenu le nomme : les boutons de la colonne de
 droite, les épingles et véhicules de la carte, les confettis de la fin scellée, les polices de l’interface, la hauteur
@@ -34,10 +34,11 @@ skin: {
   heights: { actor: 110, hero: 84 },                       // hauteur d'un personnage sans `height`
   callPoses: ['phone', 'telephone', 'front', 'face', 'idle'],   // poses essayées pour le cadre d'un appel
   pixelArt: false,                                         // true : les images agrandies gardent des bords nets (artStyle "pixel")
+  portrait: false,                                         // true : se joue aussi sur un téléphone tenu droit (4.6.0)
 },
 ```
 
-Le type est `SkinDef`, dans [src/engine/core/types/game.ts](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/src/engine/core/types/game.ts).
+Le type est `SkinDef`, dans [src/engine/core/types/game.ts](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/src/engine/core/types/game.ts).
 
 <a name="skin-icons"></a>
 
@@ -70,10 +71,10 @@ son omis, ou un id sans fichier, ne joue rien.
 | `readable` | La famille vers laquelle le réglage « Police lisible » bascule `--font-ui` (une famille adaptée à la dyslexie, par exemple). | Aucune : le réglage n’est pas proposé. |
 
 La valeur est un **nom de famille de police CSS**. Le moteur fournit trois familles avec leurs règles `@font-face`
-([src/engine/dom/style.css](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/src/engine/dom/style.css)), toutes sous licence OFL : Galmuri11 (un sous-ensemble
+([src/engine/dom/style.css](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/src/engine/dom/style.css)), toutes sous licence OFL : Galmuri11 (un sous-ensemble
 latin de 125 Ko), DotGothic16 et Press Start 2P. Chaque famille d’interface reçoit une pile de repli : la famille, puis
 DotGothic16 (pour le japonais et les symboles qui manquent à Galmuri11), puis `'Courier New'`, puis `monospace`
-([src/engine/dom/fonts.ts](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/src/engine/dom/fonts.ts)). Galmuri11 est dessinée avec un `size-adjust`, si bien que
+([src/engine/dom/fonts.ts](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/src/engine/dom/fonts.ts)). Galmuri11 est dessinée avec un `size-adjust`, si bien que
 le texte d’un jeu garde sa taille.
 
 - Un jeu qui veut l’allure de la 4.2 et d’avant pose `skin.fonts.ui: 'DotGothic16'`.
@@ -89,13 +90,18 @@ Le réglage « Police lisible » est décrit dans [Mise en scène](FR-Creer-Mise
 
 <a name="skin-other"></a>
 
-## `skin.heights`, `skin.callPoses`, `skin.pixelArt`
+## `skin.heights`, `skin.callPoses`, `skin.pixelArt`, `skin.portrait`
 
 | Clé | Ce que c’est | Défaut |
 |---|---|---|
 | `heights.actor`, `heights.hero` | La hauteur, en unités logiques, d’un personnage sans `height` propre. | acteur 110, héros 84 |
 | `callPoses` | Les poses essayées, dans l’ordre, pour le cadre d’un appel téléphonique (`phone`). | `phone`, `front`, `face`, `idle` |
 | `pixelArt` | `true` : les images agrandies par le navigateur gardent des bords nets (`image-rendering: pixelated` sur les images de la scène) au lieu d’être lissées. À poser pour un jeu dont le `site.json` dit `artStyle: "pixel"`. | `false` |
+| `portrait` | `true` : le jeu se joue sur un téléphone tenu droit (4.6.0). Sur un écran plus haut que large, la scène passe en haut, sur toute la largeur en 16:10, et les verbes, le sac et les outils dans un panneau en dessous, au lieu du message « tournez le téléphone » (`ui.rotate`, `ui.rotateSub`). Tourner le téléphone change de disposition en cours de partie. Présentation seulement : aucune règle, sauvegarde ni preuve ne le voit. Le validateur veut `true` ou `false`. | `false` |
+
+Avant d’activer `portrait`, regardez vos lieux à la largeur d’un téléphone : la scène fait alors 360 à 430 pixels de
+large, donc les petites zones et les longues répliques deviennent petites aussi. Le réglage de taille du texte du
+joueur aide, et chaque lieu se joue toujours en paysage.
 
 <a name="ui-defaults"></a>
 
@@ -103,7 +109,7 @@ Le réglage « Police lisible » est décrit dans [Mise en scène](FR-Creer-Mise
 
 Les textes d’interface sont dans `ui`, dans `game.ts`, dont `tapToContinue` (« ▼ toucher pour continuer ») et `ok`
 (le bouton du mot de passe). Les clés que le moteur affiche de lui-même ont une **valeur anglaise par défaut** quand le
-jeu les omet ([src/engine/dom/ui-defaults.ts](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/src/engine/dom/ui-defaults.ts)). En 4.4.0, ce sont :
+jeu les omet ([src/engine/dom/ui-defaults.ts](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/src/engine/dom/ui-defaults.ts)). En 4.4.0, ce sont :
 
 | Groupe | Clés |
 |---|---|
@@ -140,4 +146,4 @@ Dans le dépôt du moteur, `npm run e2e -- --lang <xx>` échoue aussi dès que l
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.skin-fonts.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.skin-fonts%20(fr%2C%204.5.6))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.skin-fonts.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.skin-fonts%20(fr%2C%204.6.0))

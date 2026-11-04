@@ -1,6 +1,6 @@
 # Saves: slots, export and import
 
-> [Français](FR-Jouer-Sauvegardes) · How-to + explanation · Published, reviewed by a person · Applies from: 4.1.15
+> [Français](FR-Jouer-Sauvegardes) · How-to + explanation · Published, partly reviewed by a person · Applies from: 4.1.15
 
 How a quest'n'click game keeps your progress, how to save in a slot, how to move a save to another device, and what a
 save holds. The labels are the engine's defaults; a game may word them otherwise.
@@ -46,7 +46,8 @@ In the game, from the pause menu (the pause button in the tools, or Escape).
 ## The autosave
 
 The game saves by itself each time an action ends (the engine back to idle), when you change rooms, and when a script
-moves on. Each write is read back and checked. The pause menu's **Autosave** row shows ✓, or ⚠ when the last write
+moves on. A game that opens with an intro (a hero to choose, a few lines) is saved once the intro has ended, or
+once it hands the player the game with a tutorial step: a reload before that leaves nothing to continue, and New game plays it again. Each write is read back and checked. The pause menu's **Autosave** row shows ✓, or ⚠ when the last write
 failed; a failed write also shows "Save failed" with the browser's reason. **Continue** on the title screen resumes
 the autosave. **Restart** erases it first, after a confirmation; if the browser refuses to erase it, you keep your
 game.
@@ -106,7 +107,7 @@ something your save names, two cases:
 
 See [Stability and support](EN-Start-Stability#saves), and for an author [State and saves](EN-Create-State-And-Saves).
 
-> **Guarantee** · `play-save-refused-untouched` · referenced · executed on `b44e7ba85533` · scope reviewed
+> **Guarantee** · `play-save-refused-untouched` · referenced · executed on `95341b04ba59` · scope reviewed
 > A save of another game, a corrupt one, or one whose current room no longer exists is refused, and the game you are
 > playing is left as it was.
 
@@ -188,10 +189,10 @@ room or an unknown active player is rejected without changing the current sessio
 
 - [Stability and support](EN-Start-Stability#saves): which saves load in which versions.
 - [Privacy](EN-Play-Privacy#device): what stays on the device.
-- The code: [`src/engine/core/save.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/src/engine/core/save.ts),
-  [`src/engine/dom/save-store.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/src/engine/dom/save-store.ts),
-  [`src/engine/dom/menus.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/src/engine/dom/menus.ts).
+- The code: [`src/engine/core/save.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/src/engine/core/save.ts),
+  [`src/engine/dom/save-store.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/src/engine/dom/save-store.ts),
+  [`src/engine/dom/menus.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/src/engine/dom/menus.ts).
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/play.saves.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20play.saves%20(en%2C%204.5.6))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/play.saves.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20play.saves%20(en%2C%204.6.0))

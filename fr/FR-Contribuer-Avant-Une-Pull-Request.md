@@ -106,9 +106,10 @@ Dans le dépôt du moteur, sur votre machine, sur votre branche. Lancez une suit
    ```
 
    Un changement qui modifie volontairement le comportement la réécrit avec `npm run quality:baseline` et committe le
-   résultat. Un test ajouté seul ne demande rien : `--check` le signale comme un gain, et les chiffres bougent à la
-   release (4.5.4), si bien que deux pull requests ouvertes ne sont jamais en conflit dessus. Voir
-   [La référence de qualité](FR-Contribuer-Reference-De-Qualite).
+   résultat : cette écriture ne déplace que le comportement. Un test ajouté seul, ou une première visite qui a bougé
+   sans dépasser le budget du jeu, ne demande rien : `--check` le signale par un avertissement, et les nombres de tests,
+   la première visite et les chiffres des README bougent à la release (4.5.4, 4.6.0), si bien que deux pull requests
+   ouvertes ne sont jamais en conflit dessus. Voir [La référence de qualité](FR-Contribuer-Reference-De-Qualite).
 
 <!-- step: docs -->
 7. **La documentation**, quand vous l'avez touchée, ou le code sur lequel repose une page :
@@ -215,8 +216,9 @@ a réussi ([La CI expliquée](FR-Contribuer-CI)) ; un job que le plan épargne d
 
 ## Fichiers ou données modifiés
 
-`npm run format` réécrit des fichiers sources ; `npm run quality:baseline` réécrit `tests/quality-baseline.json` et les
-chiffres de `README.md` et `README.fr.md` ; `npm run ids -- --write --map` écrit des ids dans `games/<id>/`. Les
+`npm run format` réécrit des fichiers sources ; `npm run quality:baseline` réécrit le comportement dans
+`tests/quality-baseline.json` (et le chiffre de la preuve de référence dans `README.md` et `README.fr.md` s'il a
+bougé) ; `npm run ids -- --write --map` écrit des ids dans `games/<id>/`. Les
 vérifications elles-mêmes n'écrivent que sous `.cache/` et `/tmp/e2e`.
 
 <a name="recovery"></a>
@@ -234,8 +236,8 @@ interrompue peut laisser des workers Vitest en marche : arrêtez-les par leur nu
 - [Quels tests tournent quand](FR-Contribuer-Quels-Tests-Tournent-Quand), [La CI expliquée](FR-Contribuer-CI).
 - [Conventions](FR-Contribuer-Conventions), [La référence de qualité](FR-Contribuer-Reference-De-Qualite),
   [Le cliquet de couverture](FR-Contribuer-Cliquet-De-Couverture).
-- [`CONTRIBUTING.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/CONTRIBUTING.md), [`.github/PULL_REQUEST_TEMPLATE.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/.github/PULL_REQUEST_TEMPLATE.md).
+- [`CONTRIBUTING.md`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/CONTRIBUTING.md), [`.github/PULL_REQUEST_TEMPLATE.md`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/.github/PULL_REQUEST_TEMPLATE.md).
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/contribute.before-a-pr.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.before-a-pr%20(fr%2C%204.5.6))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/contribute.before-a-pr.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.before-a-pr%20(fr%2C%204.6.0))

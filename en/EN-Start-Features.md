@@ -1,6 +1,6 @@
 # Features
 
-> [Français](FR-Demarrer-Fonctionnalites) · Reference · Published, reviewed by a person · Applies from: 4.4.0
+> [Français](FR-Demarrer-Fonctionnalites) · Reference · Published, partly reviewed by a person · Applies from: 4.4.0
 
 What quest'n'click does, as of 4.4.0, grouped by what you want to do, each with the page that says more. What each
 feature promises, and how far it is proven: [Stability and support](EN-Start-Stability#surfaces). What it does not do:
@@ -18,8 +18,8 @@ feature promises, and how far it is proven: [Stability and support](EN-Start-Sta
 
 - **A classic point-and-click interface**: verbs, a bag, a sentence line; a double tap acts with the verb you mean; a
   key per verb when the game gives one ([Controls](EN-Play-Controls)).
-- **Phone and desktop**: landscape on a phone, the classic layout with a mouse; the whole game at the keyboard
-  ([Accessibility](EN-Play-Accessibility)).
+- **Phone and desktop**: landscape on a phone, upright too in a game that allows it (4.6.0), the classic layout with a
+  mouse; the whole game at the keyboard ([Accessibility](EN-Play-Accessibility)).
 - **Installs and plays offline**: a PWA that caches the whole game after the first visit and says when it is complete
   ([Install the game as an app](EN-Play-Install-App)).
 - **Autosave and save slots**, with export and import as a file ([Saves](EN-Play-Saves)).
@@ -108,7 +108,7 @@ Each release is built from the commit its candidate tested. The candidate makes 
 image, the SBOMs, the runs and the baseline, and the release publishes those very files; the release itself makes only
 the built game, its assets manifest, the proved Remix catalogues, the reference speedrun and the sums, from the same
 commit. Every file is published with its SHA-256 sum and a provenance attestation
-([the list](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/tools/release/artifacts.mjs), [Releasing](EN-Contribute-Releasing)).
+([the list](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/tools/release/artifacts.mjs), [Releasing](EN-Contribute-Releasing)).
 
 <a name="references"></a>
 
@@ -119,4 +119,4 @@ commit. Every file is published with its SHA-256 sum and a provenance attestatio
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/start.features.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20start.features%20(en%2C%204.5.6))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/start.features.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20start.features%20(en%2C%204.6.0))

@@ -128,10 +128,10 @@ Sessions, routes et runs sont des téléchargements.
 
 ## Références
 
-- [`src/studio/play.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/src/studio/play.ts), [`src/studio/speedrun-panel.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/src/studio/speedrun-panel.ts),
-  [`src/studio/hero-picker.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/src/studio/hero-picker.ts), [`tools/replay.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/tools/replay.ts).
+- [`src/studio/play.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/src/studio/play.ts), [`src/studio/speedrun-panel.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/src/studio/speedrun-panel.ts),
+  [`src/studio/hero-picker.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/src/studio/hero-picker.ts), [`tools/replay.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/tools/replay.ts).
 - [Playtests](FR-Creer-Playtests) (sessions partagées et cumulées), [Héros : plusieurs personnages et choix du héros](FR-Creer-Heros).
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/studio.sessions.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.sessions%20(fr%2C%204.5.6))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/studio.sessions.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.sessions%20(fr%2C%204.6.0))

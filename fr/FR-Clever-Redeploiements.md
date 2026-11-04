@@ -133,12 +133,12 @@ l’ancienne instance jusqu’à la fin du déploiement garde 10 à 16 s de 503.
 
 ## Décisions et ADR
 
-- Le bail : [`studio-server/src/server/service-lease.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/studio-server/src/server/service-lease.ts) (plan
-  maître §4, P8) ; [ADR 0025](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/docs/dev/adr/0025-studio-server.md).
-- Les mesures : [`docs/dev/SPIKE-4.2.1-CLEVER.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/docs/dev/SPIKE-4.2.1-CLEVER.md) §2,
-  [`docs/dev/QUALIF-4.2.3-REFERENCE.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/docs/dev/QUALIF-4.2.3-REFERENCE.md) §5 et §5 bis.
+- Le bail : [`studio-server/src/server/service-lease.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/studio-server/src/server/service-lease.ts) (plan
+  maître §4, P8) ; [ADR 0025](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/docs/dev/adr/0025-studio-server.md).
+- Les mesures : [`docs/dev/SPIKE-4.2.1-CLEVER.md`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/docs/dev/SPIKE-4.2.1-CLEVER.md) §2,
+  [`docs/dev/QUALIF-4.2.3-REFERENCE.md`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/docs/dev/QUALIF-4.2.3-REFERENCE.md) §5 et §5 bis.
 - Un 503 vu par un membre : [Dépannage](FR-Clever-Depannage#deploy-503).
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/clever.redeploys.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20clever.redeploys%20(fr%2C%204.5.6))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/clever.redeploys.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20clever.redeploys%20(fr%2C%204.6.0))

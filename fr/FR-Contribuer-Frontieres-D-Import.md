@@ -3,8 +3,8 @@
 > [English](EN-Contribute-Import-Boundaries) · Référence · Publiée, relue en partie par une personne · S'applique depuis : 4.1.14
 
 Ce que chaque dossier de `src/engine/` peut importer, où vit chaque responsabilité du moteur, du joueur et du solveur,
-et ce qui est public. La source est [`src/engine/BOUNDARIES.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/src/engine/BOUNDARIES.md) (en anglais) ;
-[`tests/boundaries.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/tests/boundaries.test.ts) vérifie les règles à chaque exécution de la suite unitaire.
+et ce qui est public. La source est [`src/engine/BOUNDARIES.md`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/src/engine/BOUNDARIES.md) (en anglais) ;
+[`tests/boundaries.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/tests/boundaries.test.ts) vérifie les règles à chaque exécution de la suite unitaire.
 
 <details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
 
@@ -34,7 +34,7 @@ Hors de `src/engine/`, le test tient aussi deux règles de la 4.1.1 : **le moteu
 les clés et le serveur restent hors de tout jeu), et **le Bridge n'atteint ni le Studio, ni les outils, ni un jeu** :
 seulement le protocole qu'il partage avec le joueur.
 
-> **Garantie** · `core-imports-no-dom` · référencée · exécutée sur `b44e7ba85533` · portée relue
+> **Garantie** · `core-imports-no-dom` · référencée · exécutée sur `95341b04ba59` · portée relue
 > Le cœur n'importe aucune autre couche du moteur : ni la couche DOM (`dom/`), ni les outils, ni le code de dev, ni les
 > mini-jeux, ni `ending/`, ni le Studio. Un import statique qui enfreint cette règle fait échouer la suite unitaire. La
 > vérification lit les instructions d'import des fichiers ; elle ne voit pas un module atteint par une variable globale
@@ -110,6 +110,7 @@ méthodes de renvoi, comme dans le cœur :
 | `dom/frame-renderer.ts` | un peintre (DOM ou Canvas) en `Renderer` : des trames entières, une trame inchangée sautée, une trame changée par ses différences |
 | `dom/shell.ts` | les éléments de l'interface, leur disposition à l'écran, les cibles accessibles (depuis les cibles de la trame) |
 | `dom/side-fit.ts` | l'ajustement de la colonne du téléphone (pur) : hauteurs des verbes et des cases qui gardent la rangée d'outils sur un écran court |
+| `dom/portrait-fit.ts` | l'ajustement de la disposition portrait (pur, `skin.portrait`) : quand elle s'applique, la largeur de la scène et la hauteur du panneau sur un téléphone tenu droit |
 | `dom/input.ts` | les verbes, la barre d'inventaire, les taps et doubles taps (`verbFor`, `nearMiss`), le clavier, la ligne d'action |
 | `dom/speech.ts` | les répliques avec leur voix, la transcription, les appels téléphoniques, le choix des réponses |
 | `dom/map-view.ts` | la carte et l'animation des trajets |
@@ -181,4 +182,4 @@ solveur, le code des outils. Ils peuvent bouger d'une version mineure à l'autre
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/contribute.boundaries.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.boundaries%20(fr%2C%204.5.6))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/contribute.boundaries.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.boundaries%20(fr%2C%204.6.0))

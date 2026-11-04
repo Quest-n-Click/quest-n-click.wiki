@@ -127,9 +127,9 @@ Undo your groupings save like any operation of yours (see [Working together](EN-
 
 ## References
 
-- [`tools/studio/scenario-map.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/tools/studio/scenario-map.ts), [`tools/studio/semantic-diff.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/tools/studio/semantic-diff.ts).
-- [`src/studio/map-tab.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/src/studio/map-tab.ts), [`src/studio/diff-panel.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/src/studio/diff-panel.ts).
+- [`tools/studio/scenario-map.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/tools/studio/scenario-map.ts), [`tools/studio/semantic-diff.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/tools/studio/semantic-diff.ts).
+- [`src/studio/map-tab.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/src/studio/map-tab.ts), [`src/studio/diff-panel.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/src/studio/diff-panel.ts).
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/team.map-diff.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20team.map-diff%20(en%2C%204.5.6))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/team.map-diff.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20team.map-diff%20(en%2C%204.6.0))

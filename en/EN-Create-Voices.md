@@ -28,7 +28,7 @@ plays when a clip is missing, and what the browser and an offline player allow. 
 The files live in `games/<id>/audio/voice/` in the engine repository, `game/audio/voice/` in a created project;
 `npm run assets` encodes them (64 kb/s, mono) into `public/assets/audio/voices/`.
 
-> **Guarantee** · `voice-keyed-then-plain` · referenced · executed on `b44e7ba85533` · scope reviewed
+> **Guarantee** · `voice-keyed-then-plain` · referenced · executed on `95341b04ba59` · scope reviewed
 > A line with switches plays its keyed clip for the flags as they stand, else its plain id.
 
 With a flag still unset, it plays the plain id only.
@@ -68,7 +68,7 @@ player picks ([Translations](EN-Create-Translations)):
 > voiced in the game's language; it shows for its reading time. Record every line of that language, or leave the
 > language without a map.
 
-> **Guarantee** · `voices-by-language` · referenced · executed on `b44e7ba85533` · scope reviewed
+> **Guarantee** · `voices-by-language` · referenced · executed on `95341b04ba59` · scope reviewed
 > A translated game plays `audio.voicesByLang[lang]` in place of `audio.voices`, under the same line ids.
 
 Since 4.4.0 `npm run assets` ships the clips of `voicesByLang` too (before, only `audio.voices` was encoded and a
@@ -132,7 +132,7 @@ for its reading time too, as if it had no clip (since 4.5.5; before, its bubble 
 - when the file fails to load or to play (missing from `public/assets/audio/voices/`, offline and not cached).
 
 A clip that fails after a while leaves the rest of the reading time, not a whole one more. A clip that plays sets the
-line's length, and a tap still skips it ([`src/engine/dom/speech.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/src/engine/dom/speech.ts)).
+line's length, and a tap still skips it ([`src/engine/dom/speech.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/src/engine/dom/speech.ts)).
 
 <a name="offline"></a>
 
@@ -266,10 +266,10 @@ on screen until the clip ends.
 
 ## References
 
-- [`src/engine/core/voice-key.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/src/engine/core/voice-key.ts), [`src/engine/tools/voices.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/src/engine/tools/voices.ts), [`tools/voices.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/tools/voices.ts), [`src/engine/tools/validate/voices.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/src/engine/tools/validate/voices.ts)
-- [`src/engine/dom/audio.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/src/engine/dom/audio.ts) (the first gesture), [`src/engine/dom/offline.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/src/engine/dom/offline.ts)
+- [`src/engine/core/voice-key.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/src/engine/core/voice-key.ts), [`src/engine/tools/voices.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/src/engine/tools/voices.ts), [`tools/voices.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/tools/voices.ts), [`src/engine/tools/validate/voices.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/src/engine/tools/validate/voices.ts)
+- [`src/engine/dom/audio.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/src/engine/dom/audio.ts) (the first gesture), [`src/engine/dom/offline.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/src/engine/dom/offline.ts)
 - ADR 0022 (voices by value), [Translations](EN-Create-Translations), [Heroes](EN-Create-Heroes)
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.voices.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.voices%20(en%2C%204.5.6))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.voices.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.voices%20(en%2C%204.6.0))

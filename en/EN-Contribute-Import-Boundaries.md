@@ -3,8 +3,8 @@
 > [Français](FR-Contribuer-Frontieres-D-Import) · Reference · Published, partly reviewed by a person · Applies from: 4.1.14
 
 What each folder of `src/engine/` may import, where each responsibility of the engine, the player and the solver
-lives, and what is public. The source is [`src/engine/BOUNDARIES.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/src/engine/BOUNDARIES.md);
-[`tests/boundaries.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/tests/boundaries.test.ts) checks the rules on every run of the unit suite.
+lives, and what is public. The source is [`src/engine/BOUNDARIES.md`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/src/engine/BOUNDARIES.md);
+[`tests/boundaries.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/tests/boundaries.test.ts) checks the rules on every run of the unit suite.
 
 <details><summary>Audience, context, and the statuses of what this page rests on</summary>
 
@@ -34,7 +34,7 @@ Outside `src/engine/`, the test also holds two rules of 4.1.1: **the engine neve
 and the server stay out of every game), and **the Bridge reaches neither the Studio, the tools, nor a game**: only the
 protocol it shares with the player.
 
-> **Guarantee** · `core-imports-no-dom` · referenced · executed on `b44e7ba85533` · scope reviewed
+> **Guarantee** · `core-imports-no-dom` · referenced · executed on `95341b04ba59` · scope reviewed
 > The core imports none of the engine's other layers: no DOM layer (`dom/`), no tools, no dev code, no minigames, no
 > `ending/`, no Studio. A static import that breaks this fails the unit suite. The check reads the import statements of
 > the files; it cannot see a module reached through a global or an `eval`.
@@ -107,6 +107,7 @@ methods, as in the core:
 | `dom/frame-renderer.ts` | a painter (DOM or Canvas) as a `Renderer`: whole frames, an unchanged one skipped, a changed one by its differences |
 | `dom/shell.ts` | the shell's elements, their layout for the screen, the accessible targets (from the frame's targets) |
 | `dom/side-fit.ts` | the phone column's fit (pure): verb and slot heights that keep the tools row on a short screen |
+| `dom/portrait-fit.ts` | the portrait layout's fit (pure, `skin.portrait`): when it applies, the scene's width and the panel's height on a phone held upright |
 | `dom/input.ts` | verbs, the inventory bar, taps and double taps (`verbFor`, `nearMiss`), the keyboard, the action line |
 | `dom/speech.ts` | lines with their voice, the transcript, phone calls, the choice of responses |
 | `dom/map-view.ts` | the map and the travel animation |
@@ -177,4 +178,4 @@ the tools' code. They may move between minor versions.
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/contribute.boundaries.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.boundaries%20(en%2C%204.5.6))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/contribute.boundaries.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.boundaries%20(en%2C%204.6.0))

@@ -47,8 +47,8 @@ les lignes de npm lui-même (ce dont un client MCP a besoin avec `npm run -s mcp
 > Les scripts du dépôt du moteur n’existent pas dans un projet créé : là, `npm run validate` n’existe pas, utilisez
 > `npx quest-n-click validate` (ou `npm run quest-n-click -- validate`).
 
-Les sections ci-dessous sont générées depuis `package.json`, depuis [`cli/create.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/cli/create.mjs) et depuis
-les descriptions de [`wiki/data/npm-scripts.json`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/wiki/data/npm-scripts.json) (`npm run wiki -- generate
+Les sections ci-dessous sont générées depuis `package.json`, depuis [`cli/create.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/cli/create.mjs) et depuis
+les descriptions de [`wiki/data/npm-scripts.json`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/wiki/data/npm-scripts.json) (`npm run wiki -- generate
 reference.npm-scripts`) : un script ajouté sans description, ou une description dont le script a disparu, fait
 échouer `npm run wiki -- check`.
 
@@ -530,10 +530,10 @@ Le gate du code du moteur (4.1.0) : formatage et lint Biome, knip (fichiers et e
 
 #### `npm run quality:baseline`
 
-Le comportement de 4.0.0 conservé (4.1.0) : pour la démo, le jeu de référence, l’exemple des héros et les jeux de test du solveur, le témoin et la preuve, chaque sauvegarde de référence jouée jusqu’au bout, la surface publique de l’API et du MCP, la première visite (`tests/quality-baseline.json`). `--check` compare ; sans lui, il écrit le fichier et les trois chiffres des README : un nouveau test ou un bundle plus léger impose de le lancer (4.1.8).
+Le comportement de 4.0.0 conservé (4.1.0) : pour la démo, le jeu de référence, l’exemple des héros et les jeux de test du solveur, le témoin et la preuve, chaque sauvegarde de référence jouée jusqu’au bout, la surface publique de l’API et du MCP, la première visite (`tests/quality-baseline.json`). `--check` compare ; sans lui, il écrit le comportement dans le fichier, et seulement lui (4.6.0, #405) : un nouveau test ou une première visite qui a bougé ne demande aucune réécriture. `--release` (le `prepare` de la release) écrit aussi les nombres de tests, la première visite en octets et les chiffres des README.
 
 - Lance : `tsx tools/quality-baseline.ts`
-- Utilisation : `npm run quality:baseline [-- --check] [--dist=dist]`
+- Utilisation : `npm run quality:baseline [-- --check] [--release] [--dist=dist]`
 
 <a name="test"></a>
 
@@ -556,7 +556,7 @@ Les tests d’images et de la chaîne d’assets qui passent par Python (`tests/
 
 #### `npm run test:coverage`
 
-La suite sous couverture V8 (sans les tests lourds), face aux planchers de `vite.config.ts` ; puis `npx tsx tools/coverage-ratchet.ts --strict` échoue sur un plancher en retard d’au moins trois points sur ce que les tests atteignent (CI sur main et les tags, release-check, 4.1.8 ; un avertissement sur une pull request, 4.1.9).
+La suite sous couverture V8 (sans les tests lourds), face aux planchers de `tests/coverage-floors.json` (lus par `vite.config.ts`, 4.6.0) ; puis `npx tsx tools/coverage-ratchet.ts --strict` échoue sur un plancher en retard d’au moins trois points sur ce que les tests atteignent (CI sur main et les tags, release-check, 4.1.8 ; un avertissement sur une pull request, 4.1.9).
 
 - Lance : `vitest run --coverage --exclude tests/ownership.test.ts --exclude tests/audit.test.ts --exclude tests/canonical.test.ts --exclude tests/memo.test.ts --exclude tests/reference-proof.test.ts --exclude tests/solver-oracle.test.ts --exclude tests/dominance.test.ts --exclude tests/partition.test.ts --exclude tests/checkpoint-matrix.test.ts`
 
@@ -572,7 +572,7 @@ Les tests du solveur qui saturent le processeur (audits d’abstraction, propri�
 
 #### `npm run test:merge`
 
-Fusionne les rapports blob des fragments (`.vitest/blob`) sous couverture : un rapport, les planchers de `vite.config.ts` appliqués à toute la suite, le résumé que lit le cliquet (le job `coverage` de la CI, 4.5.4). En local, videz `.vitest/blob` avant les fragments : un blob laissé là est fusionné aussi.
+Fusionne les rapports blob des fragments (`.vitest/blob`) sous couverture : un rapport, les planchers de `tests/coverage-floors.json` appliqués à toute la suite, le résumé que lit le cliquet (le job `coverage` de la CI, 4.5.4). En local, videz `.vitest/blob` avant les fragments : un blob laissé là est fusionné aussi.
 
 - Lance : `vitest --merge-reports --coverage`
 
@@ -692,6 +692,15 @@ Images par seconde pendant que le héros marche, le processeur ralenti (4× par 
 
 - Lance : `node scripts/e2e-perf.mjs`
 - Utilisation : `npm run e2e:perf -- <url> [--renderer=canvas|dom --cpu=4 --min=30 --room=<id> --seconds=5]`
+
+<a name="e2e-portrait"></a>
+
+#### `npm run e2e:portrait`
+
+La disposition portrait d’un téléphone tenu droit (4.6.0, `skin.portrait`) sur le jeu d’exemple, activée dans la page en cours : le message « tournez le téléphone » sans l’option ; avec elle, de 360 x 640 à 430 x 932, avec et sans zones sûres, la scène sur toute la largeur et chaque verbe, case et outil dans l’écran à 44 px ou plus, l’écran titre, la réplique et le choix de l’intro, le menu pause, la carte, un sac plein ; un passage en paysage et retour qui garde le lieu et le sac ; paysage et ordinateur identiques avec et sans l’option. Le build de production doit être servi.
+
+- Lance : `node scripts/e2e-portrait.mjs`
+- Utilisation : `npm run e2e:portrait -- <url> [--browser=chromium|webkit] [--json]`
 
 <a name="e2e-pwa"></a>
 
@@ -1024,7 +1033,7 @@ Ce qu’une machine peut lancer de la chaîne de publication : quality, docs:tru
 
 #### `npm run ship`
 
-La chaîne de publication en commandes (4.1.8) : attendre les vérifications d’une pull request (une relance d’un job échoué), la fusionner, attendre la CI de `main` sur la fusion, taguer et pousser, suivre la CI du tag et l’exécution de publication, télécharger la version et vérifier ses sommes et attestations ; `chain <pr> <version>` fait tout. Chaque commande écrit son PID dans `.cache/pids/`. `tag` exige `--candidate=<id d’exécution>` depuis 4.1.17 : une exécution verte du workflow `candidate` (`gh workflow run candidate --ref main -f sha=<sha>` : release-check, la suite lourde trois fois sur des runners neufs, la charge sur SQLite et Postgres, les quatre environnements, un job par ensemble de mutation en gate) dont le manifeste nomme ce SHA ; release.yml publie les fichiers `.wsrun` de cette exécution après vérification de leur SHA-256 (`tools/release/candidate.mjs`). 4.1.20 : `preflight-stable --candidate=<exécution>` dit ce qui manque encore pour la 4.2 stable, vérification par vérification, sans rien changer ; `tag --sign` signe un tag avec une clé SSH ; `verify` lance aussi `gh release verify` ([contribute.releasing](FR-Contribuer-Publier-Une-Release)).
+La chaîne de publication en commandes (4.1.8) : attendre les vérifications d’une pull request (une relance d’un job échoué), la fusionner, attendre la CI de `main` sur la fusion, taguer et pousser, suivre la CI du tag et l’exécution de publication, télécharger la version et vérifier ses sommes et attestations ; `chain <pr> <version>` fait tout. Chaque commande écrit son PID dans `.cache/pids/`. `tag` exige `--candidate=<id d’exécution>` depuis 4.1.17 : une exécution verte du workflow `candidate` (`gh workflow run candidate --ref main -f sha=<sha>` : release-check, la suite lourde trois fois sur des runners neufs, chaque fois en trois morceaux, la charge sur SQLite et Postgres, les quatre environnements, un job par ensemble de mutation en gate) dont le manifeste nomme ce SHA ; release.yml publie les fichiers `.wsrun` de cette exécution après vérification de leur SHA-256 (`tools/release/candidate.mjs`). 4.1.20 : `preflight-stable --candidate=<exécution>` dit ce qui manque encore pour la 4.2 stable, vérification par vérification, sans rien changer ; `tag --sign` signe un tag avec une clé SSH ; `verify` lance aussi `gh release verify` ([contribute.releasing](FR-Contribuer-Publier-Une-Release)).
 
 - Lance : `node tools/release/ship.mjs`
 - Utilisation : `npm run ship -- <checks|merge|main|tag|watch|verify|chain|preflight-stable> …`
@@ -1343,4 +1352,4 @@ La commande du moteur elle-même, pour toutes les autres (`doctor`, `validate`, 
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/reference.npm-scripts.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20reference.npm-scripts%20(fr%2C%204.5.6))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/reference.npm-scripts.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20reference.npm-scripts%20(fr%2C%204.6.0))

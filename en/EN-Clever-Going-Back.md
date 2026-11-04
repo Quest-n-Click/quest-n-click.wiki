@@ -23,7 +23,7 @@ server cannot open a database a newer one migrated past it. Each step also has a
 runner can apply them, but **the Studio Server has no command to migrate down**: a downgrade of the schema is not a
 supported procedure.
 
-> **Guarantee** · `newer-schema-refused` · referenced · executed on `b44e7ba85533` · scope reviewed
+> **Guarantee** · `newer-schema-refused` · referenced · executed on `95341b04ba59` · scope reviewed
 > On the Bridge's SQLite store, migrating a database whose schema is newer than the Bridge's last migration is refused
 > with an error that says the database is newer than this Bridge knows.
 
@@ -112,11 +112,11 @@ backup. That is why the backup of the upgrade's step 2, and a drill on the new v
 
 ## Decisions and ADRs
 
-- The runner: [`bridge/src/migrations.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/bridge/src/migrations.ts) (ADR 0009 for the Bridge's schema, reused by
-  the Studio Server); the migrations: [`studio-server/migrations/`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/studio-server/migrations/0012.down.sql).
-- The test behind the guarantee: [`tests/bridge-reality-store.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/tests/bridge-reality-store.test.ts).
+- The runner: [`bridge/src/migrations.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/bridge/src/migrations.ts) (ADR 0009 for the Bridge's schema, reused by
+  the Studio Server); the migrations: [`studio-server/migrations/`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/studio-server/migrations/0012.down.sql).
+- The test behind the guarantee: [`tests/bridge-reality-store.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/tests/bridge-reality-store.test.ts).
 - [Upgrading the server](EN-Clever-Upgrade-Server), [Restore drill](EN-Clever-Restore-Drill).
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/clever.going-back.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20clever.going-back%20(en%2C%204.5.6))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/clever.going-back.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20clever.going-back%20(en%2C%204.6.0))

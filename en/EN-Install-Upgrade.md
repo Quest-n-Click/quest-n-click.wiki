@@ -121,7 +121,7 @@ In the created project's folder, on your machine.
 <!-- step: build -->
 7. Build: `npm run build`, then commit the upgrade.
 
-> **Guarantee** · `migrate-check-says-due` · referenced · executed on `b44e7ba85533` · scope reviewed
+> **Guarantee** · `migrate-check-says-due` · referenced · executed on `95341b04ba59` · scope reviewed
 > `migrate --check` on a game still at authoring schema 2 exits with code 1 and says `authoring schema 2: a migration
 > to 3 is due`.
 
@@ -212,9 +212,9 @@ worker, is judged like a revision, and is written as one undoable operation, or 
   [4.2](EN-Install-Upgrade-Notes-4-2), [4.1](EN-Install-Upgrade-Notes-4-1), [v3](EN-Install-Upgrade-Notes-V3),
   [v2 to v3](EN-Install-Upgrade-Notes-V2-To-V3)
 - [Stability](EN-Start-Stability), [State and saves](EN-Create-State-And-Saves), [Changelog](EN-Reference-Changelog)
-- [`tools/migrate.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/tools/migrate.ts), [`scripts/upgrade-check.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/scripts/upgrade-check.mjs),
-  [`tests/save-v3.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/tests/save-v3.test.ts)
+- [`tools/migrate.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/tools/migrate.ts), [`scripts/upgrade-check.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/scripts/upgrade-check.mjs),
+  [`tests/save-v3.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/tests/save-v3.test.ts)
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/install.upgrade.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.upgrade%20(en%2C%204.5.6))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/install.upgrade.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.upgrade%20(en%2C%204.6.0))

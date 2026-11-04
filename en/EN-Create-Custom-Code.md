@@ -28,7 +28,7 @@ export const commands: CustomCommands = {
 // in a rule or a script:  { custom: 'sparkle', args: { ms: 1200 } }
 ```
 
-A custom command has two parts ([`src/engine/core/custom.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/src/engine/core/custom.ts)):
+A custom command has two parts ([`src/engine/core/custom.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/src/engine/core/custom.ts)):
 
 - **`effects`** says what the command does to the game, as plain commands. They run first, in the browser **and** in
   the solver, so a custom command never breaks `npm run solve` nor the save.
@@ -40,7 +40,7 @@ A command that changes nothing says `pure: true`. The validator refuses a `{ cus
 not export, and a command that declares neither `effects` nor `pure`; it checks the commands of `effects` like any
 other.
 
-> **Guarantee** · `custom-effects-everywhere` · referenced · executed on `b44e7ba85533` · scope reviewed
+> **Guarantee** · `custom-effects-everywhere` · referenced · executed on `95341b04ba59` · scope reviewed
 > A custom command's declared `effects` apply in the engine and in the solver alike; its `run` runs only when the engine
 > is asked to run it.
 
@@ -96,7 +96,7 @@ them; the code keeps what only a browser can do, drawing.
 
 The code is trusted: it ships with the game and is hashed in its fingerprint (`trustedExtensions`, so a change to a
 custom command's code is seen as such). On a hosted Studio, the game's code, custom commands included, runs in a
-separate worker that holds no secret of the platform ([ADR 0028](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/docs/dev/adr/0028-studio-content-execution.md)).
+separate worker that holds no secret of the platform ([ADR 0028](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/docs/dev/adr/0028-studio-content-execution.md)).
 
 <a name="alternatives"></a>
 
@@ -118,10 +118,10 @@ take a custom command instead of three lines of code.
 
 ## Decisions and ADRs
 
-- [ADR 0002, content is data; the code a game needs is trusted and named](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/docs/dev/adr/0002-declarative-content.md)
-- [ADR 0003, the solver runs the real engine](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/docs/dev/adr/0003-solver-runs-the-engine.md)
-- [ADR 0028, where a hosted Studio runs the game's code](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/docs/dev/adr/0028-studio-content-execution.md)
+- [ADR 0002, content is data; the code a game needs is trusted and named](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/docs/dev/adr/0002-declarative-content.md)
+- [ADR 0003, the solver runs the real engine](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/docs/dev/adr/0003-solver-runs-the-engine.md)
+- [ADR 0028, where a hosted Studio runs the game's code](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/docs/dev/adr/0028-studio-content-execution.md)
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.custom-code.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.custom-code%20(en%2C%204.5.6))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.custom-code.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.custom-code%20(en%2C%204.6.0))

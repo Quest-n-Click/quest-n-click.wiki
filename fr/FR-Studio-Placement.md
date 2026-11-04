@@ -151,7 +151,7 @@ zones de marche (vertes) et les liens entre zones.
 
 > **Limite** · `stage-save-blocked`
 > **Save stage** reste éteint tant qu'un masque ne ferme aucune surface ou qu'une zone n'a pas de lien : le
-> validateur refuse les deux aussi ([`src/engine/tools/validate-stage.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/src/engine/tools/validate-stage.ts)).
+> validateur refuse les deux aussi ([`src/engine/tools/validate-stage.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/src/engine/tools/validate-stage.ts)).
 
 <a name="layout-fields"></a>
 
@@ -214,8 +214,8 @@ Avant d'enregistrer : **Reload (undo)**. Après : Undo du Studio (un pas par enr
 ## Références
 
 - [Géométrie : placement, zones de marche, masques, calques, caméra](FR-Creer-Geometrie), [Paramètres d'URL de dev](FR-Reference-Parametres-D-URL#edit).
-- [`src/studio/rooms-stage.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/src/studio/rooms-stage.ts), [`src/studio/rooms-bridge.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/src/studio/rooms-bridge.ts).
+- [`src/studio/rooms-stage.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/src/studio/rooms-stage.ts), [`src/studio/rooms-bridge.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/src/studio/rooms-bridge.ts).
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/studio.placement.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.placement%20(fr%2C%204.5.6))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/studio.placement.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.placement%20(fr%2C%204.6.0))

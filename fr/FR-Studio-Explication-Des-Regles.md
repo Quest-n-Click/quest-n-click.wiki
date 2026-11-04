@@ -80,8 +80,8 @@ Le panneau dit vers quelle réponse le moteur se replie : « No rule answers: �
 ## Identifiants liés
 
 - [Réactions](FR-Creer-Reactions), [Conditions](FR-Creer-Conditions).
-- [`src/studio/play.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/src/studio/play.ts) (le panneau, `explainCond`).
+- [`src/studio/play.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/src/studio/play.ts) (le panneau, `explainCond`).
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/studio.rule-explainer.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.rule-explainer%20(fr%2C%204.5.6))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/studio.rule-explainer.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.rule-explainer%20(fr%2C%204.6.0))

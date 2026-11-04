@@ -142,9 +142,9 @@ Remove the field from `game.ts`: every one but `titleScreen.decor` is optional.
 
 ## References
 
-- [`src/engine/dom/menus.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/src/engine/dom/menus.ts) (`showTitle`, `credits`), [`src/engine/core/types/game.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/src/engine/core/types/game.ts) (`titleScreen`, `creditsScreen`, `credits`), [`tools/assets.py`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/tools/assets.py) (the video)
+- [`src/engine/dom/menus.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/src/engine/dom/menus.ts) (`showTitle`, `credits`), [`src/engine/core/types/game.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/src/engine/core/types/game.ts) (`titleScreen`, `creditsScreen`, `credits`), [`tools/assets.py`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/tools/assets.py) (the video)
 - [The sealed ending](EN-Create-Sealed-Ending), [Skin and fonts](EN-Create-Skin-And-Fonts)
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.title-credits.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.title-credits%20(en%2C%204.5.6))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.title-credits.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.title-credits%20(en%2C%204.6.0))

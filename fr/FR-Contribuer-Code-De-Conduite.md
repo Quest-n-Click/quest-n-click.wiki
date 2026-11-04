@@ -3,7 +3,7 @@
 > [English](EN-Contribute-Code-Of-Conduct) · Référence · Publiée, relue en partie par une personne · S'applique depuis : 4.2.5
 
 La règle que chacun suit dans les espaces du projet : issues, pull requests, discussions, relectures. Le fichier
-[`CODE_OF_CONDUCT.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/CODE_OF_CONDUCT.md) du dépôt en est le texte anglais ; cette page en est la référence dans
+[`CODE_OF_CONDUCT.md`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/CODE_OF_CONDUCT.md) du dépôt en est le texte anglais ; cette page en est la référence dans
 les deux langues.
 
 <details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
@@ -66,4 +66,4 @@ C'est une version courte et adaptée de l'idée du [Contributor Covenant](https:
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/contribute.code-of-conduct.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.code-of-conduct%20(fr%2C%204.5.6))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/contribute.code-of-conduct.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.code-of-conduct%20(fr%2C%204.6.0))

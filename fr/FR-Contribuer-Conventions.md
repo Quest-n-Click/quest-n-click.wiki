@@ -190,7 +190,7 @@ jamais, écrivez dans `wiki/`.
 
 `.github/CODEOWNERS` nomme les fichiers qu'une pull request ne peut pas changer sans un regard du mainteneur : le
 comportement figé (`tests/quality-baseline.json`), la surface publique (`tests/api-surface.json`), les mutants
-survivants nommés (`docs/dev/mutants.json`), les seuils de couverture (`vite.config.ts`) et les workflows (`.github/`).
+survivants nommés (`docs/dev/mutants.json`), les seuils de couverture (`tests/coverage-floors.json`) et les workflows (`.github/`).
 Tout le reste est relu par les barrières.
 
 <a name="related"></a>
@@ -202,4 +202,4 @@ Tout le reste est relu par les barrières.
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/contribute.conventions.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.conventions%20(fr%2C%204.5.6))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/contribute.conventions.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.conventions%20(fr%2C%204.6.0))

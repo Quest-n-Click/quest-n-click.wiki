@@ -23,9 +23,9 @@ qui dit ce qu'est chaque workflow et chaque job.
 | Suite | Commande | Ce qu'elle lance | PR | `main` | Candidat | Release | Nightly | Hebdo |
 |---|---|---|---|---|---|---|---|---|
 | Unitaire (Node) | `npm test` (`test:node`) | chaque `tests/**/*.test.ts` et les `games/<GAME>/tests/` du jeu, sauf les 9 fichiers lourds et les 2 fichiers d'assets | via la couverture ; sous Node 24 (barrière `node24`) ; sous Windows sans les fichiers POSIX (barrière `windows`) | oui | oui (`release-check:ci`) | oui (`release-check:ci`) | — | — |
-| Couverture | `npm run test:coverage` | la suite unitaire et les tests d'assets sous couverture V8, puis les seuils de `vite.config.ts` et le cliquet | en quatre fragments (`unit`), fusionnés par `coverage`, sous couverture quand le code du produit change (barrière `coverage` ; le cliquet avertit) ; sinon les mêmes fragments sans couverture (4.5.4) | oui (cliquet strict) | oui | oui | — | — |
+| Couverture | `npm run test:coverage` | la suite unitaire et les tests d'assets sous couverture V8, puis les seuils de `tests/coverage-floors.json` et le cliquet | en quatre fragments (`unit`), fusionnés par `coverage`, sous couverture quand le code du produit change (barrière `coverage` ; le cliquet avertit) ; sinon les mêmes fragments sans couverture (4.5.4) | oui (cliquet strict) | oui | oui | — | — |
 | Assets | `npm run test:assets` | `tests/pixel.test.ts`, `tests/studio-assets.test.ts` (Python nécessaire) | dans les fragments `unit`, avec ou sans couverture (4.5.4) | dans la couverture | dans la couverture | dans la couverture | — | — |
-| Solveur lourd | `npm run test:heavy` | 9 fichiers l'un après l'autre : `ownership`, `audit`, `canonical`, `memo`, `reference-proof`, `solver-oracle`, `dominance`, `partition`, `checkpoint-matrix` | — | — | trois fois, chacune sur un runner neuf (`heavy` ×3) | — | oui (`heavy`) | — |
+| Solveur lourd | `npm run test:heavy` | 9 fichiers l'un après l'autre : `ownership`, `audit`, `canonical`, `memo`, `reference-proof`, `solver-oracle`, `dominance`, `partition`, `checkpoint-matrix` | — | — | trois fois, chacune en trois morceaux équilibrés par durée sur des runners neufs (`heavy` ×9, `tools/heavy-shards.ts`, 4.5.7) | — | oui (`heavy`, son rapport JSON gardé) | — |
 | Qualité | `npm run quality` | formatage, lint du code, knip, les deux configurations TypeScript, lint de contenu | oui (`check`) | oui | oui | oui | — | — |
 | Vérité des docs | `npm run docs:truth` | ce que disent les docs, comparé au code | oui (`check`) | oui | — | — | — | — |
 | Wiki | `npm run wiki -- check` | le manifeste, les pages, les liens, la parité, les exemples ; dans la suite unitaire sous forme de `tests/wiki-*.test.ts` | oui | oui | oui (suite unitaire) | `check --publish` (`docs-publish`) | — | — |
@@ -97,4 +97,4 @@ Pour changer une commande de bout en bout, suivez [La boucle de développement](
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/contribute.which-tests.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.which-tests%20(fr%2C%204.5.6))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/contribute.which-tests.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.which-tests%20(fr%2C%204.6.0))

@@ -21,11 +21,11 @@ outils eux-mêmes : ce que vous y lisez est ce qu'acceptent le validateur, le so
 
 La référence ci-dessous est générée depuis trois sources du moteur :
 
-- les formulaires du Studio, [`src/studio/schema.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/src/studio/schema.ts) (`COND_KINDS`, `CMD_SPECS`), avec la
-  phrase de chaque condition et de chaque commande dans [`tools/dsl-meta.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/tools/dsl-meta.ts) ;
-- le schéma de l'IR, [`src/engine/core/ir-schema.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/src/engine/core/ir-schema.ts) (les champs des objectifs) ;
+- les formulaires du Studio, [`src/studio/schema.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/src/studio/schema.ts) (`COND_KINDS`, `CMD_SPECS`), avec la
+  phrase de chaque condition et de chaque commande dans [`tools/dsl-meta.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/tools/dsl-meta.ts) ;
+- le schéma de l'IR, [`src/engine/core/ir-schema.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/src/engine/core/ir-schema.ts) (les champs des objectifs) ;
 - la table qui dit ce que compte chaque champ d'un jeu et d'une salle,
-  [`src/engine/core/ir-fields.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/src/engine/core/ir-fields.ts).
+  [`src/engine/core/ir-fields.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/src/engine/core/ir-fields.ts).
 
 Pour la régénérer, dans un clone du dépôt du moteur, depuis son dossier racine :
 
@@ -36,7 +36,7 @@ npm run wiki -- generate create.dsl
 
 `npm run wiki -- check` échoue quand cette page est en retard sur les schémas. `npx tsx tools/dsl-doc.ts` la réécrit
 (lancé dans le dépôt du moteur ; `--check` sort en 1 quand la page est en retard), comme
-`npm run wiki -- generate create.dsl`, et [`tests/dsl-doc.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/tests/dsl-doc.test.ts) échoue quand elle est
+`npm run wiki -- generate create.dsl`, et [`tests/dsl-doc.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/tests/dsl-doc.test.ts) échoue quand elle est
 en retard. Un projet créé lit le même
 vocabulaire dans son moteur installé : il n'y a rien à générer de son côté.
 
@@ -46,10 +46,10 @@ vocabulaire dans son moteur installé : il n'y a rien à générer de son côté
 
 Depuis la 4.1.12, les noms et les sens listés ci-dessous sont **stables** (décision D22) : en changer un est une rupture
 livrée avec sa migration des jeux fournis et des sauvegardes. Ce qui pouvait encore grandir jusqu'à la 4.1.15, et ce
-qui est gelé ensuite pour la 4.2, est écrit dans [`docs/dev/DSL-STABILITY.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/docs/dev/DSL-STABILITY.md), avec
+qui est gelé ensuite pour la 4.2, est écrit dans [`docs/dev/DSL-STABILITY.md`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/docs/dev/DSL-STABILITY.md), avec
 les primitives proposées pour cette version et pourquoi chacune a été admise ou refusée. Une nouvelle primitive entre
 avec un court enregistrement de décision et atteint le runtime, le validateur, le solveur, le replay, le Studio, MCP et
-cette page ([`tests/propagation.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/tests/propagation.test.ts) le vérifie). Ce que le produit promet dans
+cette page ([`tests/propagation.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/tests/propagation.test.ts) le vérifie). Ce que le produit promet dans
 son ensemble est dans [start.stability.md](FR-Demarrer-Stabilite).
 
 <a name="game-as-data"></a>
@@ -61,7 +61,7 @@ représentation intermédiaire du jeu : sa logique en données simples, chaque i
 l'écrivent. L'onglet **Language** du Studio montre la même ([studio.language-objectives.md](FR-Studio-Langue-Et-Objectifs)),
 et l'outil MCP `get_ir` la renvoie ([studio.mcp-tools.md#get-ir](FR-Studio-Outils-MCP#get-ir)). L'empreinte du jeu la
 hache (`logic`), avec à part les extensions de confiance, la présentation et le moteur ; le menu pause en montre la
-forme courte. Voir [`docs/dev/adr/0013-game-ir-and-fingerprint.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/docs/dev/adr/0013-game-ir-and-fingerprint.md)
+forme courte. Voir [`docs/dev/adr/0013-game-ir-and-fingerprint.md`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/docs/dev/adr/0013-game-ir-and-fingerprint.md)
 et, pour les fichiers eux-mêmes, [engine.file-formats.md](FR-Moteur-Formats-De-Fichiers).
 
 <a name="reference"></a>
@@ -142,6 +142,8 @@ Une commande est une clé de `CMD_KEYS` ; ses champs sont ceux du formulaire du 
 | `custom` | `{ custom: command, args?: … }` | Lance une commande personnalisée : ses effets déclarés, puis son code navigateur. |
 | `startScript` | `{ startScript: script }` | Démarre un script à sa première commande. |
 | `stopScript` | `{ stopScript: script }` | Arrête un script jusqu'à ce qu'il redémarre. |
+| `suspendScript` | `{ suspendScript: script }` | Suspend un script là où il en est : son étape, et pour une route sa position et l'attente restante, gardées pour `resumeScript`. |
+| `resumeScript` | `{ resumeScript: script }` | Reprend un script suspendu ; une route seulement quand son personnage est revenu dans la salle de son étape courante. |
 | `sfx` | `{ sfx: sfx, caption?: text }` | Joue un bruitage, avec une légende possible. |
 | `music` | `{ music: … }` | Change la musique : un morceau, empiler, dépiler, arrêter, une fois, ou un jingle. |
 | `toast` | `{ toast: text, id?: id }` | Affiche un court message en haut de l'écran. |
@@ -152,7 +154,7 @@ Une commande est une clé de `CMD_KEYS` ; ses champs sont ceux du formulaire du 
 | `cycle` | `{ cycle: [[cmd, …], …], id?: id }` | Joue ses listes tour à tour, en boucle. |
 | `random` | `{ random: [[cmd, …], …], id?: id }` | Joue une de ses listes au hasard (enregistré pour les rejeux). |
 | `cutscene` | `{ cutscene: [cmd, …] }` | Joue une liste que le joueur peut passer. |
-| `choice` | `{ choice: [{ id?: id, text: text, img?: image, if?: cond, once?: true, do: [cmd, …] }, …] }` | Propose des options au joueur, chacune avec ses commandes ; une option avec `img` s'affiche en carte (l'image, son texte dessous), les cartes d'abord. |
+| `choice` | `{ choice: [{ id?: id, text: text, img?: image, if?: cond, once?: true, do: [cmd, …] }, …], screen?: { decor: image, title?: text } }` | Propose des options au joueur, chacune avec ses commandes ; une option avec `img` s'affiche en carte (l'image, son texte dessous), les cartes d'abord. Avec `screen`, le choix occupe tout l'écran sur son propre décor, un titre en haut, les options avec `img` debout dessus. |
 | `minigame` | `{ minigame: minigame, params?: …, then?: [cmd, …] }` | Lance un mini-jeu, puis joue `then`. |
 | `phone` | `{ phone: char, do: [cmd, …] }` | Un appel entrant d'un ou plusieurs personnages. |
 | `guide` | `{ guide: { verb: verb, target: target, say: text }, id?: id }` | Une étape du tutoriel : attend ce verbe sur cette cible. |
@@ -210,4 +212,4 @@ Une salle (`RoomDef`) :
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.dsl.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.dsl%20(fr%2C%204.5.6))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.dsl.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.dsl%20(fr%2C%204.6.0))

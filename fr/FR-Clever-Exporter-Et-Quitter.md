@@ -130,12 +130,12 @@ ou importez le dossier exporté dans une nouvelle (`npm run studio-server -- imp
 
 ## Références
 
-- `export`, `import` : [`studio-server/src/server/main.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/studio-server/src/server/main.ts) ; la sauvegarde :
-  [`studio-server/src/ops/backup.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/studio-server/src/ops/backup.ts) ; Git :
-  [`studio-server/src/server/git.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/studio-server/src/server/git.ts).
+- `export`, `import` : [`studio-server/src/server/main.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/studio-server/src/server/main.ts) ; la sauvegarde :
+  [`studio-server/src/ops/backup.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/studio-server/src/ops/backup.ts) ; Git :
+  [`studio-server/src/server/git.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/studio-server/src/server/git.ts).
 - Ensuite, supprimez l’installation : [Coûts et démontage](FR-Clever-Couts-Et-Demontage) ; ce qui est gardé et combien de
   temps : [Rétention](FR-Clever-Retention).
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/clever.export-leave.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20clever.export-leave%20(fr%2C%204.5.6))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/clever.export-leave.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20clever.export-leave%20(fr%2C%204.6.0))

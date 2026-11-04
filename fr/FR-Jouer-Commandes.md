@@ -1,6 +1,6 @@
 # Commandes sur téléphone et ordinateur
 
-> [English](EN-Play-Controls) · Référence · Publiée, relue par une personne · S'applique depuis : 4.4.0
+> [English](EN-Play-Controls) · Référence · Publiée, relue en partie par une personne · S'applique depuis : 4.4.0
 
 Comment on joue à un jeu quest'n'click : du doigt sur un téléphone, à la souris ou au clavier sur un ordinateur. Les
 libellés cités sont ceux du moteur par défaut et ceux du jeu d’exemple (*La Clé du garde-manger*) ; un jeu peut nommer
@@ -19,11 +19,15 @@ autrement ses verbes et ses boutons, et en avoir plus ou moins.
 ## Deux mises en page
 
 - **Sur un téléphone**, le jeu se joue en paysage. Tenu en portrait, le téléphone affiche « Tourne ton téléphone »
-  (les mots du jeu) jusqu’à ce que vous le tourniez. La scène occupe la gauche ; une colonne à droite contient les
+  (les mots du jeu) jusqu’à ce que vous le tourniez, sauf si le jeu se joue aussi debout (ci-dessous). La scène occupe la gauche ; une colonne à droite contient les
   verbes, le sac (votre inventaire) et les outils : un portrait par personnage jouable quand le jeu en a plusieurs (un
   tap passe à ce personnage), la carte, le menu de pause, et un bouton de son qui coupe ou rétablit musique et
   bruitages ensemble. Sur un écran paysage bas (un téléphone sous les barres de son navigateur), la colonne réduit ses
   cases et ses verbes pour tenir, et défile au lieu de couper sous un plancher (4.4.0).
+- **Sur un téléphone tenu droit**, dans un jeu qui le permet (4.6.0) : la scène en haut, aussi large que l’écran ;
+  en dessous, la ligne de phrase, les verbes, le sac et les outils, les outils tout en bas. Les choix de conversation
+  et les lieux de la carte prennent la place des verbes et du sac ; le menu de pause prend tout l’écran. Tourner le
+  téléphone passe d’une mise en page à l’autre en cours de partie.
 - **Sur un ordinateur**, avec une souris et une fenêtre d’au moins 720 × 450 pixels, la mise en page classique : la
   scène en haut, la ligne de phrase, puis les verbes, le sac et les outils sur une rangée en dessous. Survoler une
   chose la nomme dans la ligne de phrase et change le pointeur en main.
@@ -62,7 +66,7 @@ Deux taps sur la même chose en moins de 400 ms agissent sans choisir de verbe (
 
 Un verbe que le jeu n’a pas n’est jamais choisi.
 
-> **Garantie** · `double-tap-verb` · référencée · exécutée sur `b44e7ba85533` · portée relue
+> **Garantie** · `double-tap-verb` · référencée · exécutée sur `95341b04ba59` · portée relue
 > Sans objet pris dans le sac, un double tap franchit une sortie, parle à un personnage et regarde tout le reste.
 
 <a name="single-tap-exit"></a>
@@ -124,9 +128,9 @@ droite la tournent, haut et bas choisissent une réponse, A valide. Voir
 - [Accessibilité](FR-Jouer-Accessibilite) : focus, lecteurs d’écran, ce qui est vérifié.
 - [Réglages](FR-Jouer-Reglages) : vitesse et taille du texte, animations réduites, touches des verbes.
 - Pour les auteurs : [Réactions](FR-Creer-Reactions), qui dit comment un jeu nomme le verbe par défaut d’une chose.
-- Le code : [`src/engine/dom/input.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/src/engine/dom/input.ts),
-  [`src/engine/core/default-verb.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/src/engine/core/default-verb.ts).
+- Le code : [`src/engine/dom/input.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/src/engine/dom/input.ts),
+  [`src/engine/core/default-verb.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/src/engine/core/default-verb.ts).
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/play.controls.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20play.controls%20(fr%2C%204.5.6))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/play.controls.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20play.controls%20(fr%2C%204.6.0))

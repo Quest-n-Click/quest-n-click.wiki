@@ -235,9 +235,9 @@ archives in an empty folder and serves a game from them, its dependencies found 
 
 - [Requirements](EN-Install-Requirements), [Package reference](EN-Install-Package), [Upgrade](EN-Install-Upgrade)
 - [Your first game](EN-Create-First-Game), [Play online](EN-Start-Play-Online)
-- [`cli/create.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/cli/create.mjs) (what `create` writes), [`scripts/readme-quickstart.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/scripts/readme-quickstart.mjs)
+- [`cli/create.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/cli/create.mjs) (what `create` writes), [`scripts/readme-quickstart.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/scripts/readme-quickstart.mjs)
   (the quick start replayed by each candidate)
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/install.from-archive.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.from-archive%20(en%2C%204.5.6))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/install.from-archive.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.from-archive%20(en%2C%204.6.0))

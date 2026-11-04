@@ -75,7 +75,9 @@ arbre. Un format parallèle dupliquerait le DSL et casserait le solveur, le MCP 
 
 ## Mode portrait, manette, remappage des touches
 
-- **Le portrait sur un téléphone** : non pris en charge ; le jeu se joue en paysage et demande de tourner le téléphone.
+- **Le portrait sur un téléphone** : seulement dans un jeu qui le demande (`skin.portrait: true`, 4.6.0) : la scène en
+  haut, les verbes et le sac en dessous ([Habillage et polices](FR-Creer-Habillage-Et-Polices#skin-other)). Tout autre jeu se
+  joue en paysage et demande de tourner le téléphone.
 - **Une manette** : elle ne joue pas au jeu ; seule la roue à code de Remix en lit une.
 - **Remapper les touches** : non pris en charge ; un jeu peut donner une lettre à ses verbes, et le joueur peut couper
   ces touches.
@@ -159,10 +161,10 @@ est laissée dehors plutôt qu’à moitié prise en charge.
 
 - D10 (pas de Phaser, pas de moteur physique général), D18 (le programme 4.1.x), D38 (ce que promet la 4.2.0), D50
   (Clever Cloud seulement pour la documentation du Studio hébergé) :
-  [`docs/dev/DECISIONS.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/docs/dev/DECISIONS.md).
-- [ADR 0012](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/docs/dev/adr/0012-canvas-backend.md) : Canvas 2D reste le moteur de rendu complet.
+  [`docs/dev/DECISIONS.md`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/docs/dev/DECISIONS.md).
+- [ADR 0012](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/docs/dev/adr/0012-canvas-backend.md) : Canvas 2D reste le moteur de rendu complet.
 - [Stabilité et support](FR-Demarrer-Stabilite) : ce qui est promis, surface par surface.
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/index.not-supported.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20index.not-supported%20(fr%2C%204.5.6))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/index.not-supported.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20index.not-supported%20(fr%2C%204.6.0))

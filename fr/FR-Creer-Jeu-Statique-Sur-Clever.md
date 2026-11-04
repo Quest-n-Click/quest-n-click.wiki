@@ -26,7 +26,7 @@ Chaque déploiement reconstruit le jeu à partir du commit poussé.
 Deux cas, deux réglages :
 
 - **Le dépôt du moteur** (un jeu dans `games/<id>/`) : `npm start` sert `dist/` avec sirv
-  ([`scripts/start.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/scripts/start.mjs)), sur toutes les interfaces, sur `$PORT` (8080 s'il n'est pas
+  ([`scripts/start.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/scripts/start.mjs)), sur toutes les interfaces, sur `$PORT` (8080 s'il n'est pas
   défini), chaque fichier avec `Cache-Control` `max-age=3600`. Ce lanceur existe depuis la 4.1.8. `public/assets` est
   commité dans ce dépôt : le déploiement n'a besoin que de Vite, pas de Python.
 - **Un projet créé** (`quest-n-click create`) : il n'a ni script `start` ni serveur statique (le paquet du moteur
@@ -153,9 +153,9 @@ joueurs suivent alors [Retour arrière](FR-Creer-Sous-Chemin-Et-Cache#going-back
 
 ## Références
 
-- [`scripts/start.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/scripts/start.mjs) (`npm start`), [`package.json`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/package.json) (`build:web`).
-- [`tools/game.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/tools/game.ts) : comment `GAME` choisit le jeu.
-- [`cli/quest-n-click.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/cli/quest-n-click.mjs) et [`scripts/pack.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/scripts/pack.mjs) : les commandes
+- [`scripts/start.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/scripts/start.mjs) (`npm start`), [`package.json`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/package.json) (`build:web`).
+- [`tools/game.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/tools/game.ts) : comment `GAME` choisit le jeu.
+- [`cli/quest-n-click.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/cli/quest-n-click.mjs) et [`scripts/pack.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/scripts/pack.mjs) : les commandes
   d'un projet créé, et le paquet sans `sirv-cli`.
 - Les variables : [`CC_POST_BUILD_HOOK`](FR-Reference-Variables-D-Environnement#cc-post-build-hook),
   [`CC_NODE_DEV_DEPENDENCIES`](FR-Reference-Variables-D-Environnement#cc-node-dev-dependencies),
@@ -163,4 +163,4 @@ joueurs suivent alors [Retour arrière](FR-Creer-Sous-Chemin-Et-Cache#going-back
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.clever-static.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.clever-static%20(fr%2C%204.5.6))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.clever-static.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.clever-static%20(fr%2C%204.6.0))

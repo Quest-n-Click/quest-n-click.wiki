@@ -3,8 +3,8 @@
 > [Français](FR-Contribuer-CI) · Reference + troubleshooting · Published, partly reviewed by a person · Applies from: 4.5.0
 
 What GitHub Actions runs on the engine repository, why a job ran or said "not needed by the plan", and what to do when
-one is red. The workflows are in [`.github/workflows/`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/.github/workflows/ci.yml); the plan that decides what a
-pull request runs is [`tools/ci-plan.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/tools/ci-plan.ts). Which test suite runs in which job is
+one is red. The workflows are in [`.github/workflows/`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/.github/workflows/ci.yml); the plan that decides what a
+pull request runs is [`tools/ci-plan.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/tools/ci-plan.ts). Which test suite runs in which job is
 [Which tests run when](EN-Contribute-Which-Tests-Run-When).
 
 <details><summary>Audience, context, and the statuses of what this page rests on</summary>
@@ -46,7 +46,7 @@ release's candidate and its pull requests. Their crons now start the evening bef
 the `prove` on Sunday at 20:00 UTC. With the delays measured, the nightly then starts between 00:53 and 04:01 UTC and
 the `prove` between 01:37 and 03:40 UTC, at the latest 06:01 in Paris in summer (UTC+2), 05:01 in winter (UTC+1). Should
 GitHub start one on time, it runs in the evening, at 21:00 in Paris or later. Both workflows also start with a `guard`
-job, a few seconds of Node without `npm ci` ([`tools/schedule-guard.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/tools/schedule-guard.ts)): a scheduled
+job, a few seconds of Node without `npm ci` ([`tools/schedule-guard.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/tools/schedule-guard.ts)): a scheduled
 run that still starts in the Paris working day, 07:00 to 20:00 Paris time on any day (06:00 to 19:00 UTC in winter,
 05:00 to 18:00 UTC in summer), says so in a notice and in the run's summary, and every other job is skipped, so the run
 stays green and takes no other runner. A run by hand (`workflow_dispatch`) is never guarded, nor is the warm-up of the
@@ -56,7 +56,7 @@ one.
 **A red night opens an issue** (4.5.6, #379). A red nightly used to tell nobody but the cross on the Actions page: on
 26 October 2026 one was found at the next release's candidate, a day late. The nightly's last job, `report`, needs
 every other job and runs whatever their results, when the run ran (not when the `guard` skipped it; a failed `guard` is
-red too). [`tools/nightly-report.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/tools/nightly-report.ts) reads their results: a job that failed, timed out
+red too). [`tools/nightly-report.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/tools/nightly-report.ts) reads their results: a job that failed, timed out
 or was cancelled opens an issue labelled `nightly-red` (the job creates the label if it is missing), or comments on the
 one already open, so a red streak is one issue, not one a night. Its text gives the date, the commit, the run's link,
 the red jobs, and for a failed mutation gate the surviving mutants that `docs/dev/mutants.json` does not name, read
@@ -86,8 +86,8 @@ and open nothing. Nothing is closed by hand: the fix lands on `main`, and the ne
   (`--shard=<i>/4`, 4.5.4). The split follows each file's recorded duration, not the number of files (4.5.5, #349,
   [below](#shards)). When the change touches product code (the plan's `coverage` gate: the engine, a game, the
   Bridge, the Studio and its server, the CLI and packages, the golden saves, the authoring tools), each shard runs
-  under V8 coverage and keeps a blob report; `coverage` merges the four (`test:merge`: the floors of `vite.config.ts`
-  on the whole suite), then runs the ratchet: a warning on a pull request, a failure on `main`
+  under V8 coverage and keeps a blob report; `coverage` merges the four (`test:merge`: the floors of
+  `tests/coverage-floors.json` on the whole suite), then runs the ratchet: a warning on a pull request, a failure on `main`
   ([The coverage ratchet](EN-Contribute-Coverage-Ratchet)). Otherwise (the docs, a workflow, the release and wiki
   tools, tests alone) the shards run the same files without coverage (`test:unit`). Either way `coverage`, the check
   the ruleset requires, is red when a shard is not green.
@@ -130,8 +130,8 @@ No job deploys GitHub Pages any more (4.5.2, see [the site](#pages-only)).
 
 Vitest's own `--shard` gives each shard the same number of files, in the order of a hash of their paths, whatever
 they cost: in 4.5.4 the fourth shard ran its tests in a minute and a half and the three others in three to four.
-Since 4.5.5 the sequencer of `vite.config.ts` ([`tools/unit-shards.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/tools/unit-shards.ts)) splits by each
-file's duration, recorded in [`tools/unit-durations.json`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/tools/unit-durations.json). A shard's time is
+Since 4.5.5 the sequencer of `vite.config.ts` ([`tools/unit-shards.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/tools/unit-shards.ts)) splits by each
+file's duration, recorded in [`tools/unit-durations.json`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/tools/unit-durations.json). A shard's time is
 counted as the larger of its longest file and its files' total over two (a runner works on about two and a half at
 once): the longest file first, each to the shard it leaves the shortest. A shard that holds a file of three minutes
 gets less beside it, since it cannot end before that file; inside a shard the longest file starts first. A file the
@@ -238,7 +238,7 @@ started (4.5.0 to 4.5.1) are gone.
    |---|---|
    | `check` | the failing step: `npm run quality`, `npm run docs:truth`, `npm run build:game`, `npm run quality:baseline -- --check --dist` (after `npm run build:web`), `npm run prove:game`, `npm run changes -- --check` |
    | `unit (<i>)` | `npm run test:unit -- --shard=<i>/4` (the same files as the job: the split is the same on every machine) |
-   | `coverage` | `npm run test:coverage` (a test, or a floor of `vite.config.ts` not met) |
+   | `coverage` | `npm run test:coverage` (a test, or a floor of `tests/coverage-floors.json` not met) |
    | `node-24` | `npm run test:node` under Node 24 |
    | `e2e`, `reference`, `second-game` | `npm run build:game`, `npm run preview -- --port 5173 &`, then the row's `npm run e2e -- http://127.0.0.1:5173/ --game demo --prod …` (`E2E_BROWSER=webkit` for a WebKit row) |
    | `fresh-install`, `external-consumer`, `upgrade` | `npm run fresh-install`, `npm run external-consumer`, `npm run upgrade-check -- --from=previous` |
@@ -283,4 +283,4 @@ started (4.5.0 to 4.5.1) are gone.
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/contribute.ci.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.ci%20(en%2C%204.5.6))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/contribute.ci.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.ci%20(en%2C%204.6.0))

@@ -45,11 +45,11 @@ demandez.
   réseau, pas un serveur public. Pour mettre un Studio en ligne, c'est le Studio hébergé
   ([Ce qui tourne où](FR-Equipe-Ce-Qui-Tourne-Ou)).
 
-> **Garantie** · `lan-token-same-origin` · référencée · exécutée sur `b44e7ba85533` · portée relue
+> **Garantie** · `lan-token-same-origin` · référencée · exécutée sur `95341b04ba59` · portée relue
 > En mode réseau local, le Studio répond 401 à une requête sans le jeton de la session, et 403 à une écriture dont
 > l'`Origin` est un autre site, même avec le jeton.
 
-> **Garantie** · `own-names-only` · référencée · exécutée sur `b44e7ba85533` · portée relue
+> **Garantie** · `own-names-only` · référencée · exécutée sur `95341b04ba59` · portée relue
 > Un `Host` qui n'est pas cette machine (ou une adresse que sert `studio:lan`) est refusé, même avec un `Origin` qui
 > correspond.
 
@@ -74,7 +74,7 @@ demandez.
 
 Le TypeScript d'un jeu et ses commandes personnalisées sont du code de confiance, pas des données isolées : le Studio,
 le validateur et le solveur les exécutent sur votre machine. N'ouvrez que des jeux de confiance, comme pour tout projet
-sur lequel vous lancez `npm install`. Voir [`SECURITY.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/SECURITY.md).
+sur lequel vous lancez `npm install`. Voir [`SECURITY.md`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/SECURITY.md).
 
 > **Limite** · `lan-is-not-public`
 > Le jeton réseau local est une commodité pour un téléphone sur votre propre réseau : il s'affiche dans le terminal et
@@ -102,8 +102,8 @@ sur lequel vous lancez `npm install`. Voir [`SECURITY.md`](https://github.com/Qu
 
 ## Décisions et ADR
 
-- Sources : [`tools/studio/security.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/tools/studio/security.ts), [`tools/serve-args.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/tools/serve-args.ts),
-  [`tools/studio/assistant.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/tools/studio/assistant.ts), [`vite.config.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/vite.config.ts).
+- Sources : [`tools/studio/security.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/tools/studio/security.ts), [`tools/serve-args.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/tools/serve-args.ts),
+  [`tools/studio/assistant.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/tools/studio/assistant.ts), [`vite.config.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/vite.config.ts).
 - Les variables : [`WEB_SCUMM_STUDIO_TOKEN`](FR-Reference-Variables-D-Environnement#web-scumm-studio-token),
   [`WEB_SCUMM_STUDIO_HOSTS`](FR-Reference-Variables-D-Environnement#web-scumm-studio-hosts),
   [`WEB_SCUMM_LAN`](FR-Reference-Variables-D-Environnement#web-scumm-lan),
@@ -112,4 +112,4 @@ sur lequel vous lancez `npm install`. Voir [`SECURITY.md`](https://github.com/Qu
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/studio.security.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.security%20(fr%2C%204.5.6))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/studio.security.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.security%20(fr%2C%204.6.0))

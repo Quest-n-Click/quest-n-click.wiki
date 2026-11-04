@@ -126,7 +126,7 @@ Dans le dossier du projet créé, sur votre machine.
    renommée, import ou pas ; `web-scumm-save` et les autres noms de formats ne le sont pas. Il se relance ensuite dans
    un nouveau processus, qui lit le `tsconfig.json` renommé, pour la suite de la migration.
 
-> **Garantie** · `former-name-imports` · référencée · exécutée sur `b44e7ba85533` · portée relue
+> **Garantie** · `former-name-imports` · référencée · exécutée sur `95341b04ba59` · portée relue
 > `migrate` renomme les imports `web-scumm/…` quel que soit le style de guillemets, et rien de ce qui ne fait que
 > leur ressembler (`web-scumm-save` reste). Le test lance la fonction de renommage sur des textes d'exemple ; le
 > renommage d'un projet entier est couvert par les autres tests du même fichier et par l'`external-consumer` du
@@ -221,9 +221,9 @@ renommage gardé). Le renommage ne s'annule pas : faites une sauvegarde avant po
 
 - [Mettre à jour](FR-Installer-Mise-A-Jour), [Notes de mise à jour : 4.2](FR-Installer-Notes-Mise-A-Jour-4-2) (§38),
   [Notes de mise à jour : 4.3](FR-Installer-Notes-Mise-A-Jour-4-3) (§39)
-- [`tools/migrate-name.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/tools/migrate-name.ts), [`tools/migrate.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/tools/migrate.ts),
-  [`tests/former-name.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/tests/former-name.test.ts)
+- [`tools/migrate-name.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/tools/migrate-name.ts), [`tools/migrate.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/tools/migrate.ts),
+  [`tests/former-name.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/tests/former-name.test.ts)
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/install.from-web-scumm.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.from-web-scumm%20(fr%2C%204.5.6))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/install.from-web-scumm.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.from-web-scumm%20(fr%2C%204.6.0))

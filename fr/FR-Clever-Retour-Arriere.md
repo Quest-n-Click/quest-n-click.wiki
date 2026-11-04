@@ -24,7 +24,7 @@ connaît : un serveur plus ancien ne peut pas ouvrir une base qu’un plus réce
 aussi un `NNNN.down.sql`, et l’exécuteur partagé sait les appliquer, mais **le Studio Server n’a aucune commande pour
 migrer vers le bas** : redescendre le schéma n’est pas une procédure prise en charge.
 
-> **Garantie** · `newer-schema-refused` · référencée · exécutée sur `b44e7ba85533` · portée relue
+> **Garantie** · `newer-schema-refused` · référencée · exécutée sur `95341b04ba59` · portée relue
 > Sur le stockage SQLite du Bridge, migrer une base dont le schéma est plus récent que la dernière migration du Bridge
 > est refusé, avec une erreur qui dit que la base est plus récente que ce que ce Bridge connaît.
 
@@ -118,11 +118,11 @@ sur la nouvelle version, d’abord.
 
 ## Décisions et ADR
 
-- L’exécuteur : [`bridge/src/migrations.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/bridge/src/migrations.ts) (ADR 0009 pour le schéma du Bridge, repris
-  par le Studio Server) ; les migrations : [`studio-server/migrations/`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/studio-server/migrations/0012.down.sql).
-- Le test derrière la garantie : [`tests/bridge-reality-store.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/tests/bridge-reality-store.test.ts).
+- L’exécuteur : [`bridge/src/migrations.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/bridge/src/migrations.ts) (ADR 0009 pour le schéma du Bridge, repris
+  par le Studio Server) ; les migrations : [`studio-server/migrations/`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/studio-server/migrations/0012.down.sql).
+- Le test derrière la garantie : [`tests/bridge-reality-store.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/tests/bridge-reality-store.test.ts).
 - [Mettre à jour le serveur](FR-Clever-Mettre-A-Jour-Le-Serveur), [Exercice de restauration](FR-Clever-Exercice-De-Restauration).
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/clever.going-back.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20clever.going-back%20(fr%2C%204.5.6))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/clever.going-back.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20clever.going-back%20(fr%2C%204.6.0))

@@ -36,7 +36,7 @@
 
 </details>
 
-<details><summary>Installer (18)</summary>
+<details><summary>Installer (19)</summary>
 
 - [Prérequis](FR-Installer-Prerequis)
 - [Installer depuis l'archive de la release](FR-Installer-Depuis-Archive)
@@ -47,6 +47,7 @@
 - [Outils audio : ffmpeg, fluidsynth, Furnace, uv](FR-Installer-Outils-Audio)
 - [Mettre à jour](FR-Installer-Mise-A-Jour)
 - [Notes de mise à jour : 4.5](FR-Installer-Notes-Mise-A-Jour-4-5)
+- [Notes de mise à jour : 4.6](FR-Installer-Notes-Mise-A-Jour-4-6)
 - [Notes de mise à jour : 4.4](FR-Installer-Notes-Mise-A-Jour-4-4)
 - [Notes de mise à jour : 4.3](FR-Installer-Notes-Mise-A-Jour-4-3)
 - [Notes de mise à jour : 4.2](FR-Installer-Notes-Mise-A-Jour-4-2)
@@ -59,7 +60,7 @@
 
 </details>
 
-<details><summary>Créer un jeu (55)</summary>
+<details><summary>Créer un jeu (56)</summary>
 
 - [Votre premier jeu](FR-Creer-Premier-Jeu)
 - [Organisation d'un projet créé et du dépôt du moteur](FR-Creer-Organisation-Projet)
@@ -79,6 +80,7 @@
 - [Dialogues](FR-Creer-Dialogues)
 - [Scripts et événements](FR-Creer-Scripts-Evenements)
 - [Faire bouger les personnages : patrouilles et marches](FR-Creer-Deplacer-Personnages)
+- [Routes : la tournée d'un personnage à travers les salles](FR-Creer-Routes)
 - [Sorties](FR-Creer-Sorties)
 - [Chapitres et objectifs](FR-Creer-Chapitres)
 - [État et sauvegardes : persistant ou temporaire, renommer un id, migrations](FR-Creer-Etat-Et-Sauvegardes)

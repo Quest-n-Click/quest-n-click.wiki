@@ -105,8 +105,8 @@ npm run docs:screenshots
 It builds the game into `.cache/docs-dist`, plays the sample game through the end-to-end harness and drives the Studio
 with Playwright, then writes WebP files named for the release that took them (`4119-<name>.webp` at 4.1.19); a
 release's captures never overwrite another's. `--only=game|studio` takes one half; `--keep-png` keeps the raw
-captures. The script: [`scripts/docs-screenshots.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/scripts/docs-screenshots.mjs).
+captures. The script: [`scripts/docs-screenshots.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/scripts/docs-screenshots.mjs).
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/start.gallery.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20start.gallery%20(en%2C%204.5.6))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/start.gallery.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20start.gallery%20(en%2C%204.6.0))

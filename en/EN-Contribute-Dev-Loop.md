@@ -92,30 +92,30 @@ In the engine repository, on your machine. `GAME=<id>` picks another game than t
    graph, the texts, the Studio and the MCP. Touch each in this order; the type check or a test refuses what you
    forget:
 
-   1. **Type.** Its variant of `Cmd` in [`src/engine/core/types/content.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/src/engine/core/types/content.ts),
+   1. **Type.** Its variant of `Cmd` in [`src/engine/core/types/content.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/src/engine/core/types/content.ts),
       with a doc comment.
-   2. **Catalogue.** Its key in `CMD_KEYS` ([`src/engine/core/cmds.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/src/engine/core/cmds.ts)): a variant
+   2. **Catalogue.** Its key in `CMD_KEYS` ([`src/engine/core/cmds.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/src/engine/core/cmds.ts)): a variant
       missing from it, or a key no variant has, does not compile. Add it to `CHANGES` if it changes the state (the
       solver and the no-op memo read that set), to `CONTAINERS` and `subLists` if it holds command lists.
    3. **Engine.** Its handler in `HANDLERS`
-      ([`src/engine/core/command-handlers.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/src/engine/core/command-handlers.ts)), which `step`
-      ([`src/engine/core/command-runtime.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/src/engine/core/command-runtime.ts)) looks up by key; the type of
+      ([`src/engine/core/command-handlers.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/src/engine/core/command-handlers.ts)), which `step`
+      ([`src/engine/core/command-runtime.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/src/engine/core/command-runtime.ts)) looks up by key; the type of
       the table refuses a missing handler. The screen is reached through a `Presenter` method
-      ([`src/engine/core/ports.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/src/engine/core/ports.ts)), implemented by `DomPresenter`
-      ([`src/engine/dom/presenter.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/src/engine/dom/presenter.ts)) and by `FakePresenter`. If it touches the
+      ([`src/engine/core/ports.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/src/engine/core/ports.ts)), implemented by `DomPresenter`
+      ([`src/engine/dom/presenter.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/src/engine/dom/presenter.ts)) and by `FakePresenter`. If it touches the
       state, what it reads and writes is recorded (`Engine.reads` and `Engine.writes`).
    4. **Validator.** Its references and values checked in
-      [`src/engine/tools/validate.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/src/engine/tools/validate.ts).
+      [`src/engine/tools/validate.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/src/engine/tools/validate.ts).
    5. **Solver and puzzle graph.** Nothing to do if the catalogue is right; a command that branches or waits needs a
-      look at [`src/engine/tools/puzzle.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/src/engine/tools/puzzle.ts) and
-      [`src/engine/tools/solve/expansion.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/src/engine/tools/solve/expansion.ts).
+      look at [`src/engine/tools/puzzle.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/src/engine/tools/puzzle.ts) and
+      [`src/engine/tools/solve/expansion.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/src/engine/tools/solve/expansion.ts).
    6. **Texts.** A command that carries a line needs its branch in the texts walker,
-      [`src/engine/tools/i18n.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/src/engine/tools/i18n.ts) (extraction, locales), beside `say`, `toast`,
+      [`src/engine/tools/i18n.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/src/engine/tools/i18n.ts) (extraction, locales), beside `say`, `toast`,
       `guide` and `choice`.
-   7. **Studio.** Its form in [`src/studio/schema.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/src/studio/schema.ts); the MCP reads the same schemas
+   7. **Studio.** Its form in [`src/studio/schema.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/src/studio/schema.ts); the MCP reads the same schemas
       ([MCP tools](EN-Studio-MCP-Tools)).
-   8. **Tests.** An example in the table of [`tests/cmds.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/tests/cmds.test.ts) (every key must have
-      one), a behaviour test in [`tests/core.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/tests/core.test.ts), and a validator case.
+   8. **Tests.** An example in the table of [`tests/cmds.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/tests/cmds.test.ts) (every key must have
+      one), a behaviour test in [`tests/core.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/tests/core.test.ts), and a validator case.
    9. **Docs.** The wiki pages of the command, in both languages ([Game commands](EN-Create-Game-Commands),
       [DSL reference](EN-Create-DSL-Reference)), and the branch's fragment under `changes/`
       ([Conventions](EN-Contribute-Conventions#changes-fragments)).
@@ -184,9 +184,9 @@ link back when a `GAME=` experiment left it elsewhere.
 - [Architecture](EN-Contribute-Architecture), [Code tour](EN-Contribute-Code-Tour),
   [Import boundaries](EN-Contribute-Import-Boundaries).
 - [Which tests run when](EN-Contribute-Which-Tests-Run-When), [Before a pull request](EN-Contribute-Before-A-Pull-Request).
-- [ADR 0002](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/docs/dev/adr/0002-declarative-content.md), declarative content;
-  [ADR 0003](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/docs/dev/adr/0003-solver-runs-the-engine.md), the solver runs the engine.
+- [ADR 0002](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/docs/dev/adr/0002-declarative-content.md), declarative content;
+  [ADR 0003](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/docs/dev/adr/0003-solver-runs-the-engine.md), the solver runs the engine.
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/contribute.dev-loop.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.dev-loop%20(en%2C%204.5.6))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/contribute.dev-loop.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.dev-loop%20(en%2C%204.6.0))

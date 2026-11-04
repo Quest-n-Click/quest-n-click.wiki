@@ -385,10 +385,10 @@ and CI's `docs` family runs on them. A page's `sources` are therefore its precis
 
 ## Decisions and ADRs
 
-- [ADR 0030](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/docs/dev/adr/0030-documentation-from-wiki-sources.md): the documentation is generated from one
-  source in the repository, and published per release; D50 in [`docs/dev/DECISIONS.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/docs/dev/DECISIONS.md).
-- The plan: [`docs/dev/PLAN-4.5-WIKI.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/docs/dev/PLAN-4.5-WIKI.md).
+- [ADR 0030](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/docs/dev/adr/0030-documentation-from-wiki-sources.md): the documentation is generated from one
+  source in the repository, and published per release; D50 in [`docs/dev/DECISIONS.md`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/docs/dev/DECISIONS.md).
+- The plan: [`docs/dev/PLAN-4.5-WIKI.md`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/docs/dev/PLAN-4.5-WIKI.md).
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/contribute.writing-docs.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.writing-docs%20(en%2C%204.5.6))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/contribute.writing-docs.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.writing-docs%20(en%2C%204.6.0))

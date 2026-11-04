@@ -47,8 +47,8 @@ own lines (what an MCP client needs for `npm run -s mcp`).
 > The scripts of the engine repository are not in a created project: there, `npm run validate` does not exist, use
 > `npx quest-n-click validate` (or `npm run quest-n-click -- validate`).
 
-The sections below are generated from `package.json`, from [`cli/create.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/cli/create.mjs) and from the
-descriptions of [`wiki/data/npm-scripts.json`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/wiki/data/npm-scripts.json) (`npm run wiki -- generate
+The sections below are generated from `package.json`, from [`cli/create.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/cli/create.mjs) and from the
+descriptions of [`wiki/data/npm-scripts.json`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/wiki/data/npm-scripts.json) (`npm run wiki -- generate
 reference.npm-scripts`): a script added without a description, or a description whose script is gone, fails
 `npm run wiki -- check`.
 
@@ -530,10 +530,10 @@ The engine code's gate (4.1.0): Biome formatting check and lint, knip (unused fi
 
 #### `npm run quality:baseline`
 
-The behaviour of 4.0.0 kept (4.1.0): for the demo, the reference game, the heroes example and the solver's fixtures, the witness and proof, every golden save played to its end, the public API and MCP surface, the first visit (`tests/quality-baseline.json`). `--check` compares; without it, it writes the file and the READMEs' three figures: a new test or a lighter bundle means running it (4.1.8).
+The behaviour of 4.0.0 kept (4.1.0): for the demo, the reference game, the heroes example and the solver's fixtures, the witness and proof, every golden save played to its end, the public API and MCP surface, the first visit (`tests/quality-baseline.json`). `--check` compares; without it, it writes the behaviour into the file, and only that (4.6.0, #405): a new test or a first visit that moved needs no rewrite. `--release` (the release's `prepare`) also writes the test counts, the first visit in bytes and the READMEs' figures.
 
 - Runs: `tsx tools/quality-baseline.ts`
-- Usage: `npm run quality:baseline [-- --check] [--dist=dist]`
+- Usage: `npm run quality:baseline [-- --check] [--release] [--dist=dist]`
 
 <a name="test"></a>
 
@@ -556,7 +556,7 @@ The Python-backed image and asset-pipeline tests (`tests/pixel.test.ts`, `tests/
 
 #### `npm run test:coverage`
 
-The suite under V8 coverage (heavy tests excluded), against the floors of `vite.config.ts`; then `npx tsx tools/coverage-ratchet.ts --strict` fails on a floor at least three points behind what the tests reach (CI on main and tags, release-check, 4.1.8; a warning on a pull request, 4.1.9).
+The suite under V8 coverage (heavy tests excluded), against the floors of `tests/coverage-floors.json` (read by `vite.config.ts`, 4.6.0); then `npx tsx tools/coverage-ratchet.ts --strict` fails on a floor at least three points behind what the tests reach (CI on main and tags, release-check, 4.1.8; a warning on a pull request, 4.1.9).
 
 - Runs: `vitest run --coverage --exclude tests/ownership.test.ts --exclude tests/audit.test.ts --exclude tests/canonical.test.ts --exclude tests/memo.test.ts --exclude tests/reference-proof.test.ts --exclude tests/solver-oracle.test.ts --exclude tests/dominance.test.ts --exclude tests/partition.test.ts --exclude tests/checkpoint-matrix.test.ts`
 
@@ -572,7 +572,7 @@ The CPU-bound solver tests (abstraction audits, canonical owner, memo and owners
 
 #### `npm run test:merge`
 
-Merges the blob reports of the shards (`.vitest/blob`) under coverage: one report, the floors of `vite.config.ts` applied to the whole suite, the summary the ratchet reads (CI's `coverage` job, 4.5.4). Locally, clear `.vitest/blob` before the shards: a blob left there is merged too.
+Merges the blob reports of the shards (`.vitest/blob`) under coverage: one report, the floors of `tests/coverage-floors.json` applied to the whole suite, the summary the ratchet reads (CI's `coverage` job, 4.5.4). Locally, clear `.vitest/blob` before the shards: a blob left there is merged too.
 
 - Runs: `vitest --merge-reports --coverage`
 
@@ -692,6 +692,15 @@ Frames per second while the hero walks, the CPU slowed (default 4×, the phone s
 
 - Runs: `node scripts/e2e-perf.mjs`
 - Usage: `npm run e2e:perf -- <url> [--renderer=canvas|dom --cpu=4 --min=30 --room=<id> --seconds=5]`
+
+<a name="e2e-portrait"></a>
+
+#### `npm run e2e:portrait`
+
+The portrait layout of a phone held upright (4.6.0, `skin.portrait`) on the sample game, switched on in the running page: the rotate overlay without the option; with it, at 360 x 640 to 430 x 932, with and without safe areas, the scene at full width and every verb, slot and tool inside the screen at 44 px or more, the title, the intro's speech and choice, the pause menu, the map, a full bag; a turn to landscape and back keeping the room and the bag; landscape and desktop identical with the option on and off. The production build must be served.
+
+- Runs: `node scripts/e2e-portrait.mjs`
+- Usage: `npm run e2e:portrait -- <url> [--browser=chromium|webkit] [--json]`
 
 <a name="e2e-pwa"></a>
 
@@ -1024,7 +1033,7 @@ What a machine can run of the release chain: quality, docs:truth, the unit suite
 
 #### `npm run ship`
 
-The release chain as commands (4.1.8): wait for a pull request's checks (one re-run of a failed job), merge it, wait for `main`'s CI on the merge, tag and push, follow the tag's CI and the release run, download the release and verify its sums and attestations; `chain <pr> <version>` does all of it. Each command writes its PID to `.cache/pids/`. `tag` requires `--candidate=<run id>` from 4.1.17 on: a green run of the `candidate` workflow (`gh workflow run candidate --ref main -f sha=<sha>`: release-check, the heavy suite three times on new runners, the load on SQLite and Postgres, the four runtimes, one job per gated mutation set) whose manifest names that SHA; release.yml publishes that run's `.wsrun` files after checking their SHA-256 (`tools/release/candidate.mjs`). 4.1.20: `preflight-stable --candidate=<run>` says what 4.2 stable still needs, check by check, changing nothing; `tag --sign` signs a tag with an SSH key; `verify` also runs `gh release verify` ([contribute.releasing](EN-Contribute-Releasing)).
+The release chain as commands (4.1.8): wait for a pull request's checks (one re-run of a failed job), merge it, wait for `main`'s CI on the merge, tag and push, follow the tag's CI and the release run, download the release and verify its sums and attestations; `chain <pr> <version>` does all of it. Each command writes its PID to `.cache/pids/`. `tag` requires `--candidate=<run id>` from 4.1.17 on: a green run of the `candidate` workflow (`gh workflow run candidate --ref main -f sha=<sha>`: release-check, the heavy suite three times on new runners, each time in three shards, the load on SQLite and Postgres, the four runtimes, one job per gated mutation set) whose manifest names that SHA; release.yml publishes that run's `.wsrun` files after checking their SHA-256 (`tools/release/candidate.mjs`). 4.1.20: `preflight-stable --candidate=<run>` says what 4.2 stable still needs, check by check, changing nothing; `tag --sign` signs a tag with an SSH key; `verify` also runs `gh release verify` ([contribute.releasing](EN-Contribute-Releasing)).
 
 - Runs: `node tools/release/ship.mjs`
 - Usage: `npm run ship -- <checks|merge|main|tag|watch|verify|chain|preflight-stable> …`
@@ -1343,4 +1352,4 @@ The engine's command itself, for every other command (`doctor`, `validate`, `sol
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/reference.npm-scripts.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20reference.npm-scripts%20(en%2C%204.5.6))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/reference.npm-scripts.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20reference.npm-scripts%20(en%2C%204.6.0))

@@ -57,7 +57,7 @@ Le dernier owner ne peut être ni rétrogradé ni retiré.
 Les sessions du navigateur finissent aussi après 8 h d’inactivité ou 24 h en tout (`sessions.idleHours`,
 `sessions.absoluteHours`).
 
-> **Garantie** · `provider-unreachable-suspends` · référencée · exécutée sur `b44e7ba85533` · portée relue
+> **Garantie** · `provider-unreachable-suspends` · référencée · exécutée sur `95341b04ba59` · portée relue
 > Quand le fournisseur est injoignable plus longtemps que R, une session est suspendue : le Studio répond 503 plutôt
 > que de la servir sans vérification, et la session revient dès que le fournisseur répond à une vérification. Le test
 > tourne sur une horloge simulée, contre un fournisseur de test.
@@ -135,15 +135,15 @@ ne survit que partitionné (CHIPS), ce que WebKit sous Linux ne garde pas :
 
 ## Décisions et ADR
 
-- [ADR 0027, identité, sessions, jetons](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/docs/dev/adr/0027-studio-oidc-sessions-tokens.md) ;
-  [ADR 0028, où tourne le code du jeu](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/docs/dev/adr/0028-studio-content-execution.md) ;
-  [le modèle de menaces](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/docs/dev/threat-models/studio-server.md).
-- Le code : [`studio-server/src/server/auth/gate.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/studio-server/src/server/auth/gate.ts),
-  [`studio-server/src/server/auth/routes.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/studio-server/src/server/auth/routes.ts),
-  [`studio-server/src/server/play.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/studio-server/src/server/play.ts),
-  [`studio-server/src/worker/job.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/studio-server/src/worker/job.ts).
-- Le test derrière la garantie : [`tests/studio-auth.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/tests/studio-auth.test.ts).
+- [ADR 0027, identité, sessions, jetons](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/docs/dev/adr/0027-studio-oidc-sessions-tokens.md) ;
+  [ADR 0028, où tourne le code du jeu](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/docs/dev/adr/0028-studio-content-execution.md) ;
+  [le modèle de menaces](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/docs/dev/threat-models/studio-server.md).
+- Le code : [`studio-server/src/server/auth/gate.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/studio-server/src/server/auth/gate.ts),
+  [`studio-server/src/server/auth/routes.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/studio-server/src/server/auth/routes.ts),
+  [`studio-server/src/server/play.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/studio-server/src/server/play.ts),
+  [`studio-server/src/worker/job.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/studio-server/src/worker/job.ts).
+- Le test derrière la garantie : [`tests/studio-auth.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/tests/studio-auth.test.ts).
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/clever.security.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20clever.security%20(fr%2C%204.5.6))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/clever.security.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20clever.security%20(fr%2C%204.6.0))

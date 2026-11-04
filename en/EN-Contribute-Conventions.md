@@ -184,7 +184,7 @@ A pull request that changes what a user sees updates the pages in both languages
 
 `.github/CODEOWNERS` names the files a pull request cannot change without the maintainer's look: the frozen behaviour
 (`tests/quality-baseline.json`), the public surface (`tests/api-surface.json`), the named survivors of mutation
-testing (`docs/dev/mutants.json`), the coverage floors (`vite.config.ts`) and the workflows (`.github/`). Everything
+testing (`docs/dev/mutants.json`), the coverage floors (`tests/coverage-floors.json`) and the workflows (`.github/`). Everything
 else is reviewed by the gates.
 
 <a name="related"></a>
@@ -196,4 +196,4 @@ else is reviewed by the gates.
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/contribute.conventions.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.conventions%20(en%2C%204.5.6))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/contribute.conventions.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.conventions%20(en%2C%204.6.0))

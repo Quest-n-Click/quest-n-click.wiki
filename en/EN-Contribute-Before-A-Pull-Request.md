@@ -104,9 +104,11 @@ compete for the same cores and leave orphan workers behind when interrupted.
    npm run quality:baseline -- --check
    ```
 
-   A change that alters behaviour on purpose rewrites it with `npm run quality:baseline` and commits the result. A
-   test added alone needs nothing: `--check` says it as a gain, and the figures move at the release (4.5.4), so two
-   open pull requests never conflict on them. See [The quality baseline](EN-Contribute-Quality-Baseline).
+   A change that alters behaviour on purpose rewrites it with `npm run quality:baseline` and commits the result: that
+   write moves the behaviour only. A test added alone, or a first visit that moved within the game's budget, needs
+   nothing: `--check` says it as a warning, and the counts, the first visit and the READMEs' figures move at the
+   release (4.5.4, 4.6.0), so two open pull requests never conflict on them. See
+   [The quality baseline](EN-Contribute-Quality-Baseline).
 
 <!-- step: docs -->
 7. **The documentation**, when you touched it or the code a page rests on:
@@ -209,8 +211,8 @@ Every command above ends green. On the pull request, `pr-gate` is green once eve
 
 ## Files or data changed
 
-`npm run format` rewrites source files; `npm run quality:baseline` rewrites `tests/quality-baseline.json` and the
-figures of `README.md` and `README.fr.md`; `npm run ids -- --write --map` writes ids into `games/<id>/`. The checks
+`npm run format` rewrites source files; `npm run quality:baseline` rewrites the behaviour in
+`tests/quality-baseline.json` (and the reference proof's figure in `README.md` and `README.fr.md` when it moved); `npm run ids -- --write --map` writes ids into `games/<id>/`. The checks
 themselves write only under `.cache/` and `/tmp/e2e`.
 
 <a name="recovery"></a>
@@ -227,8 +229,8 @@ can leave Vitest workers running: stop them by their process id (`ps` then `kill
 - [Which tests run when](EN-Contribute-Which-Tests-Run-When), [CI explained](EN-Contribute-CI).
 - [Conventions](EN-Contribute-Conventions), [The quality baseline](EN-Contribute-Quality-Baseline),
   [The coverage ratchet](EN-Contribute-Coverage-Ratchet).
-- [`CONTRIBUTING.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/CONTRIBUTING.md), [`.github/PULL_REQUEST_TEMPLATE.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/.github/PULL_REQUEST_TEMPLATE.md).
+- [`CONTRIBUTING.md`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/CONTRIBUTING.md), [`.github/PULL_REQUEST_TEMPLATE.md`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/.github/PULL_REQUEST_TEMPLATE.md).
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/contribute.before-a-pr.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.before-a-pr%20(en%2C%204.5.6))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/contribute.before-a-pr.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.before-a-pr%20(en%2C%204.6.0))

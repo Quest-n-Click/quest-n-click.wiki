@@ -36,7 +36,7 @@
 
 </details>
 
-<details><summary>Install (18)</summary>
+<details><summary>Install (19)</summary>
 
 - [Requirements](EN-Install-Requirements)
 - [Install from the release archive](EN-Install-From-Archive)
@@ -47,6 +47,7 @@
 - [Audio toolchain: ffmpeg, fluidsynth, Furnace, uv](EN-Install-Audio-Toolchain)
 - [Upgrade](EN-Install-Upgrade)
 - [Upgrade notes: 4.5](EN-Install-Upgrade-Notes-4-5)
+- [Upgrade notes: 4.6](EN-Install-Upgrade-Notes-4-6)
 - [Upgrade notes: 4.4](EN-Install-Upgrade-Notes-4-4)
 - [Upgrade notes: 4.3](EN-Install-Upgrade-Notes-4-3)
 - [Upgrade notes: 4.2](EN-Install-Upgrade-Notes-4-2)
@@ -59,7 +60,7 @@
 
 </details>
 
-<details><summary>Create a game (55)</summary>
+<details><summary>Create a game (56)</summary>
 
 - [Your first game](EN-Create-First-Game)
 - [Layout of a created project and of the engine repository](EN-Create-Project-Layout)
@@ -79,6 +80,7 @@
 - [Dialogues](EN-Create-Dialogues)
 - [Scripts and events](EN-Create-Scripts-Events)
 - [Moving characters: patrols and walks](EN-Create-Moving-Characters)
+- [Routes: a character's rounds through rooms](EN-Create-Routes)
 - [Exits](EN-Create-Exits)
 - [Chapters and objectives](EN-Create-Chapters)
 - [State and saves: persistent or temporary, renaming an id, migrations](EN-Create-State-And-Saves)

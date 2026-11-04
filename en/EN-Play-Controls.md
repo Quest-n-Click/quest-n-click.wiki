@@ -1,6 +1,6 @@
 # Controls on phone and desktop
 
-> [Français](FR-Jouer-Commandes) · Reference · Published, reviewed by a person · Applies from: 4.4.0
+> [Français](FR-Jouer-Commandes) · Reference · Published, partly reviewed by a person · Applies from: 4.4.0
 
 How you play a quest'n'click game: with a finger on a phone, with a mouse or the keyboard on a computer. The labels
 below are the engine's defaults and the sample game's (*The Pantry Key*); a game may name its verbs and buttons
@@ -19,11 +19,15 @@ otherwise, and it may have fewer or more verbs.
 ## Two layouts
 
 - **On a phone** the game plays in landscape. Held upright, a phone shows "Rotate your phone" (the game's own words)
-  until you turn it. The scene fills the left; a column on the right holds the verbs, the bag (your inventory) and
+  until you turn it, unless the game plays upright too (below). The scene fills the left; a column on the right holds the verbs, the bag (your inventory) and
   the tools: a portrait per playable character when the game has several (a tap switches to that character), the
   map, the pause menu, and a sound button that turns music and effects off or on together. On a short
   landscape screen (a phone under its browser's bars), the column shrinks its slots and verbs to fit, and scrolls
   instead of cutting below a floor (4.4.0).
+- **On a phone held upright**, in a game that allows it (4.6.0): the scene on top, as wide as the screen; below it the
+  sentence line, the verbs, the bag and the tools, the tools at the bottom. Conversation choices and the map's places
+  take the place of the verbs and the bag; the pause menu takes the whole screen. Turning the phone switches between
+  the two layouts as you play.
 - **On a computer** with a mouse and a window at least 720 × 450 pixels, the classic layout: the scene on top, the
   sentence line, then the verbs, the bag and the tools in a row below. Hovering a thing names it in the sentence line
   and turns the pointer into a hand.
@@ -60,7 +64,7 @@ Two taps on the same thing within 400 ms act on it without choosing a verb (sinc
 
 A verb the game does not have is never chosen.
 
-> **Guarantee** · `double-tap-verb` · referenced · executed on `b44e7ba85533` · scope reviewed
+> **Guarantee** · `double-tap-verb` · referenced · executed on `95341b04ba59` · scope reviewed
 > With nothing picked from the bag, a double tap goes through an exit, talks to a character and looks at anything else.
 
 <a name="single-tap-exit"></a>
@@ -120,9 +124,9 @@ turn it, up and down choose an answer, A confirms. See [What quest'n'click does 
 - [Accessibility](EN-Play-Accessibility): focus, screen readers, what is checked.
 - [Settings](EN-Play-Settings): text speed and size, reduced motion, verb keys.
 - For authors: [Reactions](EN-Create-Reactions), which says how a game names a thing's default verb.
-- The code: [`src/engine/dom/input.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/src/engine/dom/input.ts),
-  [`src/engine/core/default-verb.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/src/engine/core/default-verb.ts).
+- The code: [`src/engine/dom/input.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/src/engine/dom/input.ts),
+  [`src/engine/core/default-verb.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/src/engine/core/default-verb.ts).
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/play.controls.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20play.controls%20(en%2C%204.5.6))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/play.controls.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20play.controls%20(en%2C%204.6.0))

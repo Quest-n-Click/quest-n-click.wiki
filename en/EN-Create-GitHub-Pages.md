@@ -28,7 +28,7 @@ and build, and deploys the result to Pages only when they pass.
   project's website, `https://quest-n-click.cleverapps.io/demo/`, served from each release's `quest-n-click-v<version>-web.tar.gz` (the same build
   under `BASE_PATH=/demo/`).
 - From 4.2.5 (the `quest-n-click` command). `BASE_PATH` is read by the engine's Vite configuration
-  ([`tools/vite/plugins.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/tools/vite/plugins.ts)).
+  ([`tools/vite/plugins.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/tools/vite/plugins.ts)).
 - **Verified on: not run as written on a created project.** The steps are the engine repository's Pages job of 4.5.1
   (run on every push to `main`) with the created project's commands in place of the repository's. Check the first run's log.
 
@@ -187,13 +187,13 @@ get the older one through the update banner, and saves follow the rules in
 
 ## References
 
-- The engine repository's Pages job, up to 4.5.1: [`.github/workflows/ci.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/.github/workflows/ci.yml), which has
+- The engine repository's Pages job, up to 4.5.1: [`.github/workflows/ci.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/.github/workflows/ci.yml), which has
   none since 4.5.2; [its version of 4.5.1](https://github.com/Quest-n-Click/quest-n-click/blob/v4.5.1/.github/workflows/ci.yml) (`check`, the build with `BASE_PATH`, and `pages`).
-- `BASE_PATH` and the manifest: [`tools/vite/plugins.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/tools/vite/plugins.ts);
+- `BASE_PATH` and the manifest: [`tools/vite/plugins.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/tools/vite/plugins.ts);
   [`BASE_PATH`](EN-Reference-Environment-Variables#base-path).
-- What `npm run build` and `release` run in a created project: [`cli/quest-n-click.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/cli/quest-n-click.mjs);
-  the project's files: [`cli/create.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/cli/create.mjs).
+- What `npm run build` and `release` run in a created project: [`cli/quest-n-click.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/cli/quest-n-click.mjs);
+  the project's files: [`cli/create.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/cli/create.mjs).
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.github-pages.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.github-pages%20(en%2C%204.5.6))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.github-pages.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.github-pages%20(en%2C%204.6.0))

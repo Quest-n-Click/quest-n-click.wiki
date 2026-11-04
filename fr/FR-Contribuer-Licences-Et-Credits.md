@@ -3,8 +3,8 @@
 > [English](EN-Contribute-Licences-And-Credits) · Référence · Publiée, relue en partie par une personne · S'applique depuis : 4.3.0
 
 Quelle licence couvre chaque partie de quest'n'click, qui a fait quoi, et d'où peut venir un son ou une image. Les
-fichiers du dépôt sont les textes qui font foi : [`LICENSE`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/LICENSE) (le code),
-[`LICENSE-ASSETS`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/LICENSE-ASSETS) (les images et le son du jeu d'exemple) et [`CREDITS.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/CREDITS.md) ;
+fichiers du dépôt sont les textes qui font foi : [`LICENSE`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/LICENSE) (le code),
+[`LICENSE-ASSETS`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/LICENSE-ASSETS) (les images et le son du jeu d'exemple) et [`CREDITS.md`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/CREDITS.md) ;
 cette page les résume dans les deux langues.
 
 <details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
@@ -111,4 +111,4 @@ Lucasfilm, Disney ou du projet ScummVM, et n'en livre ni code, ni données, ni i
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/contribute.licences.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.licences%20(fr%2C%204.5.6))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/contribute.licences.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.licences%20(fr%2C%204.6.0))

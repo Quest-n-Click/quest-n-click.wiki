@@ -34,7 +34,7 @@ True from 4.2.1. Why the storyboard is the source of truth, and how it relates t
 
 - The Studio running ([overview](EN-Studio-Overview)).
 - No `storyboard.json` yet is fine: the tab starts from `{ boards: [] }`. The schema is
-  [`tools/pages/storyboard-schema.md`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/tools/pages/storyboard-schema.md).
+  [`tools/pages/storyboard-schema.md`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/tools/pages/storyboard-schema.md).
 
 <a name="where-to-run"></a>
 
@@ -72,7 +72,7 @@ In the browser, on the Studio's Storyboard tab. The optional command line export
 
 <!-- step: coverage -->
 5. **Read the coverage.** After every load and save, the saved storyboard is checked against the content
-   ([`src/engine/tools/coverage.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/src/engine/tools/coverage.ts)): a badge on each board and panel, **✓**
+   ([`src/engine/tools/coverage.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/src/engine/tools/coverage.ts)): a badge on each board and panel, **✓**
    everything is in the game, **~** partly, **✗** something is missing, **?** prose. Under a panel, the list of what
    is not there yet: an action no rule answers, a line the game does not say, a sound not in `audio.sfx`. The bar shows
    the overall score. The same check is in the Check tab ("Storyboard coverage") and is the `storyboard_coverage` MCP
@@ -126,11 +126,11 @@ one. Go back with git: `git checkout -- games/<id>/storyboard.json`.
 
 ## References
 
-- [`src/studio/storyboard.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/src/studio/storyboard.ts), [`src/studio/storyboard-model.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/src/studio/storyboard-model.ts),
-  [`tools/pages/storyboard-data.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/b44e7ba85533917f81210fc43e839a86745668d9/tools/pages/storyboard-data.ts) (schema, normalisation and Markdown export,
+- [`src/studio/storyboard.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/src/studio/storyboard.ts), [`src/studio/storyboard-model.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/src/studio/storyboard-model.ts),
+  [`tools/pages/storyboard-data.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/tools/pages/storyboard-data.ts) (schema, normalisation and Markdown export,
   shared by the page generator, the core and the UI).
 - [The storyboard, source of truth](EN-Create-Storyboard), [Check](EN-Studio-Check).
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/studio.storyboard.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.storyboard%20(en%2C%204.5.6))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/studio.storyboard.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.storyboard%20(en%2C%204.6.0))
