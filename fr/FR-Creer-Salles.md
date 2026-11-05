@@ -204,7 +204,9 @@ dans une condition. `'salle.accessoire'` atteint un accessoire d'une autre salle
 `actors: { grandma: { char: 'grandma', facing: 'left' } }` met un personnage du jeu dans la salle. `pose` est une pose
 durable de sa planche (`sleep`), `facing` son côté, `visible` une condition, `name` un nom affiché autre que celui du
 personnage, `interactive: false` en fait un décor vivant, ni cliquable ni nommé
-([personnages](FR-Creer-Personnages#presence)). Le validateur veut chaque acteur placé dans le layout, et signale une
+([personnages](FR-Creer-Personnages#presence)). Un personnage sur qui le héros agit se tourne vers lui ; avec
+`turnBack: true` (4.7.0), il se retourne de son côté une fois l'action finie (une conversation à « Au revoir »), par
+exemple deux joueurs face à face au-dessus de leur partie ([points d'approche](FR-Creer-Geometrie#approach)). Le validateur veut chaque acteur placé dans le layout, et signale une
 `person` sans sujet de conversation.
 
 <a name="hotspots"></a>
@@ -297,4 +299,4 @@ Ce que couvre une preuve, et ce qu'elle ne couvre pas : [ce que prouve le solveu
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.rooms.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.rooms%20(fr%2C%204.6.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.rooms.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.rooms%20(fr%2C%204.7.0))

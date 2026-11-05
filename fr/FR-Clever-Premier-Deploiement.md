@@ -197,9 +197,9 @@ L’installation générale depuis les archives, c’est [Installer depuis l’a
 - Invitez l’équipe : [Invitations](FR-Equipe-Invitations).
 - Posez les alertes : [Supervision](FR-Clever-Supervision). Prévoyez un [exercice de restauration](FR-Clever-Exercice-De-Restauration).
 - Le déploiement suivant : [Redéploiements](FR-Clever-Redeploiements).
-- Les commandes du serveur : [`studio-server/src/server/main.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/studio-server/src/server/main.ts) ; la référence
+- Les commandes du serveur : [`studio-server/src/server/main.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/studio-server/src/server/main.ts) ; la référence
   de la CLI : [La CLI du serveur](FR-Equipe-CLI-Du-Serveur).
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/clever.first-deployment.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20clever.first-deployment%20(fr%2C%204.6.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/clever.first-deployment.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20clever.first-deployment%20(fr%2C%204.7.0))

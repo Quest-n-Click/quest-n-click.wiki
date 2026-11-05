@@ -19,8 +19,8 @@ What a game, a host page and a game's own tests may import from the engine: five
 ## The contract
 
 Since 4.0 a game, a host page and a game's tests use the entry modules and the `quest-n-click` command. Their names are
-the contract: [`tests/api-surface.json`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/tests/api-surface.json) lists them,
-[`tests/api-surface.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/tests/api-surface.test.ts) fails when one changes without the documentation, and
+the contract: [`tests/api-surface.json`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/tests/api-surface.json) lists them,
+[`tests/api-surface.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/tests/api-surface.test.ts) fails when one changes without the documentation, and
 [start.stability.md](EN-Start-Stability) says how a change is made (announced in the CHANGELOG, then removed at the next
 major version). Everything else under `src/engine` is internal and may change in any release; the `@engine/*` alias
 still reaches it, without that promise.
@@ -28,7 +28,7 @@ still reaches it, without that promise.
 - **In a created project** the entries are `@quest-n-click/engine/content`, `@quest-n-click/engine/player`,
   `@quest-n-click/engine/minigames`, `@quest-n-click/engine/testing` and, since 4.1.1, `@quest-n-click/engine/reality` (the package's
   `exports`).
-- **In the engine repository** the same names resolve to [`src/engine/api/`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/src/engine/api).
+- **In the engine repository** the same names resolve to [`src/engine/api/`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/src/engine/api).
 - The old names `web-scumm/content` and the others (before 4.2.5, decision D47) resolved through 4.2.x and are removed
   in 4.3.0: `quest-n-click migrate` renames them.
 - The save envelope's `web-scumm-save` and the other `format` strings of the files are format identifiers from
@@ -165,7 +165,7 @@ own transport implements `WorldSignalPort`. What a game declares and how a Bridg
 - **Authoring schema**: `schemaVersion: 3` in `defineGame`; `quest-n-click migrate` (in a created project) brings an
   older game to it.
 - **Saves**: the envelope `web-scumm-save` schema 3; every save of the 3.x line loads in 4.x
-  ([`tests/save-v3.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/tests/save-v3.test.ts) keeps one per release).
+  ([`tests/save-v3.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/tests/save-v3.test.ts) keeps one per release).
 - **Studio and MCP**: the tools of `npm run mcp` are described by their schemas
   ([studio.mcp-tools.md](EN-Studio-MCP-Tools)); their names and their required and optional arguments are in
   `tests/api-surface.json` (`mcp`): a tool removed or a required argument added is an API change like any other.
@@ -176,7 +176,7 @@ own transport implements `WorldSignalPort`. What a game declares and how a Bridg
 ## Signatures
 
 One table per entry, one line per export, read from the sources with the TypeScript compiler
-([`tools/api-doc.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/tools/api-doc.ts)): the signature (a wider one is cut at 160 characters: the page is a map,
+([`tools/api-doc.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/tools/api-doc.ts)): the signature (a wider one is cut at 160 characters: the page is a map,
 the source is the territory), the declared stability, and the first sentence of the declaration's doc comment, in
 English as the source writes it. To regenerate it, in the engine repository, from its root folder:
 
@@ -187,7 +187,7 @@ npm run wiki -- generate engine.api
 
 `npm run wiki -- check` fails when it is behind the code, or when an export has no description or no stability.
 `npx tsx tools/api-doc.ts` (`--check` to only check) writes it again, as `npm run wiki -- generate engine.api` does, and
-[`tests/api-doc.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/tests/api-doc.test.ts) checks it.
+[`tests/api-doc.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/tests/api-doc.test.ts) checks it.
 
 <!-- generated:begin -->
 
@@ -198,7 +198,7 @@ npm run wiki -- generate engine.api
 | Name | Signature | Stability | Doc |
 |---|---|---|---|
 | `Action` | `interface { verb, a, b }` | public | A player action: VERB a (with/to b). `a` can be an inventory item, `b` is always a target. |
-| `ActorDef` | `interface { defaultVerb, char, interactive, pose, facing, visible, … 1 more }` | public | A character standing in a room: which one, its pose and facing, and when it shows. |
+| `ActorDef` | `interface { defaultVerb, char, interactive, pose, facing, turnBack, … 2 more }` | public | A character standing in a room: which one, its pose and facing, and when it shows. |
 | `AnchorDef` | `interface { at, visible, reachableBy, capacity, phase }` | public | A tagged spot of a room where an item can be placed (`RoomDef.anchors`): the prop or hotspot it stands on (`at`), when it shows, what it tak |
 | `AnchorRef` | `interface { room, anchor }` | public | An anchor named from anywhere: its room and its id in `RoomDef.anchors`. |
 | `ApplyOptions` | `interface { lang }` | public | Options of `applyVariant`: the language the texts are in. |
@@ -248,7 +248,7 @@ npm run wiki -- generate engine.api
 | `GameIR` | `interface { schema, engine, gameId, world, rooms, entities, … 7 more }` | public | The intermediate representation of a game (schema 1): its logic as plain data, the provenance of its ids, the trusted extensions by name, an |
 | `GameRules` | `interface { fallbacks, kinds, on }` | public | The rules shared by every room: fallback responses per verb, reactions by kind, rules valid everywhere. |
 | `GameSource` | `type GameSource = GameDef` | public | A game as its sources write it: a `GameDef` before compilation. |
-| `GameState` | `interface { v, room, inventory, flags, props, actors, … 16 more }` | public | The state of a game in progress, serialised as-is in a save: room, inventory, flags, props, actors, counters, scripts. |
+| `GameState` | `interface { v, room, inventory, flags, props, actors, … 17 more }` | public | The state of a game in progress, serialised as-is in a save: room, inventory, flags, props, actors, counters, scripts. |
 | `generateWheel` | `(p: CodeWheelParams, seed: string, id?: string): CodeWheel` | public | The wheel of a seed (the `copy-protection` stream of `<seed>\|code-wheel\|<id>`). Throws on parameters `wheelProblems` refuses. |
 | `HintDef` | `interface { id, until, lines }` | public | A hint the hint item gives while its `until` condition is false, as lines said in order. |
 | `HotspotDef` | `interface { defaultVerb, name, kind, visible, exit, onTap }` | public | A named zone of the room the player can act on; its geometry lives in the layout. |
@@ -271,7 +271,7 @@ npm run wiki -- generate engine.api
 | `ListLine` | `type ListLine = string \| { id: Id; text: string; }` | public | One line of a list the engine draws from (a look list, a hint, the fallback answers): a plain string, keyed by its position in translations, |
 | `loadVariant` | `(c: CompiledManifest, input: unknown): { variant: WorldVariant; stale: boolean; }` | public | A stored variant (a save's, a session's, a speedrun's) checked and kept as it is: its hash must match its content; it is never regenerated,  |
 | `logicView` | `(ir: GameIR): Omit<GameIR, "engine" \| "provenance">` | public | The part of the IR the fingerprint's `logic` hashes: everything but the engine's version, the provenance (a line added above a rule moves no |
-| `MapDef` | `interface { regions, start, places, music, vehicles }` | public | The travel map: its regions, its places and the region shown first. |
+| `MapDef` | `interface { regions, start, places, music, vehicles, pins }` | public | The travel map: its regions, its places and the region shown first. |
 | `MapRegion` | `interface { name, image, parent, frame }` | public | A region of the travel map: its image, its parent region and its frame on it. |
 | `Migration` | `interface { from, renameFlag, renameItem, renameRoom, renameProp, renameActor, … 12 more }` | public | One step of save migration: from version `from` to `from + 1`. Keys are old ids, values new ones. |
 | `MinigameOutcome` | `interface { result, transcript }` | public | A minigame's result and, when it can prove it, its transcript (4.1.17). |
@@ -348,8 +348,9 @@ npm run wiki -- generate engine.api
 |---|---|---|---|
 | `AssetManifest` | `interface { images, audio, videos }` | public | Catalogue of images and sounds prepared by `npm run assets`. |
 | `bootGame` | `(o: BootOptions): Promise<App>` | public | Boots the game in the page and returns the App (after the title screen is shown, or the dev tools started). |
-| `BootOptions` | `interface { game, layouts, manifest, minigames, commands, locales, … 9 more }` | public | What `bootGame` starts the game with: the game, its layouts and manifest, minigames, commands, locales, root, store, service worker, and the |
+| `BootOptions` | `interface { game, layouts, manifest, minigames, commands, locales, … 10 more }` | public | What `bootGame` starts the game with: the game, its layouts and manifest, minigames, commands, locales, root, store, service worker, and the |
 | `EmitterSpec` | `interface { id, kind, url, color, rate, area, … 1 more }` | extension | A particle source, resolved for the painter: its kind, image, colour, rate and area. |
+| `EndShow` | `interface { credits, title }` | extension | What follows an `{ end: true }` on screen (4.7.0): the credits, then the title screen. |
 | `Intent` | `type Intent = union of 5` | extension | What a renderer sends the engine's side: the only thing it may (D21). A tap on a target with the verb the player chose (`act`, with `item` w |
 | `LayerSpec` | `interface { id, url, role, x, y, w, … 6 more }` | extension | A stage layer, resolved: its image, its box in the room (logical units, before parallax), its depth and look. |
 | `LightSpec` | `interface { id, kind, color, intensity, blend, at, … 2 more }` | extension | A light, resolved for the painter: its kind, colour, intensity and blend, and for a radial one its centre and radius. |
@@ -362,6 +363,8 @@ npm run wiki -- generate engine.api
 | `SaveStore` | `interface { load, save, clear, whenIdle }` | extension | The autosave store a host provides: load, save, clear, and when the latest write is durable. |
 | `SceneFrame` | `interface { hash, room, camera, layers, actors, hotspots, … 2 more }` | extension | A room as it is to be drawn: immutable, in logical units. `hash` digests the rest: a renderer skips a frame equal to the last one. |
 | `SceneRenderer` | `interface { el, reset, sprite, camera, resize, stage, … 1 more }` | extension | The painter contract: a surface, sprites and a stage to draw, a camera to follow; the DOM and canvas painters implement it. |
+| `SiteText` | `interface { title, shortName, description }` | public | site.json's texts in one language. |
+| `SiteTexts` | `type SiteTexts = Record<string, SiteText>` | public | site.json's `i18n`: its texts in other languages than the game's own. |
 | `SlotStore` | `interface { listSlots, getSlot, putSlot, clearSlot }` | extension | Manual save slots (`GameDef.saves.slots`), durable and verified like the autosave. Numbered from 1. |
 | `SpriteSpec` | `interface { id, url, fx, fy, w, h, … 9 more }` | extension | One thing drawn in the scene, in logical units. `fx, fy`: its feet (bottom centre), the pivot of rotations. |
 | `StageSpec` | `interface { backdrop, layers, occluders, lights, emitters, reduceMotion }` | extension | Everything a room shows besides its sprites (`RoomDef.stage`, normalized by `stageOf`, conditions evaluated by the model). |
@@ -474,4 +477,4 @@ npm run wiki -- generate engine.api
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/engine.api.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20engine.api%20(en%2C%204.6.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/engine.api.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20engine.api%20(en%2C%204.7.0))

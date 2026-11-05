@@ -1,6 +1,6 @@
 # Translations
 
-> [Français](FR-Creer-Traductions) · How-to + reference · Published, reviewed by a person · Applies from: 4.3.0
+> [Français](FR-Creer-Traductions) · How-to + reference · Published, partly reviewed by a person · Applies from: 4.3.0
 
 The content stays written in one language (`lang` in `game.ts`, `en` when absent). Translating is a table, not keys
 in the content: one JSON file per language, `{ "<path>": "<text>" }`, made and kept up to date by the `i18n` tool.
@@ -98,7 +98,7 @@ reference file (refreshed at the same time):
 Rule of thumb: run `extract --lang xx` after every refactor, before translating anything new, and commit the reference
 file with the translations.
 
-> **Guarantee** · `i18n-moved-texts` · referenced · executed on `95341b04ba59` · scope reviewed
+> **Guarantee** · `i18n-moved-texts` · referenced · executed on `e8fa47dbbba4` · scope reviewed
 > `extract --lang` keeps the translation of a text that moved, parks the one that disappeared under `_stale:`, and
 > brings it back with its translation when its path returns.
 
@@ -115,7 +115,8 @@ The language is chosen when the page loads, the first that applies:
 3. the browser's language, when the game ships it (`fr-CA` picks `fr`);
 4. otherwise the game's own language.
 
-A text a file lacks stays as written. The voices follow the language: [Voices](EN-Create-Voices#per-language).
+A text a file lacks stays as written. The voices follow the language: [Voices](EN-Create-Voices#per-language). So do
+the tab's title and the page's description, from `site.json`'s `i18n` ([Project layout](EN-Create-Project-Layout#site-json)).
 
 > **Limit** · `lang-not-shipped`
 > `?lang=xx` for a language the game does not ship shows the texts as written, with no message.
@@ -133,6 +134,32 @@ i18n: { same: ['char:hero/name', 'ui/ok'] },
 
 `status` also lists the `ui` keys the game leaves to the engine's English defaults: a player sees those in English in
 every language.
+
+<a name="i18n-images"></a>
+
+
+## `i18n.images`: an image per language
+
+> *Applies from 4.7.0 · feature since 4.7.0*
+
+An image with words in it (a title logo lettered on a ribbon, a shop sign) has a variant per language. `i18n.images`
+in `game.ts` names, for an image id, the image each language draws in its place:
+
+```ts
+titleScreen: { decor: 'title/back', logo: 'logo/r1c1' },
+i18n: { images: { 'logo/r1c1': { fr: 'logo/fr', es: 'logo/es' } } },
+```
+
+The content keeps the source id everywhere. Wherever that id is drawn (the title screen, a room, a prop, an icon, the
+map), the language being played draws its variant; the game's own language, and a language without a variant, draw
+the source. Draw the variants at the same size and with the same margins as the source: the placement (`logoWidth`,
+a layout's boxes) stays the one of the source. Changing the language in Settings reloads the page, which draws the
+new language's images.
+
+`npm run assets` prepares every variant. The validator checks that every id exists in the manifest, and warns of a
+variant for the game's own language or for a language the game does not ship (never drawn). Wherever the source is
+needed, the offline cache keeps every variant too, so a player who switches language offline still has them.
+Presentation only: rules, saves and the solver never see it.
 
 <a name="coverage"></a>
 
@@ -178,9 +205,9 @@ goes to `_stale:`, never deleted.
 
 ## References
 
-- [`tools/i18n.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/tools/i18n.ts), [`src/engine/tools/i18n.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/src/engine/tools/i18n.ts) (`textPaths`, `mergeLocale`, `localeStatus`, `switchesKept`), [`src/engine/boot.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/src/engine/boot.ts) (`pickLanguage`)
+- [`tools/i18n.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/tools/i18n.ts), [`src/engine/tools/i18n.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/src/engine/tools/i18n.ts) (`textPaths`, `mergeLocale`, `localeStatus`, `switchesKept`), [`src/engine/boot.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/src/engine/boot.ts) (`pickLanguage`)
 - [Voices](EN-Create-Voices), [Heroes](EN-Create-Heroes), [Languages, for the player](EN-Play-Languages)
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.translations.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.translations%20(en%2C%204.6.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.translations.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.translations%20(en%2C%204.7.0))

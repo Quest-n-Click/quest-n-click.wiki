@@ -47,8 +47,8 @@ les lignes de npm lui-même (ce dont un client MCP a besoin avec `npm run -s mcp
 > Les scripts du dépôt du moteur n’existent pas dans un projet créé : là, `npm run validate` n’existe pas, utilisez
 > `npx quest-n-click validate` (ou `npm run quest-n-click -- validate`).
 
-Les sections ci-dessous sont générées depuis `package.json`, depuis [`cli/create.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/cli/create.mjs) et depuis
-les descriptions de [`wiki/data/npm-scripts.json`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/wiki/data/npm-scripts.json) (`npm run wiki -- generate
+Les sections ci-dessous sont générées depuis `package.json`, depuis [`cli/create.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/cli/create.mjs) et depuis
+les descriptions de [`wiki/data/npm-scripts.json`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/wiki/data/npm-scripts.json) (`npm run wiki -- generate
 reference.npm-scripts`) : un script ajouté sans description, ou une description dont le script a disparu, fait
 échouer `npm run wiki -- check`.
 
@@ -1019,7 +1019,7 @@ Ce que lance la CI, d’un coup : doctor `--release`, quality, build, la couvert
 
 La même chose sans les ensembles de mutation (4.1.10 ; le workflow de publication les lance en jobs à côté), la couverture rapportée pour GitHub Actions et en JSON dans `.cache/test-report/vitest.json`.
 
-- Lance : `npm run doctor -- --release && npm run quality && npm run build && npm run test:coverage -- --reporter=default --reporter=github-actions --reporter=json --outputFile.json=.cache/test-report/vitest.json && npx tsx tools/coverage-ratchet.ts --strict && npm run verify:release && npm run prove:game && npm run solve -- --audit-abstractions && npm run reality:xcheck -- --require-rust && node scripts/pack.mjs --out=.cache/pack --publish-dry-run && npm run audit:deps && npm audit --audit-level=high`
+- Lance : `npm run doctor -- --release && npm run quality && npm run build && npm run test:coverage -- --reporter=default --reporter=github-actions --reporter=json --outputFile.json=.cache/test-report/vitest.json && npx tsx tools/coverage-ratchet.ts && npm run verify:release && npm run prove:game && npm run solve -- --audit-abstractions && npm run reality:xcheck -- --require-rust && node scripts/pack.mjs --out=.cache/pack --publish-dry-run && npm run audit:deps && npm audit --audit-level=high`
 
 <a name="release-check-local"></a>
 
@@ -1352,4 +1352,4 @@ La commande du moteur elle-même, pour toutes les autres (`doctor`, `validate`, 
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/reference.npm-scripts.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20reference.npm-scripts%20(fr%2C%204.6.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/reference.npm-scripts.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20reference.npm-scripts%20(fr%2C%204.7.0))

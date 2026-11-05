@@ -25,10 +25,10 @@ des scripts et des événements que le moteur a déjà. Chaque entrée donne un 
 
 Les entrées ont été écrites pour la v2.1 et vérifiées sur le code de la 4.4.0. Chaque entrée « native » est le vrai
 DSL. Celles marquées **(testé)** sont jouées par le moteur et prouvées par le solveur dans
-[`tests/classics.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/tests/classics.test.ts), à partir des jeux de
-[`tests/fixtures/classics.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/tests/fixtures/classics.ts) : le duel d’insultes, le marchandage, la chope qui
+[`tests/classics.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/tests/classics.test.ts), à partir des jeux de
+[`tests/fixtures/classics.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/tests/fixtures/classics.ts) : le duel d’insultes, le marchandage, la chope qui
 fond, l’arbre planté dans le passé et son fruit envoyé par le Chron-O-John, et la ronde de l’infirmière. Le choix du
-héros est testé par [`tests/hero-choice.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/tests/hero-choice.test.ts).
+héros est testé par [`tests/hero-choice.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/tests/hero-choice.test.ts).
 
 Les blocs ci-dessous sont des extraits d’un jeu écrit en TypeScript (`games/<id>/game.ts` et ses salles), pas des
 salles entières : ils montrent les clés qui comptent. Une ligne qui commence par `// past:` ou `// hall:` est la partie
@@ -38,7 +38,7 @@ Où lancer les commandes : elles sont écrites pour le dépôt du moteur (`npm r
 créé, le même solveur est `npx quest-n-click solve --chapters` (et `--prove`), et les sources du jeu sont dans
 `game/` au lieu de `games/<id>/`.
 
-> **Garantie** · `classics-insult-duel` · référencée · exécutée sur `95341b04ba59` · portée relue
+> **Garantie** · `classics-insult-duel` · référencée · exécutée sur `e8fa47dbbba4` · portée relue
 > Défier le maître avant d’avoir appris les insultes ne gagne pas le duel ; une fois que le pirate en a appris deux,
 > les bonnes répliques le gagnent et le jeu se termine. Limite : le test joue la fixture de
 > `tests/fixtures/classics.ts` (le même DSL que le bloc ci-dessous, avec ses propres mots), pas votre jeu : lancez
@@ -153,7 +153,7 @@ salle « game over » avec `{ end: true }`.
 > Le moteur n’a pas de commande « recharger la dernière sauvegarde ». Le joueur appuie sur Continuer à l’écran titre.
 > Une commande `custom` ne le peut pas non plus : son `run` reçoit le jeu, l’état (en lecture seule), la salle, ses
 > arguments, le présentateur et la scène, pas le moteur (`CustomContext` dans
-> [`src/engine/core/custom.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/src/engine/core/custom.ts)).
+> [`src/engine/core/custom.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/src/engine/core/custom.ts)).
 
 <a name="spitting-contest"></a>
 
@@ -332,4 +332,4 @@ La liste complète de ce que quest'n'click ne fait pas : [Ce que quest'n'click n
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.classics.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.classics%20(fr%2C%204.6.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.classics.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.classics%20(fr%2C%204.7.0))

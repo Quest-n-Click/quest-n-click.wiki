@@ -153,12 +153,12 @@ Les fichiers du jeu et son histoire ne changent pas.
 
 ## Références
 
-- [`studio-server/src/server/config.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/studio-server/src/server/config.ts) (`publicUrl`, `playUrl`),
-  [`studio-server/src/server/auth/store.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/studio-server/src/server/auth/store.ts) (identités, invitations),
-  [`studio-server/src/server/auth/routes.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/studio-server/src/server/auth/routes.ts) (cookies, retour de
+- [`studio-server/src/server/config.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/studio-server/src/server/config.ts) (`publicUrl`, `playUrl`),
+  [`studio-server/src/server/auth/store.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/studio-server/src/server/auth/store.ts) (identités, invitations),
+  [`studio-server/src/server/auth/routes.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/studio-server/src/server/auth/routes.ts) (cookies, retour de
   connexion).
 - [Sécurité](FR-Clever-Securite), [Récupérer l’accès administrateur](FR-Clever-Recuperer-Acces-Admin).
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/clever.change-domain.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20clever.change-domain%20(fr%2C%204.6.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/clever.change-domain.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20clever.change-domain%20(fr%2C%204.7.0))

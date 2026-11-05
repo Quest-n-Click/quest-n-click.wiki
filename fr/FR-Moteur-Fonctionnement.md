@@ -23,7 +23,7 @@ un jeu est un dossier de contenu que le moteur lit.
 - **Dans le dépôt du moteur**, les jeux vivent dans `games/<id>/`. Le jeu courant est, dans cet ordre : la variable
   d'environnement `GAME` ; sinon le jeu vers lequel pointe `.cache/game` (posé par `npm run game` ou
   `npm run new-game`) ; sinon `package.json` → `"config": { "game" }` ; sinon `demo`
-  ([`tools/game.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/tools/game.ts)).
+  ([`tools/game.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/tools/game.ts)).
 - **Dans un projet créé** (la commande `quest-n-click`), les sources du jeu sont dans le dossier `game/` du projet, et
   le moteur est le paquet installé, jamais modifié.
 
@@ -33,14 +33,14 @@ Voir [Organisation d'un projet](FR-Creer-Organisation-Projet) et [La boucle de t
 
 ## Un jeu est une donnée
 
-Un jeu est un `GameDef` ([`src/engine/core/types.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/src/engine/core/types.ts), découpé par sujet dans
+Un jeu est un `GameDef` ([`src/engine/core/types.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/src/engine/core/types.ts), découpé par sujet dans
 `src/engine/core/types/`) : lieux, verbes, objets, personnages, règles (`{ verb, a, b, if, do }`), scripts,
 écouteurs, dialogues, une carte, une fin. Il ne contient aucune fonction : on peut donc le valider
-([`src/engine/tools/validate.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/src/engine/tools/validate.ts), `npm run validate`), le sauvegarder, le
+([`src/engine/tools/validate.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/src/engine/tools/validate.ts), `npm run validate`), le sauvegarder, le
 comparer et le résoudre (`npm run solve`). Le code dont un jeu a besoin (une commande personnalisée, un mini-jeu) est
 du code de confiance déclaré à côté du contenu et appelé par son nom
-([`core/custom.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/src/engine/core/custom.ts), `src/engine/minigames/`). `compileGame`
-([`src/engine/core/define.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/src/engine/core/define.ts)) fige le contenu et donne un id stable à chaque
+([`core/custom.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/src/engine/core/custom.ts), `src/engine/minigames/`). `compileGame`
+([`src/engine/core/define.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/src/engine/core/define.ts)) fige le contenu et donne un id stable à chaque
 règle, choix, sujet, écouteur et étape de script : sauvegardes, sessions et solveur parlent avec ces ids. Voir
 [Code personnalisé](FR-Creer-Code-Sur-Mesure) et [Formats de fichiers](FR-Moteur-Formats-De-Fichiers).
 
@@ -48,11 +48,11 @@ règle, choix, sujet, écouteur et étape de script : sauvegardes, sessions et s
 
 ## Amorçage
 
-[`src/engine/boot.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/src/engine/boot.ts)
+[`src/engine/boot.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/src/engine/boot.ts)
 `bootGame({ game, layouts, manifest, minigames, commands, locales, version, dev, sw })` est ce qu'une page fait pour
 lancer un jeu : la langue, les polices, le stockage de sauvegarde vérifié (les premières erreurs sont gardées jusqu'à
 ce que l'`App` puisse les montrer), l'`App`, `window.__game`, les outils de dev, le titre, le service worker.
-[`src/main.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/src/main.ts) l'appelle ; un jeu qui embarque le moteur aussi
+[`src/main.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/src/main.ts) l'appelle ; un jeu qui embarque le moteur aussi
 ([Notes de mise à jour v3 : un jeu qui embarque le moteur](FR-Installer-Notes-Mise-A-Jour-V3#embedded-engine)).
 `pickLanguage`, `waitFonts` et `openStore` sont exportés pour une page qui a besoin d'un autre ordre. La signature
 complète est dans l'[API publique](FR-Moteur-API-Publique).
@@ -63,13 +63,13 @@ complète est dans l'[API publique](FR-Moteur-API-Publique).
 
 - **Téléphone (écran tactile), en paysage** : la scène à gauche ; à droite, une colonne avec les 9 verbes en 3×3, le
   sac sur 3 colonnes et les icônes Carte / Menu / Son. La phrase s'affiche en bas de la scène. La colonne tient dans
-  la hauteur de l'écran, zones sûres déduites ([`dom/side-fit.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/src/engine/dom/side-fit.ts)) : sur un écran
+  la hauteur de l'écran, zones sûres déduites ([`dom/side-fit.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/src/engine/dom/side-fit.ts)) : sur un écran
   bas, les cases du sac cessent d'abord d'être carrées, puis les verbes descendent à 44 px, et les icônes restent
   toujours visibles.
 - **Téléphone tenu droit, dans un jeu qui le demande** (`skin.portrait: true`, 4.6.0) : la scène en haut, sur toute
   la largeur en 16:10 ; en dessous, un panneau avec la phrase, les verbes (3 colonnes), le sac sur 4 colonnes et les
   icônes, ajusté à sa hauteur par les mêmes règles que la colonne
-  ([`dom/portrait-fit.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/src/engine/dom/portrait-fit.ts), puis `side-fit.ts`). Seul un écran presque carré
+  ([`dom/portrait-fit.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/src/engine/dom/portrait-fit.ts), puis `side-fit.ts`). Seul un écran presque carré
   rétrécit la scène (jusqu'à 60 % de la largeur) pour que les boutons gardent 44 px. Les menus et les dialogues
   prennent tout l'écran, dans les zones sûres ; l'écran titre met ses boutons sous l'image. Un jeu sans ce champ
   affiche le message « tournez le téléphone », comme avant.
@@ -78,7 +78,7 @@ complète est dans l'[API publique](FR-Moteur-API-Publique).
   tout à droite, les 3 icônes en colonne. Les choix de conversation et la liste des lieux prennent la place des verbes
   et du sac.
 
-Le choix se fait tout seul (`App.layout`, [`dom/shell.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/src/engine/dom/shell.ts)) : la disposition
+Le choix se fait tout seul (`App.layout`, [`dom/shell.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/src/engine/dom/shell.ts)) : la disposition
 ordinateur demande un pointeur fin (`pointer: fine`) et une zone de contenu d'au moins 720 × 450 une fois les zones
 sûres retirées ; la disposition portrait, un jeu qui la demande et une zone de contenu plus haute que large. Il se
 refait à chaque redimensionnement de la fenêtre ou quand le téléphone tourne, sans toucher à l'état du jeu.
@@ -87,21 +87,21 @@ refait à chaque redimensionnement de la fenêtre ou quand le téléphone tourne
 
 ## La scène : un modèle et un peintre
 
-[`dom/room.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/src/engine/dom/room.ts) (`RoomView`) est le modèle de scène d'un lieu : qui est où, quelle image
+[`dom/room.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/src/engine/dom/room.ts) (`RoomView`) est le modèle de scène d'un lieu : qui est où, quelle image
 de quelle pose, la profondeur, la marche, les bouches et les clignements, les fondus, la caméra, et le test de toucher
 (la plus petite cible visible sous le doigt). Il donne chaque entité à un peintre sous forme de sprite fini
-(`SpriteSpec` dans [`dom/renderer.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/src/engine/dom/renderer.ts) : image, position des pieds, taille,
+(`SpriteSpec` dans [`dom/renderer.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/src/engine/dom/renderer.ts) : image, position des pieds, taille,
 profondeur, miroir, rotation, opacité, halo, ombre) et ne lui demande jamais rien en retour : deux peintres ne peuvent
 pas diverger sur ce qu'un toucher atteint.
 
-**Le peintre DOM** ([`dom/render-dom.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/src/engine/dom/render-dom.ts)) est la référence (D10) : une `<img>`
+**Le peintre DOM** ([`dom/render-dom.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/src/engine/dom/render-dom.ts)) est la référence (D10) : une `<img>`
 par sprite, le z-index pour la profondeur, une translation CSS pour la caméra. `RoomView.still()` arrête toute
 animation sur une image fixe (premières images, bouches fermées, caméra au repos) : `npm run e2e:visual` compare chaque
 lieu de la démo, figé, avec sa référence dans `tests/visual/demo/` (bloquant en CI ; `--update` réécrit les références
 après un changement voulu). Le peintre DOM dessine les calques, la parallaxe et les occulteurs en polygone (le fond
 découpé à la profondeur de l'occulteur).
 
-**Le peintre Canvas 2D** ([`dom/render-canvas.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/src/engine/dom/render-canvas.ts)) : un `<canvas>` de la
+**Le peintre Canvas 2D** ([`dom/render-canvas.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/src/engine/dom/render-canvas.ts)) : un `<canvas>` de la
 taille de la fenêtre, tenu en place pendant que le lieu dessous suit la caméra, repeint à l'image suivante après un
 changement.
 
@@ -136,7 +136,7 @@ restent dans le DOM, au-dessus du canvas.
 
 ADR 0011 et décision D21 (4.1.11) : le rendu n'est pas une source d'état. Trois contrats le portent.
 
-**La trame de scène.** [`scene/frame.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/src/engine/scene/frame.ts) `sceneFrame(state, layouts, anim)` est une
+**La trame de scène.** [`scene/frame.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/src/engine/scene/frame.ts) `sceneFrame(state, layouts, anim)` est une
 fonction pure qui rend une `SceneFrame` immuable en unités logiques : la caméra ; les calques (le fond, les calques de
 scène, les occulteurs, les accessoires) ; les personnages (où ils se tiennent, de quel côté ils regardent, s'ils
 parlent ou marchent, leur sprite) ; les cibles avec leurs polygones de clic précalculés (le polygone du layout, sinon
@@ -148,26 +148,26 @@ lecteur d'écran) suit ce qui peint le lieu, quel qu'il soit. `tests/dom/scene-f
 lieu de la démo et du chapitre de référence, dans trois états, identique à ce qu'il était avant la trame.
 
 **Le renderer.** `Renderer` (`mount`, `render(frame)`, `onIntent`, `unmount`) est ce qui dessine une trame. Les
-peintres DOM et Canvas sont enveloppés en un seul ([`dom/frame-renderer.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/src/engine/dom/frame-renderer.ts)) :
+peintres DOM et Canvas sont enveloppés en un seul ([`dom/frame-renderer.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/src/engine/dom/frame-renderer.ts)) :
 une trame inchangée est sautée grâce à son hash, un nouveau lieu est peint en entier, une trame changée par ses
-différences. [`scene/null-renderer.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/src/engine/scene/null-renderer.ts) ne dessine rien, pour les tests et
+différences. [`scene/null-renderer.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/src/engine/scene/null-renderer.ts) ne dessine rien, pour les tests et
 l'exécution sans écran. La boucle de rendu, la conversion écran ↔ scène et les animations de présentation (cycles de
 marche, bouches, particules) sont du côté du renderer ; le moteur ne connaît pas les images. Un peintre n'importe
 jamais le moteur (`tests/boundaries.test.ts`).
 
 **Les intentions.** Une `Intent` est la seule chose qui remonte : `act` (un verbe sur une cible, un objet dessus),
 `walk` (un point du sol), `pick` (un choix), `skip`, `open` (la carte, le sac, le menu). La couche d'entrée
-([`dom/input.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/src/engine/dom/input.ts)) les fait à partir des touchers, des touches et des clics et les
-donne au presenter ([`dom/presenter.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/src/engine/dom/presenter.ts) `intent()`), qui applique celles du
-moteur ([`scene/intent.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/src/engine/scene/intent.ts)) et répond aux siennes. `App` compose le moteur, le
+([`dom/input.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/src/engine/dom/input.ts)) les fait à partir des touchers, des touches et des clics et les
+donne au presenter ([`dom/presenter.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/src/engine/dom/presenter.ts) `intent()`), qui applique celles du
+moteur ([`scene/intent.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/src/engine/scene/intent.ts)) et répond aux siennes. `App` compose le moteur, le
 presenter et le renderer de la vue du lieu. Les mêmes clics sur le peintre DOM et sur le peintre Canvas enregistrent la
 même session et le même journal, à des densités de pixels 1, 2 et 3, sur un écran de téléphone et de bureau, avec et
 sans mouvement réduit (`tests/dom/intent-equivalence.test.ts`).
 
-> **Garantie** · `same-clicks-same-session` · référencée · exécutée sur `95341b04ba59` · portée relue
+> **Garantie** · `same-clicks-same-session` · référencée · exécutée sur `e8fa47dbbba4` · portée relue
 > Les mêmes clics sur le peintre DOM et sur le peintre Canvas enregistrent la même session et le même journal.
 
-**Le journal sémantique.** `Engine.journal` ([`core/journal.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/src/engine/core/journal.ts)) numérote ce qui
+**Le journal sémantique.** `Engine.journal` ([`core/journal.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/src/engine/core/journal.ts)) numérote ce qui
 s'est passé, en identifiants :
 
 | Événement | Quand |
@@ -190,7 +190,7 @@ donne le même journal (`tests/journal.test.ts` : la démo, le chapitre de réf�
 session le porte, `npm run replay` l'affiche et échoue quand celui du replay diffère, et le panneau de dev liste les
 derniers événements.
 
-[`core/objectives.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/src/engine/core/objectives.ts) vérifie le `done` de chaque objectif à chaque sauvegarde
+[`core/objectives.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/src/engine/core/objectives.ts) vérifie le `done` de chaque objectif à chaque sauvegarde
 et juste avant une fin, et émet `objectiveCompleted` la première fois qu'il est vrai, plus jamais dans la session,
 après le drapeau qui l'a accompli et avant le `saveMade` de l'autosauvegarde. Un emplacement sur `saveMade` et
 `loadMade` attend une sauvegarde qui fasse partie de la session. Voir [Chapitres et objectifs](FR-Creer-Chapitres).
@@ -199,7 +199,7 @@ après le drapeau qui l'a accompli et avant le `saveMade` de l'autosauvegarde. U
 
 ## Marche et mouvements
 
-[`dom/walk.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/src/engine/dom/walk.ts) fait marcher un personnage sur les zones de marche de son lieu
+[`dom/walk.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/src/engine/dom/walk.ts) fait marcher un personnage sur les zones de marche de son lieu
 (`walkZones` : chacune un polygone avec ses trous, sa propre échelle de profondeur et son zoom de caméra) et les liens
 entre elles (`walkLinks` : marche, escalier, échelle, saut, téléportation, avec une durée, une animation et une
 orientation) : le moins de liens d'abord, puis le plus court chemin dans chaque zone.
@@ -208,14 +208,14 @@ orientation) : le moins de liens d'abord, puis le plus court chemin dans chaque 
   arrête la marche à son pied avec sa réplique `locked`, et l'action qui avait demandé la marche s'exécute quand même :
   `npm run lint` avertit (`walk-link-gate`) quand une règle derrière une telle marche ne vérifie pas elle-même la
   condition.
-- Le trajet entre zones appartient au cœur depuis 4.1.11 ([`core/motion.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/src/engine/core/motion.ts)
+- Le trajet entre zones appartient au cœur depuis 4.1.11 ([`core/motion.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/src/engine/core/motion.ts)
   `zoneRoute`, pur : en largeur d'abord, un lien à sens unique seulement vers l'avant, un lien fermé nommé comme ce qui
   bloque) ; le marcheur le parcourt.
 - `core/motion.ts` donne `launch`, `spring`, `path` et `follow` en formes closes du temps : le même vol à toute
   cadence d'images, rien de simulé, rien de logique dedans. Un personnage reste là où son mouvement s'arrête, comme
   avec `place`.
 - L'onglet Rooms du Studio dessine masques, zones et liens sur le fond
-  ([`src/studio/rooms-stage.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/src/studio/rooms-stage.ts)). Le validateur refuse un polygone de masque qui ne
+  ([`src/studio/rooms-stage.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/src/studio/rooms-stage.ts)). Le validateur refuse un polygone de masque qui ne
   ferme aucune surface et, dans un lieu à plusieurs zones, une zone qu'aucun lien ne rejoint.
 
 Comment les dessiner : [Géométrie](FR-Creer-Geometrie) ; quand une chose est visible mais inatteignable :
@@ -225,7 +225,7 @@ Comment les dessiner : [Géométrie](FR-Creer-Geometrie) ; quand une chose est v
 
 ## Assets : un seul graphe
 
-[`src/engine/core/asset-graph.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/src/engine/core/asset-graph.ts) dit quels fichiers chaque partie du jeu
+[`src/engine/core/asset-graph.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/src/engine/core/asset-graph.ts) dit quels fichiers chaque partie du jeu
 demande, d'après le contenu :
 
 - le titre : décor, logo, musique, vidéo, icônes de la colonne, le sac au départ ;
@@ -245,9 +245,9 @@ une visite (toutes les variantes, chaque personnage qui pourrait s'y trouver), j
 **Polices.** Les polices par défaut passent par le bundler, avec des noms hachés : le précache du service worker les
 prend dans le cache HTTP au lieu de les télécharger une seconde fois. La police d'interface, Galmuri11 (depuis 4.3.0),
 est une police pixel proportionnelle proche des polices de dialogue LucasArts, livrée en sous-ensemble latin (125 Ko,
-[`tools/subset-font.py`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/tools/subset-font.py)) avec un `size-adjust` qui donne à ses capitales la hauteur de
+[`tools/subset-font.py`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/tools/subset-font.py)) avec un `size-adjust` qui donne à ses capitales la hauteur de
 celles de DotGothic16. DotGothic16, la police par défaut jusqu'à 4.2.5, reste derrière toute famille d'interface
-(`fontStack` dans [`dom/fonts.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/src/engine/dom/fonts.ts)) : son propre sous-ensemble latin (118 Ko) répond aux
+(`fontStack` dans [`dom/fonts.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/src/engine/dom/fonts.ts)) : son propre sous-ensemble latin (118 Ko) répond aux
 quelques symboles absents de Galmuri11, et la police complète (2 Mo, surtout du japonais) est une face dont le
 `unicode-range` ne couvre que le reste : un navigateur ne la télécharge, et ne la garde, que pour un caractère hors des
 sous-ensembles. Voir [Habillage et polices](FR-Creer-Habillage-Et-Polices).
@@ -256,13 +256,13 @@ sous-ensembles. Voir [Habillage et polices](FR-Creer-Habillage-Et-Polices).
 
 ## Musique : un directeur et ses stems
 
-[`dom/director.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/src/engine/dom/director.ts) joue une partition (`audio.scores`, depuis 3.5) sur Web Audio
+[`dom/director.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/src/engine/dom/director.ts) joue une partition (`audio.scores`, depuis 3.5) sur Web Audio
 depuis des tampons décodés : chaque stem part au même instant de l'horloge audio et boucle sur la même fenêtre, ils
 restent donc calés à l'échantillon ; un changement d'état du jeu déplace les gains des stems à la mesure (ou au temps)
-suivante, en fondu, programmé à l'avance sur le fil audio. [`core/score.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/src/engine/core/score.ts) décide
+suivante, en fondu, programmé à l'avance sur le fil audio. [`core/score.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/src/engine/core/score.ts) décide
 quoi et quand, sans carte son : le mix par état, la grille à travers la boucle, les rampes.
 
-**Stems ou mix unique.** [`dom/audio.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/src/engine/dom/audio.ts) confie un morceau à partition au directeur là
+**Stems ou mix unique.** [`dom/audio.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/src/engine/dom/audio.ts) confie un morceau à partition au directeur là
 où il convient : Web Audio, pas de Save-Data, plus de 2 Go de mémoire et 2 cœurs ; sur un navigateur qui ne donne pas
 sa mémoire (Safari), seulement si les partitions décodées font 128 Mo au plus (`pcmBytes`). Ailleurs, il joue le mix
 unique avec Howler. Le paramètre d'URL `?music=mix|stems` force l'un ou l'autre. Les voix et les morceaux ponctuels
@@ -306,7 +306,7 @@ Comment écrire une partition : [Musique en stems](FR-Creer-Musique).
 
 ## Cache et fluidité
 
-**Le service worker** (vite-plugin-pwa / Workbox, configuré dans [`vite.config.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/vite.config.ts)) garde
+**Le service worker** (vite-plugin-pwa / Workbox, configuré dans [`vite.config.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/vite.config.ts)) garde
 l'application de base en cache dès la première visite. Les images, les sons, les vidéos et les polices complètes sont
 gardés au premier usage (cache d'abord), puis servis sans réseau ; la musique est servie par morceaux (requêtes
 partielles) depuis le cache. Le fichier de la fin scellée (`data/`) est toujours redemandé au réseau d'abord. Une
@@ -377,15 +377,15 @@ la CI).
 
 ## Décisions et ADR
 
-- [ADR 0001, rendu DOM](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/docs/dev/adr/0001-dom-renderer.md)
-- [ADR 0002, contenu déclaratif](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/docs/dev/adr/0002-declarative-content.md)
-- [ADR 0011, trame de scène, intentions, journal](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/docs/dev/adr/0011-scene-frame-intents-journal.md) (D21)
-- [ADR 0012, peintre Canvas](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/docs/dev/adr/0012-canvas-backend.md)
-- [ADR 0014, objectifs](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/docs/dev/adr/0014-objectives.md)
-- [Décisions](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/docs/dev/DECISIONS.md) (D10 : un peintre Canvas à côté de la référence DOM, Phaser exclu)
+- [ADR 0001, rendu DOM](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/docs/dev/adr/0001-dom-renderer.md)
+- [ADR 0002, contenu déclaratif](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/docs/dev/adr/0002-declarative-content.md)
+- [ADR 0011, trame de scène, intentions, journal](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/docs/dev/adr/0011-scene-frame-intents-journal.md) (D21)
+- [ADR 0012, peintre Canvas](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/docs/dev/adr/0012-canvas-backend.md)
+- [ADR 0014, objectifs](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/docs/dev/adr/0014-objectives.md)
+- [Décisions](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/docs/dev/DECISIONS.md) (D10 : un peintre Canvas à côté de la référence DOM, Phaser exclu)
 - Pour écrire un jeu : [Votre premier jeu](FR-Creer-Premier-Jeu) ; les commandes : [Scripts npm](FR-Reference-Scripts-NPM) ;
   les prompts pour des images cohérentes : [Images](FR-Creer-Images).
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/engine.how-it-works.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20engine.how-it-works%20(fr%2C%204.6.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/engine.how-it-works.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20engine.how-it-works%20(fr%2C%204.7.0))

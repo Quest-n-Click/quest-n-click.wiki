@@ -105,7 +105,7 @@ invitations.
   reason (`the invitation is not valid`, `the invitation is for another verified email`, or
   `the last owner stays an owner`).
 
-> **Guarantee** · `invitation-once-verified-email` · referenced · executed on `95341b04ba59` · scope reviewed
+> **Guarantee** · `invitation-once-verified-email` · referenced · executed on `e8fa47dbbba4` · scope reviewed
 > An invitation is used once, and only by a person whose verified email is the one it names.
 
 > **Limit** · `invitation-no-revoke`
@@ -145,9 +145,9 @@ not have joined is removed there.
 ## References
 
 - [Roles and actions](EN-Team-Roles), [Managing members](EN-Team-Members).
-- [`studio-server/src/server/auth/store.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/studio-server/src/server/auth/store.ts) (`invite`, `accept`).
-- [ADR 0027](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/docs/dev/adr/0027-studio-oidc-sessions-tokens.md).
+- [`studio-server/src/server/auth/store.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/studio-server/src/server/auth/store.ts) (`invite`, `accept`).
+- [ADR 0027](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/docs/dev/adr/0027-studio-oidc-sessions-tokens.md).
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/team.invitations.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20team.invitations%20(en%2C%204.6.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/team.invitations.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20team.invitations%20(en%2C%204.7.0))

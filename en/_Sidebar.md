@@ -36,7 +36,7 @@
 
 </details>
 
-<details><summary>Install (19)</summary>
+<details><summary>Install (20)</summary>
 
 - [Requirements](EN-Install-Requirements)
 - [Install from the release archive](EN-Install-From-Archive)
@@ -47,6 +47,7 @@
 - [Audio toolchain: ffmpeg, fluidsynth, Furnace, uv](EN-Install-Audio-Toolchain)
 - [Upgrade](EN-Install-Upgrade)
 - [Upgrade notes: 4.5](EN-Install-Upgrade-Notes-4-5)
+- [Upgrade notes: 4.7](EN-Install-Upgrade-Notes-4-7)
 - [Upgrade notes: 4.6](EN-Install-Upgrade-Notes-4-6)
 - [Upgrade notes: 4.4](EN-Install-Upgrade-Notes-4-4)
 - [Upgrade notes: 4.3](EN-Install-Upgrade-Notes-4-3)

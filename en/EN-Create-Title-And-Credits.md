@@ -1,6 +1,6 @@
 # Title and credits
 
-> [Français](FR-Creer-Titre-Et-Generique) · How-to · Published, reviewed by a person · Applies from: 4.2.5
+> [Français](FR-Creer-Titre-Et-Generique) · How-to · Published, partly reviewed by a person · Applies from: 4.2.5
 
 <details><summary>Audience, context, and the statuses of what this page rests on</summary>
 
@@ -20,7 +20,8 @@ music, then New game and Continue; and the end credits, which scroll over the ti
 ## Context and versions
 
 `game.ts` in the engine repository (`games/<id>/game.ts`) or in a created project (`game/game.ts`). The fields below
-are those of 4.4.0; true from 4.2.5 (the `quest-n-click` command name used below).
+are those of 4.4.0, plus the logo's and the buttons' places from 4.7.0; true from 4.2.5 (the `quest-n-click` command
+name used below).
 
 <a name="prerequisites"></a>
 
@@ -48,6 +49,13 @@ Edit `game.ts`; run `npm run assets` at the root of the engine repository, or of
    ```
 
    `decor` is required; `logo`, `music`, `video` and `footer` are optional.
+
+   To move the logo or the buttons, give their places in units of the 640 x 400 scene (4.7.0). The logo keeps its
+   proportions, so the image needs no transparent padding around it:
+
+   ```ts
+   titleScreen: { decor: 'decor/dining', logo: 'logo', logoWidth: 300, logoCenter: 320, logoTop: 48, buttonsTop: 320 },
+   ```
 
 <!-- step: video -->
 2. **A video, if you want one.** Put the file in the game's decor folder, `art/decor/<name>.mp4`
@@ -88,6 +96,10 @@ Edit `game.ts`; run `npm run assets` at the root of the engine repository, or of
 | `titleScreen.music` | id of `audio.music` | the music, started at the player's first tap on the title screen |
 | `titleScreen.video` | file name in `public/assets/video/` | a silent, looping video behind the logo |
 | `titleScreen.footer` | text | a line at the bottom of the screen; translated (`titleScreen/footer`) |
+| `titleScreen.logoWidth` | scene units | the logo's width, its height in proportion; default 430 |
+| `titleScreen.logoCenter` | scene units | the x of the logo's centre; default 370 |
+| `titleScreen.logoTop` | scene units | the y of the logo's top; default 8 |
+| `titleScreen.buttonsTop` | scene units | the y of the top of the buttons' row, sideways; default 292 (73% of the height) |
 | `creditsScreen.video` | file name | the credits' background video, dimmed; default the title's video |
 | `creditsScreen.decor` | image id | the poster of that video; default the title's `decor` |
 | `credits` | text lines | the credits, one entry per line, `''` for a blank; translated (`credits[0]`, `credits[1]`…) |
@@ -99,9 +111,34 @@ What the player sees:
 - The credits open from the pause menu (★, `ui.credits`) and from the sealed ending's card. They scroll over about
   22 seconds; a tap closes them.
 
+<a name="end-of-chapter"></a>
+
+### At the end of the game or of a chapter (4.7.0)
+
+The `end` command can roll the same credits, then show the title screen:
+
+```ts
+{ end: true, credits: true, title: true, keepPlaying: true }
+```
+
+| Option | What it does |
+|---|---|
+| `credits` | rolls `credits` as the pause menu does; a tap ends them sooner. The validator refuses it without `credits` lines |
+| `title` | then the title screen, New game and Continue |
+| `keepPlaying` | the world goes on after the end: the end is reached and saved (the solver's goal, the replays), and a load (Continue, a save slot) brings the player back into the world, its rooms, scripts and sequences running. Without it, a loaded end stays ended |
+
+Tests see the end in `FakePresenter`'s log: `END`, then `CREDITS` and `TITLE`.
+
+> **Limit** · `end-keep-playing-title`
+> `keepPlaying` acts on a load. Without `title`, the screen stays on the end until the page is reloaded.
+
 > **Limit** · `video-autoplay-blocked`
 > A browser that refuses to start the video (data saving, low-power mode) leaves the poster, the `decor`, in its
 > place. With `creditsScreen` given a `decor` but no `video`, the credits have no background image.
+
+> **Limit** · `title-portrait-buttons`
+> Upright (`skin.portrait`), the logo takes the same place in the picture, but the buttons always go below the
+> picture, in a column: `buttonsTop` applies only sideways.
 
 > **Limit** · `title-plain-text`
 > The footer and the credits are shown as written: text switches and `{hero}` are refused there by the validator.
@@ -142,9 +179,9 @@ Remove the field from `game.ts`: every one but `titleScreen.decor` is optional.
 
 ## References
 
-- [`src/engine/dom/menus.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/src/engine/dom/menus.ts) (`showTitle`, `credits`), [`src/engine/core/types/game.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/src/engine/core/types/game.ts) (`titleScreen`, `creditsScreen`, `credits`), [`tools/assets.py`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/tools/assets.py) (the video)
+- [`src/engine/dom/menus.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/src/engine/dom/menus.ts) (`showTitle`, `credits`), [`src/engine/core/types/game.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/src/engine/core/types/game.ts) (`titleScreen`, `creditsScreen`, `credits`), [`tools/assets.py`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/tools/assets.py) (the video)
 - [The sealed ending](EN-Create-Sealed-Ending), [Skin and fonts](EN-Create-Skin-And-Fonts)
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.title-credits.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.title-credits%20(en%2C%204.6.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.title-credits.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.title-credits%20(en%2C%204.7.0))

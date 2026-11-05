@@ -159,7 +159,7 @@ révoquez-le sur le Bridge (`revoke --token=<id de révocation>`) et donnez-en u
 | Connexions par adresse (`perAddress`) / en tout (`maxConnections`) | 3 / 20 |
 | Codes faux par adresse (`triesPerAddress` en `triesWindowMs`) | 6 en 10 minutes, reconnexions comprises |
 
-> **Garantie** · `bridge-telnet-address-limits` · référencée · exécutée sur `95341b04ba59` · portée relue
+> **Garantie** · `bridge-telnet-address-limits` · référencée · exécutée sur `e8fa47dbbba4` · portée relue
 > Une adresse tient trois connexions au plus, et ses codes faux sont comptés à travers les reconnexions ; une
 > connexion non liée est fermée.
 
@@ -176,12 +176,12 @@ connecteur n’en garde aucune liste.
 
 ## Références
 
-- Le code : [`connectors/src/telnet/connector.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/connectors/src/telnet/connector.ts),
-  [`connectors/src/terminal/`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/connectors/src/terminal/guard.ts) (limites, lignes, le shell virtuel).
-- Le modèle de menace : [`docs/dev/threat-models/telnet.md`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/docs/dev/threat-models/telnet.md).
-- Testé par [`tests/connectors-terminal.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/tests/connectors-terminal.test.ts) : inondations, clients lents,
+- Le code : [`connectors/src/telnet/connector.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/connectors/src/telnet/connector.ts),
+  [`connectors/src/terminal/`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/connectors/src/terminal/guard.ts) (limites, lignes, le shell virtuel).
+- Le modèle de menace : [`docs/dev/threat-models/telnet.md`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/docs/dev/threat-models/telnet.md).
+- Testé par [`tests/connectors-terminal.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/tests/connectors-terminal.test.ts) : inondations, clients lents,
   mille connexions.
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/bridge.connector-telnet.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20bridge.connector-telnet%20(fr%2C%204.6.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/bridge.connector-telnet.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20bridge.connector-telnet%20(fr%2C%204.7.0))

@@ -1,0 +1,61 @@
+# Upgrade notes: 4.7
+
+> [Français](FR-Installer-Notes-Mise-A-Jour-4-7) · Reference · Published, written and self-checked by an AI, not reviewed by a person · Applies from: 4.7.0
+
+What 4.7.0 changed. Nothing to change in a game: it builds, plays and saves as on 4.6.0. Every addition is optional;
+all but the end's `keepPlaying` are presentation only, unseen by rules, saves and the solver.
+
+The upgrade itself is [Upgrade](EN-Install-Upgrade).
+
+<details><summary>Audience, context, and the statuses of what this page rests on</summary>
+
+> Audience: author · Context: created project
+
+</details>
+
+<a name="from-4-6-0-to-4-7-0"></a>
+
+
+## From 4.6.0 to 4.7.0
+
+> *Applies from 4.7.0*
+
+Install `@quest-n-click/engine@4.7.0` ([Install from npm](EN-Install-From-NPM)). What a game may use, each optional:
+
+- **A character turns back** once the hero is done with it: `turnBack: true` on the room's actor
+  ([Rooms](EN-Create-Rooms#actors)).
+- **The title screen's logo and buttons placed by the game**: `titleScreen` takes `logoWidth`, `logoCenter`, `logoTop`
+  and `buttonsTop`, in units of the 640 x 400 scene ([Title and credits](EN-Create-Title-And-Credits)). A logo padded with
+  transparent space to place it can lose its padding.
+- **Travel on foot on the map**: `vehicle: 'walk'` on a place walks the hero along the route with their `walk` frames
+  ([World map](EN-Create-World-Map)).
+- **A map without pins, or with small dots**: `map.pins: 'hidden' | 'dots'`, for a map whose picture draws its places
+  ([World map](EN-Create-World-Map#bare-pins)). The default, `'faces'`, is as before.
+- **A region's `frame` is drawn**, outlined on the parent's image once the region is open
+  ([World map](EN-Create-World-Map#regions)). Remove a frame painted into the parent's image.
+- **Images per language**: `i18n.images` in `game.ts` names, for an image id, the image each language draws in its
+  place ([Translations](EN-Create-Translations#i18n-images)).
+- **An end that rolls the credits, shows the title, and lets the world go on**: `{ end: true }` takes `credits`,
+  `title` and `keepPlaying` ([Title and credits](EN-Create-Title-And-Credits#end-of-chapter)). With `keepPlaying`, the end
+  is still reached and saved, but a load puts the player back in the world after it. A plain `{ end: true }` is
+  unchanged.
+- **The page's title and description per language**: `site.json` takes `i18n`, the `title`, `shortName` and
+  `description` in the game's other languages ([Layout of a created project](EN-Create-Project-Layout#site-json)).
+
+**For the TypeScript of a project**, additions only: `quest-n-click/player` exports the types `SiteText`, `SiteTexts`
+and `EndShow`; `Presenter.end` takes an optional `EndShow`, and `GameState` an optional `keepPlaying`.
+
+**Fixed**: a thing's name shown on hover stays inside the scene near its left or right edge, and the travel map shows
+a child region only once a place in it, or below it, is unlocked (it offered an empty region from the start).
+
+**Supported versions** change: only the latest minor gets fixes from 4.7.0, security fixes included; 4.6 gets none, so
+upgrade. The windows promised before keep their dates ([Stability and support](EN-Start-Stability#versions)).
+
+**For the maintainers**, the release commands retry git's network steps and say the way on after a failure, and
+`prepare` moves the versioned locks' engine peer on a new minor. **For contributors**, the `routes` mutation set is
+gated, CI's `external-consumer` job asks for no runner when the plan spares it, and the coverage ratchet is strict on every
+pull request (`npx tsx tools/coverage-ratchet.ts --write` raises the floors it names).
+
+---
+
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/install.upgrade-notes-4-7.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.upgrade-notes-4-7%20(en%2C%204.7.0))

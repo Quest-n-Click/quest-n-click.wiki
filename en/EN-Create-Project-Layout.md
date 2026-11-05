@@ -24,12 +24,12 @@ repository", this is the difference it means.
 
 ## A created project
 
-`quest-n-click create <folder> ["Title"] [--engine=<npm spec>]` ([`cli/create.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/cli/create.mjs)) refuses a
+`quest-n-click create <folder> ["Title"] [--engine=<npm spec>]` ([`cli/create.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/cli/create.mjs)) refuses a
 folder that exists and is not empty, then writes:
 
 | Path | What |
 |---|---|
-| `game/` | the template game ([`games/_template`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/games/_template)), with `__ID__` and `__TITLE__` replaced, its `tests/` included: `game/tests/game.test.ts` checks that the game can be finished from a new game and that a save reads back as written (`npm test`) |
+| `game/` | the template game ([`games/_template`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/games/_template)), with `__ID__` and `__TITLE__` replaced, its `tests/` included: `game/tests/game.test.ts` checks that the game can be finished from a new game and that a save reads back as written (`npm test`) |
 | `game/provenance.json` | one entry saying every image is a placeholder drawn from shapes: a release refuses it until each file is replaced and reviewed (`npx quest-n-click provenance --lock`) |
 | `public/` | the page's icons, its preview image (`og.png`) and the full font the engine falls back to; `public/assets/` is written by `npm run assets`, not committed |
 | `package.json` | `"config": { "game": "<id>" }`, the dependency on the engine (`^<version>`, or `--engine`), `vitest` as a development dependency (the engine's own version), and the scripts below |
@@ -89,6 +89,12 @@ game's `minigames`, `extraImages` (images to prepare even when no content refere
   an absolute share image (`og:image`, `<url>og.png`) and its own address (`og:url`): LinkedIn, Facebook and X need
   both, where a relative `og.png` often shows no image. An address that is not an absolute `http(s)` URL, or that has a query, a fragment
   or credentials, is ignored.
+- `i18n` (optional, 4.7.0) gives `title`, `shortName` and `description` in the game's other languages:
+  `"i18n": { "fr": { "title": "Le Grand Raffut", "description": "…" } }`. When the page plays one of them (`?lang=`,
+  Settings, the browser's language), the tab's title, the description and the install name (a
+  `manifest.<lang>.webmanifest` per language, the missing fields taken from the top level) are that language's. The
+  Language row of Settings reloads the page, so they follow it. The HTML as served, which link previews read, stays
+  in the game's own language.
 - `artStyle` is `"cel"` (default: painted cartoon) or `"pixel"` (retro pixel art). It changes the art prompts
   (`npm run prompts`), the cutter (`tools/cut-sheet.py`) and `npm run assets` (lossless WebP, nearest-neighbour
   resizing). For `pixel`, also set `skin: { pixelArt: true }` in `game.ts`.
@@ -101,7 +107,7 @@ game's `minigames`, `extraImages` (images to prepare even when no content refere
 ## Which scripts exist where
 
 A created project's `package.json` has nine scripts. Each but `npm test` calls the engine's command, `quest-n-click`,
-with the project's folder as the working folder ([`cli/quest-n-click.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/cli/quest-n-click.mjs)); `npm test`
+with the project's folder as the working folder ([`cli/quest-n-click.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/cli/quest-n-click.mjs)); `npm test`
 runs vitest on `game/tests`:
 
 | In the created project | Runs | In the engine repository |
@@ -198,4 +204,4 @@ game. Verb ids are free (the game's `verbs`); four have a meaning for the engine
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.project-layout.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.project-layout%20(en%2C%204.6.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.project-layout.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.project-layout%20(en%2C%204.7.0))

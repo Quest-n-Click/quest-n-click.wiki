@@ -92,7 +92,7 @@ props: {
 on: [{ verb: 'open', a: 'pantry', do: [{ play: ['pantry', 'rattle'] }, 'Locked.'] }],
 ```
 
-An animation (`PropAnim`, [src/engine/core/types/content.ts](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/src/engine/core/types/content.ts)) has:
+An animation (`PropAnim`, [src/engine/core/types/content.ts](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/src/engine/core/types/content.ts)) has:
 
 | Field | Meaning |
 |---|---|
@@ -183,4 +183,4 @@ and [Accessibility](EN-Play-Accessibility).
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.staging.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.staging%20(en%2C%204.6.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.staging.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.staging%20(en%2C%204.7.0))

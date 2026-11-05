@@ -139,7 +139,7 @@ dossier avec ce jeu exporté à sa tête. Chaque étape affiche quelque chose qu
 
 ## Le mode équipe complet avec compose.yml
 
-[`ops/studio/compose.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/ops/studio/compose.yml) démarre, sur la boucle locale seulement, Postgres
+[`ops/studio/compose.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/ops/studio/compose.yml) démarre, sur la boucle locale seulement, Postgres
 (`127.0.0.1:55432`, utilisateur `studio`), MinIO, un stockage S3 (`127.0.0.1:59000`), et Keycloak (`127.0.0.1:58080`)
 avec le realm de test `web-scumm` et un utilisateur de test, `lea@example.org`, mot de passe `lea-local-only`, email
 vérifié :
@@ -188,4 +188,4 @@ C'est un point de départ, pas une installation clé en main. Par-dessus, il fau
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/team.try-locally.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20team.try-locally%20(fr%2C%204.6.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/team.try-locally.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20team.try-locally%20(fr%2C%204.7.0))

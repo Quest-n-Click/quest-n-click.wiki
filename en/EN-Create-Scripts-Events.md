@@ -61,7 +61,7 @@ player's actions at the level of a whole command, keep each command short (a `wa
 sequence that must not be interrupted in a `cutscene`. The solver lets scripts run, one step at a time, as one of its
 choices ([what the solver proves](EN-Create-What-The-Solver-Proves)).
 
-> **Guarantee** · `scripts-between-actions` · referenced · executed on `95341b04ba59` · scope reviewed
+> **Guarantee** · `scripts-between-actions` · referenced · executed on `e8fa47dbbba4` · scope reviewed
 > A script never runs a command while the engine is busy with an action, and a script whose `while` turns false
 > rewinds to its first command.
 
@@ -76,7 +76,7 @@ choices ([what the solver proves](EN-Create-What-The-Solver-Proves)).
 A flag is a state (the door *is* open). An event is a moment (the bell *just* rang). `{ emit: 'bell_rang' }` runs,
 right there and in order: first it moves on every script paused on `{ waitEvent: 'bell_rang' }`, wherever it is; then
 it runs the listeners of the current room (`events` in the room), then the game's (`events` in `game.ts`)
-([`src/engine/core/event-runtime.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/src/engine/core/event-runtime.ts)).
+([`src/engine/core/event-runtime.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/src/engine/core/event-runtime.ts)).
 
 ```ts
 // market.ts, in a rule:  { gain: 'key' }, { emit: 'key_found' }
@@ -98,7 +98,7 @@ events: [
 test it in `onEnter`. `validate` warns about an event emitted that nothing listens to, a listener of an event never
 emitted, and a script waiting for an event never emitted.
 
-> **Guarantee** · `emit-order` · referenced · executed on `95341b04ba59` · scope reviewed
+> **Guarantee** · `emit-order` · referenced · executed on `e8fa47dbbba4` · scope reviewed
 > `emit` runs the current room's listeners and the game's; a `once` listener runs once.
 
 The room's listeners run first, then the game's.
@@ -149,12 +149,12 @@ A cat that stretches, a gong that calls the cook, a listener that reacts, checke
 
 ## Related identifiers
 
-- `ScriptDef`, `EventRule` in [`src/engine/core/types/content.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/src/engine/core/types/content.ts);
-  [`src/engine/core/script-runtime.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/src/engine/core/script-runtime.ts).
+- `ScriptDef`, `EventRule` in [`src/engine/core/types/content.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/src/engine/core/types/content.ts);
+  [`src/engine/core/script-runtime.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/src/engine/core/script-runtime.ts).
 - `emit`, `waitUntil`, `waitEvent`, `startScript`, `stopScript` ([commands](EN-Create-Game-Commands#world)).
 - [Moving characters](EN-Create-Moving-Characters), [flags, variables and events](EN-Create-Flags-Variables-Events),
   [the execution model](EN-Engine-Execution-Model).
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.scripts-events.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.scripts-events%20(en%2C%204.6.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.scripts-events.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.scripts-events%20(en%2C%204.7.0))

@@ -28,7 +28,7 @@ Chaque mutant change une seule chose dans un fichier source : un opérateur de c
 jugent l'ensemble de ce fichier tournent contre lui, et l'un d'eux doit échouer. Un mutant qui survit est un **test qui
 manque**, ou un **mutant équivalent** qu'aucune entrée ne distingue de l'original.
 
-L'outil est [`tools/mutate.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/tools/mutate.ts), écrit pour le projet en 4.1.0 « Clarity » : Stryker 10
+L'outil est [`tools/mutate.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/tools/mutate.ts), écrit pour le projet en 4.1.0 « Clarity » : Stryker 10
 n'activait pas ses mutants sous Vitest ici (739 sur 749 survivaient, un bloc vidé compris), alors chaque mutant tourne
 en source ordinaire. Le fichier est restauré après chaque mutant, et à la sortie (Ctrl-C compris).
 
@@ -41,7 +41,7 @@ score est assez bon ».
 ## Contexte et versions
 
 Le dépôt du moteur. L'outil depuis la 4.1.0, les ensembles et la barrière par identité depuis la 4.1.2, le découpage en
-morceaux et les conditions d'exemption depuis la 4.1.20 ; treize ensembles barrières en 4.4.0.
+morceaux et les conditions d'exemption depuis la 4.1.20 ; quatorze ensembles barrières en 4.7.0.
 
 | Ensemble | Mute | Barrière depuis |
 |---|---|---|
@@ -58,9 +58,10 @@ morceaux et les conditions d'exemption depuis la 4.1.20 ; treize ensembles barri
 | `studio-auth` | la barrière du Studio Server, le fournisseur OpenID, les routes et le stockage d'authentification, les baux des pans, l'origine du jeu | 4.2.1 |
 | `studio-workshop` | l'annulation personnelle, la santé par révision, les aperçus, les builds, les assets préparés, la sauvegarde, le journal expédié et la collecte | 4.2.3 |
 | `voices` | les voix par valeur : les clés des clips d'une réplique, la table d'enregistrement et son CSV, la vérification du validateur ; les phrases du solveur | 4.3.1 |
+| `routes` | l'horloge du monde et ses routes : `src/engine/core/{world,route-runtime}.ts` | 4.7.0 |
 
-Les ensembles et les fichiers de test qui jugent chacun sont dans [`tools/mutation-sets.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/tools/mutation-sets.ts)
-(`SETS`, `TESTS`, `GATED`) ; `MEASURED` (les ensembles qui rapportent sans barrière) est vide depuis la 4.2.1. Où
+Les ensembles et les fichiers de test qui jugent chacun sont dans [`tools/mutation-sets.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/tools/mutation-sets.ts)
+(`SETS`, `TESTS`, `GATED`) ; `MEASURED` (les ensembles qui rapportent sans barrière) est vide depuis la 4.2.1, sauf pour `routes` en 4.6.0. Où
 chacun tourne, c'est [Quels tests tournent quand](FR-Contribuer-Quels-Tests-Tournent-Quand#suites) : une pull request étiquetée
 `full-ci`, chaque nuit (de zéro), le candidat et la release.
 
@@ -215,12 +216,12 @@ fichier source muté apparaît modifié ; `git restore <fichier>` le remet en pl
 
 ## Références
 
-- [`docs/dev/MUTANTS.md`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/docs/dev/MUTANTS.md), les survivants nommés expliqués ;
-  [`docs/dev/mutants.json`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/docs/dev/mutants.json), la liste que lit la barrière.
-- [`tools/mutate.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/tools/mutate.ts), [`tools/mutation-sets.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/tools/mutation-sets.ts),
-  [`tools/mutation-shards.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/tools/mutation-shards.ts), [`vitest.mutation.config.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/vitest.mutation.config.ts).
+- [`docs/dev/MUTANTS.md`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/docs/dev/MUTANTS.md), les survivants nommés expliqués ;
+  [`docs/dev/mutants.json`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/docs/dev/mutants.json), la liste que lit la barrière.
+- [`tools/mutate.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/tools/mutate.ts), [`tools/mutation-sets.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/tools/mutation-sets.ts),
+  [`tools/mutation-shards.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/tools/mutation-shards.ts), [`vitest.mutation.config.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/vitest.mutation.config.ts).
 - [Le cliquet de couverture](FR-Contribuer-Cliquet-De-Couverture), [La CI expliquée](FR-Contribuer-CI).
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/contribute.mutation-testing.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.mutation-testing%20(fr%2C%204.6.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/contribute.mutation-testing.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.mutation-testing%20(fr%2C%204.7.0))

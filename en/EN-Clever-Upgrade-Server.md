@@ -146,10 +146,10 @@ with the previous version: [Limits of going back](EN-Clever-Going-Back).
 
 ## References
 
-- The migrations: [`studio-server/migrations/`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/studio-server/migrations/0012.up.sql) (one `NNNN.up.sql` and
-  `NNNN.down.sql` per step); the runner: [`bridge/src/migrations.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/bridge/src/migrations.ts).
-- [Redeploys](EN-Clever-Redeploys), [Backups](EN-Clever-Backups), [`CHANGELOG.md`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/CHANGELOG.md).
+- The migrations: [`studio-server/migrations/`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/studio-server/migrations/0012.up.sql) (one `NNNN.up.sql` and
+  `NNNN.down.sql` per step); the runner: [`bridge/src/migrations.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/bridge/src/migrations.ts).
+- [Redeploys](EN-Clever-Redeploys), [Backups](EN-Clever-Backups), [`CHANGELOG.md`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/CHANGELOG.md).
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/clever.upgrade-server.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20clever.upgrade-server%20(en%2C%204.6.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/clever.upgrade-server.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20clever.upgrade-server%20(en%2C%204.7.0))

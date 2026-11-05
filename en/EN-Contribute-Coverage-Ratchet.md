@@ -23,8 +23,10 @@ A `coverage` job green again: every floor met, and every floor within three poin
 ## Context and versions
 
 The engine repository. The floors date from 4.1.0 "Clarity" (the level measured then); the ratchet,
-[`tools/coverage-ratchet.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/tools/coverage-ratchet.ts), from 4.1.3; its GitHub annotations from 4.1.9; the floors in their own file, out of `vite.config.ts`, from 4.6.0 (#405),
+[`tools/coverage-ratchet.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/tools/coverage-ratchet.ts), from 4.1.3; its GitHub annotations from 4.1.9; the floors in their own file, out of `vite.config.ts`, from 4.6.0 (#405),
 so raising one leaves every mutation set's cache key as it was ([Mutation testing](EN-Contribute-Mutation-Testing)).
+Since 4.7.0 (#410) the ratchet is strict on pull requests as on `main`, the candidate only warns, and `--write` raises
+the floors it names.
 
 What is measured: V8 coverage of `src/**/*.ts` (not `*.d.ts`), `bridge/src/**/*.ts` and `studio-server/src/**/*.ts`,
 by the unit suite and the asset tests (`npm run test:coverage`). The floors as of 4.4.0:
@@ -38,7 +40,7 @@ by the unit suite and the asset tests (`npm run test:coverage`). The floors as o
 | 23 files of the Studio Server (the journal, the gate, OIDC, leases, previews, the worker's jobs…) | lines and branches, set two points under what was measured when each arrived |
 | 6 files of the Bridge (`bridge.ts`, `store.ts`, `server.ts`, `policy.ts`, `lock.ts`, `cli.ts`) | lines and branches |
 
-The exact values are in [`tests/coverage-floors.json`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/tests/coverage-floors.json): `total` for the global floors,
+The exact values are in [`tests/coverage-floors.json`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/tests/coverage-floors.json): `total` for the global floors,
 then `groups`, each with its files and the reason (`why`) for the floors below 100. `vite.config.ts` reads them as
 `test.coverage.thresholds`.
 
@@ -87,15 +89,15 @@ In the engine repository, on your machine. CI runs the same in four shards (`uni
    ```sh
    # in the engine repository, after test:coverage
    npx tsx tools/coverage-ratchet.ts            # warns
-   npx tsx tools/coverage-ratchet.ts --strict   # fails, as on main
+   npx tsx tools/coverage-ratchet.ts --strict   # fails, as on a pull request and on main
    ```
 
    Each line `⚠ <scope> <metric>: floor <n>, measured <m>` is a floor three points or more under what the tests reach.
    The end says `✔ every coverage floor is within three points of what the tests reach`, or the count to raise.
 
 <!-- step: raise -->
-4. **Raise the floors it names** in `tests/coverage-floors.json`, to a value at or a little under what was measured, and
-   commit them with the change that earned them. The file is one the maintainer reviews (`CODEOWNERS`). It is not an
+4. **Raise the floors it names**: `npx tsx tools/coverage-ratchet.ts --write` sets each to two points under what was
+   measured, rounded down, in `tests/coverage-floors.json`; commit them with the change that earned them. The file is one the maintainer reviews (`CODEOWNERS`). It is not an
    input of the mutation cache: raising a floor re-runs no mutation set.
 
 > **Limit** · `ratchet-scope`
@@ -116,8 +118,8 @@ green with no "coverage ratchet" annotation.
 | Symptom | Cause | Fix |
 |---|---|---|
 | Vitest: a threshold for lines, branches, functions or statements not met | Fewer lines run than the floor | Add tests (step 2) |
-| `⚠ coverage ratchet` annotation on a pull request | A floor three points or more under the measure | Not blocking on a pull request: raise it (step 4), or leave it to the next change |
-| `✖ n floor(s) at least 3 points below…` on `main`, a tag or `release-check` | The same, under `--strict` | Raise the floors, in a pull request |
+| `✖ n floor(s) at least 3 points below…` on a pull request or on `main` | A floor three points or more under the measure | `npx tsx tools/coverage-ratchet.ts --write`, then commit the floors in the pull request (step 4) |
+| `⚠ coverage ratchet` annotation in the candidate | The same, where it only warns | Nothing blocks the release: raise them in the next pull request |
 | `✖ …: no coverage summary (npm run test:coverage first)` | The ratchet ran without a measure | Run `npm run test:coverage` first (exit 2 otherwise) |
 
 <a name="files-changed"></a>
@@ -137,11 +139,11 @@ request), since a floor above the measure is a red build, not a promise.
 
 ## References
 
-- [`tools/coverage-ratchet.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/tools/coverage-ratchet.ts), [`tests/coverage-floors.json`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/tests/coverage-floors.json),
-  [`vite.config.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/vite.config.ts).
+- [`tools/coverage-ratchet.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/tools/coverage-ratchet.ts), [`tests/coverage-floors.json`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/tests/coverage-floors.json),
+  [`vite.config.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/vite.config.ts).
 - [Which tests run when](EN-Contribute-Which-Tests-Run-When), [CI explained](EN-Contribute-CI#tiers),
   [Mutation testing](EN-Contribute-Mutation-Testing).
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/contribute.coverage-ratchet.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.coverage-ratchet%20(en%2C%204.6.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/contribute.coverage-ratchet.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.coverage-ratchet%20(en%2C%204.7.0))

@@ -69,10 +69,10 @@ is in [Governance](EN-Contribute-Governance) and [Decisions and ADRs](EN-Contrib
 
 ## Decisions and ADRs
 
-- The public development documentation lives in `docs/dev/`, in English; disagreements are arbitrated by the maintainer and the exchange is committed there ([D3](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/docs/dev/DECISIONS.md)).
-- [ADR 0030](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/docs/dev/adr/0030-documentation-from-wiki-sources.md): the documentation is generated from
+- The public development documentation lives in `docs/dev/`, in English; disagreements are arbitrated by the maintainer and the exchange is committed there ([D3](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/docs/dev/DECISIONS.md)).
+- [ADR 0030](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/docs/dev/adr/0030-documentation-from-wiki-sources.md): the documentation is generated from
   `wiki/`; this page is one of its sources.
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/contribute.welcome.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.welcome%20(en%2C%204.6.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/contribute.welcome.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.welcome%20(en%2C%204.7.0))

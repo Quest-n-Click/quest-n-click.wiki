@@ -29,7 +29,7 @@ renvoie.
 Les fichiers sont dans `games/<id>/audio/voice/` dans le dépôt du moteur, `game/audio/voice/` dans un projet créé ;
 `npm run assets` les encode (64 kb/s, mono) dans `public/assets/audio/voices/`.
 
-> **Garantie** · `voice-keyed-then-plain` · référencée · exécutée sur `95341b04ba59` · portée relue
+> **Garantie** · `voice-keyed-then-plain` · référencée · exécutée sur `e8fa47dbbba4` · portée relue
 > Une réplique à aiguillages joue son clip par valeur pour les flags tels qu’ils sont, sinon son id seul.
 
 Avec un flag pas encore posé, elle joue l’id seul.
@@ -69,7 +69,7 @@ le joueur ([Traductions](FR-Creer-Traductions)) :
 > manque n’est pas dite dans la langue du jeu ; elle s’affiche pour son temps de lecture. Enregistrez toutes les
 > répliques de cette langue, ou laissez la langue sans table.
 
-> **Garantie** · `voices-by-language` · référencée · exécutée sur `95341b04ba59` · portée relue
+> **Garantie** · `voices-by-language` · référencée · exécutée sur `e8fa47dbbba4` · portée relue
 > Un jeu traduit joue `audio.voicesByLang[lang]` à la place de `audio.voices`, sous les mêmes ids de répliques.
 
 Depuis la 4.4.0, `npm run assets` publie aussi les clips de `voicesByLang` (avant, seul `audio.voices` était encodé et
@@ -141,7 +141,7 @@ avant, sa bulle se fermait aussitôt) :
 
 Un clip qui échoue au bout d’un moment laisse le reste du temps de lecture, pas un temps entier de plus. Un clip qui
 joue donne sa durée à la réplique, et un toucher la passe toujours
-([`src/engine/dom/speech.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/src/engine/dom/speech.ts)).
+([`src/engine/dom/speech.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/src/engine/dom/speech.ts)).
 
 <a name="offline"></a>
 
@@ -276,10 +276,10 @@ et `git checkout -- <fichier>` l’annule. `npm run voices -- status` et `export
 
 ## Références
 
-- [`src/engine/core/voice-key.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/src/engine/core/voice-key.ts), [`src/engine/tools/voices.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/src/engine/tools/voices.ts), [`tools/voices.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/tools/voices.ts), [`src/engine/tools/validate/voices.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/src/engine/tools/validate/voices.ts)
-- [`src/engine/dom/audio.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/src/engine/dom/audio.ts) (le premier geste), [`src/engine/dom/offline.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/src/engine/dom/offline.ts)
+- [`src/engine/core/voice-key.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/src/engine/core/voice-key.ts), [`src/engine/tools/voices.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/src/engine/tools/voices.ts), [`tools/voices.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/tools/voices.ts), [`src/engine/tools/validate/voices.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/src/engine/tools/validate/voices.ts)
+- [`src/engine/dom/audio.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/src/engine/dom/audio.ts) (le premier geste), [`src/engine/dom/offline.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/src/engine/dom/offline.ts)
 - ADR 0022 (les voix par valeur), [Traductions](FR-Creer-Traductions), [Héros](FR-Creer-Heros)
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.voices.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.voices%20(fr%2C%204.6.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.voices.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.voices%20(fr%2C%204.7.0))

@@ -20,7 +20,7 @@ exists, and where you meet it. The words are the same in French and English in t
 
 Several people edit one live copy of a game at the same time. The server must answer three questions for every
 change: did it land (and only once), which version is everyone looking at, and who may write what right now. Each
-concept below answers one of them ([ADR 0025](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/docs/dev/adr/0025-studio-server.md)).
+concept below answers one of them ([ADR 0025](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/docs/dev/adr/0025-studio-server.md)).
 
 <a name="transaction"></a>
 
@@ -52,7 +52,7 @@ The **base revision** is the revision an editor read before writing. The Studio 
 ## Span
 
 Every file of the game belongs to exactly one **span**, decided by its path
-([`studio-server/src/ops/spans.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/studio-server/src/ops/spans.ts)):
+([`studio-server/src/ops/spans.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/studio-server/src/ops/spans.ts)):
 
 | Span | Files |
 |---|---|
@@ -154,10 +154,10 @@ matrix is [Roles and actions](EN-Team-Roles).
 
 ## Decisions and ADRs
 
-- [ADR 0025](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/docs/dev/adr/0025-studio-server.md): transactions, one owner per file, revisions.
-- [ADR 0026](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/docs/dev/adr/0026-saves-across-revisions.md): saves across revisions.
+- [ADR 0025](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/docs/dev/adr/0025-studio-server.md): transactions, one owner per file, revisions.
+- [ADR 0026](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/docs/dev/adr/0026-saves-across-revisions.md): saves across revisions.
 - [What runs where](EN-Team-What-Runs-Where): the parts that hold all this.
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/team.concepts.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20team.concepts%20(en%2C%204.6.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/team.concepts.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20team.concepts%20(en%2C%204.7.0))

@@ -47,8 +47,8 @@ own lines (what an MCP client needs for `npm run -s mcp`).
 > The scripts of the engine repository are not in a created project: there, `npm run validate` does not exist, use
 > `npx quest-n-click validate` (or `npm run quest-n-click -- validate`).
 
-The sections below are generated from `package.json`, from [`cli/create.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/cli/create.mjs) and from the
-descriptions of [`wiki/data/npm-scripts.json`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/wiki/data/npm-scripts.json) (`npm run wiki -- generate
+The sections below are generated from `package.json`, from [`cli/create.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/cli/create.mjs) and from the
+descriptions of [`wiki/data/npm-scripts.json`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/wiki/data/npm-scripts.json) (`npm run wiki -- generate
 reference.npm-scripts`): a script added without a description, or a description whose script is gone, fails
 `npm run wiki -- check`.
 
@@ -1019,7 +1019,7 @@ What CI runs, in one go: doctor `--release`, quality, build, coverage and its st
 
 The same without the mutation sets (4.1.10; the release workflow runs them as jobs beside it), coverage reported for GitHub Actions and as JSON in `.cache/test-report/vitest.json`.
 
-- Runs: `npm run doctor -- --release && npm run quality && npm run build && npm run test:coverage -- --reporter=default --reporter=github-actions --reporter=json --outputFile.json=.cache/test-report/vitest.json && npx tsx tools/coverage-ratchet.ts --strict && npm run verify:release && npm run prove:game && npm run solve -- --audit-abstractions && npm run reality:xcheck -- --require-rust && node scripts/pack.mjs --out=.cache/pack --publish-dry-run && npm run audit:deps && npm audit --audit-level=high`
+- Runs: `npm run doctor -- --release && npm run quality && npm run build && npm run test:coverage -- --reporter=default --reporter=github-actions --reporter=json --outputFile.json=.cache/test-report/vitest.json && npx tsx tools/coverage-ratchet.ts && npm run verify:release && npm run prove:game && npm run solve -- --audit-abstractions && npm run reality:xcheck -- --require-rust && node scripts/pack.mjs --out=.cache/pack --publish-dry-run && npm run audit:deps && npm audit --audit-level=high`
 
 <a name="release-check-local"></a>
 
@@ -1352,4 +1352,4 @@ The engine's command itself, for every other command (`doctor`, `validate`, `sol
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/reference.npm-scripts.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20reference.npm-scripts%20(en%2C%204.6.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/reference.npm-scripts.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20reference.npm-scripts%20(en%2C%204.7.0))

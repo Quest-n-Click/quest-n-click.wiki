@@ -191,12 +191,12 @@ classement sur un Bridge se supprime avec le jeton donné par le Bridge à l’e
 - [Speedrun pour les auteurs](FR-Creer-Speedrun) : catégories, chronométrage, vérification, classements, niveaux de
   confiance.
 - [Accessibilité](FR-Jouer-Accessibilite#fairness) : les options qui ne comptent jamais comme triche.
-- Conception : [ADR 0016](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/docs/dev/adr/0016-run-clock-and-envelope.md) (l’horloge, le générateur à graine, la
-  preuve chaînée), [ADR 0017](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/docs/dev/adr/0017-speedrun-verdicts-and-trust.md) (verdicts et confiance).
-- Le code : [`tools/speedrun/overlay.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/tools/speedrun/overlay.mjs),
-  [`tools/speedrun/livesplit.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/tools/speedrun/livesplit.mjs),
-  [`tools/speedrun/local.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/tools/speedrun/local.mjs).
+- Conception : [ADR 0016](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/docs/dev/adr/0016-run-clock-and-envelope.md) (l’horloge, le générateur à graine, la
+  preuve chaînée), [ADR 0017](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/docs/dev/adr/0017-speedrun-verdicts-and-trust.md) (verdicts et confiance).
+- Le code : [`tools/speedrun/overlay.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/tools/speedrun/overlay.mjs),
+  [`tools/speedrun/livesplit.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/tools/speedrun/livesplit.mjs),
+  [`tools/speedrun/local.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/tools/speedrun/local.mjs).
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/play.speedrun.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20play.speedrun%20(fr%2C%204.6.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/play.speedrun.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20play.speedrun%20(fr%2C%204.7.0))

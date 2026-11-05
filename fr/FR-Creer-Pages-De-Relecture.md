@@ -52,7 +52,7 @@ au-dessus.
 
 ### Storyboard
 
-`tools/pages/storyboard.ts`, schéma dans [`tools/pages/storyboard-schema.md`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/tools/pages/storyboard-schema.md).
+`tools/pages/storyboard.ts`, schéma dans [`tools/pages/storyboard-schema.md`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/tools/pages/storyboard-schema.md).
 Une section par tableau : le décor du lieu, le but, puis chaque case avec son action, ses répliques (portrait, nom,
 texte), ses sons, et une zone de notes. Les sujets de conversation, les réactions facultatives et les indices suivent.
 Les notes vont dans la collection `notes` (id du document = id de la case ; aussi `general`,
@@ -197,19 +197,19 @@ main ou dans l’éditeur en jeu. La commande affiche chaque changement (`+` ajo
 `<n> room(s) updated in …` (`would change` avec `--dry`). Lancez ensuite `npm run validate` et regardez le lieu
 (`?dev&at=<checkpoint>`).
 
-> **Garantie** · `import-layout-merges` · référencée · exécutée sur `95341b04ba59` · portée relue
+> **Garantie** · `import-layout-merges` · référencée · exécutée sur `e8fa47dbbba4` · portée relue
 > `import-layout` remplace les entités exportées, et garde les autres entités et les clés que l’export ne portait pas.
 
 <a name="related"></a>
 
 ## Voir aussi
 
-- Sources : [`tools/pages/`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/tools/pages/storyboard.ts) (`storyboard.ts`, `review.ts`, `placement.ts`,
-  `world.ts`, `puzzles.ts`, `import-layout.ts`, `lib.ts`), [`tests/pages.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/tests/pages.test.ts).
+- Sources : [`tools/pages/`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/tools/pages/storyboard.ts) (`storyboard.ts`, `review.ts`, `placement.ts`,
+  `world.ts`, `puzzles.ts`, `import-layout.ts`, `lib.ts`), [`tests/pages.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/tests/pages.test.ts).
 - [Le storyboard, source de vérité](FR-Creer-Storyboard) · [Images](FR-Creer-Images) ·
   [Placement et scène](FR-Studio-Placement) · [Vérifier dans le Studio](FR-Studio-Verifier) ·
   [Travailler avec une IA](FR-Creer-Travailler-Avec-Une-IA).
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.review-pages.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.review-pages%20(fr%2C%204.6.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.review-pages.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.review-pages%20(fr%2C%204.7.0))

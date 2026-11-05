@@ -44,7 +44,8 @@ d’exemple. Ensuite :
 - **Utiliser et Donner prennent deux choses** : le verbe, la première chose (un objet du sac), puis la seconde
   (« Utiliser tuyau avec cuve », « Donner jeton au vendeur »).
 - **Touchez une chose sans verbe choisi** : le héros y marche. Sur un téléphone, son nom s’affiche un instant
-  au-dessus.
+  au-dessus, décalé vers l’intérieur quand la chose est près du bord de la scène, pour qu’il s’affiche toujours en
+  entier (4.7.0).
 - **Touchez un endroit vide** : le héros y va, dans les limites du sol.
 - **Touchez un objet du sac sans verbe** : il est pris pour Utiliser (ou Donner, sur un personnage) ; le tap suivant
   sur une cible dit ce qui se passe.
@@ -66,7 +67,7 @@ Deux taps sur la même chose en moins de 400 ms agissent sans choisir de verbe (
 
 Un verbe que le jeu n’a pas n’est jamais choisi.
 
-> **Garantie** · `double-tap-verb` · référencée · exécutée sur `95341b04ba59` · portée relue
+> **Garantie** · `double-tap-verb` · référencée · exécutée sur `e8fa47dbbba4` · portée relue
 > Sans objet pris dans le sac, un double tap franchit une sortie, parle à un personnage et regarde tout le reste.
 
 <a name="single-tap-exit"></a>
@@ -128,9 +129,9 @@ droite la tournent, haut et bas choisissent une réponse, A valide. Voir
 - [Accessibilité](FR-Jouer-Accessibilite) : focus, lecteurs d’écran, ce qui est vérifié.
 - [Réglages](FR-Jouer-Reglages) : vitesse et taille du texte, animations réduites, touches des verbes.
 - Pour les auteurs : [Réactions](FR-Creer-Reactions), qui dit comment un jeu nomme le verbe par défaut d’une chose.
-- Le code : [`src/engine/dom/input.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/src/engine/dom/input.ts),
-  [`src/engine/core/default-verb.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/src/engine/core/default-verb.ts).
+- Le code : [`src/engine/dom/input.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/src/engine/dom/input.ts),
+  [`src/engine/core/default-verb.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/src/engine/core/default-verb.ts).
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/play.controls.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20play.controls%20(fr%2C%204.6.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/play.controls.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20play.controls%20(fr%2C%204.7.0))

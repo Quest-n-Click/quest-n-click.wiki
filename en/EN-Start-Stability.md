@@ -4,9 +4,9 @@
 
 What quest'n'click promises, surface by surface, how far each promise is proven, how versions change it, and how long a
 version is supported. As of 4.4.0 (22 October 2026). The single sources are
-[`docs/dev/contracts.json`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/docs/dev/contracts.json) (the registry of statuses),
+[`docs/dev/contracts.json`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/docs/dev/contracts.json) (the registry of statuses),
 this page (the policy: the registry quotes its surface table, and `tests/contracts.test.ts` checks the quotes) and the
-release's sheet of people's passes, [`docs/dev/passes/4.4.0.md`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/docs/dev/passes/4.4.0.md).
+release's sheet of people's passes, [`docs/dev/passes/4.4.0.md`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/docs/dev/passes/4.4.0.md).
 
 <details><summary>Audience, context, and the statuses of what this page rests on</summary>
 
@@ -43,7 +43,7 @@ any release, and a game that reaches it through the `@engine/*` alias takes that
 **The DSL** ([DSL reference](EN-Create-DSL-Reference#stability)): since 4.1.12 its names and meanings are stable (D22); a change
 to one is a break that ships with its migration of the bundled games and the saves. What could still grow until
 4.1.15, what is frozen since, and why each proposed primitive was admitted or refused is in
-[`docs/dev/DSL-STABILITY.md`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/docs/dev/DSL-STABILITY.md). A new primitive enters with a short decision record and
+[`docs/dev/DSL-STABILITY.md`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/docs/dev/DSL-STABILITY.md). A new primitive enters with a short decision record and
 reaches the runtime, the validator, the solver, the replay, the Studio, the MCP and the DSL reference
 (`tests/propagation.test.ts` checks it).
 
@@ -91,13 +91,16 @@ Semantic versioning on the public API:
 - a **major** (5.0) may remove what a minor deprecated, and says how to move in the upgrade notes
   ([Upgrade](EN-Install-Upgrade)).
 
-**Support window.** The current major's last minor gets every fix; each earlier minor gets security fixes for three
-months after the minor that followed it. What that gives at 4.5.0 (23 October 2026), the same table as the
-[security policy](EN-Contribute-Security-Policy#supported-versions):
+**Support window.** Only the latest minor is supported: it gets every fix, security fixes included, and an earlier
+minor gets none. A minor only adds, so the way to a fix is to upgrade to the latest one ([Upgrade](EN-Install-Upgrade)).
+This holds from 4.7.0 (D59); the lines promised security fixes before it keep their dates, and no line is added to
+them. At 4.7.0, the same table as the [security policy](EN-Contribute-Security-Policy#supported-versions):
 
 | Line | Fixes | Until |
 | --- | --- | --- |
-| 4.5 | every fix | the next minor, then three months of security fixes |
+| 4.7 | every fix | the next minor |
+| 4.6 | none: upgrade to 4.7 | 4.7.0 |
+| 4.5 | security fixes (promised at 4.6.0) | 4 February 2027 |
 | 4.4 | security fixes | 23 January 2027 |
 | 4.3 | security fixes | 22 January 2027 |
 | 4.2.5 | security fixes, on a branch from `v4.2.5` (SUPPORT, written at 4.3.0) | 21 January 2027 |
@@ -106,6 +109,15 @@ The 3.x line ended with
 3.9; its games move to 4.0 with `quest-n-click migrate` (nothing to rewrite for a game already on schema 3).
 
 **History of the policy.** Each line below said what it changed; the newest first.
+
+<a name="v470"></a>
+
+### 4.7.0: the latest minor only (D59)
+
+Changes no surface's status. The support window becomes the latest minor only: no minor gets security fixes once the
+next one is out. The minors come about once a month and each only adds, so upgrading is the fix. The windows promised
+before 4.7.0 (4.5, 4.4, 4.3, 4.2.5) are kept to their dates; 4.6 is the first line the new policy ends at the next
+minor.
 
 <a name="v440"></a>
 
@@ -176,7 +188,7 @@ stayed, and what came after is experimental. At the end of 4.2.x:
   them.
 - **Operations**: the metrics, the daily backup to the bucket and the runbook were run once on Clever Cloud's test
   organisation, not under a production load; their figures are in
-  [`docs/dev/QUALIF-4.2.3-REFERENCE.md`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/docs/dev/QUALIF-4.2.3-REFERENCE.md) (on the smallest plans: a restore
+  [`docs/dev/QUALIF-4.2.3-REFERENCE.md`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/docs/dev/QUALIF-4.2.3-REFERENCE.md) (on the smallest plans: a restore
   with its replay in about a minute, nothing lost; a preview's p95 of 44 s, not the 5 s aimed at; writes refused 10 to
   16 s at a redeploy, about 2.5 min at the first one onto 4.2.3). The mutation set `studio-workshop` is gated since
   4.2.3.
@@ -223,7 +235,7 @@ its tools, the player on desktop Chromium and its PWA, and the Bridge's `local` 
 player on phones and screen readers, the Safari PWA, Firefox (the PWA only), speedrun and Remix, voices and music, the
 four package archives installed by a person. **Experimental**: the Canvas painter, the `distributed` profile, the four
 connectors. **Partial**: the Studio on Windows. Each changes only with its pass made on a candidate
-([GO / NO-GO 4.2](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/docs/dev/GO-NO-GO-4.2.md)). The public API's SemVer promise is not affected. 4.2.0 restored
+([GO / NO-GO 4.2](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/docs/dev/GO-NO-GO-4.2.md)). The public API's SemVer promise is not affected. 4.2.0 restored
 **strict SemVer**: from it on, a minor adds and a major removes.
 
 <a name="v41x"></a>
@@ -281,10 +293,10 @@ made: [Releasing](EN-Contribute-Releasing).
 ## References
 
 - [Support matrix](EN-Reference-Support-Matrix), [Roadmap](EN-Start-Roadmap), [Field passes](EN-Contribute-Field-Passes).
-- [`docs/dev/contracts.json`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/docs/dev/contracts.json), [`docs/dev/surfaces.json`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/docs/dev/surfaces.json),
-  [`docs/dev/passes/4.4.0.md`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/docs/dev/passes/4.4.0.md), [`docs/dev/DECISIONS.md`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/docs/dev/DECISIONS.md)
+- [`docs/dev/contracts.json`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/docs/dev/contracts.json), [`docs/dev/surfaces.json`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/docs/dev/surfaces.json),
+  [`docs/dev/passes/4.4.0.md`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/docs/dev/passes/4.4.0.md), [`docs/dev/DECISIONS.md`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/docs/dev/DECISIONS.md)
   (D14, D18, D22, D38, D40, D46, D47, D48).
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/start.stability.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20start.stability%20(en%2C%204.6.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/start.stability.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20start.stability%20(en%2C%204.7.0))

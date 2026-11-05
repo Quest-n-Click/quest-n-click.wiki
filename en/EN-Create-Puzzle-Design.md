@@ -1,6 +1,6 @@
 # Puzzle design
 
-> [Français](FR-Creer-Concevoir-Des-Enigmes) · Explanation · Published, reviewed by a person · Applies from: 4.2.5
+> [Français](FR-Creer-Concevoir-Des-Enigmes) · Explanation · Published, partly reviewed by a person · Applies from: 4.2.5
 
 A practical, opinionated guide for an author, often working alone with an AI assistant: what to write so that the game
 is fun, fair and finished. The format is in the [Create a game](EN-Create-Rooms) pages, the method in
@@ -242,7 +242,7 @@ lay pipes. The seller wants flowers, so you pick them.
 ## The map
 
 - **Add one from three places.** With two, a door is enough.
-- **Vehicles** (`vehicle: 'car'`, `'plane'`) give each trip a small animation and a sense of distance.
+- **Vehicles** (`vehicle: 'car'`, `'plane'`, `'walk'`) give each trip a small animation and a sense of distance.
 - **The "news" marker** shows where something new is waiting. The sample game: the garden has news while
   `!tank_drained`, the market while the hero does not hold the key, the house when the hero holds the key and the
   pantry is still closed.
@@ -286,7 +286,7 @@ deadline, no loss, no luck. A game that wants those leans on a `custom` minigame
 
 ## Decisions and references
 
-- The sample game: [`games/demo/`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/games/demo/game.ts) (`game.ts`, `rooms/`, `cast.ts`, `rules.ts`,
+- The sample game: [`games/demo/`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/games/demo/game.ts) (`game.ts`, `rooms/`, `cast.ts`, `rules.ts`,
   `storyboard.json`).
 - Checking a game like a player, and the checklist before sharing the link: [Playtests](EN-Create-Playtests),
   [Checking your game](EN-Create-Checking-Your-Game).
@@ -295,4 +295,4 @@ deadline, no loss, no luck. A game that wants those leans on a `custom` minigame
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.puzzle-design.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.puzzle-design%20(en%2C%204.6.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.puzzle-design.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.puzzle-design%20(en%2C%204.7.0))

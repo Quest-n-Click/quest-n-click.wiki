@@ -1,6 +1,6 @@
 # Concevoir des énigmes
 
-> [English](EN-Create-Puzzle-Design) · Explication · Publiée, relue par une personne · S'applique depuis : 4.2.5
+> [English](EN-Create-Puzzle-Design) · Explication · Publiée, relue en partie par une personne · S'applique depuis : 4.2.5
 
 Un guide pratique et assumé pour un auteur, souvent seul avec un assistant IA : quoi écrire pour que le jeu soit drôle,
 juste et terminé. Le format est dans les pages [Créer un jeu](FR-Creer-Salles), la méthode dans
@@ -250,7 +250,7 @@ autre sortie, alors on pose des tuyaux. Le vendeur veut des fleurs, alors on les
 ## La carte
 
 - **Ajoutez-en une à partir de trois lieux.** Avec deux, une porte suffit.
-- **Les véhicules** (`vehicle: 'car'`, `'plane'`) donnent à chaque trajet une petite animation et une distance.
+- **Les véhicules** (`vehicle: 'car'`, `'plane'`, `'walk'`) donnent à chaque trajet une petite animation et une distance.
 - **Le marqueur « nouveau »** montre où quelque chose attend. Le jeu d’exemple : le jardin en a un tant que
   `!tank_drained`, le marché tant que le héros n’a pas la clé, la maison quand il tient la clé et que le garde-manger
   est encore fermé.
@@ -296,7 +296,7 @@ preuve.
 
 ## Décisions et références
 
-- Le jeu d’exemple : [`games/demo/`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/games/demo/game.ts) (`game.ts`, `rooms/`, `cast.ts`, `rules.ts`,
+- Le jeu d’exemple : [`games/demo/`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/games/demo/game.ts) (`game.ts`, `rooms/`, `cast.ts`, `rules.ts`,
   `storyboard.json`).
 - Tester un jeu comme un joueur, et la liste à cocher avant de partager le lien : [Playtests](FR-Creer-Playtests),
   [Vérifier son jeu](FR-Creer-Verifier-Son-Jeu).
@@ -305,4 +305,4 @@ preuve.
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.puzzle-design.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.puzzle-design%20(fr%2C%204.6.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.puzzle-design.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.puzzle-design%20(fr%2C%204.7.0))

@@ -7,8 +7,8 @@ personnage commence et quelle tournée il fait, un code et son indice, l'ordre d
 dite autrement. L'histoire ne devient jamais un contenu aléatoire. Chaque variation est déclarée par l'auteur, finie,
 déterministe à partir d'une seed, et comprise par le validateur, le solveur, les sauvegardes, le replay, le Studio et
 les outils de speedrun. La conception est
-l'[ADR 0018](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/docs/dev/adr/0018-variation-manifest-and-world-variant.md) ; les décisions sont D25 à D28
-([`docs/dev/DECISIONS.md`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/docs/dev/DECISIONS.md)). Remix est arrivé en 4.1.15.
+l'[ADR 0018](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/docs/dev/adr/0018-variation-manifest-and-world-variant.md) ; les décisions sont D25 à D28
+([`docs/dev/DECISIONS.md`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/docs/dev/DECISIONS.md)). Remix est arrivé en 4.1.15.
 
 La première moitié de cette page est un tutoriel (déplacer une clé entre trois cachettes), la seconde une référence du
 manifeste, des seeds, des outils et de ce que voit le joueur.
@@ -28,8 +28,8 @@ endroits du marché : sur l'étal, sous les oranges, dans la lanterne. Une seed 
 même seed donne le même monde sur toutes les machines et tous les navigateurs. À la fin, `npm run remix` affiche le
 monde que fait une seed et `npm run verify:variants` prouve que chaque monde se termine.
 
-L'exemple complet est dans le dépôt : [`games/demo/game.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/games/demo/game.ts) (le manifeste) et
-[`games/demo/rooms/market.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/games/demo/rooms/market.ts) (les ancres et les branches).
+L'exemple complet est dans le dépôt : [`games/demo/game.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/games/demo/game.ts) (le manifeste) et
+[`games/demo/rooms/market.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/games/demo/rooms/market.ts) (les ancres et les branches).
 
 <a name="what-you-need"></a>
 
@@ -183,7 +183,7 @@ Les drapeaux qu'écrit une dimension logique sont `remix.<dimension>` ; un ordre
 la valeur d'un placement d'objet est `<salle>.<ancre>`.
 
 **Champs inconnus.** Le manifeste est vérifié contre un schéma strict
-([`src/engine/core/remix/manifest.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/src/engine/core/remix/manifest.ts)) : une clé inconnue, un champ manquant
+([`src/engine/core/remix/manifest.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/src/engine/core/remix/manifest.ts)) : une clé inconnue, un champ manquant
 ou un littéral faux est refusé, avec le chemin de l'erreur. Un manifeste qui ne peut produire aucun monde (un domaine
 vidé par ses contraintes, par exemple) est une erreur de build qui liste toutes les raisons.
 
@@ -215,11 +215,11 @@ qu'on n'atteint qu'avec l'objet qui y est posé. Trois contraintes lient les dim
 - `actor-start` change la salle de départ du personnage. Chaque salle candidate doit déclarer un acteur pour lui ; le
   solveur prouve que le personnage est là où chaque monde a besoin de lui.
 - `actor-route` nomme des scripts : le `while` de chacun lit le drapeau (dans
-  [`games/reference/game.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/games/reference/game.ts), `seller_rounds` et `seller_rounds_late`).
+  [`games/reference/game.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/games/reference/game.ts), `seller_rounds` et `seller_rounds_late`).
 - `coupled` associe un indice (un texte, ou un par langue) à une réponse. `{code:<id>}` dans n'importe quel texte
   devient la réponse et `{hint:<id>}` l'indice, dans toutes les langues à la fois, après la traduction. Le contenu
   accepte la réponse par le drapeau : voir le mot de passe de la fête dans
-  [`games/reference/rooms/hall.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/games/reference/rooms/hall.ts) et la devinette de Grand-mère dans
+  [`games/reference/rooms/hall.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/games/reference/rooms/hall.ts) et la devinette de Grand-mère dans
   `kitchen.ts`.
 - `puzzle-order` écrit la position de chaque groupe : `remix.festival-order.board` = 0 quand le panneau vient d'abord.
 
@@ -248,7 +248,7 @@ Une seed est `story` ou un code `WS-XXXX-XXXX` : sept symboles en base32 de Croc
 saisie pardonne la casse, `I` et `L` (lus `1`), `O` (lu `0`), les espaces et les tirets ; un symbole faux est une
 erreur explicite, jamais un autre monde.
 
-> **Garantie** · `seed-typo-caught` · référencée · exécutée sur `95341b04ba59` · portée relue
+> **Garantie** · `seed-typo-caught` · référencée · exécutée sur `e8fa47dbbba4` · portée relue
 > Un code dont l'un des quatre premiers symboles est mal tapé est refusé par son symbole de contrôle : il n'ouvre jamais
 > un autre monde.
 
@@ -260,7 +260,7 @@ tirages viennent du seul générateur à seed, un flux par dimension ; `Math.ran
 par le linter et par un test. Que ce soit le même dans Node est testé à chaque exécution ; `npm run e2e:remix` compare
 les mondes et les roues de code de 50 seeds (500 dans la nightly et le candidat de release) dans Node, Chromium, WebKit
 et Firefox, dans le job multi-runtime de la CI. Un code ne dit rien du joueur
-([`docs/dev/threat-models/remix-seed.md`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/docs/dev/threat-models/remix-seed.md)) : c'est le nom d'un monde, pas
+([`docs/dev/threat-models/remix-seed.md`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/docs/dev/threat-models/remix-seed.md)) : c'est le nom d'un monde, pas
 un secret.
 
 <a name="strategies"></a>
@@ -286,7 +286,7 @@ Les jeux livrés n'utilisent que des catalogues.
 > - source: [docs/en/REMIX.md, « Strategies per mode »](https://github.com/Quest-n-Click/quest-n-click/blob/d7ed9c01022306fe34b2da5af666eaff4bd056a5/docs/en/REMIX.md)
 
 Le chemin générateur est exercé par une fixture de test
-([`tests/fixtures/remix-extension.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/tests/fixtures/remix-extension.ts), 527 280 mondes logiques) : 10 000
+([`tests/fixtures/remix-extension.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/tests/fixtures/remix-extension.ts), 527 280 mondes logiques) : 10 000
 seeds donnent des mondes valides (un test par propriété) ; aucun n'est déclaré prouvé.
 
 <a name="tools"></a>
@@ -314,7 +314,7 @@ Une sauvegarde est l'enveloppe v4 (`SaveEnvelopeV4`) : l'enveloppe v3 et le mond
 reçoit le monde histoire. Une sauvegarde n'est jamais chargée dans un autre monde : `SaveWorldMismatch` nomme le monde
 à reconstruire.
 
-> **Garantie** · `save-other-world-refused` · référencée · exécutée sur `95341b04ba59` · portée relue
+> **Garantie** · `save-other-world-refused` · référencée · exécutée sur `e8fa47dbbba4` · portée relue
 > Une sauvegarde d'un monde Remix porte ce monde ; la charger dans un autre monde est refusé, et le monde à
 > reconstruire est nommé.
 
@@ -329,7 +329,7 @@ depuis la seed avec un générateur plus récent. Les catégories de speedrun so
 
 ## Le défi du jour et Mystery
 
-Le module quotidien du Bridge ([`bridge/src/daily.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/bridge/src/daily.ts)) signe la seed et les règles du jour
+Le module quotidien du Bridge ([`bridge/src/daily.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/bridge/src/daily.ts)) signe la seed et les règles du jour
 pour 24 heures (`GET /v1/daily`) ; le joueur vérifie le jeton hors ligne avec la clé publique de `remix.daily`. Mystery
 est un engagement : `POST /v1/commit` publie le hash signé d'une seed et d'un nonce avant le run, `GET /v1/reveal/:id`
 la seed après. La seed du jour ne dépend que du jour, et une seed Mystery est fixée avant que son engagement soit
@@ -402,4 +402,4 @@ depuis la sélection de l'onglet Salles, et joue ou exporte un monde : voir [Rem
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.remix.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.remix%20(fr%2C%204.6.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.remix.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.remix%20(fr%2C%204.7.0))

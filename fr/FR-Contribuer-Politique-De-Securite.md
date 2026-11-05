@@ -3,7 +3,7 @@
 > [English](EN-Contribute-Security-Policy) · Référence · Publiée, relue en partie par une personne · S'applique depuis : 4.2.5
 
 Comment signaler une vulnérabilité de quest'n'click, quelles versions reçoivent un correctif, et ce à quoi les outils
-de développement font confiance ou non. Le fichier [`SECURITY.md`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/SECURITY.md) du dépôt dit la même chose en
+de développement font confiance ou non. Le fichier [`SECURITY.md`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/SECURITY.md) du dépôt dit la même chose en
 anglais ; cette page en est la référence, dans les deux langues. La sécurité d'un Studio hébergé a sa propre page
 ([Sécurité sur Clever Cloud](FR-Clever-Securite)), celle du Reality Bridge aussi ([Sécurité du Bridge](FR-Bridge-Securite)).
 
@@ -34,20 +34,22 @@ N'y mettez ni clés de fournisseur ni assets de jeu privés.
 
 ## Versions prises en charge
 
-La dernière mineure de la majeure en cours reçoit tous les correctifs, ceux de sécurité compris. Chaque mineure plus
-ancienne reçoit les correctifs de sécurité pendant trois mois après la mineure qui l'a suivie ; ensuite, mettez à jour
-([Mettre à jour](FR-Installer-Mise-A-Jour)). À la 4.5.0 (23 octobre 2026), le même tableau que
-[Stabilité et support](FR-Demarrer-Stabilite#versions) :
+Seule la dernière mineure est suivie : elle reçoit tous les correctifs, ceux de sécurité compris. Une mineure plus
+ancienne n'en reçoit aucun : passez à la dernière ([Mettre à jour](FR-Installer-Mise-A-Jour)) ; une mineure ne fait
+qu'ajouter. C'est vrai à partir de la 4.7.0 (D59) ; les lignes à qui des correctifs de sécurité ont été promis avant
+elle gardent leurs dates. À la 4.7.0, le même tableau que [Stabilité et support](FR-Demarrer-Stabilite#versions) :
 
 | Ligne | Correctifs de sécurité jusqu'au |
 | --- | --- |
-| 4.5 | la mineure suivante, puis trois mois de plus |
+| 4.7 | la mineure suivante |
+| 4.6 | 4.7.0 : passer à la 4.7 |
+| 4.5 | 4 février 2027 (promis à la 4.6.0) |
 | 4.4 | 23 janvier 2027 |
 | 4.3 | 22 janvier 2027 |
 | 4.2.5 | 21 janvier 2027, sur une branche partie de `v4.2.5` |
 
-Le correctif d'une ligne plus ancienne se fait sur une branche partie de son dernier tag, et sort comme un correctif de
-cette ligne.
+Le correctif d'une de ces lignes plus anciennes, jusqu'à sa date, se fait sur une branche partie de son dernier tag, et
+sort comme un correctif de cette ligne.
 
 <a name="dev-studio"></a>
 
@@ -59,7 +61,7 @@ cette ligne.
 - `npm run studio:lan` et `npm run dev:lan` sont des modes réseau local explicites : ils génèrent un **jeton de
   capacité valable une session**, exigent des **écritures de même origine** et affichent l'URL autorisée.
 
-> **Garantie** · `lan-token-required` · référencée · exécutée sur `95341b04ba59` · portée relue
+> **Garantie** · `lan-token-required` · référencée · exécutée sur `e8fa47dbbba4` · portée relue
 > Sur le réseau local, le Studio refuse une requête sans le jeton de la session, et une écriture venant d'une autre
 > origine. Le test couvre la vérification des requêtes par le Studio ; il ne couvre pas ce qu'un navigateur du même
 > réseau peut lire.
@@ -97,7 +99,7 @@ de quelqu'un en qui vous n'avez pas confiance comme vous lanceriez son programme
 - Un appel au fournisseur **ne suit jamais de redirection**, **abandonne après 60 s** et lit **au plus 8 Mo** de
   réponse.
 
-> **Garantie** · `policy-provider-no-redirect` · référencée · exécutée sur `95341b04ba59` · portée relue
+> **Garantie** · `policy-provider-no-redirect` · référencée · exécutée sur `e8fa47dbbba4` · portée relue
 > Un fournisseur qui répond par une redirection est refusé avec une erreur.
 
 ### Contraintes
@@ -130,4 +132,4 @@ questions de licence trouvent leur réponse dans [Licences et crédits](FR-Contr
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/contribute.security-policy.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.security-policy%20(fr%2C%204.6.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/contribute.security-policy.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.security-policy%20(fr%2C%204.7.0))

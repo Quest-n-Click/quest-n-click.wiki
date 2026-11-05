@@ -1,6 +1,6 @@
 # Titre et générique
 
-> [English](EN-Create-Title-And-Credits) · Procédure · Publiée, relue par une personne · S'applique depuis : 4.2.5
+> [English](EN-Create-Title-And-Credits) · Procédure · Publiée, relue en partie par une personne · S'applique depuis : 4.2.5
 
 <details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
 
@@ -20,7 +20,8 @@ puis Nouvelle partie et Continuer ; et le générique de fin, qui défile sur la
 ## Contexte et versions
 
 `game.ts` dans le dépôt du moteur (`games/<id>/game.ts`) ou dans un projet créé (`game/game.ts`). Les champs
-ci-dessous sont ceux de la 4.4.0 ; vrai à partir de la 4.2.5 (le nom de commande `quest-n-click` utilisé plus bas).
+ci-dessous sont ceux de la 4.4.0, plus les places du logo et des boutons à partir de la 4.7.0 ; vrai à partir de la
+4.2.5 (le nom de commande `quest-n-click` utilisé plus bas).
 
 <a name="prerequisites"></a>
 
@@ -48,6 +49,13 @@ Modifiez `game.ts` ; lancez `npm run assets` à la racine du dépôt du moteur, 
    ```
 
    `decor` est obligatoire ; `logo`, `music`, `video` et `footer` sont optionnels.
+
+   Pour déplacer le logo ou les boutons, donnez leurs places en unités de la scène de 640 x 400 (4.7.0). Le logo garde
+   ses proportions : l’image n’a pas besoin de marges transparentes autour de lui.
+
+   ```ts
+   titleScreen: { decor: 'decor/dining', logo: 'logo', logoWidth: 300, logoCenter: 320, logoTop: 48, buttonsTop: 320 },
+   ```
 
 <!-- step: video -->
 2. **Une vidéo, si vous en voulez une.** Mettez le fichier dans le dossier des décors du jeu, `art/decor/<nom>.mp4`
@@ -88,6 +96,10 @@ Modifiez `game.ts` ; lancez `npm run assets` à la racine du dépôt du moteur, 
 | `titleScreen.music` | id de `audio.music` | la musique, lancée au premier tap du joueur sur l’écran titre |
 | `titleScreen.video` | nom de fichier dans `public/assets/video/` | une vidéo muette en boucle derrière le logo |
 | `titleScreen.footer` | texte | une ligne en bas de l’écran ; traduite (`titleScreen/footer`) |
+| `titleScreen.logoWidth` | unités de la scène | la largeur du logo, sa hauteur en proportion ; 430 par défaut |
+| `titleScreen.logoCenter` | unités de la scène | le x du centre du logo ; 370 par défaut |
+| `titleScreen.logoTop` | unités de la scène | le y du haut du logo ; 8 par défaut |
+| `titleScreen.buttonsTop` | unités de la scène | le y du haut de la rangée de boutons, à l’horizontale ; 292 par défaut (73 % de la hauteur) |
 | `creditsScreen.video` | nom de fichier | la vidéo de fond du générique, assombrie ; par défaut celle du titre |
 | `creditsScreen.decor` | id d’image | l’affiche de cette vidéo ; par défaut le `decor` du titre |
 | `credits` | lignes de texte | le générique, une entrée par ligne, `''` pour une ligne blanche ; traduit (`credits[0]`, `credits[1]`…) |
@@ -99,10 +111,35 @@ Ce que voit le joueur :
 - Le générique s’ouvre depuis le menu pause (★, `ui.credits`) et depuis la carte de la fin scellée. Il défile en
   22 secondes environ ; un tap le ferme.
 
+<a name="end-of-chapter"></a>
+
+### À la fin du jeu ou d’un chapitre (4.7.0)
+
+La commande `end` peut faire défiler le même générique, puis montrer l’écran titre :
+
+```ts
+{ end: true, credits: true, title: true, keepPlaying: true }
+```
+
+| Option | Ce qu’elle fait |
+|---|---|
+| `credits` | fait défiler `credits` comme le menu pause ; un tap l’arrête plus tôt. Le validateur la refuse sans lignes `credits` |
+| `title` | puis l’écran titre, Nouvelle partie et Continuer |
+| `keepPlaying` | le monde continue après la fin : la fin est atteinte et sauvegardée (le but du solveur, les rejeux), et un chargement (Continuer, un emplacement) ramène le joueur dans le monde, ses salles, scripts et séquences en marche. Sans elle, une fin chargée reste finie |
+
+Les tests voient la fin dans le journal de `FakePresenter` : `END`, puis `CREDITS` et `TITLE`.
+
+> **Limite** · `end-keep-playing-title`
+> `keepPlaying` agit au chargement. Sans `title`, l’écran reste sur la fin jusqu’au rechargement de la page.
+
 > **Limite** · `video-autoplay-blocked`
 > Un navigateur qui refuse de lancer la vidéo (économie de données, mode basse consommation) laisse l’affiche, le
 > `decor`, à sa place. Avec un `creditsScreen` qui a un `decor` mais pas de `video`, le générique n’a pas d’image de
 > fond.
+
+> **Limite** · `title-portrait-buttons`
+> Debout (`skin.portrait`), le logo prend la même place dans l’image, mais les boutons vont toujours sous l’image, en
+> colonne : `buttonsTop` ne vaut qu’à l’horizontale.
 
 > **Limite** · `title-plain-text`
 > Le pied de page et le générique s’affichent tels qu’écrits : le validateur y refuse les aiguillages de texte et
@@ -144,9 +181,9 @@ Retirez le champ de `game.ts` : tous sauf `titleScreen.decor` sont optionnels.
 
 ## Références
 
-- [`src/engine/dom/menus.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/src/engine/dom/menus.ts) (`showTitle`, `credits`), [`src/engine/core/types/game.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/src/engine/core/types/game.ts) (`titleScreen`, `creditsScreen`, `credits`), [`tools/assets.py`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/tools/assets.py) (la vidéo)
+- [`src/engine/dom/menus.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/src/engine/dom/menus.ts) (`showTitle`, `credits`), [`src/engine/core/types/game.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/src/engine/core/types/game.ts) (`titleScreen`, `creditsScreen`, `credits`), [`tools/assets.py`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/tools/assets.py) (la vidéo)
 - [La fin scellée](FR-Creer-Fin-Scellee), [Habillage et polices](FR-Creer-Habillage-Et-Polices)
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.title-credits.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.title-credits%20(fr%2C%204.6.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.title-credits.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.title-credits%20(fr%2C%204.7.0))

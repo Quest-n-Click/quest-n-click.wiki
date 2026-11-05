@@ -1,6 +1,6 @@
 # Commandes du jeu
 
-> [English](EN-Create-Game-Commands) · Référence · Publiée, relue par une personne · S'applique depuis : 4.3.0
+> [English](EN-Create-Game-Commands) · Référence · Publiée, relue en partie par une personne · S'applique depuis : 4.3.0
 
 Les commandes que lance une règle, un sujet de conversation, un script ou un écouteur, rangées par ce qu'elles font.
 Chaque commande est une donnée : une simple chaîne, ou un objet dont la clé nomme la commande. La
@@ -19,7 +19,7 @@ ce que fait chacune et quand s'en servir.
 
 Une liste de commandes (`do`, `then`, `onEnter`…) s'exécute dans l'ordre, chaque commande attendant la fin de la
 précédente. Une commande écrite en simple texte fait parler le héros : `'Voilà. Un marchepied.'`. Le catalogue des
-commandes est [`src/engine/core/cmds.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/src/engine/core/cmds.ts) (`CMD_KEYS`) : il dit quelles commandes
+commandes est [`src/engine/core/cmds.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/src/engine/core/cmds.ts) (`CMD_KEYS`) : il dit quelles commandes
 changent l'état du jeu (ce qui compte pour le solveur et les sauvegardes) et lesquelles ne font que montrer quelque
 chose. Une clé qu'il ne connaît pas est refusée par le validateur.
 
@@ -130,6 +130,7 @@ sauvegarde sous cet id (`key` est l'ancien nom, de la v2). Retenir quelque chose
 | `{ hint: true }` | Donner l'indice courant (comme parler à l'objet d'indices). |
 | `{ ending: true, after?: […] }` | La fin scellée (`GameDef.ending`) : ticket à gratter, confettis, puis `after`, puis la carte finale. `{ reveal: true }` est l'ancien nom, toujours accepté ([la fin scellée](FR-Creer-Fin-Scellee)). |
 | `{ end: true }` | Fin de partie. |
+| `{ end: true, credits: true, title: true, keepPlaying: true }` | La fin d’un chapitre (4.7.0) : le générique défile (`GameDef.credits`), puis l’écran titre. Avec `keepPlaying`, Continuer ramène dans le monde après la fin, salles, scripts et séquences en marche ([Titre et générique](FR-Creer-Titre-Et-Generique#end-of-chapter)). |
 
 > **Limite** · `custom-for-the-rest`
 > Ce qu'aucune de ces commandes ne fait demande une commande sur mesure, écrite en TypeScript avec ses effets déclarés
@@ -140,10 +141,10 @@ sauvegarde sous cet id (`key` est l'ancien nom, de la v2). Retenir quelque chose
 ## Identifiants liés
 
 - La forme exacte de chaque commande : [la référence du DSL](FR-Creer-Reference-DSL). Les types : `Cmd` dans
-  [`src/engine/core/types/content.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/src/engine/core/types/content.ts).
+  [`src/engine/core/types/content.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/src/engine/core/types/content.ts).
 - [Réactions](FR-Creer-Reactions), [conditions](FR-Creer-Conditions),
   [scripts et événements](FR-Creer-Scripts-Evenements).
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.commands.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.commands%20(fr%2C%204.6.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.commands.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.commands%20(fr%2C%204.7.0))

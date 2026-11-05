@@ -201,7 +201,9 @@ condition. `'room.prop'` reaches a prop of another room.
 `actors: { grandma: { char: 'grandma', facing: 'left' } }` puts a character of the game in the room. `pose` is a
 lasting pose of its sprite sheet (`sleep`), `facing` its side, `visible` a condition, `name` a display name other than
 the character's, `interactive: false` makes it living scenery, neither clickable nor named
-([characters](EN-Create-Characters#presence)). The validator wants every actor placed in the layout, and warns about
+([characters](EN-Create-Characters#presence)). A character the hero acts on turns to face the hero; with
+`turnBack: true` (4.7.0) it turns back to its side once the action is over (a conversation at "Bye"), e.g. two players
+facing each other across their game ([approach points](EN-Create-Geometry#approach)). The validator wants every actor placed in the layout, and warns about
 a `person` with no conversation topics.
 
 <a name="hotspots"></a>
@@ -289,4 +291,4 @@ What a proof covers, and what it does not: [what the solver proves](EN-Create-Wh
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.rooms.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.rooms%20(en%2C%204.6.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.rooms.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.rooms%20(en%2C%204.7.0))

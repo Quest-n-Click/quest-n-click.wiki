@@ -77,7 +77,7 @@ Sur l’appareil où vous jouerez, dans son navigateur. Rien à taper dans un te
 4. **Vérifiez** : passez en mode avion, fermez complètement le jeu, rouvrez-le. L’écran titre s’affiche,
    **Continuer** reprend votre sauvegarde, et une salle jamais visitée montre ses images et ses sons.
 
-> **Garantie** · `offline-complete-means-cached` · référencée · exécutée sur `95341b04ba59` · portée relue
+> **Garantie** · `offline-complete-means-cached` · référencée · exécutée sur `e8fa47dbbba4` · portée relue
 > Quand chaque fichier du plan hors ligne du jeu est en cache, l’état hors ligne est complet, et la ligne du menu de
 > pause le dit.
 
@@ -137,10 +137,10 @@ les données du site dans les réglages du navigateur. Exportez d’abord une sa
 - [Dépannage pour les joueurs](FR-Jouer-Depannage), [Sauvegardes](FR-Jouer-Sauvegardes),
   [Stabilité et support](FR-Demarrer-Stabilite).
 - Pour les auteurs : [Sous-chemin, cache et service worker](FR-Creer-Sous-Chemin-Et-Cache).
-- Le code : [`src/engine/dom/offline.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/src/engine/dom/offline.ts) (le plan et son état),
-  [`src/engine/dom/update.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/src/engine/dom/update.ts) (le préchargement et la mise à jour).
-- La liste que suivent les personnes pour Safari : [`docs/dev/SAFARI-OFFLINE.md`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/docs/dev/SAFARI-OFFLINE.md).
+- Le code : [`src/engine/dom/offline.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/src/engine/dom/offline.ts) (le plan et son état),
+  [`src/engine/dom/update.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/src/engine/dom/update.ts) (le préchargement et la mise à jour).
+- La liste que suivent les personnes pour Safari : [`docs/dev/SAFARI-OFFLINE.md`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/docs/dev/SAFARI-OFFLINE.md).
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/play.install-app.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20play.install-app%20(fr%2C%204.6.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/play.install-app.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20play.install-app%20(fr%2C%204.7.0))

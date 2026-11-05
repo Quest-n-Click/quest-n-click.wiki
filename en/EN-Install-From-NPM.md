@@ -161,9 +161,9 @@ was the first release on npm. The details are on [npm packages](EN-Contribute-NP
 - [npm packages](EN-Contribute-NPM-Packages) (the maintainer's procedure), [Releasing](EN-Contribute-Releasing)
 - npm's documentation: [staged publishing](https://docs.npmjs.com/staged-publishing),
   [dual-use policy](https://docs.npmjs.com/policies/dual-use/)
-- [`.github/workflows/nightly.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/.github/workflows/nightly.yml) (the `npm-names` job),
-  [`.github/workflows/release.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/.github/workflows/release.yml) (the `npm-stage` job)
+- [`.github/workflows/nightly.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/.github/workflows/nightly.yml) (the `npm-names` job),
+  [`.github/workflows/release.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/.github/workflows/release.yml) (the `npm-stage` job)
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/install.from-npm.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.from-npm%20(en%2C%204.6.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/install.from-npm.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.from-npm%20(en%2C%204.7.0))

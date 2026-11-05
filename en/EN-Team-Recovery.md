@@ -128,7 +128,7 @@ ends. If the instance restarts during a job, the job's state is lost; its lease 
    whose code imports a stylesheet or an image cannot be previewed.
 5. **A save made in another content** asks before resuming: **Resume here** (it may play oddly if this revision
    removed what the save refers to), **Restart**, or **Stay in revision N** (the save's own revision); Escape cancels
-   ([ADR 0026](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/docs/dev/adr/0026-saves-across-revisions.md)).
+   ([ADR 0026](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/docs/dev/adr/0026-saves-across-revisions.md)).
 6. **The Check tab** marks its results stale once the head has moved on: run the check again.
 
 > **Limit** · `no-offline-editing`
@@ -157,4 +157,4 @@ as yours; the preview label says "preview of revision N" with N the head.
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/team.recovery.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20team.recovery%20(en%2C%204.6.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/team.recovery.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20team.recovery%20(en%2C%204.7.0))

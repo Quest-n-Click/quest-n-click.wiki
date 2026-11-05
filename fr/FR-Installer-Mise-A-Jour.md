@@ -41,7 +41,7 @@ et les sauvegardes de ses joueurs qui se chargent toujours.
   sur un Studio hébergé ont leur propre section plus bas.
 - Cette procédure vaut pour une cible en 4.3.0 ou après, où `quest-n-click migrate` renomme aussi un projet encore sous
   l'ancien nom `web-scumm`. Si vous venez d'avant la 4.2.5, lisez aussi [Venir de web-scumm](FR-Installer-Depuis-Web-Scumm).
-- Ce que change chaque version est dans les notes de mise à jour : [4.5](FR-Installer-Notes-Mise-A-Jour-4-5),
+- Ce que change chaque version est dans les notes de mise à jour : [4.7](FR-Installer-Notes-Mise-A-Jour-4-7), [4.6](FR-Installer-Notes-Mise-A-Jour-4-6), [4.5](FR-Installer-Notes-Mise-A-Jour-4-5),
   [4.4](FR-Installer-Notes-Mise-A-Jour-4-4), [4.3](FR-Installer-Notes-Mise-A-Jour-4-3), [4.2](FR-Installer-Notes-Mise-A-Jour-4-2), [4.1](FR-Installer-Notes-Mise-A-Jour-4-1),
   [v3](FR-Installer-Notes-Mise-A-Jour-V3), [v2 vers v3](FR-Installer-Notes-Mise-A-Jour-V2-Vers-V3). Quelles versions sont suivies, et
   combien de temps dure une dépréciation : voir [Stabilité](FR-Demarrer-Stabilite).
@@ -121,7 +121,7 @@ Dans le dossier du projet créé, sur votre machine.
 <!-- step: build -->
 7. Construisez : `npm run build`, puis commitez la mise à jour.
 
-> **Garantie** · `migrate-check-says-due` · référencée · exécutée sur `95341b04ba59` · portée relue
+> **Garantie** · `migrate-check-says-due` · référencée · exécutée sur `e8fa47dbbba4` · portée relue
 > `migrate --check` sur un jeu encore au schéma d'écriture 2 sort avec le code 1 et dit `authoring schema 2: a
 > migration to 3 is due`.
 
@@ -208,13 +208,13 @@ du serveur lui-même est décrite dans [Mettre à jour le serveur](FR-Clever-Met
 
 ## Références
 
-- Les notes de mise à jour : [4.5](FR-Installer-Notes-Mise-A-Jour-4-5), [4.4](FR-Installer-Notes-Mise-A-Jour-4-4), [4.3](FR-Installer-Notes-Mise-A-Jour-4-3),
+- Les notes de mise à jour : [4.7](FR-Installer-Notes-Mise-A-Jour-4-7), [4.6](FR-Installer-Notes-Mise-A-Jour-4-6), [4.5](FR-Installer-Notes-Mise-A-Jour-4-5), [4.4](FR-Installer-Notes-Mise-A-Jour-4-4), [4.3](FR-Installer-Notes-Mise-A-Jour-4-3),
   [4.2](FR-Installer-Notes-Mise-A-Jour-4-2), [4.1](FR-Installer-Notes-Mise-A-Jour-4-1), [v3](FR-Installer-Notes-Mise-A-Jour-V3),
   [v2 vers v3](FR-Installer-Notes-Mise-A-Jour-V2-Vers-V3)
 - [Stabilité](FR-Demarrer-Stabilite), [État et sauvegardes](FR-Creer-Etat-Et-Sauvegardes), [Journal des versions](FR-Reference-Journal-Des-Modifications)
-- [`tools/migrate.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/tools/migrate.ts), [`scripts/upgrade-check.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/scripts/upgrade-check.mjs),
-  [`tests/save-v3.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/tests/save-v3.test.ts)
+- [`tools/migrate.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/tools/migrate.ts), [`scripts/upgrade-check.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/scripts/upgrade-check.mjs),
+  [`tests/save-v3.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/tests/save-v3.test.ts)
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/install.upgrade.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.upgrade%20(fr%2C%204.6.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/install.upgrade.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.upgrade%20(fr%2C%204.7.0))

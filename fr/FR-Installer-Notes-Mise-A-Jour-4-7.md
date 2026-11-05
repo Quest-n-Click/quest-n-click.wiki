@@ -1,0 +1,66 @@
+# Notes de mise à jour : 4.7
+
+> [English](EN-Install-Upgrade-Notes-4-7) · Référence · Publiée, écrite et vérifiée par une IA, pas relue par une personne · S'applique depuis : 4.7.0
+
+Ce que la 4.7.0 a changé. Rien à modifier dans un jeu : il se construit, se joue et se sauvegarde comme en 4.6.0.
+Chaque ajout est facultatif ; tous sauf `keepPlaying` de la fin sont visuels, invisibles aux règles, sauvegardes et
+solveur.
+
+La mise à jour elle-même : [Mettre à jour](FR-Installer-Mise-A-Jour).
+
+<details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
+
+> Public : auteur · Contexte : projet créé
+
+</details>
+
+<a name="from-4-6-0-to-4-7-0"></a>
+
+
+## De la 4.6.0 à la 4.7.0
+
+> *S'applique depuis la 4.7.0*
+
+Installez `@quest-n-click/engine@4.7.0` ([Installer depuis npm](FR-Installer-Depuis-NPM)). Ce qu'un jeu peut utiliser,
+chaque élément facultatif :
+
+- **Un personnage se retourne** une fois que le héros en a fini avec lui : `turnBack: true` sur l'acteur de la pièce
+  ([Salles](FR-Creer-Salles#actors)).
+- **Le logo et les boutons de l'écran titre placés par le jeu** : `titleScreen` prend `logoWidth`, `logoCenter`,
+  `logoTop` et `buttonsTop`, en unités de la scène de 640 x 400 ([Titre et générique](FR-Creer-Titre-Et-Generique)). Un
+  logo bordé de vide transparent pour le placer peut perdre cette bordure.
+- **Voyager à pied sur la carte** : `vehicle: 'walk'` sur un lieu fait marcher le héros le long du trajet, avec ses
+  images `walk` ([Carte du monde](FR-Creer-Carte-Du-Monde)).
+- **Une carte sans épingles, ou avec de petits points** : `map.pins: 'hidden' | 'dots'`, pour une carte dont l'image
+  dessine déjà ses lieux ([Carte du monde](FR-Creer-Carte-Du-Monde#bare-pins)). Par défaut, `'faces'`, rien ne change.
+- **Le `frame` d'une région est dessiné**, tracé sur l'image du parent une fois la région ouverte
+  ([Carte du monde](FR-Creer-Carte-Du-Monde#regions)). Retirez un cadre peint dans l'image du parent.
+- **Des images par langue** : `i18n.images` dans `game.ts` donne, pour un id d'image, l'image que chaque langue dessine
+  à sa place ([Traductions](FR-Creer-Traductions#i18n-images)).
+- **Une fin qui déroule le générique, montre le titre et laisse le monde continuer** : `{ end: true }` prend
+  `credits`, `title` et `keepPlaying` ([Titre et générique](FR-Creer-Titre-Et-Generique#end-of-chapter)). Avec
+  `keepPlaying`, la fin est toujours atteinte et sauvegardée, mais un chargement remet le joueur dans le monde après
+  elle. Un simple `{ end: true }` ne change pas.
+- **Le titre et la description de la page par langue** : `site.json` prend `i18n`, le `title`, le `shortName` et la
+  `description` dans les autres langues du jeu ([Organisation d'un projet](FR-Creer-Organisation-Projet#site-json)).
+
+**Pour le TypeScript d'un projet**, des ajouts seulement : `quest-n-click/player` exporte les types `SiteText`,
+`SiteTexts` et `EndShow` ; `Presenter.end` prend un `EndShow` facultatif, et `GameState` un `keepPlaying` facultatif.
+
+**Corrigé** : le nom d'une chose affiché au survol reste dans la scène près de son bord gauche ou droit, et la carte ne
+montre une région enfant qu'une fois un lieu débloqué en elle, ou plus bas (elle proposait une région vide dès le
+début).
+
+**Les versions suivies** changent : à partir de la 4.7.0, seule la dernière mineure reçoit des correctifs, ceux de
+sécurité compris ; la 4.6 n'en reçoit aucun, il faut donc mettre à jour. Les durées promises avant gardent leurs dates
+([Stabilité et support](FR-Demarrer-Stabilite#versions)).
+
+**Pour les mainteneurs**, les commandes de release réessaient les étapes réseau de git et indiquent la suite après un
+échec, et `prepare` fait suivre au moteur des verrous versionnés une nouvelle mineure. **Pour les contributeurs**,
+l'ensemble de mutation `routes` est bloquant, le job `external-consumer` de la CI ne demande aucune machine quand le
+plan l'épargne, et le cliquet de couverture est strict sur chaque pull request (`npx tsx tools/coverage-ratchet.ts
+--write` relève les planchers qu'il nomme).
+
+---
+
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/install.upgrade-notes-4-7.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.upgrade-notes-4-7%20(fr%2C%204.7.0))

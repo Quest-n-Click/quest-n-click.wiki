@@ -22,7 +22,7 @@ portable ; chaque section suivante donne sa propre date.
 npm run bench -- --rooms=40 --players=3 --items=30 --flags=100 --npcs=5 --scripts=10 --topics=40 --max=200000
 ```
 
-Cette commande génère un jeu de cette taille ([`src/engine/tools/stress.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/src/engine/tools/stress.ts)) et
+Cette commande génère un jeu de cette taille ([`src/engine/tools/stress.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/src/engine/tools/stress.ts)) et
 chronomètre chaque outil dessus : validate, solve (global et par chapitre, simple et avec la réduction d'ordre partiel),
 le rapport de contenu, les graphes du monde et des énigmes, l'extraction et la traduction des textes, une migration de
 sauvegarde. Le jeu est une chaîne : l'objet de chaque lieu ouvre le verrou du suivant, les personnages jouables se
@@ -32,7 +32,7 @@ sauvegarde artificielles mènent à la version courante, un checkpoint avec obje
 invariants surveillent le premier objet. Pas d'images : les layouts sont des rectangles. Une version à dix lieux tourne
 dans `tests/bench.test.ts`.
 
-Les autres modes de [`tools/bench.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/tools/bench.ts) :
+Les autres modes de [`tools/bench.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/tools/bench.ts) :
 
 | Option | Ce qu'elle ajoute |
 |---|---|
@@ -48,7 +48,7 @@ La matrice de preuve de la 4.1.13 a sa propre commande, lancée la nuit, jamais 
 npm run prove:matrix -- --only=c11,o21 --time=600 --max=10000000 --mem=4096 --json=matrix.json
 ```
 
-Elle prouve chacune des douze instances de [PROOF-MATRIX.md](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/docs/dev/PROOF-MATRIX.md) dans son propre processus,
+Elle prouve chacune des douze instances de [PROOF-MATRIX.md](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/docs/dev/PROOF-MATRIX.md) dans son propre processus,
 sous les budgets publiés, affiche une ligne par instance et ne sort en 1 que sur un verdict faux (`proved` là où un
 softlock est attendu, ou l'inverse, ou une erreur de recherche) ; une instance hors budget est `unknown` (tronquée),
 jamais `proved`. `--representation=objects|compact`, `--checkpoint-dir=<dir>` et `--workers=N` sont transmis au solveur.
@@ -89,7 +89,7 @@ horloges, ses promeneurs, ses flags « regardé » et ses babioles, atteignait l
 sans finir.
 
 La v2.1 demande au graphe des énigmes ce qui peut encore changer l'issue (`liveness` dans
-[`src/engine/tools/puzzle.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/src/engine/tools/puzzle.ts)) : les lieux, les lieux de la carte, les joueurs, la fin
+[`src/engine/tools/puzzle.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/src/engine/tools/puzzle.ts)) : les lieux, les lieux de la carte, les joueurs, la fin
 et les objectifs de chapitre sont vivants ; une action est vivante quand un de ses effets atteint quelque chose de
 vivant ; une chose (objet, flag, accessoire, position d'un personnage, événement) est vivante quand une action vivante
 la lit. Le reste sort de l'état et des actions essayées : un flag que seul son poseur lit (un marqueur « regardé »), une
@@ -167,7 +167,7 @@ Deux actions qui touchent des choses différentes commutent : prendre la corde p
 mène au même état. Le solveur fusionne déjà les états (un hash) ; ce qu'il payait encore, ce sont les ordres entre les
 deux : k ramassages indépendants avant une porte font 2^k états quand la recherche ne peut pas finir (la preuve d'une
 impasse, une recherche tronquée). `npm run solve -- --por=sleep|stubborn`
-([`src/engine/tools/por.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/src/engine/tools/por.ts)) utilise ce que le moteur a noté pendant chaque action (ce
+([`src/engine/tools/por.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/src/engine/tools/por.ts)) utilise ce que le moteur a noté pendant chaque action (ce
 qu'elle a lu, ce qu'elle a changé, dans les dimensions de l'état) et, pour les actions qu'une condition retient encore,
 ce que le graphe des énigmes dit qu'elles exigent :
 
@@ -454,7 +454,7 @@ personnages : voir [Après `v33-mobility`](#v33-mobility).
 
 ### 3.3.1 : les abstractions auditées (5 octobre 2026)
 
-`npm run solve -- --audit-abstractions` ([`src/engine/tools/audit.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/src/engine/tools/audit.ts)) prouve le jeu
+`npm run solve -- --audit-abstractions` ([`src/engine/tools/audit.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/src/engine/tools/audit.ts)) prouve le jeu
 sélectionné deux fois : avec les abstractions, chaque saut de la mémoire lancé quand même et comparé, et avec toutes
 coupées. Il échoue (sortie 1) sur toute différence de verdict, d'invariants cassés, d'existence de softlocks, ou de
 flags, lieux et emplacements atteints ; il dit `partial` (sortie 2) quand la recherche explicite ne tient pas dans le
@@ -523,7 +523,7 @@ le bruit d'un portable.
 
 ### 3.5 : les workers de preuve (5 octobre 2026)
 
-`npm run solve -- --prove --workers=N` ([`src/engine/tools/solve-pool.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/src/engine/tools/solve-pool.ts)) : la
+`npm run solve -- --prove --workers=N` ([`src/engine/tools/solve-pool.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/src/engine/tools/solve-pool.ts)) : la
 recherche prend un lot de nœuds dans sa frontière (64 par défaut, les meilleurs d'abord, `--batch`), chaque nœud part
 vers le worker libre, et les expansions reviennent être fusionnées dans l'ordre du lot. Une expansion ne lit rien de la
 recherche (ni `seen`, ni la frontière) : ce sont les essais du nœud joués sur le moteur, construits depuis le jeu et les
@@ -693,7 +693,7 @@ désignait), et compter le trafic entre workers.
 
 ### 4.1.13 : la matrice de preuve, un stockage compact, des points de reprise (7 octobre 2026)
 
-[`docs/dev/PROOF-MATRIX.md`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/docs/dev/PROOF-MATRIX.md) fixe la classe de jeux sur laquelle le solveur est mesuré,
+[`docs/dev/PROOF-MATRIX.md`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/docs/dev/PROOF-MATRIX.md) fixe la classe de jeux sur laquelle le solveur est mesuré,
 avant tout code de la 4.1.13 : douze jeux générés (`matrixGame`, `tests/gen/random-game.ts`) de 20 à 40 lieux et trois
 personnages jouables, six contraints et six ouverts, avec des énigmes de clés croisées, des dialogues, un script et un
 événement par zone, des babioles libres et un four. Budget par instance : 10 000 000 d'états, 10 minutes sur le Mac du
@@ -763,9 +763,9 @@ symbolique (BDD, SAT/SMT, CEGAR) n'a pas été essayé.
 
 - [Ce que prouve le solveur](FR-Creer-Ce-Que-Prouve-Le-Solveur), [Options du solveur](FR-Creer-Options-Du-Solveur),
   [Quels tests tournent quand](FR-Contribuer-Quels-Tests-Tournent-Quand) (les tests lourds de la nuit, le corpus, la matrice de preuve).
-- [`tools/bench.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/tools/bench.ts), [`tools/prove-matrix.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/tools/prove-matrix.ts),
-  [`docs/dev/PROOF-MATRIX.md`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/docs/dev/PROOF-MATRIX.md), [`docs/dev/PROOF-PROFILE.md`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/docs/dev/PROOF-PROFILE.md).
+- [`tools/bench.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/tools/bench.ts), [`tools/prove-matrix.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/tools/prove-matrix.ts),
+  [`docs/dev/PROOF-MATRIX.md`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/docs/dev/PROOF-MATRIX.md), [`docs/dev/PROOF-PROFILE.md`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/docs/dev/PROOF-PROFILE.md).
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/contribute.benchmarks.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.benchmarks%20(fr%2C%204.6.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/contribute.benchmarks.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.benchmarks%20(fr%2C%204.7.0))

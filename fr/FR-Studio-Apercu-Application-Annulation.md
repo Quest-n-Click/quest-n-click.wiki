@@ -29,7 +29,7 @@ Le Studio doit changer ces fichiers sans les casser et sans cacher ce qu'il chan
   et les erreurs, et rien n'est écrit. Les textes sont gardés aussi. Une modification qui casserait la syntaxe du
   fichier est refusée (500) avant cela.
 - **Une opération, tout ou rien.** Chaque écriture est une opération du journal du jeu
-  ([`studio-server/src/ops/journal.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/studio-server/src/ops/journal.ts), rangé dans `.cache/studio-journal/`) :
+  ([`studio-server/src/ops/journal.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/studio-server/src/ops/journal.ts), rangé dans `.cache/studio-journal/`) :
   tous les fichiers qu'elle touche sont écrits ensemble ou pas du tout, durablement (fsync) ; une opération
   interrompue par un crash est terminée à la réouverture du Studio. Ajouter un accessoire écrit le lieu et son layout
   en une seule opération, annulée en une fois. Les écritures passent une par une.
@@ -40,11 +40,11 @@ Le Studio doit changer ces fichiers sans les casser et sans cacher ce qu'il chan
   textes, valeurs, layouts, voix. Une annulation est elle-même une nouvelle opération (chaque fichier remis à son
   contenu d'avant), jamais une réécriture de l'historique. Elle refuse (409) quand le fichier a changé depuis.
 
-> **Garantie** · `dry-run-writes-nothing` · référencée · exécutée sur `95341b04ba59` · portée relue
+> **Garantie** · `dry-run-writes-nothing` · référencée · exécutée sur `e8fa47dbbba4` · portée relue
 > Un aperçu n'écrit rien ; une écriture appliquée entre dans l'historique d'annulation, et peut être annulée et
 > rétablie.
 
-> **Garantie** · `edit-taken-back` · référencée · exécutée sur `95341b04ba59` · portée relue
+> **Garantie** · `edit-taken-back` · référencée · exécutée sur `e8fa47dbbba4` · portée relue
 > Une modification qui ajouterait une erreur de validation est refusée (422) sans rien écrire, et une annulation
 > refuse un fichier qui a changé depuis l'écriture.
 
@@ -82,10 +82,10 @@ Le Studio doit changer ces fichiers sans les casser et sans cacher ce qu'il chan
 
 - Le journal et la garde sont arrivés avec la 4.2.1 (`CHANGELOG.md`, 4.2.1) ; le Studio hébergé utilise le même
   journal, avec une annulation par membre ([Concepts](FR-Equipe-Concepts)).
-- Sources : [`studio-server/src/ops/core.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/studio-server/src/ops/core.ts),
-  [`studio-server/src/ops/undo.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/studio-server/src/ops/undo.ts), [`src/studio/structured.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/src/studio/structured.ts).
+- Sources : [`studio-server/src/ops/core.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/studio-server/src/ops/core.ts),
+  [`studio-server/src/ops/undo.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/studio-server/src/ops/undo.ts), [`src/studio/structured.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/src/studio/structured.ts).
 - Où on s'en sert : [Modifier une salle](FR-Studio-Modifier-Une-Salle), [Langue et objectifs](FR-Studio-Langue-Et-Objectifs).
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/studio.preview-apply.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.preview-apply%20(fr%2C%204.6.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/studio.preview-apply.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.preview-apply%20(fr%2C%204.7.0))

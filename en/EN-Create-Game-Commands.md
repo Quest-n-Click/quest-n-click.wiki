@@ -1,6 +1,6 @@
 # Game commands
 
-> [Français](FR-Creer-Commandes-Du-Jeu) · Reference · Published, reviewed by a person · Applies from: 4.3.0
+> [Français](FR-Creer-Commandes-Du-Jeu) · Reference · Published, partly reviewed by a person · Applies from: 4.3.0
 
 The commands a rule, a topic, a script or a listener runs, grouped by what they do. Every command is data: a plain
 string, or an object whose key names the command. The generated [DSL reference](EN-Create-DSL-Reference) gives each command's
@@ -18,7 +18,7 @@ exact shape, field by field; this page says what each does and when to use it.
 
 A command list (`do`, `then`, `onEnter`…) runs in order, each command waiting for the previous one to finish. A single
 command written as plain text makes the hero speak: `'There. A step up.'`. The catalogue of commands is
-[`src/engine/core/cmds.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/src/engine/core/cmds.ts) (`CMD_KEYS`): it says which commands change the game's
+[`src/engine/core/cmds.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/src/engine/core/cmds.ts) (`CMD_KEYS`): it says which commands change the game's
 state (what the solver and the saves care about) and which only show something. A key it does not know is refused by
 the validator.
 
@@ -128,6 +128,7 @@ In schema 3 each of `once`, `nth`, `cycle` and `random` needs a stable `id`: its
 | `{ hint: true }` | Give the current hint (same as talking to the hint item). |
 | `{ ending: true, after?: […] }` | The sealed ending (`GameDef.ending`): scratch ticket, confetti, then `after`, then the final card. `{ reveal: true }` is the old name, still accepted ([the sealed ending](EN-Create-Sealed-Ending)). |
 | `{ end: true }` | End of game. |
+| `{ end: true, credits: true, title: true, keepPlaying: true }` | The end of a chapter (4.7.0): the credits roll (`GameDef.credits`), then the title screen. With `keepPlaying`, Continue goes back into the world after the end, rooms, scripts and sequences running ([Title and credits](EN-Create-Title-And-Credits#end-of-chapter)). |
 
 > **Limit** · `custom-for-the-rest`
 > What none of these commands does needs a custom command, written in TypeScript with its declared effects
@@ -138,10 +139,10 @@ In schema 3 each of `once`, `nth`, `cycle` and `random` needs a stable `id`: its
 ## Related identifiers
 
 - Every command's exact shape: [the DSL reference](EN-Create-DSL-Reference). The types: `Cmd` in
-  [`src/engine/core/types/content.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/src/engine/core/types/content.ts).
+  [`src/engine/core/types/content.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/src/engine/core/types/content.ts).
 - [Reactions](EN-Create-Reactions), [conditions](EN-Create-Conditions),
   [scripts and events](EN-Create-Scripts-Events).
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.commands.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.commands%20(en%2C%204.6.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.commands.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.commands%20(en%2C%204.7.0))

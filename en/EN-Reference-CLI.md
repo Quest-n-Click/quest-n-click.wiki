@@ -107,7 +107,7 @@ The engine's tools for a game project that installed the package (3.9; called `w
 
 - Package: `@quest-n-click/engine`.
 - Where: in a created project's folder (`npx quest-n-click <command>`, or through the project's npm scripts). The project is the working folder (`WEB_SCUMM_PROJECT` is set to it for every tool): it holds `game/`, `public/`, `dist/` and `.cache/`; the engine in `node_modules/@quest-n-click/engine` is read, never written.
-- Source: [`cli/quest-n-click.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/cli/quest-n-click.mjs), [`tools/speedrun/verify.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/tools/speedrun/verify.ts).
+- Source: [`cli/quest-n-click.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/cli/quest-n-click.mjs), [`tools/speedrun/verify.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/tools/speedrun/verify.ts).
 
 <a name="quest-n-click-help"></a>
 
@@ -373,7 +373,7 @@ The package `@quest-n-click/create` depends on the engine of the same version an
 
 - Package: `@quest-n-click/create`.
 - Where: anywhere: the new project's folder is created where you run it (`npm init @quest-n-click my-game`).
-- Source: [`cli/create.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/cli/create.mjs).
+- Source: [`cli/create.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/cli/create.mjs).
 
 <a name="create-usage"></a>
 
@@ -401,7 +401,7 @@ The reference Reality Bridge on its own (4.1.1; its store commands 4.1.10), for 
 
 - Package: `@quest-n-click/bridge`.
 - Where: on the machine that runs the Bridge, in the folder that holds its directory (`--dir`, default `.cache/bridge`). In the engine repository, `npm run bridge -- <command>`; in a project, `npx quest-n-click bridge <command>`, or the standalone package for a built game.
-- Source: [`bridge/src/cli.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/bridge/src/cli.ts), [`bridge/src/cli-store.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/bridge/src/cli-store.ts).
+- Source: [`bridge/src/cli.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/bridge/src/cli.ts), [`bridge/src/cli-store.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/bridge/src/cli-store.ts).
 
 <a name="bridge-init"></a>
 
@@ -598,7 +598,7 @@ One connector of the world outside, as its own process (4.1.9, experimental). In
 
 - Package: `@quest-n-click/connectors`.
 - Where: on a machine beside the Bridge, in the folder of its configuration file (the paths in it are relative to that file). From the engine repository: `npm run connector -- <id> --config <file.json>`.
-- Source: [`connectors/src/run.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/connectors/src/run.ts), [`connectors/src/registry.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/connectors/src/registry.ts).
+- Source: [`connectors/src/run.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/connectors/src/run.ts), [`connectors/src/registry.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/connectors/src/registry.ts).
 
 | Option | Means |
 |---|---|
@@ -651,7 +651,7 @@ The Studio Server (4.2.1): one game, several people, online. The command runs th
 
 - Package: `@quest-n-click/studio-server`.
 - Where: on the Studio Server's machine (a Clever Cloud app, or yours), beside the engine of the same version (`npm install quest-n-click-<v>.tgz quest-n-click-studio-server-<v>.tgz`); in the engine repository, `npm run studio-server -- <command>`. `login` and `token` run on your own machine.
-- Source: [`studio-server/src/server/main.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/studio-server/src/server/main.ts), [`studio-server/src/ops/backup-bucket.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/studio-server/src/ops/backup-bucket.ts).
+- Source: [`studio-server/src/server/main.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/studio-server/src/server/main.ts), [`studio-server/src/ops/backup-bucket.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/studio-server/src/ops/backup-bucket.ts).
 
 <a name="studio-server-serve"></a>
 
@@ -815,7 +815,7 @@ The Studio Server's processing worker (4.2.1, ADR 0028): it runs the game's code
 
 - Package: `@quest-n-click/studio-server`.
 - Where: on its own machine (a separate Clever Cloud app), with no secret of the platform; in the engine repository, `npm run studio-worker`.
-- Source: [`studio-server/src/worker/main.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/studio-server/src/worker/main.ts).
+- Source: [`studio-server/src/worker/main.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/studio-server/src/worker/main.ts).
 
 <a name="studio-worker-usage"></a>
 
@@ -835,4 +835,4 @@ Usage: `quest-n-click-studio-worker`
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/reference.cli.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20reference.cli%20(en%2C%204.6.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/reference.cli.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20reference.cli%20(en%2C%204.7.0))

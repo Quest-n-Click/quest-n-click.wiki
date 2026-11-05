@@ -148,10 +148,10 @@ l’étape 2 dans un nouvel add-on, avec la version précédente : [Limites du r
 
 ## Références
 
-- Les migrations : [`studio-server/migrations/`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/studio-server/migrations/0012.up.sql) (un `NNNN.up.sql` et un
-  `NNNN.down.sql` par étape) ; leur exécuteur : [`bridge/src/migrations.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/bridge/src/migrations.ts).
-- [Redéploiements](FR-Clever-Redeploiements), [Sauvegardes](FR-Clever-Sauvegardes), [`CHANGELOG.md`](https://github.com/Quest-n-Click/quest-n-click/blob/95341b04ba5991ace3b1a885e31250bc080fdb21/CHANGELOG.md).
+- Les migrations : [`studio-server/migrations/`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/studio-server/migrations/0012.up.sql) (un `NNNN.up.sql` et un
+  `NNNN.down.sql` par étape) ; leur exécuteur : [`bridge/src/migrations.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/bridge/src/migrations.ts).
+- [Redéploiements](FR-Clever-Redeploiements), [Sauvegardes](FR-Clever-Sauvegardes), [`CHANGELOG.md`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/CHANGELOG.md).
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/clever.upgrade-server.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20clever.upgrade-server%20(fr%2C%204.6.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/clever.upgrade-server.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20clever.upgrade-server%20(fr%2C%204.7.0))
