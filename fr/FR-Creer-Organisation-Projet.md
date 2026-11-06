@@ -24,12 +24,12 @@ le dépôt du moteur », c'est de cette différence qu'il s'agit.
 
 ## Un projet créé
 
-`quest-n-click create <dossier> ["Titre"] [--engine=<spec npm>]` ([`cli/create.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/cli/create.mjs)) refuse un
+`quest-n-click create <dossier> ["Titre"] [--engine=<spec npm>]` ([`cli/create.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/cli/create.mjs)) refuse un
 dossier qui existe et n'est pas vide, puis écrit :
 
 | Chemin | Contenu |
 |---|---|
-| `game/` | le jeu modèle ([`games/_template`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/games/_template)), `__ID__` et `__TITLE__` remplacés, son `tests/` compris : `game/tests/game.test.ts` vérifie que le jeu se termine depuis une nouvelle partie et qu'une sauvegarde se relit telle qu'écrite (`npm test`) |
+| `game/` | le jeu modèle ([`games/_template`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/games/_template)), `__ID__` et `__TITLE__` remplacés, son `tests/` compris : `game/tests/game.test.ts` vérifie que le jeu se termine depuis une nouvelle partie et qu'une sauvegarde se relit telle qu'écrite (`npm test`) |
 | `game/provenance.json` | une entrée qui déclare chaque image comme provisoire, dessinée à partir de formes : une release la refuse tant que chaque fichier n'est pas remplacé et relu (`npx quest-n-click provenance --lock`) |
 | `public/` | les icônes de la page, son image d'aperçu (`og.png`) et la police complète sur laquelle le moteur se replie ; `public/assets/` est écrit par `npm run assets`, jamais commité |
 | `package.json` | `"config": { "game": "<id>" }`, la dépendance au moteur (`^<version>`, ou `--engine`), `vitest` en dépendance de développement (la version du moteur), et les scripts ci-dessous |
@@ -115,7 +115,7 @@ les `minigames` du jeu, ses `extraImages` (images à préparer même si aucun co
 
 Le `package.json` d'un projet créé a neuf scripts. Chacun, sauf `npm test`, appelle la commande du moteur,
 `quest-n-click`, avec le dossier du projet comme dossier de travail
-([`cli/quest-n-click.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/cli/quest-n-click.mjs)) ; `npm test` lance vitest sur `game/tests` :
+([`cli/quest-n-click.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/cli/quest-n-click.mjs)) ; `npm test` lance vitest sur `game/tests` :
 
 | Dans le projet créé | Lance | Dans le dépôt du moteur |
 |---|---|---|
@@ -217,4 +217,4 @@ Les ids de verbes sont libres (les `verbs` du jeu) ; quatre ont un sens pour le 
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.project-layout.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.project-layout%20(fr%2C%204.7.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.project-layout.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.project-layout%20(fr%2C%204.7.1))

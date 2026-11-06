@@ -25,7 +25,7 @@ and opens again; and the old `notes.json` notes brought in as comments.
 ## Context and versions
 
 A hosted Studio (the Studio Server), from 4.2.3. The local Studio has notes (`notes.json`), not comments. The code is
-[`studio-server/src/server/comments.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/studio-server/src/server/comments.ts).
+[`studio-server/src/server/comments.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/studio-server/src/server/comments.ts).
 
 <a name="prerequisites"></a>
 
@@ -98,7 +98,7 @@ Each comment has `id`, `anchor` (`''` for the game), `rev` (the revision it was 
 - **Kept by the Studio**: in its database and in its backups, never in a game file; no game file is written, so a
   comment needs no span and is never refused with a 423.
 
-> **Guarantee** · `comment-author-edits` · referenced · executed on `e8fa47dbbba4` · scope reviewed
+> **Guarantee** · `comment-author-edits` · referenced · executed on `85346d670dff` · scope reviewed
 > Only its author changes a comment's text; a thread is resolved as a whole; a reviewer resolves their own threads
 > only.
 
@@ -144,8 +144,8 @@ A thread resolved by mistake is opened again. A text is corrected by its author.
 
 - [Roles and actions](EN-Team-Roles#matrix-comments).
 - [The local Studio's notes](EN-Studio-Notes).
-- [`tests/studio-comments.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/tests/studio-comments.test.ts).
+- [`tests/studio-comments.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/tests/studio-comments.test.ts).
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/team.comments.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20team.comments%20(en%2C%204.7.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/team.comments.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20team.comments%20(en%2C%204.7.1))

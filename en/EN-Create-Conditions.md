@@ -33,7 +33,7 @@ objectives and checkpoints' goals all take one. Each condition's exact shape is 
 | `{ actorIn: ['grandpa', 'house'] }` | the moving character is in that room ([moving characters](EN-Create-Moving-Characters)). |
 | `{ player: 'laverne' }` | this character is the one the player controls now ([heroes](EN-Create-Heroes)). |
 
-The code is [`src/engine/core/cond.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/src/engine/core/cond.ts). The Studio's rule explainer shows which part
+The code is [`src/engine/core/cond.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/src/engine/core/cond.ts). The Studio's rule explainer shows which part
 of a condition fails, and why ([rule explainer](EN-Studio-Rule-Explainer)).
 
 ```room-example
@@ -72,7 +72,7 @@ of a condition fails, and why ([rule explainer](EN-Studio-Rule-Explainer)).
 
 `{ seen: key }` reads the save's record of what happened once: a heard topic, a fired `once` listener, a picked
 `once` option. In a schema 3 game the keys are made from the stable ids
-([`src/engine/core/keys.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/src/engine/core/keys.ts)):
+([`src/engine/core/keys.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/src/engine/core/keys.ts)):
 
 | Thing | Key in schema 3 | Key without ids (schema 2) |
 |---|---|---|
@@ -102,10 +102,10 @@ reports a condition that can never be true (`cond-never-true`).
 
 ## Related identifiers
 
-- `Cond` in [`src/engine/core/types/content.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/src/engine/core/types/content.ts); `check` and `explainCond` in
+- `Cond` in [`src/engine/core/types/content.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/src/engine/core/types/content.ts); `check` and `explainCond` in
   `cond.ts`.
 - [Reactions](EN-Create-Reactions), [commands](EN-Create-Game-Commands), [the DSL reference](EN-Create-DSL-Reference).
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.conditions.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.conditions%20(en%2C%204.7.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.conditions.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.conditions%20(en%2C%204.7.1))

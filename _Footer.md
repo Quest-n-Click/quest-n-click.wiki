@@ -1,4 +1,4 @@
-Generated publication · publication générée — current documentation · documentation courante: quest'n'click 4.7.0 r1, documentation revision · révision de la documentation `e8fa47dbbba4c82524857edcad642f21f54f84f1`.
+Generated publication · publication générée — current documentation · documentation courante: quest'n'click 4.7.1 r1, documentation revision · révision de la documentation `85346d670dff4b6c686e507f78533ff95a07f28b`.
 Latest documentation · dernière documentation: https://quest-n-click.cleverapps.io/docs · https://quest-n-click.cleverapps.io/fr/docs; earlier versions · versions précédentes: each release's `quest-n-click-docs-<version>.tar.gz` · l'archive `quest-n-click-docs-<version>.tar.gz` de chaque release, https://github.com/Quest-n-Click/quest-n-click/releases
 An edit made in this wiki is overwritten at the next publication · une modification faite dans ce wiki est écrasée à la publication suivante.
 [Edit the source · Modifier la source](https://github.com/Quest-n-Click/quest-n-click/tree/main/wiki) · [Report an error · Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20)

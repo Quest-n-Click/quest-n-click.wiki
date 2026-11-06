@@ -27,7 +27,7 @@ ou « no visible change » quand aucun pixel n'a bougé. Les PNG restent sur le 
 
 Le Studio local seulement (`npm run studio`, dépôt du moteur ou projet créé), depuis la 4.4.0.
 
-> **Garantie** · `captures-local-only` · référencée · exécutée sur `e8fa47dbbba4` · portée relue
+> **Garantie** · `captures-local-only` · référencée · exécutée sur `85346d670dff` · portée relue
 > Un Studio hébergé (il fait tourner le jeu dans un worker, qui n'a pas de navigateur) répond aux captures du diff par
 > `{ unavailable: true }` au lieu de captures.
 
@@ -118,10 +118,10 @@ Des PNG sous `.cache/studio/<jeu>-diff-<de>-<à>/` ; rien dans le jeu.
 
 ## Références
 
-- [`studio-server/src/ops/diff-captures.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/studio-server/src/ops/diff-captures.ts),
-  [`tools/studio/diff-rooms.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/tools/studio/diff-rooms.ts), [`src/studio/diff-captures-view.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/src/studio/diff-captures-view.ts).
+- [`studio-server/src/ops/diff-captures.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/studio-server/src/ops/diff-captures.ts),
+  [`tools/studio/diff-rooms.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/tools/studio/diff-rooms.ts), [`src/studio/diff-captures-view.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/src/studio/diff-captures-view.ts).
 - La route `GET diff/<from>..<to>/captures` : [API du Studio](FR-Studio-API).
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/studio.captures.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.captures%20(fr%2C%204.7.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/studio.captures.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.captures%20(fr%2C%204.7.1))

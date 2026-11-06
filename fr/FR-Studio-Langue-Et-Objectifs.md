@@ -51,7 +51,7 @@ Dans le navigateur, sur l'onglet Language. `npm run ir` se lance dans le dépôt
 
 <!-- step: edit -->
 2. **Edit** sur un objectif, ou **+ objective**. Le formulaire est généré depuis le schéma d'un objectif
-   ([`src/studio/forms-gen.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/src/studio/forms-gen.ts)) : chaque champ avec sa description, l'id du parent
+   ([`src/studio/forms-gen.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/src/studio/forms-gen.ts)) : chaque champ avec sa description, l'id du parent
    avec les objectifs du jeu en suggestions, la condition avec l'éditeur du DSL. Un problème est nommé par fichier, id
    et champ avant tout envoi.
 
@@ -107,9 +107,9 @@ Undo dans l'en-tête, pendant la session ; sinon git.
 
 ## Références
 
-- [`src/studio/ir-tab.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/src/studio/ir-tab.ts), [`src/studio/forms-gen.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/src/studio/forms-gen.ts), [`tools/ir.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/tools/ir.ts).
+- [`src/studio/ir-tab.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/src/studio/ir-tab.ts), [`src/studio/forms-gen.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/src/studio/forms-gen.ts), [`tools/ir.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/tools/ir.ts).
 - [Formats de fichiers](FR-Moteur-Formats-De-Fichiers), [Référence du DSL](FR-Creer-Reference-DSL).
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/studio.language-objectives.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.language-objectives%20(fr%2C%204.7.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/studio.language-objectives.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.language-objectives%20(fr%2C%204.7.1))

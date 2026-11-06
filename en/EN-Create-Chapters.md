@@ -141,7 +141,7 @@ checks it; the guide is [Speedrun for authors](EN-Create-Speedrun).
   the advice to write `done` as a condition that stays true.
 
 Why objectives are their own primitive (a checkpoint is a place to start from, a flag says a fact, neither says that a
-player finished something) and when the engine completes them is [ADR 0014](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/docs/dev/adr/0014-objectives.md).
+player finished something) and when the engine completes them is [ADR 0014](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/docs/dev/adr/0014-objectives.md).
 
 <a name="related"></a>
 
@@ -154,4 +154,4 @@ player finished something) and when the engine completes them is [ADR 0014](http
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.chapters.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.chapters%20(en%2C%204.7.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.chapters.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.chapters%20(en%2C%204.7.1))

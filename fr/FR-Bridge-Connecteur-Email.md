@@ -167,7 +167,7 @@ dépôt du moteur, `npx quest-n-click-connector email …` avec le paquet `quest
   signalé (`\Flagged`) et gardé pour l’opérateur. Un message refusé pour une raison passagère (le Bridge absent ou
   occupé, un quota) reste non lu et est relu au relevé suivant.
 
-> **Garantie** · `bridge-email-unseen-when-away` · référencée · exécutée sur `e8fa47dbbba4` · portée relue
+> **Garantie** · `bridge-email-unseen-when-away` · référencée · exécutée sur `85346d670dff` · portée relue
 > Un message dont le signal n’a pas pu atteindre le Bridge (Bridge absent) reste non lu et est relu par un relevé
 > suivant ; un message refusé pour de bon est signalé.
 
@@ -233,11 +233,11 @@ La section `email` :
 
 ## Références
 
-- Le code : [`connectors/src/email/connector.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/connectors/src/email/connector.ts),
-  [`imap.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/connectors/src/email/imap.ts), [`mime.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/connectors/src/email/mime.ts).
-- Le modèle de menace : [`docs/dev/threat-models/email.md`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/docs/dev/threat-models/email.md).
-- Testé par [`tests/connectors-email.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/tests/connectors-email.test.ts).
+- Le code : [`connectors/src/email/connector.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/connectors/src/email/connector.ts),
+  [`imap.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/connectors/src/email/imap.ts), [`mime.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/connectors/src/email/mime.ts).
+- Le modèle de menace : [`docs/dev/threat-models/email.md`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/docs/dev/threat-models/email.md).
+- Testé par [`tests/connectors-email.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/tests/connectors-email.test.ts).
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/bridge.connector-email.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20bridge.connector-email%20(fr%2C%204.7.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/bridge.connector-email.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20bridge.connector-email%20(fr%2C%204.7.1))

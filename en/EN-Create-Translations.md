@@ -98,7 +98,7 @@ reference file (refreshed at the same time):
 Rule of thumb: run `extract --lang xx` after every refactor, before translating anything new, and commit the reference
 file with the translations.
 
-> **Guarantee** · `i18n-moved-texts` · referenced · executed on `e8fa47dbbba4` · scope reviewed
+> **Guarantee** · `i18n-moved-texts` · referenced · executed on `85346d670dff` · scope reviewed
 > `extract --lang` keeps the translation of a text that moved, parks the one that disappeared under `_stale:`, and
 > brings it back with its translation when its path returns.
 
@@ -205,9 +205,9 @@ goes to `_stale:`, never deleted.
 
 ## References
 
-- [`tools/i18n.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/tools/i18n.ts), [`src/engine/tools/i18n.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/src/engine/tools/i18n.ts) (`textPaths`, `mergeLocale`, `localeStatus`, `switchesKept`), [`src/engine/boot.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/src/engine/boot.ts) (`pickLanguage`)
+- [`tools/i18n.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/tools/i18n.ts), [`src/engine/tools/i18n.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/src/engine/tools/i18n.ts) (`textPaths`, `mergeLocale`, `localeStatus`, `switchesKept`), [`src/engine/boot.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/src/engine/boot.ts) (`pickLanguage`)
 - [Voices](EN-Create-Voices), [Heroes](EN-Create-Heroes), [Languages, for the player](EN-Play-Languages)
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.translations.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.translations%20(en%2C%204.7.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.translations.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.translations%20(en%2C%204.7.1))

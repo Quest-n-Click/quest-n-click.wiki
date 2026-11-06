@@ -165,7 +165,7 @@ look: { grandma: 'Grandma. Dust makes {form?knight=him|witch=her|robot=it} sneez
   branches over the intro's choice, but `npm run solve` stops at the first winning path; `npm run solve -- --prove`
   checks every hero. Saves keep the flag; checkpoints take it in `flags`.
 
-> **Guarantee** · `hero-choice-save-keeps-hero` · referenced · executed on `e8fa47dbbba4` · scope reviewed
+> **Guarantee** · `hero-choice-save-keeps-hero` · referenced · executed on `85346d670dff` · scope reviewed
 > A save keeps the hero: the flag that chose it is in the saved state, so a game loaded in a new engine shows the same
 > hero, with its name. Limit: the test loads a save of the heroes fixture (`tests/fixtures/heroes.ts`) in the same
 > engine version; what a save does across an engine upgrade is in [State and saves](EN-Create-State-And-Saves).
@@ -310,8 +310,8 @@ a switch is filled only where a text is shown to the player (not in names, verbs
 > Nothing switches the hero mid-game in the player's interface: the choice is made in the intro. A command can set the
 > flag again later, and the variant then follows, but no screen offers it.
 
-The design record: [ADR 0022](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/docs/dev/adr/0022-hero-choice.md), decision D49 in
-[`docs/dev/DECISIONS.md`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/docs/dev/DECISIONS.md).
+The design record: [ADR 0022](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/docs/dev/adr/0022-hero-choice.md), decision D49 in
+[`docs/dev/DECISIONS.md`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/docs/dev/DECISIONS.md).
 
 <a name="what-you-learned"></a>
 
@@ -333,4 +333,4 @@ The design record: [ADR 0022](https://github.com/Quest-n-Click/quest-n-click/blo
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.heroes.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.heroes%20(en%2C%204.7.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.heroes.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.heroes%20(en%2C%204.7.1))

@@ -165,12 +165,12 @@ Comment la carte sert l'histoire : [concevoir les énigmes](FR-Creer-Concevoir-D
 
 ## Identifiants liés
 
-- `MapDef`, `MapRegion`, `PlaceDef` dans [`src/engine/core/types/game.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/src/engine/core/types/game.ts) ; les
-  règles du validateur dans [`src/engine/tools/validate/map.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/src/engine/tools/validate/map.ts).
+- `MapDef`, `MapRegion`, `PlaceDef` dans [`src/engine/core/types/game.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/src/engine/core/types/game.ts) ; les
+  règles du validateur dans [`src/engine/tools/validate/map.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/src/engine/tools/validate/map.ts).
 - `unlock`, `map` ([commandes](FR-Creer-Commandes-Du-Jeu#world)), `{ unlocked }` ([conditions](FR-Creer-Conditions)), les
   textes de la carte `ui.mapTitle`, `ui.mapBack`, `ui.world`, `ui.zoomIn`, `ui.arrival`. La vue carte du Studio :
   [carte du Studio](FR-Studio-Carte).
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.world-map.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.world-map%20(fr%2C%204.7.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.world-map.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.world-map%20(fr%2C%204.7.1))

@@ -4,7 +4,7 @@
 
 Comment une version de quest'n'click se fabrique, pour le mainteneur : un candidate run sur main, un tag signé qui le
 nomme, une release qui publie les fichiers de ce run sans rien reconstruire, puis une relecture. Les commandes sont
-`npm run ship -- …` ([`tools/release/ship.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/tools/release/ship.mjs)) ; chacune écrit son PID dans
+`npm run ship -- …` ([`tools/release/ship.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/tools/release/ship.mjs)) ; chacune écrit son PID dans
 `.cache/pids/ship-<commande>.pid` (`SHIP_PIDS` choisit le dossier) : pour en arrêter une, on arrête ce PID, pas un
 motif.
 
@@ -71,35 +71,68 @@ Elle refuse, avant d'écrire quoi que ce soit : une version qui n'est pas un `x.
 `package.json`, des changements non commités, une autre branche, un clone superficiel, un `main` qui n'est pas celui de
 l'organisation (en retard ou en avance, ou aucun remote ne nomme le dépôt de l'organisation), aucun fragment dans
 `changes/`, une nouvelle mineure dont la page de notes de mise à jour n'existe pas encore, un nom de release que les
-fichiers ne peuvent pas contenir tel quel (4.5.5, #348 : un nom avec `( ) [ ] " « » \` \ $ < > |`, que le lien de release
+fichiers ne peuvent pas contenir tel quel (4.5.5, #348 : un nom avec ``( ) [ ] " « » ` \ $ < > |``, que le lien de release
 du README, les guillemets du CHANGELOG ou la commande qu'elle affiche casseraient), une dernière fiche de passes sans
 son marqueur `<!-- field:begin -->` (le tableau qu'elle recopie commence là), et, sauf `--no-pr`, nulle
 part où pousser (votre fork : `origin` quand c'en est un, sinon le seul fork parmi les remotes ; le dépôt de
 l'organisation quand aucun fork n'est un remote, une branche, jamais `main`) ou un `gh` non connecté. Puis, sur la branche `release/<version>`, elle fait ce qu'une
-branche de release faisait à la main, dans cet ordre : la version (`npm version --no-git-tag-version`), la section du
-CHANGELOG et les entrées du LOG depuis les fragments (`npm run changes -- --assemble`, qui crée son `## Unreleased` et
-replie un `.log.md` seul), l'entrée de release du LOG, les consignations en attente des branches versées dans
-`wiki/translations.json` et `wiki/reviews.json` (`npm run wiki -- acks --fold` ; ce qui ne tient plus à son texte est
-affiché, et repris dans l'arrêt), la section des notes de mise à jour (en et fr), les pages de
+branche de release faisait à la main, dans cet ordre : la version (`npm version --no-git-tag-version`), les pairs
+engine des verrous (sur une nouvelle mineure, chaque verrou versionné prend le pair `@quest-n-click/engine` de son
+manifeste, et rien d'autre n'y bouge ; 4.7.0, #410 : le verrou du Studio Server de la 4.6.0 gardait `4.5.x`), la section du
+CHANGELOG et les entrées du LOG depuis les fragments (`npm run changes -- --assemble --version=<version>`, qui crée son
+`## Unreleased`, replie un `.log.md` seul et écrit la version à la place de la marque `next` de chaque fragment),
+l'entrée de release du LOG, les consignations en attente des branches versées dans `wiki/translations.json` et
+`wiki/reviews.json` (`npm run wiki -- acks --fold` ; ce qui ne tient plus à son texte est affiché, et repris dans
+l'arrêt), la marque `next` écrite comme la version dans le wiki et les commentaires du code (4.7.1, #443), les
+enregistrements des paires et des garanties touchées reportés pour que rien ne reste à relire (étape `next mark`,
+`tools/next-mark.ts` ; [Conventions](FR-Contribuer-Conventions#next-mark)), la section des notes de mise à jour (en et fr ; une section déjà écrite à l'avance
+sous son ancre est gardée, jamais doublée, et les puces du CHANGELOG de la release vont dans un commentaire à sa fin
+pour son auteur, 4.7.0), les pages de
 transition, la sauvegarde de référence (listée dans `tests/fixtures/saves/index.json`), le run de référence, la fiche
-des passes et `passIssues`, la ligne de release actuelle du README (le résumé précédent gardé sous « Sur la … »), la
+des passes et `passIssues`, la ligne de release actuelle du README (à la place de la précédente, 4.7.0), la
 ligne de base de qualité ; un commit, les relectures humaines des docs, puis la pull request.
+
+Sa récupération (`fetch`) du `main` de l'organisation est tentée quatre fois, à 15 s d'intervalle, chaque essai raté
+signalé, avant qu'elle s'arrête (4.7.0, #410 : pendant la release de la 4.6.0, une seule connexion SSH refusée se lisait
+« main is not the organisation's »). Elle reste sur `release/<version>`, où les corrections de la relecture se
+commitent pendant que la pull request est ouverte, et finit en donnant le chemin du retour pour la commande de release :
+`git switch main && git pull --ff-only <le remote de l'organisation> main`.
 
 Si une étape échoue, elle s'arrête et dit quoi faire : avant le commit, rien n'a été poussé (`git reset --hard`,
 `git clean`, retour sur `main`, la branche supprimée : elle affiche les commandes) ; après, elle affiche le
 `git push` et le `gh pr create` à lancer à la main.
 
-Elle n'écrit aucune prose : chaque endroit qui demande une phrase porte `TODO(release)` (l'intro du CHANGELOG,
-l'entrée de release du LOG, les notes de mise à jour, le README, la fiche des passes). Un `TODO(release)` cité comme
+Elle écrit la prose dont elle tient les faits (4.7.1, #410), et `TODO(release)` là où une phrase demande une personne :
+
+- l'entrée de release du LOG : ses puces depuis les données de chaque étape (les pull requests fusionnées depuis le
+  tag précédent, par numéro et titre ; les fragments et le commit de `main` ; la section des notes de mise à jour,
+  écrite à l'avance ou ajoutée ; les consignations reprises par le versement, celles d'une personne nommées ; les
+  fixtures ; les passes face à celles de la version précédente ; la signature). Son titre, sa demande et son `→ next`
+  restent des `TODO(release)` ;
+- l'intro du CHANGELOG et la ligne de release actuelle du README, depuis les lignes `### Release` des fragments (et
+  `README.fr.md` depuis leurs `### Release (fr)`, quand chaque fragment qui a une ligne a sa version française) : un
+  `TODO(release)` quand aucun fragment n'en donne ([Conventions](FR-Contribuer-Conventions#changes-fragments)) ;
+- l'intro de la fiche des passes quand aucune passe ne change, sinon un `TODO(release)` qui nomme les passes ajoutées
+  ou retirées ;
+- l'ouverture des notes de mise à jour reste un `TODO(release)` quand elle ajoute la section ; une section écrite à
+  l'avance n'en a pas.
+
+Un `TODO(release)` cité comme
 du code, entre accents graves ou dans un bloc délimité, est une citation et non un marqueur (4.5.5, #364) : une entrée
 du CHANGELOG qui parle des marqueurs, copiée dans les notes de mise à jour, n'est jamais comptée comme à écrire.
 
 Avant de pousser (depuis la 4.5.5), elle vérifie ce sur quoi la CI de la pull request de release échouerait : un
-`TODO(release)` restant (les mêmes marqueurs que compte `check`) et les relectures humaines des docs
-(`wiki -- check --publish --reviews-only`, une claim ou une paire qu'une personne doit encore lire). Quand il reste
+`TODO(release)` restant (les mêmes marqueurs que compte `check`), les relectures humaines des docs
+(`wiki -- check --publish --reviews-only`, une claim ou une paire qu'une personne doit encore lire), et les tests qui
+dépendent de la version (4.7.1, #443 : `tests/mutants-json.test.ts`, `tests/quality-baseline.test.ts`,
+`tests/readme-truth.test.ts`, `tests/readme-release.test.ts`, moins d'une seconde ; ils passent sur chaque pull request
+à la version de `package.json` et ne peuvent échouer qu'une fois que la release nomme la sienne, comme l'ont fait les
+entrées de `mutants.json` dues et la première visite écrite dans un test de la 4.7.0). Quand il reste
 quelque chose, elle s'arrête là et sort avec 1 : rien de poussé, pas de pull request, la branche commitée dans votre
-checkout. Un seul arrêt liste tout : chaque `TODO(release)` avec son fichier, sa ligne et sa consigne, puis chaque
-relecture avec sa commande. Sur la branche locale, écrivez la prose vous-même ou demandez-la à votre assistant IA, avec
+checkout. Un seul arrêt liste tout : chaque `TODO(release)` avec son fichier, sa ligne et sa consigne, les exemptions
+de mutation dues à la version, chacune nommée, avec la suite (4.7.1, #410 : relire chacune, la garder avec une relecture
+plus tardive ou la retirer, puis `npm run test:mutation:core -- --doc` ; ne déplacer que les relectures garde le cache
+de mutation de chaque ensemble), puis chaque relecture avec sa commande, puis chaque test en échec. Sur la branche locale, écrivez la prose vous-même ou demandez-la à votre assistant IA, avec
 ces marqueurs comme consigne, et relisez le diff ; enregistrez les paires de traduction qui ont changé
 (`npm run wiki -- check` donne chaque commande) ; une personne lit chaque claim ou paire et tape sa commande de
 relecture (`prepare` n'écrit jamais de prose, n'enregistre jamais une relecture et n'appelle aucune IA). Commitez, puis
@@ -110,13 +143,12 @@ repartir de `main`. Pour voir les relectures plus tôt, lancez `npm run release 
 point sur les relectures humaines des docs liste les claims et les paires encore à relire (les points sur la release
 elle-même y échouent, comme il se doit avant `prepare`).
 
-Quand elle pousse (depuis la 4.5.5), elle lance aussi le préchauffage du cache de mutation de `main`,
-`gh workflow run nightly --repo <le dépôt de l'organisation> --ref main -f jobs=mutation`, et en donne le lien (le corps
-de la pull request le dit aussi) : le commit de release ne change que des champs de version, que les empreintes
-d'entrée des ensembles de mutation laissent de côté, donc le cache rempli pendant la relecture de la pull request est
-celui que lit le candidat lancé par son merge. Un lancement refusé (droits, `gh`) est un avertissement avec cette
-commande à lancer à la main, jamais un échec. `--no-pr` ne pousse rien et ne lance rien ; elle donne la commande pour
-le moment où vous ouvrez la pull request.
+Elle ne lance aucun workflow quand elle pousse (4.7.1, #410). De la 4.5.5 à la 4.7.0, elle lançait le préchauffage du
+cache de mutation de `main` ; il prend environ 110 minutes, et en 4.6.0 comme en 4.7.0 la pull request a été fusionnée
+24 et 52 minutes après `prepare` : le candidat mesurait donc les mêmes longs morceaux à côté de lui. L'étape de cache du
+candidat reprend et enregistre elle-même les mêmes clés. Quand la relecture durera plus de deux heures environ, lancez
+le préchauffage à la main pendant ce temps (le corps de la pull request donne la commande, de même que `--no-pr`, qui
+ne pousse rien) : `gh workflow run nightly --repo <le dépôt de l'organisation> --ref main -f jobs=mutation`.
 
 Pour vérifier la branche à tout moment :
 
@@ -129,7 +161,7 @@ Elle dit, point par point, si `package.json` est à la version, si le CHANGELOG 
 fichier) sont là (4.5.5, #348), s'il reste un
 `TODO(release)`, si `npm run wiki -- check` avertit, si les relectures humaines des docs tiennent
 (`wiki -- check --publish --reviews-only` : une claim ou une paire qu'une personne doit lire, chacune affichée avec sa
-commande), et si la ligne de base de qualité tient. La CI de la pull request de release la lance aussi, avec la
+commande), si la ligne de base de qualité tient, et si les tests qui dépendent de la version passent (4.7.1, #443). La CI de la pull request de release la lance aussi, avec la
 version que nomme sa branche : fusionnez quand chaque point est ✔, et le merge lance le candidat.
 
 <a name="release-command"></a>
@@ -142,8 +174,9 @@ Une fois la pull request de release fusionnée, sur un `main` à jour :
 npm run release -- 4.5.4          # --dry-run dit ce qu'elle refuserait ; --key=<clé.pub> si git signe autrement
 ```
 
-Elle refuse d'abord ce qui échouerait plus tard (`package.json` pas à la version, une autre branche, des changements
-non commités, un `main` qui n'est pas celui de l'organisation, pas de section dans le CHANGELOG, pas de clé de
+Elle refuse d'abord ce qui échouerait plus tard (`package.json` pas à la version, une autre branche (sur
+`release/<version>`, où `prepare` la laisse, le refus donne la ligne à lancer : `git switch main && git pull --ff-only
+<le remote de l'organisation> main`), des changements non commités, un `main` qui n'est pas celui de l'organisation, pas de section dans le CHANGELOG, pas de clé de
 signature SSH, `gh` ou `npm` non connectés, un utilisateur npm qui n'est pas propriétaire). Puis elle trouve le
 candidat que le merge a lancé sur ce commit (`--start-candidate` en lance un s'il n'y en a pas) et l'attend (environ
 90 minutes), en disant combien de jobs sont faits et lesquels tournent à chaque changement et toutes les cinq minutes,
@@ -162,7 +195,12 @@ release que `ship verify` a déjà validée n'est pas vérifiée de nouveau (4.5
 empreintes des fichiers, la release immuable, tel que noté dans `.cache/release/v<version>.verified.json` ;
 `--reverify` la vérifie quand même), un paquet
 déjà sur npm n'est pas approuvé de nouveau ; une exécution de release en échec (son job `release` ou `npm-stage`) se
-relance d'abord (`gh run rerun <id> --failed`, la commande l'affiche). Une pré-release (`-rc.N`) se tague à la main
+relance d'abord, et la commande affiche la relance qui convient (4.7.0, #410) : `gh run rerun <id> --failed` quand un
+job a échoué, a été annulé ou a dépassé son délai, `gh run rerun <id>` (tous les jobs) quand aucun n'a tourné. Le run
+41819835975 de la 4.6.0 n'a jamais créé son job `release` et a sauté les trois suivants : `--failed` n'aurait rien
+relancé. Les étapes réseau de Git (sa récupération du `main` et des tags de l'organisation, les récupérations de `ship
+tag` et la poussée de son tag) sont tentées quatre fois, à 15 s d'intervalle, chaque essai raté signalé, avant que la
+commande s'arrête (4.7.0) : ce sont des lectures, et un tag poussé de nouveau sur le même objet est « up to date ». Une pré-release (`-rc.N`) se tague à la main
 (`ship tag`, plus bas). La chaîne ci-dessous est ce qu'elle lance, pour quand une étape doit se
 faire à la main.
 
@@ -180,6 +218,16 @@ git switch -c docs/<version> v<version>
 # enregistrer chaque relecture que l'arrêt a listée (elles vont dans changes/<version>.acks.json), commiter
 git push <le remote de l'organisation> docs/<version>
 gh workflow run docs-publish --ref docs/<version> -f mode=revision -f version=<version>
+```
+
+Quand le candidat échoue encore après son unique relance, l'arrêt donne les deux suites possibles (4.7.0, #410) : un
+échec qui passe au second essai, relancez-le à la main (la commande affichée) puis relancez la commande de release ; une
+correction fusionnée sur main après le merge de release (le cas de la 4.6.0 : le plancher de couverture, #411, corrigé
+par #412), publiez sur ce commit avec son propre candidat :
+
+```sh
+git log --first-parent --oneline <le remote de l'organisation>/main   # nomme le merge de la correction
+npm run release -- <version> --commit=<sha du merge de la correction> --start-candidate
 ```
 
 Quand la `ci` de main est rouge sur le merge de release lui-même, pour une raison corrigée seulement après lui, la
@@ -229,11 +277,18 @@ utilise et, quand ce n'est pas le merge de release, elle le signale ; la command
    [plus haut](#release-command)).
 
    Ses morceaux de mutation reprennent les rapports que la nightly a enregistrés sur `main` (4.5.5, #329) : seuls les
-   ensembles dont les entrées ont bougé depuis tournent à nouveau, les autres prennent une ou deux minutes chacun. Un
-   changement que lisent tous les ensembles (le lockfile, `vite.config.ts`) les fait tous bouger : `prepare` lance le
-   préchauffage quand elle pousse la pull request de release ([plus haut](#prepare)) ; pour un autre candidat,
-   préchauffez le cache à la main après le dernier merge avec `gh workflow run nightly --ref main -f jobs=mutation`
-   (les jobs de mutation seulement, qui reprennent ce qui est déjà en cache).
+   ensembles dont les entrées ont bougé depuis tournent à nouveau, les autres prennent une ou deux minutes chacun, et
+   le candidat enregistre ce qu'il a mesuré : un second candidat le reprend. Un changement que lisent tous les
+   ensembles (le lockfile, `vite.config.ts`) les fait tous bouger ; pour une longue relecture, préchauffez le cache à
+   la main ([plus haut](#prepare)) avec `gh workflow run nightly --ref main -f jobs=mutation` (les jobs de mutation
+   seulement, qui reprennent ce qui est déjà en cache).
+
+   Un candidat plus récent de la même version annule un candidat antérieur qui ne peut plus passer au vert (4.7.1,
+   #410, son job `supersede`) : sur `main` seulement, lancé avant lui, d'un autre SHA dont le `package.json` nomme la
+   même version, encore en cours avec un job déjà en échec ou hors délai. Un run vert ou encore vert, celui d'une autre
+   version et celui d'une pull request ne sont jamais touchés. La commande de release qui attend un run annulé ainsi
+   s'arrête au lieu de le relancer, et donne la suite :
+   `npm run release -- <version> --commit=<le SHA plus récent> --start-candidate`.
 
 <!-- step: tag -->
 2. **Un tag qui le nomme.**
@@ -331,6 +386,12 @@ le sha256 de l'archive de documentation, promeut cette archive (celle du candida
 `release: published`, qu'une release publiée avec `GITHUB_TOKEN` ne déclenche pas. Seule la clé de déploiement du wiki,
 `WIKI_DEPLOY_KEY`, lui est passée. Voir [Écrire la documentation](FR-Contribuer-Ecrire-La-Documentation).
 
+Le clone du wiki, et une poussée qui n'a jamais atteint le wiki, sont tentés quatre fois (4.7.1, #410), à
+15 s d'intervalle, chaque essai raté signalé : le `docs-publish` de la 4.7.0 a rencontré un « Permission denied
+(publickey) » au clone, et sa relance est passée avec la même clé. Tout ce qui précède le clone ne fait que lire, et une
+poussée est la mise à jour d'une seule référence. Une poussée que le wiki a refusée (il a bougé depuis le clone, une
+branche protégée, une clé sans droit d'écriture) échoue tout de suite, comme avant : relancez `docs-publish`.
+
 <a name="maintainer-settings"></a>
 
 ### Ce que le mainteneur active, une fois (après la PR 3b de la 4.1.20)
@@ -385,7 +446,7 @@ npm run ship -- preflight-stable --candidate=<run> [--version=4.2.0]
 ```
 
 Il ne signe rien, ne publie rien et ne change aucun réglage
-([`tools/release/preflight.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/tools/release/preflight.mjs)). Il dit, vérification par vérification, `ok`,
+([`tools/release/preflight.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/tools/release/preflight.mjs)). Il dit, vérification par vérification, `ok`,
 `missing` (une étape encore à faire) ou `blocked` (quelque chose ne va pas) :
 
 - la clé de signature, locale et enregistrée ;
@@ -439,6 +500,8 @@ vérifiée).
 |---|---|---|
 | ship tag : « no "## x.y.z" section in CHANGELOG.md at … » | Le commit n'est pas la fusion de la pull request de release | Fusionner la pull request de release, lancer un candidat sur son commit de fusion, taguer celui-là |
 | ship tag : « no git remote here points to Quest-n-Click/quest-n-click » | Seul un fork est un remote ici | `git remote add upstream git@github.com:Quest-n-Click/quest-n-click.git` |
+| release : « the checkout is on release/<version> » | `prepare` laisse le checkout sur sa branche | `git switch main && git pull --ff-only <le remote de l'organisation> main`, puis la commande de release |
+| release : « candidate run … failed again (attempt 2) » | Le candidat a échoué après son unique relance | Un échec passager : le `gh run rerun` affiché, puis la commande de nouveau ; une correction fusionnée sur main : `npm run release -- <version> --commit=<sha du merge de la correction> --start-candidate` |
 | release.yml : « names no candidate run » | Le tag a été fait sans `--candidate` | Taguer la version suivante (ou `rc.N+1`) avec `--candidate` : le ruleset refuse de supprimer un tag |
 | release.yml : « run … is not a green candidate started on main » | Le run est celui d'une pull request, d'une autre branche, ou rouge | Lancer `candidate` à la main sur main pour ce SHA |
 | release.yml : « has no candidate-site » (ou `-surfaces`, `-signing`, `-remix`, `-pack`, `-sbom`, `-image`) | Un candidat antérieur à l'étape | Lancer un nouveau candidat |
@@ -469,13 +532,13 @@ tagué sous le numéro de pré-version suivant.
 
 ## Références
 
-- [`tools/release/ship.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/tools/release/ship.mjs), [`tools/release/candidate.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/tools/release/candidate.mjs),
-  [`tools/release/artifacts.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/tools/release/artifacts.mjs), [`tools/release/preflight.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/tools/release/preflight.mjs),
-  [`tools/release/signing.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/tools/release/signing.mjs), [`tools/release/main-ci.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/tools/release/main-ci.mjs).
-- [`.github/workflows/release.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/.github/workflows/release.yml), [`.github/workflows/candidate.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/.github/workflows/candidate.yml).
+- [`tools/release/ship.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/tools/release/ship.mjs), [`tools/release/candidate.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/tools/release/candidate.mjs),
+  [`tools/release/artifacts.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/tools/release/artifacts.mjs), [`tools/release/preflight.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/tools/release/preflight.mjs),
+  [`tools/release/signing.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/tools/release/signing.mjs), [`tools/release/main-ci.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/tools/release/main-ci.mjs).
+- [`.github/workflows/release.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/.github/workflows/release.yml), [`.github/workflows/candidate.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/.github/workflows/candidate.yml).
 - D30, D37, D38, D55 ; ADR 0024. [Passes de terrain](FR-Contribuer-Passes-De-Terrain), [Paquets npm](FR-Contribuer-Paquets-NPM),
   [Stabilité et support](FR-Demarrer-Stabilite#releases).
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/contribute.releasing.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.releasing%20(fr%2C%204.7.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/contribute.releasing.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.releasing%20(fr%2C%204.7.1))

@@ -156,12 +156,12 @@ More on how the map serves the story: [puzzle design](EN-Create-Puzzle-Design#ma
 
 ## Related identifiers
 
-- `MapDef`, `MapRegion`, `PlaceDef` in [`src/engine/core/types/game.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/src/engine/core/types/game.ts); the
-  validator's rules in [`src/engine/tools/validate/map.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/src/engine/tools/validate/map.ts).
+- `MapDef`, `MapRegion`, `PlaceDef` in [`src/engine/core/types/game.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/src/engine/core/types/game.ts); the
+  validator's rules in [`src/engine/tools/validate/map.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/src/engine/tools/validate/map.ts).
 - `unlock`, `map` ([commands](EN-Create-Game-Commands#world)), `{ unlocked }` ([conditions](EN-Create-Conditions)), the map
   texts `ui.mapTitle`, `ui.mapBack`, `ui.world`, `ui.zoomIn`, `ui.arrival`. The Studio's map view:
   [Studio map](EN-Studio-Map).
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.world-map.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.world-map%20(en%2C%204.7.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.world-map.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.world-map%20(en%2C%204.7.1))

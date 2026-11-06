@@ -122,7 +122,7 @@ In the created project's folder, on your machine.
    import or not; `web-scumm-save` and the other format names are not. It then runs again in a new process, which
    reads the renamed `tsconfig.json`, for the rest of the migration.
 
-> **Guarantee** · `former-name-imports` · referenced · executed on `e8fa47dbbba4` · scope reviewed
+> **Guarantee** · `former-name-imports` · referenced · executed on `85346d670dff` · scope reviewed
 > `migrate` renames the imports `web-scumm/…` in either quote style, and nothing that only starts like them
 > (`web-scumm-save` stays). The test runs the renaming function on sample texts; a whole project's rename is covered
 > by the other tests of the same file and by the candidate's `external-consumer`, not by this one.
@@ -212,9 +212,9 @@ be refused (422, the rename kept). The rename is not undoable: take a backup fir
 
 - [Upgrade](EN-Install-Upgrade), [Upgrade notes: 4.2](EN-Install-Upgrade-Notes-4-2) (§38),
   [Upgrade notes: 4.3](EN-Install-Upgrade-Notes-4-3) (§39)
-- [`tools/migrate-name.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/tools/migrate-name.ts), [`tools/migrate.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/tools/migrate.ts),
-  [`tests/former-name.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/tests/former-name.test.ts)
+- [`tools/migrate-name.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/tools/migrate-name.ts), [`tools/migrate.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/tools/migrate.ts),
+  [`tests/former-name.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/tests/former-name.test.ts)
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/install.from-web-scumm.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.from-web-scumm%20(en%2C%204.7.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/install.from-web-scumm.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.from-web-scumm%20(en%2C%204.7.1))

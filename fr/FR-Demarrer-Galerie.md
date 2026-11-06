@@ -108,8 +108,8 @@ npm run docs:screenshots
 Le script construit le jeu dans `.cache/docs-dist`, joue le jeu d’exemple par le harnais de bout en bout et pilote le
 Studio avec Playwright, puis écrit des fichiers WebP nommés d’après la release qui les a pris (`4119-<nom>.webp` à la
 4.1.19) ; les captures d’une release n’écrasent jamais celles d’une autre. `--only=game|studio` n’en prend qu’une
-moitié ; `--keep-png` garde les captures brutes. Le script : [`scripts/docs-screenshots.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/scripts/docs-screenshots.mjs).
+moitié ; `--keep-png` garde les captures brutes. Le script : [`scripts/docs-screenshots.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/scripts/docs-screenshots.mjs).
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/start.gallery.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20start.gallery%20(fr%2C%204.7.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/start.gallery.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20start.gallery%20(fr%2C%204.7.1))

@@ -112,7 +112,7 @@ Ce wiki remplace les pages de `docs/en` et `docs/fr`. Chaque page existe en angl
 une nouvelle version ([Mettre à jour](FR-Installer-Mise-A-Jour)), et d’où vient le projet
 ([Feuille de route](FR-Demarrer-Feuille-De-Route)). Ce qui change à chaque release est dans le [changelog](FR-Reference-Journal-Des-Modifications).
 La documentation de développement (décisions, ADR, plans, passes de chaque release) reste dans
-[`docs/dev`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/docs/dev/DECISIONS.md), en anglais : publique, écrite pour les mainteneurs.
+[`docs/dev`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/docs/dev/DECISIONS.md), en anglais : publique, écrite pour les mainteneurs.
 
 <a name="current-release"></a>
 
@@ -143,4 +143,4 @@ humaines : seules ses surfaces stables sont promises ([Stabilité et support](FR
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/index.faq.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20index.faq%20(fr%2C%204.7.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/index.faq.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20index.faq%20(fr%2C%204.7.1))

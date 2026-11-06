@@ -243,7 +243,9 @@ is the same in both languages.
 inside the page's range and the same in both languages: `<!-- applies: 4.2.2.. -->` (from), `<!-- applies:
 4.2.2..4.4.0 -->` (both inclusive), `<!-- applies: ..4.4.0 -->` (until), with `since <v>` for the version the feature
 appeared in and a last `deprecated` or `archived` for a section kept for older versions. A malformed marker is an
-error, never ignored.
+error, never ignored. A branch writes `next` for the release it lands in, never a guessed number (`<!-- applies:
+next.. since next -->`, and `"appliesFrom": "next"` in the manifest), which the release writes (4.7.1, #443):
+[Conventions](EN-Contribute-Conventions#next-mark).
 
 <a name="structured-blocks"></a>
 
@@ -385,10 +387,10 @@ and CI's `docs` family runs on them. A page's `sources` are therefore its precis
 
 ## Decisions and ADRs
 
-- [ADR 0030](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/docs/dev/adr/0030-documentation-from-wiki-sources.md): the documentation is generated from one
-  source in the repository, and published per release; D50 in [`docs/dev/DECISIONS.md`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/docs/dev/DECISIONS.md).
-- The plan: [`docs/dev/PLAN-4.5-WIKI.md`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/docs/dev/PLAN-4.5-WIKI.md).
+- [ADR 0030](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/docs/dev/adr/0030-documentation-from-wiki-sources.md): the documentation is generated from one
+  source in the repository, and published per release; D50 in [`docs/dev/DECISIONS.md`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/docs/dev/DECISIONS.md).
+- The plan: [`docs/dev/PLAN-4.5-WIKI.md`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/docs/dev/PLAN-4.5-WIKI.md).
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/contribute.writing-docs.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.writing-docs%20(en%2C%204.7.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/contribute.writing-docs.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.writing-docs%20(en%2C%204.7.1))

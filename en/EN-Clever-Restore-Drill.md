@@ -107,12 +107,12 @@ get a timing, to write in your own records, and the proof that your backups can 
    the bucket; writes the rows; then replays the operations shipped since the backup. Its last line gives the rows
    written, the rows `dropped`, the backup's revision, the revision reached, and `stopped` if the replay stopped early.
 
-> **Guarantee** · `restore-empty-db-only` · referenced · executed on `e8fa47dbbba4` · scope reviewed
+> **Guarantee** · `restore-empty-db-only` · referenced · executed on `85346d670dff` · scope reviewed
 > A restore into a database that already holds a project is refused with "the project is not empty". The test proves
 > it on SQLite; the server runs the same code on PostgreSQL.
 
 The check runs inside the restore's transaction, before the first row is written
-([`studio-server/src/ops/backup.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/studio-server/src/ops/backup.ts)): pointing step 4 at production by mistake
+([`studio-server/src/ops/backup.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/studio-server/src/ops/backup.ts)): pointing step 4 at production by mistake
 is refused, and leaves it as it was. Still, never put production's URI in that shell.
 
 > **Limit** · `same-engine-version`
@@ -212,12 +212,12 @@ the head you noted in step 1, or later. Step 5 shows the same files at the same 
 - [`STUDIO_DATABASE_URL`](EN-Reference-Environment-Variables#studio-database-url),
   [`STUDIO_S3_KEY_ID`](EN-Reference-Environment-Variables#studio-s3-key-id) and the other variables of the Studio
   Server: [Environment variables](EN-Reference-Environment-Variables#studio-server).
-- The backup and the restore: [`studio-server/src/ops/backup.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/studio-server/src/ops/backup.ts); the replay:
-  [`studio-server/src/ops/ship.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/studio-server/src/ops/ship.ts); the commands:
-  [`studio-server/src/server/main.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/studio-server/src/server/main.ts).
-- The test behind the guarantee: [`tests/studio-backup.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/tests/studio-backup.test.ts).
-- The design: [ADR 0025](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/docs/dev/adr/0025-studio-server.md).
+- The backup and the restore: [`studio-server/src/ops/backup.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/studio-server/src/ops/backup.ts); the replay:
+  [`studio-server/src/ops/ship.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/studio-server/src/ops/ship.ts); the commands:
+  [`studio-server/src/server/main.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/studio-server/src/server/main.ts).
+- The test behind the guarantee: [`tests/studio-backup.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/tests/studio-backup.test.ts).
+- The design: [ADR 0025](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/docs/dev/adr/0025-studio-server.md).
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/clever.restore-drill.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20clever.restore-drill%20(en%2C%204.7.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/clever.restore-drill.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20clever.restore-drill%20(en%2C%204.7.1))

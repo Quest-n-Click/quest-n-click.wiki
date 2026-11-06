@@ -26,7 +26,7 @@ du Studio : le contrôle d'accès, le rôle, les pans, le journal, une nouvelle 
 
 ## Contexte et versions
 
-Un Studio hébergé (le Studio Server) avec OIDC, depuis la 4.2.3 ([ADR 0029](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/docs/dev/adr/0029-remote-mcp.md)).
+Un Studio hébergé (le Studio Server) avec OIDC, depuis la 4.2.3 ([ADR 0029](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/docs/dev/adr/0029-remote-mcp.md)).
 Pour le MCP local sur votre propre dossier de jeu, voir [MCP local : brancher chaque client](FR-Studio-Configurer-MCP) et
 [Les outils MCP](FR-Studio-Outils-MCP).
 
@@ -132,7 +132,7 @@ documentation par le MCP stdio local de la même version du moteur, sans `--serv
   (en HTTP, le serveur ne voit jamais le nom du client MCP).
 - **Retiré, arrêté.** Un membre retiré est refusé à l'appel suivant ; ses jetons sont révoqués avec lui.
 
-> **Garantie** · `mcp-bearer-only` · référencée · exécutée sur `e8fa47dbbba4` · portée relue
+> **Garantie** · `mcp-bearer-only` · référencée · exécutée sur `85346d670dff` · portée relue
 > `/mcp` demande un jeton Bearer, et refuse un jeton d'une autre audience, le cookie de session, un non-membre et un
 > GET.
 
@@ -182,10 +182,10 @@ sur votre compte refuse tous les jetons émis avant maintenant, mais un serveur 
 
 ## Références
 
-- [ADR 0029](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/docs/dev/adr/0029-remote-mcp.md), [`studio-server/src/server/mcp.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/studio-server/src/server/mcp.ts).
-- [`tools/studio/http-backend.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/tools/studio/http-backend.ts), [`tools/mcp/tools-server.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/tools/mcp/tools-server.ts).
+- [ADR 0029](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/docs/dev/adr/0029-remote-mcp.md), [`studio-server/src/server/mcp.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/studio-server/src/server/mcp.ts).
+- [`tools/studio/http-backend.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/tools/studio/http-backend.ts), [`tools/mcp/tools-server.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/tools/mcp/tools-server.ts).
 - [La ligne de commande du serveur](FR-Equipe-CLI-Du-Serveur#login).
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/team.remote-mcp.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20team.remote-mcp%20(fr%2C%204.7.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/team.remote-mcp.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20team.remote-mcp%20(fr%2C%204.7.1))

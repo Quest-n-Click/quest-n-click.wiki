@@ -139,8 +139,8 @@ restore from a backup: see [Backups](EN-Clever-Backups).
 - [Concepts](EN-Team-Concepts), [Roles and actions](EN-Team-Roles).
 - [Recovering after a lost lease, a disconnection or a stale preview](EN-Team-Recovery).
 - [Comments](EN-Team-Comments), [Map and semantic diff](EN-Team-Map-And-Diff).
-- [`src/studio/api.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/src/studio/api.ts) (what the Studio sends), [`src/studio/spans.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/src/studio/spans.ts).
+- [`src/studio/api.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/src/studio/api.ts) (what the Studio sends), [`src/studio/spans.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/src/studio/spans.ts).
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/team.day-to-day.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20team.day-to-day%20(en%2C%204.7.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/team.day-to-day.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20team.day-to-day%20(en%2C%204.7.1))

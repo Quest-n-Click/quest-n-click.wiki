@@ -174,7 +174,7 @@ look: { grandma: 'Grand-mère. La poussière {form?knight=le|witch=la|robot=le} 
   s’arrête au premier chemin gagnant ; `npm run solve -- --prove` vérifie chaque héros. Les sauvegardes gardent le
   drapeau, les checkpoints le prennent dans `flags`.
 
-> **Garantie** · `hero-choice-save-keeps-hero` · référencée · exécutée sur `e8fa47dbbba4` · portée relue
+> **Garantie** · `hero-choice-save-keeps-hero` · référencée · exécutée sur `85346d670dff` · portée relue
 > Une sauvegarde garde le héros : le drapeau qui l’a choisi est dans l’état sauvegardé, si bien qu’une partie chargée
 > dans un nouveau moteur montre le même héros, avec son nom. Limite : le test charge une sauvegarde de la fixture des
 > héros (`tests/fixtures/heroes.ts`) dans la même version du moteur ; ce que devient une sauvegarde après une mise à
@@ -327,8 +327,8 @@ couverte par `*=` ne demande aucune copie. Le prix : un aiguillage n’est rempl
 > Rien dans l’interface du joueur ne change le héros en cours de partie : le choix se fait dans l’intro. Une commande
 > peut reposer le drapeau plus tard, et la variante suit alors, mais aucun écran ne le propose.
 
-La trace de conception : [ADR 0022](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/docs/dev/adr/0022-hero-choice.md), décision D49 dans
-[`docs/dev/DECISIONS.md`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/docs/dev/DECISIONS.md).
+La trace de conception : [ADR 0022](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/docs/dev/adr/0022-hero-choice.md), décision D49 dans
+[`docs/dev/DECISIONS.md`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/docs/dev/DECISIONS.md).
 
 <a name="what-you-learned"></a>
 
@@ -350,4 +350,4 @@ La trace de conception : [ADR 0022](https://github.com/Quest-n-Click/quest-n-cli
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.heroes.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.heroes%20(fr%2C%204.7.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.heroes.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.heroes%20(fr%2C%204.7.1))

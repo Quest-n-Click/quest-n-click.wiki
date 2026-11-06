@@ -95,7 +95,7 @@ props: {
 on: [{ verb: 'open', a: 'garde_manger', do: [{ play: ['garde_manger', 'secoue'] }, 'Fermé.'] }],
 ```
 
-Une animation (`PropAnim`, [src/engine/core/types/content.ts](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/src/engine/core/types/content.ts)) a :
+Une animation (`PropAnim`, [src/engine/core/types/content.ts](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/src/engine/core/types/content.ts)) a :
 
 | Champ | Sens |
 |---|---|
@@ -186,4 +186,4 @@ Ce que le joueur voit de ces réglages, et ce qu’ils apportent à l’accessib
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.staging.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.staging%20(fr%2C%204.7.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.staging.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.staging%20(fr%2C%204.7.1))

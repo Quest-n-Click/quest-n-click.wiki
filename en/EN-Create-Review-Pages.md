@@ -50,7 +50,7 @@ a page under 16 MB, the artifact limit: the generator prints the page's size and
 
 ### Storyboard
 
-`tools/pages/storyboard.ts`, schema in [`tools/pages/storyboard-schema.md`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/tools/pages/storyboard-schema.md).
+`tools/pages/storyboard.ts`, schema in [`tools/pages/storyboard-schema.md`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/tools/pages/storyboard-schema.md).
 One section per board: the room's decor, the goal, then every panel with its action, its lines (portrait, name, text),
 its sounds, and a notes box. Talk topics, optional reactions and hints follow. Notes go to the collection `notes` (doc
 id = panel id; also `general`, `<board>__talk__<character>`, `<board>__reactions`, `<board>__hints`). Whatever Claude
@@ -180,19 +180,19 @@ entity replaces the stored one), `walk`, `scale` and `floor` are replaced when p
 command prints every change (`+` added, `~` changed) and `<n> room(s) updated in …` (`would change` with `--dry`).
 Then run `npm run validate` and look at the room (`?dev&at=<checkpoint>`).
 
-> **Guarantee** · `import-layout-merges` · referenced · executed on `e8fa47dbbba4` · scope reviewed
+> **Guarantee** · `import-layout-merges` · referenced · executed on `85346d670dff` · scope reviewed
 > `import-layout` replaces the exported entities, and keeps the other entities and the keys the export did not carry.
 
 <a name="related"></a>
 
 ## Related
 
-- Sources: [`tools/pages/`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/tools/pages/storyboard.ts) (`storyboard.ts`, `review.ts`, `placement.ts`,
-  `world.ts`, `puzzles.ts`, `import-layout.ts`, `lib.ts`), [`tests/pages.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/tests/pages.test.ts).
+- Sources: [`tools/pages/`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/tools/pages/storyboard.ts) (`storyboard.ts`, `review.ts`, `placement.ts`,
+  `world.ts`, `puzzles.ts`, `import-layout.ts`, `lib.ts`), [`tests/pages.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/tests/pages.test.ts).
 - [The storyboard, source of truth](EN-Create-Storyboard) · [Images](EN-Create-Images) ·
   [Placement and stage](EN-Studio-Placement) · [Check in the Studio](EN-Studio-Check) ·
   [Working with an AI](EN-Create-Working-With-An-AI).
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.review-pages.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.review-pages%20(en%2C%204.7.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.review-pages.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.review-pages%20(en%2C%204.7.1))

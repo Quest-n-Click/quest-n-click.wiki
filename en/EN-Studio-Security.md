@@ -42,11 +42,11 @@ network ("SSRF"). The Studio closes each one by default and opens only what you 
 - **Never on the Internet.** Do not expose the development port to the Internet: the token protects a session on your
   network, not a public server. To put a Studio online, use the hosted Studio ([What runs where](EN-Team-What-Runs-Where)).
 
-> **Guarantee** · `lan-token-same-origin` · referenced · executed on `e8fa47dbbba4` · scope reviewed
+> **Guarantee** · `lan-token-same-origin` · referenced · executed on `85346d670dff` · scope reviewed
 > In LAN mode the Studio answers 401 to a request without the session's token, and 403 to a write whose `Origin` is
 > another site, even with the token.
 
-> **Guarantee** · `own-names-only` · referenced · executed on `e8fa47dbbba4` · scope reviewed
+> **Guarantee** · `own-names-only` · referenced · executed on `85346d670dff` · scope reviewed
 > A `Host` that is not this machine (or an address `studio:lan` serves) is refused, even with a matching `Origin`.
 
 <a name="providers"></a>
@@ -68,7 +68,7 @@ network ("SSRF"). The Studio closes each one by default and opens only what you 
 
 A game's TypeScript and its custom commands are trusted code, not sandboxed data: the Studio, the validator and the
 solver run them on your machine. Open only games you trust, as you would any project you `npm install`. See
-[`SECURITY.md`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/SECURITY.md).
+[`SECURITY.md`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/SECURITY.md).
 
 > **Limit** · `lan-is-not-public`
 > The LAN token is a convenience for a phone on your own network: it is shown in the terminal and in the URL, and
@@ -96,8 +96,8 @@ solver run them on your machine. Open only games you trust, as you would any pro
 
 ## Decisions and ADRs
 
-- Sources: [`tools/studio/security.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/tools/studio/security.ts), [`tools/serve-args.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/tools/serve-args.ts),
-  [`tools/studio/assistant.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/tools/studio/assistant.ts), [`vite.config.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/vite.config.ts).
+- Sources: [`tools/studio/security.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/tools/studio/security.ts), [`tools/serve-args.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/tools/serve-args.ts),
+  [`tools/studio/assistant.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/tools/studio/assistant.ts), [`vite.config.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/vite.config.ts).
 - The variables: [`WEB_SCUMM_STUDIO_TOKEN`](EN-Reference-Environment-Variables#web-scumm-studio-token),
   [`WEB_SCUMM_STUDIO_HOSTS`](EN-Reference-Environment-Variables#web-scumm-studio-hosts),
   [`WEB_SCUMM_LAN`](EN-Reference-Environment-Variables#web-scumm-lan),
@@ -106,4 +106,4 @@ solver run them on your machine. Open only games you trust, as you would any pro
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/studio.security.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.security%20(en%2C%204.7.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/studio.security.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.security%20(en%2C%204.7.1))

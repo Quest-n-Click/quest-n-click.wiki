@@ -28,7 +28,7 @@ files without breaking them and without hiding what it changes. So:
   If it adds a validation error (or the game would no longer load), it is refused with 422 and the errors, and
   nothing is written. Texts are guarded too. An edit that would break the file's syntax is refused (500) before that.
 - **One operation, all or nothing.** Each write is one operation of the game's journal
-  ([`studio-server/src/ops/journal.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/studio-server/src/ops/journal.ts), kept in `.cache/studio-journal/`):
+  ([`studio-server/src/ops/journal.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/studio-server/src/ops/journal.ts), kept in `.cache/studio-journal/`):
   every file it touches is written at once or not at all, durably (fsync); an operation a crash interrupted is
   finished when the Studio opens again. Adding a prop writes the room and its layout as one operation, undone in one
   step. Writes are serialised.
@@ -39,10 +39,10 @@ files without breaking them and without hiding what it changes. So:
   values, layouts, voices. An undo is itself a new operation (each file back to its content before), never a rewrite
   of history. It refuses (409) when the file changed since.
 
-> **Guarantee** · `dry-run-writes-nothing` · referenced · executed on `e8fa47dbbba4` · scope reviewed
+> **Guarantee** · `dry-run-writes-nothing` · referenced · executed on `85346d670dff` · scope reviewed
 > A preview writes nothing; an applied write lands in the Undo history, and can be undone and redone.
 
-> **Guarantee** · `edit-taken-back` · referenced · executed on `e8fa47dbbba4` · scope reviewed
+> **Guarantee** · `edit-taken-back` · referenced · executed on `85346d670dff` · scope reviewed
 > An edit that would add a validation error is refused (422) with nothing written, and an undo refuses a file that
 > changed since the write.
 
@@ -79,10 +79,10 @@ files without breaking them and without hiding what it changes. So:
 
 - The journal and the guard came with 4.2.1 (`CHANGELOG.md`, 4.2.1); the hosted Studio uses the same journal with
   per-member undo ([Concepts](EN-Team-Concepts)).
-- Sources: [`studio-server/src/ops/core.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/studio-server/src/ops/core.ts),
-  [`studio-server/src/ops/undo.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/studio-server/src/ops/undo.ts), [`src/studio/structured.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/src/studio/structured.ts).
+- Sources: [`studio-server/src/ops/core.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/studio-server/src/ops/core.ts),
+  [`studio-server/src/ops/undo.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/studio-server/src/ops/undo.ts), [`src/studio/structured.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/src/studio/structured.ts).
 - Where it is used: [Edit a room](EN-Studio-Edit-A-Room), [Language and objectives](EN-Studio-Language-And-Objectives).
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/studio.preview-apply.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.preview-apply%20(en%2C%204.7.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/studio.preview-apply.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.preview-apply%20(en%2C%204.7.1))

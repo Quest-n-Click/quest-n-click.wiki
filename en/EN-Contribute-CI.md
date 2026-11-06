@@ -3,8 +3,8 @@
 > [Français](FR-Contribuer-CI) · Reference + troubleshooting · Published, partly reviewed by a person · Applies from: 4.5.0
 
 What GitHub Actions runs on the engine repository, why a job ran or said "not needed by the plan", and what to do when
-one is red. The workflows are in [`.github/workflows/`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/.github/workflows/ci.yml); the plan that decides what a
-pull request runs is [`tools/ci-plan.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/tools/ci-plan.ts). Which test suite runs in which job is
+one is red. The workflows are in [`.github/workflows/`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/.github/workflows/ci.yml); the plan that decides what a
+pull request runs is [`tools/ci-plan.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/tools/ci-plan.ts). Which test suite runs in which job is
 [Which tests run when](EN-Contribute-Which-Tests-Run-When).
 
 <details><summary>Audience, context, and the statuses of what this page rests on</summary>
@@ -22,7 +22,7 @@ pull request runs is [`tools/ci-plan.ts`](https://github.com/Quest-n-Click/quest
 | `ci` | a pull request; a push to `main`; by hand. A tag runs none (4.5.3, #291): its commit is one of `main`'s, already run | the three tiers below | the pull request (`pr-gate`); a release (`main`'s run on the tag's SHA must be green) |
 | `candidate` | the release pull request's merge: a push to `main` that moves `package.json`'s version (4.5.4); by hand on `main` for a SHA (`gh workflow run candidate --ref main -f sha=<full sha>`); a pull request labelled `full-ci` (information only) | the release's only test pass since 4.5.3: `release-check:ci` and every heavy family on one exact SHA (the mutation sets read the cache the nightly fills), then `candidate-gate`, which writes and attests `candidate-manifest.json` | a tag must name one green run of it, started on `main` ([Releasing](EN-Contribute-Releasing)) |
 | `release` | the push of a `v*` tag (4.5.3, #291) | no test of its own: the commit on `main`'s first parents, `main`'s `ci` green on that SHA, the previous stable tag an ancestor, the candidate the tag names green on that SHA with every file of its manifest; then the release made from those files, `ship verify`, `npm-stage` (the npm packages staged for an owner to approve), `docs-publish` (4.5.0) and the website's revalidation | publication |
-| `nightly` | every day at 20:17 UTC, which GitHub starts in the night (one that starts in the Paris working day runs nothing, below); by hand (`-f jobs=mutation`: the mutation jobs only, a warm-up of the cache below, which `release -- prepare` starts when it pushes the release pull request, 4.5.5, #331) | npm names, the heavy suite, the connectors' fuzz (a minute each), the abstraction corpus (500 seeds, four shards), every mutation set from scratch (each passed shard saved in the cache the candidate reads, 4.5.5), the Bridge's loads on SQLite and Postgres, the proof matrix, cross-runtime with 500 Remix seeds, the worker in a container | nothing directly; a red night is a bug to fix before the next release, and opens a `nightly-red` issue (below) |
+| `nightly` | every day at 20:17 UTC, which GitHub starts in the night (one that starts in the Paris working day runs nothing, below); by hand (`-f jobs=mutation`: the mutation jobs only, a warm-up of the cache below, for a release pull request whose review will last more than about two hours; `release -- prepare` started it from 4.5.5 to 4.7.0, next, #410) | npm names, the heavy suite, the connectors' fuzz (a minute each), the abstraction corpus (500 seeds, four shards), every mutation set from scratch (each passed shard saved in the cache the candidate reads, 4.5.5), the Bridge's loads on SQLite and Postgres, the proof matrix, cross-runtime with 500 Remix seeds, the worker in a container | nothing directly; a red night is a bug to fix before the next release, and opens a `nightly-red` issue (below) |
 | `prove` | every Sunday at 20:00 UTC, started in Monday's night (the same guard); by hand (`game`, `rooms`) | `prove:game`, the committed playtests (`--strict`), and the bench on a 100-room generated game (uploaded as `bench`) | never a gate |
 | `mutation` | by hand: `gh workflow run mutation --ref main -f set=<set> -f ref=<branch or SHA> [-f file=<path>]` | one mutation set, measured on a runner, its report kept as an artifact | nothing |
 | `qualify` | a pull request or a push to `main` touching `ops/`, `scripts/ops-qualify*`, `scripts/pack.mjs`, `bridge/`, `package.json` or the lockfile; by hand | `npm run ops:qualify`: the Bridge's qualification profile on Docker | the profile does not rot between candidates |
@@ -36,7 +36,9 @@ release pull request's cancelled it, and `ship tag` re-ran it). A release commit
 ("<x.y.z>: the release (prepared by npm run release -- prepare)"), which a squash's message lists and a rebase keeps.
 Every other `main` commit shares one group: for a while each kept its own run, and four merges in a row queued four
 full runs that starved the pull requests of runners. A run started by hand has a group of its own and cancels
-nothing; `candidate`, `release` and `docs-publish` never cancel a run either.
+nothing; `release` and `docs-publish` never cancel a run either. `candidate` cancels one only: an earlier candidate of
+the same version, on `main`, of another SHA, still running with a job already red (4.7.1, #410, its `supersede` job,
+[Releasing](EN-Contribute-Releasing)).
 
 **The scheduled runs start in the night, never in the working day** (4.5.6, #372). GitHub starts a scheduled run when it
 has room, not at its cron time, and for this repository that is hours later every time: from 6 to 26 October 2026 the
@@ -46,7 +48,7 @@ release's candidate and its pull requests. Their crons now start the evening bef
 the `prove` on Sunday at 20:00 UTC. With the delays measured, the nightly then starts between 00:53 and 04:01 UTC and
 the `prove` between 01:37 and 03:40 UTC, at the latest 06:01 in Paris in summer (UTC+2), 05:01 in winter (UTC+1). Should
 GitHub start one on time, it runs in the evening, at 21:00 in Paris or later. Both workflows also start with a `guard`
-job, a few seconds of Node without `npm ci` ([`tools/schedule-guard.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/tools/schedule-guard.ts)): a scheduled
+job, a few seconds of Node without `npm ci` ([`tools/schedule-guard.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/tools/schedule-guard.ts)): a scheduled
 run that still starts in the Paris working day, 07:00 to 20:00 Paris time on any day (06:00 to 19:00 UTC in winter,
 05:00 to 18:00 UTC in summer), says so in a notice and in the run's summary, and every other job is skipped, so the run
 stays green and takes no other runner. A run by hand (`workflow_dispatch`) is never guarded, nor is the warm-up of the
@@ -56,7 +58,7 @@ one.
 **A red night opens an issue** (4.5.6, #379). A red nightly used to tell nobody but the cross on the Actions page: on
 26 October 2026 one was found at the next release's candidate, a day late. The nightly's last job, `report`, needs
 every other job and runs whatever their results, when the run ran (not when the `guard` skipped it; a failed `guard` is
-red too). [`tools/nightly-report.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/tools/nightly-report.ts) reads their results: a job that failed, timed out
+red too). [`tools/nightly-report.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/tools/nightly-report.ts) reads their results: a job that failed, timed out
 or was cancelled opens an issue labelled `nightly-red` (the job creates the label if it is missing), or comments on the
 one already open, so a red streak is one issue, not one a night. Its text gives the date, the commit, the run's link,
 the red jobs, and for a failed mutation gate the surviving mutants that `docs/dev/mutants.json` does not name, read
@@ -130,8 +132,8 @@ No job deploys GitHub Pages any more (4.5.2, see [the site](#pages-only)).
 
 Vitest's own `--shard` gives each shard the same number of files, in the order of a hash of their paths, whatever
 they cost: in 4.5.4 the fourth shard ran its tests in a minute and a half and the three others in three to four.
-Since 4.5.5 the sequencer of `vite.config.ts` ([`tools/unit-shards.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/tools/unit-shards.ts)) splits by each
-file's duration, recorded in [`tools/unit-durations.json`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/tools/unit-durations.json). A shard's time is
+Since 4.5.5 the sequencer of `vite.config.ts` ([`tools/unit-shards.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/tools/unit-shards.ts)) splits by each
+file's duration, recorded in [`tools/unit-durations.json`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/tools/unit-durations.json). A shard's time is
 counted as the larger of its longest file and its files' total over two (a runner works on about two and a half at
 once): the longest file first, each to the shard it leaves the shortest. A shard that holds a file of three minutes
 gets less beside it, since it cannot end before that file; inside a shard the longest file starts first. A file the
@@ -283,4 +285,4 @@ started (4.5.0 to 4.5.1) are gone.
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/contribute.ci.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.ci%20(en%2C%204.7.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/contribute.ci.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.ci%20(en%2C%204.7.1))

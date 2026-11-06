@@ -109,8 +109,8 @@ défaut quand ils manquent). Plus dans [Mise en scène](FR-Creer-Mise-En-Scene#s
 ## Voir aussi
 
 - [Accessibilité](FR-Jouer-Accessibilite), [Commandes](FR-Jouer-Commandes), [Langues](FR-Jouer-Langues).
-- Le code : [`src/engine/dom/settings.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/src/engine/dom/settings.ts).
+- Le code : [`src/engine/dom/settings.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/src/engine/dom/settings.ts).
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/play.settings.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20play.settings%20(fr%2C%204.7.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/play.settings.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20play.settings%20(fr%2C%204.7.1))

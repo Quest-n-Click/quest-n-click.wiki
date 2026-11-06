@@ -3,8 +3,8 @@
 > [English](EN-Contribute-CI) · Référence + dépannage · Publiée, relue en partie par une personne · S'applique depuis : 4.5.0
 
 Ce que GitHub Actions lance sur le dépôt du moteur, pourquoi un job a tourné ou a dit « not needed by the plan », et que
-faire quand l'un d'eux est rouge. Les workflows sont dans [`.github/workflows/`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/.github/workflows/ci.yml) ; le
-plan qui décide de ce que lance une pull request est [`tools/ci-plan.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/tools/ci-plan.ts). Quelle suite de tests
+faire quand l'un d'eux est rouge. Les workflows sont dans [`.github/workflows/`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/.github/workflows/ci.yml) ; le
+plan qui décide de ce que lance une pull request est [`tools/ci-plan.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/tools/ci-plan.ts). Quelle suite de tests
 tourne dans quel job, c'est [Quels tests tournent quand](FR-Contribuer-Quels-Tests-Tournent-Quand).
 
 <details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
@@ -22,7 +22,7 @@ tourne dans quel job, c'est [Quels tests tournent quand](FR-Contribuer-Quels-Tes
 | `ci` | une pull request ; un push sur `main` ; à la main. Un tag n'en lance aucun (4.5.3, #291) : son commit est l'un de ceux de `main`, déjà passé | les trois paliers ci-dessous | la pull request (`pr-gate`) ; une release (le run de `main` sur le SHA du tag doit être vert) |
 | `candidate` | la fusion de la pull request de release : un push sur `main` qui change la version de `package.json` (4.5.4) ; à la main sur `main` pour un SHA (`gh workflow run candidate --ref main -f sha=<sha complet>`) ; une pull request étiquetée `full-ci` (pour information) | le seul passage de tests de la release depuis 4.5.3 : `release-check:ci` et toutes les familles lourdes sur un SHA exact (les ensembles de mutation lisent le cache que remplit la nightly), puis `candidate-gate`, qui écrit et atteste `candidate-manifest.json` | un tag doit nommer un run vert de ce workflow, lancé sur `main` ([Publier une release](FR-Contribuer-Publier-Une-Release)) |
 | `release` | le push d'un tag `v*` (4.5.3, #291) | aucun test à lui : le commit sur les premiers parents de `main`, le `ci` de `main` vert sur ce SHA, le tag stable précédent pour ancêtre, le candidat que nomme le tag vert sur ce SHA avec chaque fichier de son manifeste ; puis la release faite avec ces fichiers, `ship verify`, `npm-stage` (les paquets npm préparés pour qu'un propriétaire les approuve), `docs-publish` (4.5.0) et la revalidation du site | la publication |
-| `nightly` | chaque jour à 20:17 UTC, que GitHub lance dans la nuit (un run qui démarre pendant la journée de travail à Paris ne lance rien, voir plus bas) ; à la main (`-f jobs=mutation` : les jobs de mutation seulement, pour préchauffer le cache ci-dessous, ce que lance `release -- prepare` quand il pousse la pull request de release, 4.5.5, #331) | noms npm, suite lourde, fuzz des connecteurs (une minute chacun), corpus des abstractions (500 graines, quatre morceaux), chaque ensemble de mutation repris de zéro (chaque morceau réussi enregistré dans le cache que lit le candidat, 4.5.5), charges du Bridge sur SQLite et Postgres, matrice de preuve, cross-runtime avec 500 graines Remix, le worker dans un conteneur | rien directement ; une nuit rouge est un bug à corriger avant la prochaine release, et ouvre une issue `nightly-red` (voir plus bas) |
+| `nightly` | chaque jour à 20:17 UTC, que GitHub lance dans la nuit (un run qui démarre pendant la journée de travail à Paris ne lance rien, voir plus bas) ; à la main (`-f jobs=mutation` : les jobs de mutation seulement, pour préchauffer le cache ci-dessous, pour une pull request de release dont la relecture durera plus de deux heures environ ; `release -- prepare` le lançait de la 4.5.5 à la 4.7.0, next, #410) | noms npm, suite lourde, fuzz des connecteurs (une minute chacun), corpus des abstractions (500 graines, quatre morceaux), chaque ensemble de mutation repris de zéro (chaque morceau réussi enregistré dans le cache que lit le candidat, 4.5.5), charges du Bridge sur SQLite et Postgres, matrice de preuve, cross-runtime avec 500 graines Remix, le worker dans un conteneur | rien directement ; une nuit rouge est un bug à corriger avant la prochaine release, et ouvre une issue `nightly-red` (voir plus bas) |
 | `prove` | chaque dimanche à 20:00 UTC, lancé dans la nuit du lundi (avec le même filtre) ; à la main (`game`, `rooms`) | `prove:game`, les playtests committés (`--strict`), et le banc d'essai sur un jeu généré de 100 lieux (téléversé sous `bench`) | jamais une barrière |
 | `mutation` | à la main : `gh workflow run mutation --ref main -f set=<ensemble> -f ref=<branche ou SHA> [-f file=<chemin>]` | un ensemble de mutation, mesuré sur un runner, son rapport gardé en artefact | rien |
 | `qualify` | une pull request ou un push sur `main` qui touche `ops/`, `scripts/ops-qualify*`, `scripts/pack.mjs`, `bridge/`, `package.json` ou le fichier de verrouillage ; à la main | `npm run ops:qualify` : le profil de qualification du Bridge sous Docker | le profil ne pourrit pas entre deux candidats |
@@ -36,8 +36,10 @@ relançait). Un commit de release se reconnaît à son message : la fusion de `r
 from <owner>/release/<x.y.z> »), ou le sujet qu'écrit `prepare` (« <x.y.z>: the release (prepared by npm run release
 -- prepare) »), que le message d'un squash reprend et qu'un rebase garde. Tout autre commit de `main` partage un seul
 groupe : un temps chacun gardait son run, et quatre fusions d'affilée ont mis en file quatre runs complets qui ont
-privé les pull requests de runners. Un run lancé à la main a son propre groupe et n'annule rien ; `candidate`,
-`release` et `docs-publish` n'annulent jamais de run non plus.
+privé les pull requests de runners. Un run lancé à la main a son propre groupe et n'annule rien ; `release` et
+`docs-publish` n'annulent jamais de run non plus. `candidate` n'en annule qu'un : un candidat antérieur de la même
+version, sur `main`, d'un autre SHA, encore en cours avec un job déjà rouge (4.7.1, #410, son job `supersede`,
+[Publier une release](FR-Contribuer-Publier-Une-Release)).
 
 **Les runs planifiés démarrent la nuit, jamais pendant la journée de travail** (4.5.6, #372). GitHub lance un run
 planifié quand il a de la place, pas à l'heure de son cron, et pour ce dépôt c'est des heures plus tard à chaque fois :
@@ -48,7 +50,7 @@ pull requests. Leurs crons démarrent désormais la veille au soir : la nightly 
 dimanche à 20:00 UTC. Avec les retards mesurés, la nightly démarre alors entre 00:53 et 04:01 UTC et le `prove` entre
 01:37 et 03:40 UTC, au plus tard à 06:01 à Paris en été (UTC+2), 05:01 en hiver (UTC+1). Si GitHub en lance un à
 l'heure, il tourne le soir, à 21:00 à Paris ou plus tard. Les deux workflows commencent aussi par un job `guard`,
-quelques secondes de Node sans `npm ci` ([`tools/schedule-guard.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/tools/schedule-guard.ts)) : un run planifié
+quelques secondes de Node sans `npm ci` ([`tools/schedule-guard.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/tools/schedule-guard.ts)) : un run planifié
 qui démarre malgré tout pendant la journée de travail à Paris, de 07:00 à 20:00 heure de Paris tous les jours (de 06:00
 à 19:00 UTC en hiver, de 05:00 à 18:00 UTC en été), le dit dans une notice et dans le résumé du run, et tous les autres
 jobs sont sautés ; le run reste vert et ne prend aucun autre runner. Un run lancé à la main (`workflow_dispatch`) n'est
@@ -59,7 +61,7 @@ relance à la main si besoin, ou attend la suivante.
 Actions : le 26 octobre 2026, l'une d'elles a été découverte au candidat de la release suivante, avec un jour de retard.
 Le dernier job de la nightly, `report`, attend tous les autres et tourne quels que soient leurs résultats, dès que le
 run a tourné (pas quand le `guard` l'a sauté ; un `guard` en échec compte aussi comme rouge).
-[`tools/nightly-report.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/tools/nightly-report.ts) lit leurs résultats : un job en échec, hors délai ou annulé
+[`tools/nightly-report.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/tools/nightly-report.ts) lit leurs résultats : un job en échec, hors délai ou annulé
 ouvre une issue avec le label `nightly-red` (le job crée le label s'il manque), ou commente celle déjà ouverte ; une
 série de nuits rouges fait donc une seule issue, pas une par nuit. Son texte donne la date, le commit, le lien du run,
 les jobs rouges et, pour un gate de mutation en échec, les mutants survivants que `docs/dev/mutants.json` ne nomme pas,
@@ -137,8 +139,8 @@ Plus aucun job ne déploie GitHub Pages (4.5.2, voir [le site](#pages-only)).
 
 Le `--shard` de Vitest donne à chaque fragment le même nombre de fichiers, dans l'ordre d'un hachage de leurs chemins,
 quel que soit leur coût : en 4.5.4 le quatrième fragment passait ses tests en une minute et demie et les trois autres
-en trois à quatre. Depuis 4.5.5 le séquenceur de `vite.config.ts` ([`tools/unit-shards.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/tools/unit-shards.ts))
-partage selon la durée de chaque fichier, enregistrée dans [`tools/unit-durations.json`](https://github.com/Quest-n-Click/quest-n-click/blob/e8fa47dbbba4c82524857edcad642f21f54f84f1/tools/unit-durations.json).
+en trois à quatre. Depuis 4.5.5 le séquenceur de `vite.config.ts` ([`tools/unit-shards.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/tools/unit-shards.ts))
+partage selon la durée de chaque fichier, enregistrée dans [`tools/unit-durations.json`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/tools/unit-durations.json).
 Le temps d'un fragment est compté comme le plus grand de son fichier le plus long et du total de ses fichiers divisé
 par deux (un runner en traite à peu près deux et demi à la fois) : le fichier le plus long d'abord, chacun au fragment
 qu'il laisse le plus court. Un fragment qui contient un fichier de trois minutes reçoit moins à côté, puisqu'il ne peut
@@ -297,4 +299,4 @@ d'une version est le `quest-n-click-docs-<version>.tar.gz` de sa release. Le sit
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/contribute.ci.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.ci%20(fr%2C%204.7.0))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/contribute.ci.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.ci%20(fr%2C%204.7.1))

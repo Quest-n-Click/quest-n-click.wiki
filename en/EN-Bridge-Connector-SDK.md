@@ -282,7 +282,7 @@ npm run fuzz:connectors -- --cases=200 --seconds=30 --seed=1
   `npm run solve:reality`.
 - `npm run connector-archive-e2e` plays the four from their release archive against a Bridge from its own (Linux).
 
-> **Guarantee** · `bridge-sdk-same-key-one-effect` · referenced · executed on `e8fa47dbbba4` · scope reviewed
+> **Guarantee** · `bridge-sdk-same-key-one-effect` · referenced · executed on `85346d670dff` · scope reviewed
 > Two connectors sending the same key three times each make one sequence and one logical effect.
 
 <a name="related"></a>
@@ -296,4 +296,4 @@ npm run fuzz:connectors -- --cases=200 --seconds=30 --seed=1
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/bridge.connector-sdk.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20bridge.connector-sdk%20(en%2C%204.7.0))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/bridge.connector-sdk.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20bridge.connector-sdk%20(en%2C%204.7.1))
