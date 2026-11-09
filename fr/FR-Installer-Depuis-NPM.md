@@ -166,9 +166,9 @@ les approuve, et la 4.5.2 a été la première release sur npm. Le détail est d
 - [Paquets npm](FR-Contribuer-Paquets-NPM) (la procédure du mainteneur), [Publier une release](FR-Contribuer-Publier-Une-Release)
 - La documentation de npm : [staged publishing](https://docs.npmjs.com/staged-publishing),
   [politique dual-use](https://docs.npmjs.com/policies/dual-use/)
-- [`.github/workflows/nightly.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/.github/workflows/nightly.yml) (le job `npm-names`),
-  [`.github/workflows/release.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/.github/workflows/release.yml) (le job `npm-stage`)
+- [`.github/workflows/nightly.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/.github/workflows/nightly.yml) (le job `npm-names`),
+  [`.github/workflows/release.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/.github/workflows/release.yml) (le job `npm-stage`)
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/install.from-npm.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.from-npm%20(fr%2C%204.7.1))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/install.from-npm.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.from-npm%20(fr%2C%204.7.2))

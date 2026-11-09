@@ -79,7 +79,7 @@ mode masqué. Les options d'accessibilité ne touchent jamais la seed. Un lien n
 `?world=`.
 
 > **Limite** · `remix-compiled`
-> Chaque monde que montre l'onglet est calculé avec le compilateur du moteur ([`src/studio/remix-model.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/src/studio/remix-model.ts)).
+> Chaque monde que montre l'onglet est calculé avec le compilateur du moteur ([`src/studio/remix-model.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/src/studio/remix-model.ts)).
 > L'onglet n'écrit rien dans le jeu sauf une ancre que vous ajoutez ; le manifeste lui-même se modifie dans le code.
 
 <a name="expected-result"></a>
@@ -107,9 +107,9 @@ des téléchargements.
 
 ## Références
 
-- [`src/studio/remix-tab.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/src/studio/remix-tab.ts), [`src/studio/remix-model.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/src/studio/remix-model.ts).
+- [`src/studio/remix-tab.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/src/studio/remix-tab.ts), [`src/studio/remix-model.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/src/studio/remix-model.ts).
 - [Remix](FR-Creer-Remix).
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/studio.remix.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.remix%20(fr%2C%204.7.1))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/studio.remix.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.remix%20(fr%2C%204.7.2))

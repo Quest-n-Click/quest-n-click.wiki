@@ -1,6 +1,6 @@
 # Open Badges connector
 
-> [Français](FR-Bridge-Connecteur-Open-Badges) · How-to + reference · Published, reviewed by a person · Applies from: 4.3.0
+> [Français](FR-Bridge-Connecteur-Open-Badges) · How-to + reference · Published, partly reviewed by a person · Applies from: 4.3.0
 
 The Open Badges connector serves a small form: a player posts a badge (an Open Badges 2.0 assertion or a 3.0
 credential) with the pairing code their game shows, the connector verifies the badge, and the verdict (`valid`,
@@ -96,8 +96,10 @@ the package.
      -d '{"code":"ABCD2345","badge":"https://badges.example.org/assertions/42","email":"player@example.org"}'
    ```
 
-   `badge` is a URL, a compact JWS, or the credential itself; `email` (or `recipient`) is what a hashed recipient is
-   checked against. The answer is `202 {"status":"valid","signal":"accepted"}`, or `200 {"status":"…","signal":"none"}`
+   `badge` is a URL, a compact JWS, or the credential itself; `email` is what the badge's hashed recipient is checked
+   against. Only a badge whose recipient is a hashed email can be `valid` (4.7.2): a recipient readable in the badge (a
+   clear email, a URL, a DID, an OB3 `credentialSubject.id`) can be copied by anyone who sees the badge, so it gives
+   `indeterminate`; a `recipient` field is no longer read. The answer is `202 {"status":"valid","signal":"accepted"}`, or `200 {"status":"…","signal":"none"}`
    when the game declares no signal for that verdict.
 
 <a name="expected-result"></a>
@@ -116,7 +118,8 @@ the package.
 |---|---|---|
 | 422 `{"error":"pairing-pairing"}` | The code is unknown, expired or used already: a code serves once | A new code from the game |
 | 400 `{"error":"shape"}` | Not JSON, or no `code` | Post `{ code, badge, email? }` |
-| 202 with `"status":"indeterminate"` | A proof suite it cannot check (`eddsa-rdfc-2022`…), or a document it could not fetch under its policy | Ask the issuer for a supported format; check `hosts` |
+| 202 with `"status":"indeterminate"` | A proof suite it cannot check (`eddsa-rdfc-2022`…), a document it could not fetch under its policy, or a recipient that is not a hashed email | Ask the issuer for a supported format or a hashed recipient; check `hosts` |
+| 409 `{"status":"valid","signal":"claimed"}` | Another player already redeemed this badge (4.7.2) | — |
 | 202 with `"status":"invalid"` | Another issuer than the game's, a recipient that does not match, a bad or weak signature | — |
 | 413, or 429 `{"error":"rate"}` | A body over 64 KB; over 30 posts a minute from one address | — |
 
@@ -143,13 +146,14 @@ Stop the process (SIGTERM). Revoke its token on the Bridge if it leaked, and gra
 - **Open Badges 2.0**: hosted (the assertion fetched again from its own id) or signed (a JWS whose key the issuer
   owns). **3.0**: a VC-JWT, or a Data Integrity proof `eddsa-jcs-2022`; other suites, such as `eddsa-rdfc-2022`, are
   `indeterminate`, never `valid`.
-- The issuer among the game's `issuers`; the recipient against the email (hashed with the badge's salt, then
-  dropped); the dates; the revocation (OB2 revocation lists, OB3 `1EdTechRevocationList` and Bitstring status lists,
+- The issuer among the game's `issuers`; the recipient, which must be a hashed email, against the email (hashed with
+  the badge's salt, then dropped); the dates; the revocation (OB2 revocation lists, OB3 `1EdTechRevocationList` and Bitstring status lists,
   cached at most a day).
 - From 4.3.0, a key too weak for its algorithm makes the badge `invalid` (an RSA key under 2 048 bits, a curve other
   than P-256 for ES256, anything but Ed25519 for `eddsa-jcs-2022`).
-- The key is `sha256('open-badge:' + player + ':' + badge id + ':' + verdict)`: the same badge with the same verdict
-  for the same player is one signal.
+- The key is `sha256('open-badge:' + badge id + ':' + verdict)`: the same badge with the same verdict for the same
+  player is one signal. A valid badge counts for one player: the first who redeems it keeps it, another gets 409
+  `claimed` (4.7.2). The connector remembers this in memory: a restart forgets it.
 
 <a name="network-policy"></a>
 
@@ -160,7 +164,7 @@ the name resolved once, and no private, loopback, link-local, multicast or unspe
 IPv4-mapped IPv6); two redirects at most, each checked again; 64 KB; 10 seconds; JSON nested at most 8 deep;
 `@context` never fetched.
 
-> **Guarantee** · `bridge-badge-network-policy` · referenced · executed on `85346d670dff` · scope reviewed
+> **Guarantee** · `bridge-badge-network-policy` · referenced · executed on `39dbd36027e6` · scope reviewed
 > A fetch without `https:`, to a host off the list, with credentials in its URL, or whose name resolves to a private
 > address is refused, and a name is resolved once (no rebinding).
 
@@ -187,11 +191,11 @@ counted in memory for a minute (the rate limit), then forgotten.
 
 ## References
 
-- The code: [`connectors/src/badges/connector.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/connectors/src/badges/connector.ts),
-  [`verify.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/connectors/src/badges/verify.ts), [`fetch.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/connectors/src/badges/fetch.ts).
-- The threat model: [`docs/dev/threat-models/open-badge.md`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/docs/dev/threat-models/open-badge.md).
-- Tested by [`tests/connectors-badges.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/tests/connectors-badges.test.ts).
+- The code: [`connectors/src/badges/connector.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/connectors/src/badges/connector.ts),
+  [`verify.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/connectors/src/badges/verify.ts), [`fetch.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/connectors/src/badges/fetch.ts).
+- The threat model: [`docs/dev/threat-models/open-badge.md`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/docs/dev/threat-models/open-badge.md).
+- Tested by [`tests/connectors-badges.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tests/connectors-badges.test.ts).
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/bridge.connector-open-badges.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20bridge.connector-open-badges%20(en%2C%204.7.1))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/bridge.connector-open-badges.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20bridge.connector-open-badges%20(en%2C%204.7.2))

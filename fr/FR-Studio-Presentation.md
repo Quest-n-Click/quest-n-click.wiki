@@ -23,7 +23,7 @@ machine : chaque changement est écrit dans des fichiers sous `games/<id>/` (dan
 mêmes qu'un assistant IA ou un collègue modifie avec git. Le lieu qu'on modifie est dessiné par le moteur lui-même
 (`src/engine/dom`) : un changement apparaît comme le jeu l'affichera.
 
-Le Studio est une seule page, `studio.html` (point d'entrée [`src/studio/main.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/src/studio/main.ts)). Tout
+Le Studio est une seule page, `studio.html` (point d'entrée [`src/studio/main.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/src/studio/main.ts)). Tout
 serveur de dev du dépôt la sert à `/__studio/`, `npm run dev` aussi ; `npm run studio` l'ouvre en plus dans le
 navigateur. Un build de production ne l'inclut pas, sauf s'il est construit exprès comme démo statique
 ([Mode démo](FR-Studio-Mode-Demo)).
@@ -151,4 +151,4 @@ par les fichiers du jeu (la vue du moteur, elle, se recharge).
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/studio.overview.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.overview%20(fr%2C%204.7.1))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/studio.overview.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.overview%20(fr%2C%204.7.2))

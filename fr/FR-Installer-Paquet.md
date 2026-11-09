@@ -182,9 +182,9 @@ propriétaire approuve avec sa 2FA, et la 4.5.2 a été la première publiée) :
   arrête `pack`)
 - [Installer depuis l'archive de la release](FR-Installer-Depuis-Archive), [Ligne de commande](FR-Reference-CLI),
   [Paquets npm](FR-Contribuer-Paquets-NPM)
-- [`scripts/pack.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/scripts/pack.mjs), [`scripts/fresh-install.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/scripts/fresh-install.mjs),
-  [`scripts/external-consumer.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/scripts/external-consumer.mjs)
+- [`scripts/pack.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/scripts/pack.mjs), [`scripts/fresh-install.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/scripts/fresh-install.mjs),
+  [`scripts/external-consumer.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/scripts/external-consumer.mjs)
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/install.package.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.package%20(fr%2C%204.7.1))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/install.package.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.package%20(fr%2C%204.7.2))

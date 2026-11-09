@@ -236,8 +236,8 @@ interrompue peut laisser des workers Vitest en marche : arrêtez-les par leur nu
 - [Quels tests tournent quand](FR-Contribuer-Quels-Tests-Tournent-Quand), [La CI expliquée](FR-Contribuer-CI).
 - [Conventions](FR-Contribuer-Conventions), [La référence de qualité](FR-Contribuer-Reference-De-Qualite),
   [Le cliquet de couverture](FR-Contribuer-Cliquet-De-Couverture).
-- [`CONTRIBUTING.md`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/CONTRIBUTING.md), [`.github/PULL_REQUEST_TEMPLATE.md`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/.github/PULL_REQUEST_TEMPLATE.md).
+- [`CONTRIBUTING.md`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/CONTRIBUTING.md), [`.github/PULL_REQUEST_TEMPLATE.md`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/.github/PULL_REQUEST_TEMPLATE.md).
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/contribute.before-a-pr.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.before-a-pr%20(fr%2C%204.7.1))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/contribute.before-a-pr.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.before-a-pr%20(fr%2C%204.7.2))

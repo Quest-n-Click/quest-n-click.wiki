@@ -26,7 +26,7 @@ manifest. `/play/` always opens the last green build.
 ## Context and versions
 
 A hosted Studio (the Studio Server) with its worker, from 4.2.2. The code is
-[`studio-server/src/server/builds.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/studio-server/src/server/builds.ts). To release a game outside the
+[`studio-server/src/server/builds.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/server/builds.ts). To release a game outside the
 Studio, see [Build and release](EN-Create-Build-And-Release).
 
 <a name="prerequisites"></a>
@@ -97,7 +97,7 @@ In the Studio, the **Play** tab, panel **Published builds**. Or through the API 
 | `files` | each file of the build and its sha256 |
 | `key` | the signing key: the first 16 hex digits of the sha256 of its public key |
 
-> **Guarantee** · `build-never-changes` · referenced · executed on `85346d670dff` · scope reviewed
+> **Guarantee** · `build-never-changes` · referenced · executed on `39dbd36027e6` · scope reviewed
 > A rebuild compares the files byte for byte with the published build, and the published build never changes.
 
 > **Limit** · `build-limits`
@@ -146,8 +146,8 @@ revision is later judged failing stops being the one `/play/` opens.
 
 - [Concepts: published build](EN-Team-Concepts#build), [health](EN-Team-Health-And-Metrics#game-health).
 - [Hosted assets](EN-Team-Hosted-Assets).
-- [`tests/studio-builds.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/tests/studio-builds.test.ts).
+- [`tests/studio-builds.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tests/studio-builds.test.ts).
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/team.builds.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20team.builds%20(en%2C%204.7.1))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/team.builds.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20team.builds%20(en%2C%204.7.2))

@@ -1,6 +1,6 @@
 # Email connector
 
-> [Français](FR-Bridge-Connecteur-Email) · How-to + reference · Published, reviewed by a person · Applies from: 4.2.5
+> [Français](FR-Bridge-Connecteur-Email) · How-to + reference · Published, partly reviewed by a person · Applies from: 4.2.5
 
 The email connector turns a letter into a signal: a player answers the game by email, and the words of the answer
 propose the signal the game declares for them. It reads messages from a provider's signed webhook or from a mailbox it
@@ -45,7 +45,8 @@ per message: a message delivered twice is one signal.
   ```
 
 - For the webhook mode: a provider (or a small adapter in front of it) able to post the raw message, signed as below.
-  For the IMAP mode: a mailbox reachable over TLS, and its password in a file.
+  For the IMAP mode: a mailbox reachable over TLS, and its password in a file. Give the connector a mailbox or a
+  folder of its own (`imap.mailbox`): it reads every unseen message there and marks it read.
 
 <a name="where-to-run"></a>
 
@@ -160,12 +161,15 @@ repository, `npx quest-n-click-connector email …` with the package `quest-n-cl
 ## Files or data changed
 
 - Webhook mode: nothing written; the message is read in memory and dropped.
-- IMAP mode: flags in the mailbox. With `keepDays: 0` (the default) a message is deleted as soon as its signal is
-  accepted (or found accepted already); with `keepDays: N`, after N days. A message refused for good is flagged
-  (`\Flagged`) and kept for the operator. A message refused for a reason that may pass (the Bridge away or busy, a
+- IMAP mode: flags in the mailbox. Every message the connector handles gets the keyword `$QuestNClick`. With
+  `keepDays: 0` (the default) a message is deleted as soon as its signal is accepted (or found accepted already); with
+  `keepDays: N`, after N days. Retention and deletion only touch messages carrying the keyword: the operator's other
+  mail in the folder, and what another client marked deleted, are left alone (4.7.2). Deletion needs a server with
+  UIDPLUS (`UID EXPUNGE`); without it the messages are only marked `\Deleted`, and the log says
+  `email.expunge-unsupported` once. A message refused for good is flagged (`\Flagged`) and kept for the operator. A message refused for a reason that may pass (the Bridge away or busy, a
   quota) stays unseen and is read again at the next poll.
 
-> **Guarantee** · `bridge-email-unseen-when-away` · referenced · executed on `85346d670dff` · scope reviewed
+> **Guarantee** · `bridge-email-unseen-when-away` · referenced · executed on `39dbd36027e6` · scope reviewed
 > A message whose signal could not reach the Bridge (the Bridge away) stays unseen and is read again by a later poll;
 > one refused for good is flagged.
 
@@ -194,7 +198,7 @@ The `email` section:
 | `webhook.perMinutePerIp` | 120 | Posts a minute per address |
 | `imap.host`, `imap.port` | —, 993 | The mailbox's server, over TLS |
 | `imap.user`, `imap.passwordFile` | (required) | Its login |
-| `imap.mailbox` | `INBOX` | The folder polled |
+| `imap.mailbox` | `INBOX` | The folder polled (a dedicated one is best) |
 | `imap.tls` | `true` | `false` only towards this machine |
 | `imap.pollS` | 60 | Seconds between two polls (at most 50 unseen messages each) |
 | `imap.keepDays` | 0 | 0: delete once accepted; N: keep N days |
@@ -219,7 +223,8 @@ The `email` section:
 
 - **Webhook mode:** nothing; the message is read in memory and dropped.
 - **IMAP mode:** the message stays in the operator's mailbox, where it arrived, until `keepDays` deletes it; a refused
-  one stays flagged until the operator deletes it.
+  one stays flagged until the operator deletes it. `keepDays` deletes only the messages the connector handled (the
+  `$QuestNClick` keyword), never other mail in the folder.
 - A sender who sent a pairing code is remembered as a salted SHA-256 of their address (the salt is random and lives
   as long as the process) mapped to the `playerId`, in memory, for `linkDays`; a restart forgets it.
 - The address, the subject and the text are never logged and never sent to the Bridge.
@@ -228,11 +233,11 @@ The `email` section:
 
 ## References
 
-- The code: [`connectors/src/email/connector.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/connectors/src/email/connector.ts),
-  [`imap.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/connectors/src/email/imap.ts), [`mime.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/connectors/src/email/mime.ts).
-- The threat model: [`docs/dev/threat-models/email.md`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/docs/dev/threat-models/email.md).
-- Tested by [`tests/connectors-email.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/tests/connectors-email.test.ts).
+- The code: [`connectors/src/email/connector.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/connectors/src/email/connector.ts),
+  [`imap.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/connectors/src/email/imap.ts), [`mime.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/connectors/src/email/mime.ts).
+- The threat model: [`docs/dev/threat-models/email.md`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/docs/dev/threat-models/email.md).
+- Tested by [`tests/connectors-email.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tests/connectors-email.test.ts).
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/bridge.connector-email.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20bridge.connector-email%20(en%2C%204.7.1))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/bridge.connector-email.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20bridge.connector-email%20(en%2C%204.7.2))

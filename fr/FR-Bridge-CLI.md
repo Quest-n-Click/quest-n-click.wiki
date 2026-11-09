@@ -1,6 +1,6 @@
 # La ligne de commande du Bridge
 
-> [English](EN-Bridge-CLI) · Référence · Publiée, relue par une personne · S'applique depuis : 4.3.0
+> [English](EN-Bridge-CLI) · Référence · Publiée, relue en partie par une personne · S'applique depuis : 4.3.0
 
 Chaque sous-commande du Reality Bridge de référence, avec ses options, ses valeurs par défaut, sa sortie et ses codes
 de sortie, lus dans `bridge/src/cli.ts` et `bridge/src/cli-store.ts`. Comment les enchaîner :
@@ -544,8 +544,14 @@ garde sa valeur par défaut.
 | `streamsPerInstance` : flux d’événements ouverts sur une instance | 10 000 | 0 |
 | `streamBufferBytes` : octets qu’un flux peut garder non envoyés | 65 536 | 1 |
 | `pendingPairings` : codes en attente de confirmation, tous joueurs confondus | 1 000 | 0 |
+| `pairingsPerAddress` : codes d’appairage qu’une adresse peut demander par 10 minutes (4.7.2) | 5 | 0 |
 | `resignedCache` : signaux re-signés après une rotation, gardés en mémoire | 10 000 | 0 |
 | `streamPage` : signaux qu’un flux lit d’un coup dans le stockage | 100 | 1 |
+
+Depuis next, une adresse (une adresse IPv6 compte par son /64) demande au plus `pairingsPerAddress` codes par
+10 minutes, par tenant : au-delà, `POST /v1/pairings` répond 429 avec `Retry-After` pour cette adresse seulement, bien
+avant que `pendingPairings` soit atteint pour tous les joueurs. Un hébergeur qui appaire beaucoup de joueurs depuis une
+seule adresse (un test, une borne) l’augmente.
 
 ### Contraintes
 
@@ -626,4 +632,4 @@ La route du Bridge en 4.1.1 ; la partie des connecteurs en 4.1.9. Ce que garde c
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/bridge.cli.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20bridge.cli%20(fr%2C%204.7.1))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/bridge.cli.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20bridge.cli%20(fr%2C%204.7.2))

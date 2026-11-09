@@ -283,7 +283,7 @@ npm run e2e -- http://localhost:5173/
 `npm run e2e` takes the solver's path (`npm run solve -- --json`, its `steps`) and taps through it. It passes only when
 the solver's run is `solved` (its exit code, status and steps are checked) **and** the engine itself reports the
 ending (`state.done`): a truncated or unsolved game is a failure, never "the best path replayed anyway".
-[`games/demo/e2e.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/games/demo/e2e.mjs) is the example of a game-specific e2e script: it starts from the
+[`games/demo/e2e.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/games/demo/e2e.mjs) is the example of a game-specific e2e script: it starts from the
 title screen, plays the pipes and pick minigames and the sealed ending's scratch ticket for real instead of skipping
 them, then checks the final card.
 
@@ -291,7 +291,7 @@ them, then checks the final card.
 > A created project has no `test` or `e2e` command: its checks are `verify`, `build` and `release`. The browser e2e
 > and the visual, accessibility, performance and music checks run in the engine repository.
 
-**In CI** (the engine repository's [`.github/workflows/ci.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/.github/workflows/ci.yml)): every push to
+**In CI** (the engine repository's [`.github/workflows/ci.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/.github/workflows/ci.yml)): every push to
 `main`, every tag and every pull request runs `npm run build:game` (the game's gates, the bundle, the spoiler and asset
 audits) and `npm run prove:game` on the sample game; the heavier jobs (the production e2e in several browsers, the
 keyboard and French playthroughs, a second game made from the template…) run when [`ci:plan`](EN-Contribute-CI) says
@@ -367,12 +367,12 @@ Nothing to undo: a check does not change the game. To start from a clean slate, 
 
 ## References
 
-- [`tools/validate.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/tools/validate.ts), [`tools/solve.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/tools/solve.ts), [`tools/lint.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/tools/lint.ts),
-  [`cli/quest-n-click.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/cli/quest-n-click.mjs)
+- [`tools/validate.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tools/validate.ts), [`tools/solve.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tools/solve.ts), [`tools/lint.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tools/lint.ts),
+  [`cli/quest-n-click.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/cli/quest-n-click.mjs)
 - [What the solver proves](EN-Create-What-The-Solver-Proves), [Solver options](EN-Create-Solver-Options), [Playtests](EN-Create-Playtests)
 - [The Studio's Check tab](EN-Studio-Check), [MCP tools](EN-Studio-MCP-Tools)
 - [npm scripts](EN-Reference-NPM-Scripts), [CLIs](EN-Reference-CLI)
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.checking.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.checking%20(en%2C%204.7.1))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.checking.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.checking%20(en%2C%204.7.2))

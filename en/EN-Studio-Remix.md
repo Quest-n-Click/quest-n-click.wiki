@@ -77,7 +77,7 @@ challenge; the page starts again in the chosen world. The pause menu shows the c
 in a masked mode. Accessibility options never touch the seed. A link names a world: `?seed=`, `?daily=`, `?world=`.
 
 > **Limit** · `remix-compiled`
-> Every world the tab shows is computed with the engine's compiler ([`src/studio/remix-model.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/src/studio/remix-model.ts)).
+> Every world the tab shows is computed with the engine's compiler ([`src/studio/remix-model.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/src/studio/remix-model.ts)).
 > The tab writes nothing in the game except an anchor you add; the manifest itself is edited in code.
 
 <a name="expected-result"></a>
@@ -105,9 +105,9 @@ downloads.
 
 ## References
 
-- [`src/studio/remix-tab.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/src/studio/remix-tab.ts), [`src/studio/remix-model.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/src/studio/remix-model.ts).
+- [`src/studio/remix-tab.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/src/studio/remix-tab.ts), [`src/studio/remix-model.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/src/studio/remix-model.ts).
 - [Remix](EN-Create-Remix).
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/studio.remix.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.remix%20(en%2C%204.7.1))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/studio.remix.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.remix%20(en%2C%204.7.2))

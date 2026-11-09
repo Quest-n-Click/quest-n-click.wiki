@@ -3,7 +3,7 @@
 > [English](EN-Contribute-NPM-Packages) · Référence · Publiée, relue en partie par une personne · S'applique depuis : 4.3.0
 
 Le moteur se livre en cinq paquets npm, empaquetés depuis les fichiers que git suit par
-[`scripts/pack.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/scripts/pack.mjs) et joints à chaque release GitHub. Cette page dit ce que contient chaque
+[`scripts/pack.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/scripts/pack.mjs) et joints à chaque release GitHub. Cette page dit ce que contient chaque
 paquet, comment les paquets sont vérifiés, et où en est leur publication sur le registre npm. Pour les installer en
 tant qu'utilisateur : [Référence du paquet](FR-Installer-Paquet).
 
@@ -244,4 +244,4 @@ mise en scène du tag stable, avant l'approbation.
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/contribute.npm-packages.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.npm-packages%20(fr%2C%204.7.1))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/contribute.npm-packages.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.npm-packages%20(fr%2C%204.7.2))

@@ -4,7 +4,7 @@
 
 Comment une version de quest'n'click se fabrique, pour le mainteneur : un candidate run sur main, un tag signé qui le
 nomme, une release qui publie les fichiers de ce run sans rien reconstruire, puis une relecture. Les commandes sont
-`npm run ship -- …` ([`tools/release/ship.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/tools/release/ship.mjs)) ; chacune écrit son PID dans
+`npm run ship -- …` ([`tools/release/ship.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tools/release/ship.mjs)) ; chacune écrit son PID dans
 `.cache/pids/ship-<commande>.pid` (`SHIP_PIDS` choisit le dossier) : pour en arrêter une, on arrête ce PID, pas un
 motif.
 
@@ -446,7 +446,7 @@ npm run ship -- preflight-stable --candidate=<run> [--version=4.2.0]
 ```
 
 Il ne signe rien, ne publie rien et ne change aucun réglage
-([`tools/release/preflight.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/tools/release/preflight.mjs)). Il dit, vérification par vérification, `ok`,
+([`tools/release/preflight.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tools/release/preflight.mjs)). Il dit, vérification par vérification, `ok`,
 `missing` (une étape encore à faire) ou `blocked` (quelque chose ne va pas) :
 
 - la clé de signature, locale et enregistrée ;
@@ -532,13 +532,13 @@ tagué sous le numéro de pré-version suivant.
 
 ## Références
 
-- [`tools/release/ship.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/tools/release/ship.mjs), [`tools/release/candidate.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/tools/release/candidate.mjs),
-  [`tools/release/artifacts.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/tools/release/artifacts.mjs), [`tools/release/preflight.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/tools/release/preflight.mjs),
-  [`tools/release/signing.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/tools/release/signing.mjs), [`tools/release/main-ci.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/tools/release/main-ci.mjs).
-- [`.github/workflows/release.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/.github/workflows/release.yml), [`.github/workflows/candidate.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/.github/workflows/candidate.yml).
+- [`tools/release/ship.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tools/release/ship.mjs), [`tools/release/candidate.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tools/release/candidate.mjs),
+  [`tools/release/artifacts.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tools/release/artifacts.mjs), [`tools/release/preflight.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tools/release/preflight.mjs),
+  [`tools/release/signing.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tools/release/signing.mjs), [`tools/release/main-ci.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tools/release/main-ci.mjs).
+- [`.github/workflows/release.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/.github/workflows/release.yml), [`.github/workflows/candidate.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/.github/workflows/candidate.yml).
 - D30, D37, D38, D55 ; ADR 0024. [Passes de terrain](FR-Contribuer-Passes-De-Terrain), [Paquets npm](FR-Contribuer-Paquets-NPM),
   [Stabilité et support](FR-Demarrer-Stabilite#releases).
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/contribute.releasing.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.releasing%20(fr%2C%204.7.1))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/contribute.releasing.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.releasing%20(fr%2C%204.7.2))

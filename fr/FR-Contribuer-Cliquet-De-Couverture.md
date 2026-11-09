@@ -24,7 +24,7 @@ les tests.
 ## Contexte et versions
 
 Le dépôt du moteur. Les seuils datent de la 4.1.0 « Clarity » (le niveau mesuré alors) ; le cliquet,
-[`tools/coverage-ratchet.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/tools/coverage-ratchet.ts), de la 4.1.3 ; ses annotations GitHub de la 4.1.9 ; les seuils dans leur propre fichier, hors de
+[`tools/coverage-ratchet.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tools/coverage-ratchet.ts), de la 4.1.3 ; ses annotations GitHub de la 4.1.9 ; les seuils dans leur propre fichier, hors de
 `vite.config.ts`, de la 4.6.0 (#405), si bien qu'en relever un laisse intacte la clé de cache de chaque ensemble de
 mutation ([Tests de mutation](FR-Contribuer-Tests-De-Mutation)).
 Depuis la 4.7.0 (#410), le cliquet est strict sur les pull requests comme sur `main`, le candidat ne fait qu'avertir,
@@ -43,7 +43,7 @@ Ce qui est mesuré : la couverture V8 de `src/**/*.ts` (pas les `*.d.ts`), `brid
 | 23 fichiers du Studio Server (le journal, la barrière, OIDC, les baux, les aperçus, les jobs du worker…) | lignes et branches, deux points sous ce qui était mesuré à l'arrivée de chacun |
 | 6 fichiers du Bridge (`bridge.ts`, `store.ts`, `server.ts`, `policy.ts`, `lock.ts`, `cli.ts`) | lignes et branches |
 
-Les valeurs exactes sont dans [`tests/coverage-floors.json`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/tests/coverage-floors.json) : `total` pour les
+Les valeurs exactes sont dans [`tests/coverage-floors.json`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tests/coverage-floors.json) : `total` pour les
 seuils globaux, puis `groups`, chacun avec ses fichiers et la raison (`why`) des seuils sous 100. `vite.config.ts` les
 lit comme `test.coverage.thresholds`.
 
@@ -143,11 +143,11 @@ raison dans la pull request), car un seuil au-dessus de la mesure est un build r
 
 ## Références
 
-- [`tools/coverage-ratchet.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/tools/coverage-ratchet.ts), [`tests/coverage-floors.json`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/tests/coverage-floors.json),
-  [`vite.config.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/vite.config.ts).
+- [`tools/coverage-ratchet.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tools/coverage-ratchet.ts), [`tests/coverage-floors.json`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tests/coverage-floors.json),
+  [`vite.config.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/vite.config.ts).
 - [Quels tests tournent quand](FR-Contribuer-Quels-Tests-Tournent-Quand), [La CI expliquée](FR-Contribuer-CI#tiers),
   [Tests de mutation](FR-Contribuer-Tests-De-Mutation).
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/contribute.coverage-ratchet.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.coverage-ratchet%20(fr%2C%204.7.1))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/contribute.coverage-ratchet.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.coverage-ratchet%20(fr%2C%204.7.2))

@@ -74,10 +74,10 @@ et par qui, c'est dans [Gouvernance](FR-Contribuer-Gouvernance) et [Décisions e
 ## Décisions et ADR
 
 - La documentation publique de développement vit dans `docs/dev/`, en anglais ; le mainteneur tranche les désaccords
-  et l'échange y est committé ([D3](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/docs/dev/DECISIONS.md)).
-- [ADR 0030](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/docs/dev/adr/0030-documentation-from-wiki-sources.md) : la documentation est générée depuis
+  et l'échange y est committé ([D3](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/docs/dev/DECISIONS.md)).
+- [ADR 0030](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/docs/dev/adr/0030-documentation-from-wiki-sources.md) : la documentation est générée depuis
   `wiki/` ; cette page en est une des sources.
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/contribute.welcome.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.welcome%20(fr%2C%204.7.1))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/contribute.welcome.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.welcome%20(fr%2C%204.7.2))

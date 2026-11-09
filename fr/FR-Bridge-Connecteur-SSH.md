@@ -165,7 +165,7 @@ créez-en une nouvelle (les clients SSH des joueurs avertiront que la clé d’h
   ([Telnet](FR-Bridge-Connecteur-Telnet#behaviour)).
 - Chaque ligne tapée est un fait nouveau : sa clé est `sha256('ssh:' + session + ':' + numéro de ligne)`.
 
-> **Garantie** · `bridge-ssh-terminal-only` · référencée · exécutée sur `85346d670dff` · portée relue
+> **Garantie** · `bridge-ssh-terminal-only` · référencée · exécutée sur `39dbd36027e6` · portée relue
 > Le connecteur SSH refuse `exec`, `sftp` et les transferts de port ; seul son terminal virtuel s’ouvre.
 
 <a name="privacy"></a>
@@ -182,11 +182,11 @@ connecteur n’en garde aucune liste.
 
 ## Références
 
-- Le code : [`connectors/src/ssh/connector.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/connectors/src/ssh/connector.ts),
-  [`connectors/src/terminal/`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/connectors/src/terminal/guard.ts).
-- Le modèle de menace : [`docs/dev/threat-models/ssh.md`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/docs/dev/threat-models/ssh.md).
-- Testé par [`tests/connectors-ssh.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/tests/connectors-ssh.test.ts).
+- Le code : [`connectors/src/ssh/connector.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/connectors/src/ssh/connector.ts),
+  [`connectors/src/terminal/`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/connectors/src/terminal/guard.ts).
+- Le modèle de menace : [`docs/dev/threat-models/ssh.md`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/docs/dev/threat-models/ssh.md).
+- Testé par [`tests/connectors-ssh.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tests/connectors-ssh.test.ts).
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/bridge.connector-ssh.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20bridge.connector-ssh%20(fr%2C%204.7.1))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/bridge.connector-ssh.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20bridge.connector-ssh%20(fr%2C%204.7.2))

@@ -1,6 +1,6 @@
 # Sécurité en local et en réseau local
 
-> [English](EN-Studio-Security) · Explication + référence · Publiée, relue par une personne · S'applique depuis : 4.2.1
+> [English](EN-Studio-Security) · Explication + référence · Publiée, relue en partie par une personne · S'applique depuis : 4.2.1
 
 Le Studio local écrit des fichiers sur votre machine et peut appeler un fournisseur de modèles avec votre clé. Cette
 page dit ce qui protège ces routes, sur votre machine et sur votre réseau local, et où s'arrête la protection.
@@ -28,7 +28,8 @@ demandez.
 ## En local et en réseau local
 
 - **La boucle locale par défaut.** `npm run studio` et `npm run dev` écoutent sur `127.0.0.1` (port 5173) : une autre
-  machine ne peut pas atteindre leurs routes d'écriture.
+  machine ne peut pas atteindre leurs routes d'écriture. Lancés plutôt avec `--host`, ils ne répondent toujours qu'à
+  cette machine (403 pour toute autre adresse, depuis next) : `npm run studio:lan` est le chemin vers le réseau.
 - **Ses propres noms seulement.** Chaque route du Studio, des assets, du layout et de l'assistant ne répond qu'aux noms
   de cette machine (`localhost`, `127.0.0.1`, `[::1]`), et en mode réseau local aux adresses que sert `studio:lan`. Une
   page d'un autre site qui fait pointer son nom vers votre machine envoie ce nom comme `Host` : refusé (403), même avec
@@ -45,11 +46,11 @@ demandez.
   réseau, pas un serveur public. Pour mettre un Studio en ligne, c'est le Studio hébergé
   ([Ce qui tourne où](FR-Equipe-Ce-Qui-Tourne-Ou)).
 
-> **Garantie** · `lan-token-same-origin` · référencée · exécutée sur `85346d670dff` · portée relue
+> **Garantie** · `lan-token-same-origin` · référencée · exécutée sur `39dbd36027e6` · portée relue
 > En mode réseau local, le Studio répond 401 à une requête sans le jeton de la session, et 403 à une écriture dont
 > l'`Origin` est un autre site, même avec le jeton.
 
-> **Garantie** · `own-names-only` · référencée · exécutée sur `85346d670dff` · portée relue
+> **Garantie** · `own-names-only` · référencée · exécutée sur `39dbd36027e6` · portée relue
 > Un `Host` qui n'est pas cette machine (ou une adresse que sert `studio:lan`) est refusé, même avec un `Origin` qui
 > correspond.
 
@@ -74,7 +75,7 @@ demandez.
 
 Le TypeScript d'un jeu et ses commandes personnalisées sont du code de confiance, pas des données isolées : le Studio,
 le validateur et le solveur les exécutent sur votre machine. N'ouvrez que des jeux de confiance, comme pour tout projet
-sur lequel vous lancez `npm install`. Voir [`SECURITY.md`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/SECURITY.md).
+sur lequel vous lancez `npm install`. Voir [`SECURITY.md`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/SECURITY.md).
 
 > **Limite** · `lan-is-not-public`
 > Le jeton réseau local est une commodité pour un téléphone sur votre propre réseau : il s'affiche dans le terminal et
@@ -102,8 +103,8 @@ sur lequel vous lancez `npm install`. Voir [`SECURITY.md`](https://github.com/Qu
 
 ## Décisions et ADR
 
-- Sources : [`tools/studio/security.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/tools/studio/security.ts), [`tools/serve-args.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/tools/serve-args.ts),
-  [`tools/studio/assistant.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/tools/studio/assistant.ts), [`vite.config.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/vite.config.ts).
+- Sources : [`tools/studio/security.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tools/studio/security.ts), [`tools/serve-args.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tools/serve-args.ts),
+  [`tools/studio/assistant.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tools/studio/assistant.ts), [`vite.config.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/vite.config.ts).
 - Les variables : [`WEB_SCUMM_STUDIO_TOKEN`](FR-Reference-Variables-D-Environnement#web-scumm-studio-token),
   [`WEB_SCUMM_STUDIO_HOSTS`](FR-Reference-Variables-D-Environnement#web-scumm-studio-hosts),
   [`WEB_SCUMM_LAN`](FR-Reference-Variables-D-Environnement#web-scumm-lan),
@@ -112,4 +113,4 @@ sur lequel vous lancez `npm install`. Voir [`SECURITY.md`](https://github.com/Qu
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/studio.security.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.security%20(fr%2C%204.7.1))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/studio.security.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.security%20(fr%2C%204.7.2))

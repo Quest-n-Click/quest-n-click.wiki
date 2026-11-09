@@ -27,7 +27,7 @@ un manifeste signé. `/play/` ouvre toujours le dernier build vert.
 ## Contexte et versions
 
 Un Studio hébergé (le Studio Server) avec son worker, depuis la 4.2.2. Le code est
-[`studio-server/src/server/builds.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/studio-server/src/server/builds.ts). Pour sortir un jeu hors du Studio,
+[`studio-server/src/server/builds.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/server/builds.ts). Pour sortir un jeu hors du Studio,
 voir [Construire et publier](FR-Creer-Construire-Et-Publier).
 
 <a name="prerequisites"></a>
@@ -98,7 +98,7 @@ Dans le Studio, l'onglet **Play**, panneau **Published builds**. Ou par l'API av
 | `files` | chaque fichier du build et son sha256 |
 | `key` | la clé de signature : les 16 premiers chiffres hexadécimaux du sha256 de sa clé publique |
 
-> **Garantie** · `build-never-changes` · référencée · exécutée sur `85346d670dff` · portée relue
+> **Garantie** · `build-never-changes` · référencée · exécutée sur `39dbd36027e6` · portée relue
 > Une reconstruction compare les fichiers octet pour octet avec le build publié, et le build publié ne change jamais.
 
 > **Limite** · `build-limits`
@@ -148,8 +148,8 @@ build dont la révision est jugée en échec plus tard cesse d'être celui qu'ou
 
 - [Concepts : build publié](FR-Equipe-Concepts#build), [santé](FR-Equipe-Sante-Et-Metriques#game-health).
 - [Assets hébergés](FR-Equipe-Assets-Heberges).
-- [`tests/studio-builds.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/tests/studio-builds.test.ts).
+- [`tests/studio-builds.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tests/studio-builds.test.ts).
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/team.builds.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20team.builds%20(fr%2C%204.7.1))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/team.builds.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20team.builds%20(fr%2C%204.7.2))

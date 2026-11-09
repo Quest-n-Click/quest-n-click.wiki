@@ -104,7 +104,7 @@ form. Copies you make elsewhere are yours to delete ([Backups](EN-Clever-Backups
    collection took (counted as `dropped`). Never run it against a drill's database: it would delete blobs production
    still names.
 
-> **Guarantee** · `gc-keeps-referenced` · referenced · executed on `85346d670dff` · scope reviewed
+> **Guarantee** · `gc-keeps-referenced` · referenced · executed on `39dbd36027e6` · scope reviewed
 > The collection keeps every blob a row names and every blob still in its grace period (a write may be storing it now),
 > and deletes the rest only with `--delete`.
 
@@ -115,12 +115,12 @@ The grace period is a day by default.
 ## Related identifiers
 
 - `npm run studio-server -- gc`, `backup --to-bucket --keep`, [`STUDIO_BACKUP_KEEP`](EN-Reference-Environment-Variables#studio-backup-keep).
-- The code: [`studio-server/src/ops/gc.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/studio-server/src/ops/gc.ts),
-  [`studio-server/src/ops/backup.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/studio-server/src/ops/backup.ts) (what a backup keeps or skips, and why),
-  [`studio-server/src/server/auth/store.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/studio-server/src/server/auth/store.ts); the test:
-  [`tests/studio-backup.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/tests/studio-backup.test.ts).
+- The code: [`studio-server/src/ops/gc.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/ops/gc.ts),
+  [`studio-server/src/ops/backup.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/ops/backup.ts) (what a backup keeps or skips, and why),
+  [`studio-server/src/server/auth/store.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/server/auth/store.ts); the test:
+  [`tests/studio-backup.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tests/studio-backup.test.ts).
 - Leaving altogether: [Exporting the game](EN-Clever-Export-And-Leave), [Costs and teardown](EN-Clever-Costs-And-Teardown).
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/clever.retention.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20clever.retention%20(en%2C%204.7.1))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/clever.retention.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20clever.retention%20(en%2C%204.7.2))

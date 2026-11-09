@@ -3,8 +3,8 @@
 > [English](EN-Contribute-Import-Boundaries) · Référence · Publiée, relue en partie par une personne · S'applique depuis : 4.1.14
 
 Ce que chaque dossier de `src/engine/` peut importer, où vit chaque responsabilité du moteur, du joueur et du solveur,
-et ce qui est public. La source est [`src/engine/BOUNDARIES.md`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/src/engine/BOUNDARIES.md) (en anglais) ;
-[`tests/boundaries.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/tests/boundaries.test.ts) vérifie les règles à chaque exécution de la suite unitaire.
+et ce qui est public. La source est [`src/engine/BOUNDARIES.md`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/src/engine/BOUNDARIES.md) (en anglais) ;
+[`tests/boundaries.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tests/boundaries.test.ts) vérifie les règles à chaque exécution de la suite unitaire.
 
 <details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
 
@@ -34,7 +34,7 @@ Hors de `src/engine/`, le test tient aussi deux règles de la 4.1.1 : **le moteu
 les clés et le serveur restent hors de tout jeu), et **le Bridge n'atteint ni le Studio, ni les outils, ni un jeu** :
 seulement le protocole qu'il partage avec le joueur.
 
-> **Garantie** · `core-imports-no-dom` · référencée · exécutée sur `85346d670dff` · portée relue
+> **Garantie** · `core-imports-no-dom` · référencée · exécutée sur `39dbd36027e6` · portée relue
 > Le cœur n'importe aucune autre couche du moteur : ni la couche DOM (`dom/`), ni les outils, ni le code de dev, ni les
 > mini-jeux, ni `ending/`, ni le Studio. Un import statique qui enfreint cette règle fait échouer la suite unitaire. La
 > vérification lit les instructions d'import des fichiers ; elle ne voit pas un module atteint par une variable globale
@@ -182,4 +182,4 @@ solveur, le code des outils. Ils peuvent bouger d'une version mineure à l'autre
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/contribute.boundaries.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.boundaries%20(fr%2C%204.7.1))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/contribute.boundaries.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.boundaries%20(fr%2C%204.7.2))

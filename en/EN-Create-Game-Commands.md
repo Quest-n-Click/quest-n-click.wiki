@@ -18,7 +18,7 @@ exact shape, field by field; this page says what each does and when to use it.
 
 A command list (`do`, `then`, `onEnter`…) runs in order, each command waiting for the previous one to finish. A single
 command written as plain text makes the hero speak: `'There. A step up.'`. The catalogue of commands is
-[`src/engine/core/cmds.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/src/engine/core/cmds.ts) (`CMD_KEYS`): it says which commands change the game's
+[`src/engine/core/cmds.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/src/engine/core/cmds.ts) (`CMD_KEYS`): it says which commands change the game's
 state (what the solver and the saves care about) and which only show something. A key it does not know is refused by
 the validator.
 
@@ -139,10 +139,10 @@ In schema 3 each of `once`, `nth`, `cycle` and `random` needs a stable `id`: its
 ## Related identifiers
 
 - Every command's exact shape: [the DSL reference](EN-Create-DSL-Reference). The types: `Cmd` in
-  [`src/engine/core/types/content.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/src/engine/core/types/content.ts).
+  [`src/engine/core/types/content.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/src/engine/core/types/content.ts).
 - [Reactions](EN-Create-Reactions), [conditions](EN-Create-Conditions),
   [scripts and events](EN-Create-Scripts-Events).
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.commands.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.commands%20(en%2C%204.7.1))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.commands.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.commands%20(en%2C%204.7.2))

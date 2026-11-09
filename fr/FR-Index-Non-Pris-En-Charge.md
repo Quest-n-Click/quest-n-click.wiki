@@ -161,10 +161,10 @@ est laissée dehors plutôt qu’à moitié prise en charge.
 
 - D10 (pas de Phaser, pas de moteur physique général), D18 (le programme 4.1.x), D38 (ce que promet la 4.2.0), D50
   (Clever Cloud seulement pour la documentation du Studio hébergé) :
-  [`docs/dev/DECISIONS.md`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/docs/dev/DECISIONS.md).
-- [ADR 0012](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/docs/dev/adr/0012-canvas-backend.md) : Canvas 2D reste le moteur de rendu complet.
+  [`docs/dev/DECISIONS.md`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/docs/dev/DECISIONS.md).
+- [ADR 0012](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/docs/dev/adr/0012-canvas-backend.md) : Canvas 2D reste le moteur de rendu complet.
 - [Stabilité et support](FR-Demarrer-Stabilite) : ce qui est promis, surface par surface.
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/index.not-supported.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20index.not-supported%20(fr%2C%204.7.1))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/index.not-supported.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20index.not-supported%20(fr%2C%204.7.2))

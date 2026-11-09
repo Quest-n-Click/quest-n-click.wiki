@@ -34,7 +34,7 @@ le navigateur). Vrai depuis la 4.2.1. Pourquoi le storyboard fait foi, et son li
 
 - Le Studio lancé ([présentation](FR-Studio-Presentation)).
 - Pas encore de `storyboard.json` : aucun souci, l'onglet part de `{ boards: [] }`. Le schéma est
-  [`tools/pages/storyboard-schema.md`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/tools/pages/storyboard-schema.md).
+  [`tools/pages/storyboard-schema.md`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tools/pages/storyboard-schema.md).
 
 <a name="where-to-run"></a>
 
@@ -75,7 +75,7 @@ du moteur.
 
 <!-- step: coverage -->
 5. **Lire la couverture.** Après chaque chargement et enregistrement, le storyboard enregistré est confronté au
-   contenu ([`src/engine/tools/coverage.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/src/engine/tools/coverage.ts)) : un badge sur chaque tableau et
+   contenu ([`src/engine/tools/coverage.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/src/engine/tools/coverage.ts)) : un badge sur chaque tableau et
    chaque case, **✓** tout est dans le jeu, **~** en partie, **✗** quelque chose manque, **?** de la prose. Sous une
    case, la liste de ce qui n'y est pas encore : une action à laquelle aucune règle ne répond, une réplique que le jeu
    ne dit pas, un son absent de `audio.sfx`. La barre montre le score global. La même vérification est dans l'onglet
@@ -131,11 +131,11 @@ opération annulable. Revenez en arrière avec git : `git checkout -- games/<id>
 
 ## Références
 
-- [`src/studio/storyboard.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/src/studio/storyboard.ts), [`src/studio/storyboard-model.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/src/studio/storyboard-model.ts),
-  [`tools/pages/storyboard-data.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/tools/pages/storyboard-data.ts) (schéma, normalisation et export Markdown,
+- [`src/studio/storyboard.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/src/studio/storyboard.ts), [`src/studio/storyboard-model.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/src/studio/storyboard-model.ts),
+  [`tools/pages/storyboard-data.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tools/pages/storyboard-data.ts) (schéma, normalisation et export Markdown,
   partagés par le générateur de pages, le cœur et l'interface).
 - [Le storyboard, source de vérité](FR-Creer-Storyboard), [Vérifier](FR-Studio-Verifier).
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/studio.storyboard.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.storyboard%20(fr%2C%204.7.1))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/studio.storyboard.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.storyboard%20(fr%2C%204.7.2))

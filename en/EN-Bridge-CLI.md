@@ -1,6 +1,6 @@
 # The Bridge's command line
 
-> [Français](FR-Bridge-CLI) · Reference · Published, reviewed by a person · Applies from: 4.3.0
+> [Français](FR-Bridge-CLI) · Reference · Published, partly reviewed by a person · Applies from: 4.3.0
 
 Every subcommand of the reference Reality Bridge, with its options, defaults, output and exit codes, read from
 `bridge/src/cli.ts` and `bridge/src/cli-store.ts`. How to use them in order:
@@ -537,8 +537,13 @@ keeps its default.
 | `streamsPerInstance`: open event streams on one instance | 10 000 | 0 |
 | `streamBufferBytes`: bytes a stream may hold unsent | 65 536 | 1 |
 | `pendingPairings`: codes waiting for a confirmation, all players | 1 000 | 0 |
+| `pairingsPerAddress`: pairing codes one address may ask per 10 minutes (4.7.2) | 5 | 0 |
 | `resignedCache`: signals signed again after a rotation, kept in memory | 10 000 | 0 |
 | `streamPage`: signals a stream reads from the store at once | 100 | 1 |
+
+From next, one address (an IPv6 address counts by its /64) asks at most `pairingsPerAddress` codes per 10 minutes, per
+tenant: beyond, `POST /v1/pairings` answers 429 with `Retry-After` for that address only, long before `pendingPairings`
+is reached for every player. A host pairing many players from one address (a test, a kiosk) raises it.
 
 ### Constraints
 
@@ -614,4 +619,4 @@ The Bridge's route 4.1.1; the connectors' part 4.1.9. What each place keeps: [Pr
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/bridge.cli.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20bridge.cli%20(en%2C%204.7.1))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/bridge.cli.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20bridge.cli%20(en%2C%204.7.2))

@@ -1,6 +1,6 @@
 # MCP distant
 
-> [English](EN-Team-Remote-MCP) · Procédure + référence · Publiée, relue par une personne · S'applique depuis : 4.2.3
+> [English](EN-Team-Remote-MCP) · Procédure + référence · Publiée, relue en partie par une personne · S'applique depuis : 4.2.3
 
 Un agent IA (Claude Code, Cursor, n'importe quel client MCP) peut travailler sur un Studio d'équipe comme un membre :
 avec votre rôle, dans les pans que tiennent les autres, ses écritures dans le journal à votre nom. Cette page branche
@@ -26,7 +26,7 @@ du Studio : le contrôle d'accès, le rôle, les pans, le journal, une nouvelle 
 
 ## Contexte et versions
 
-Un Studio hébergé (le Studio Server) avec OIDC, depuis la 4.2.3 ([ADR 0029](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/docs/dev/adr/0029-remote-mcp.md)).
+Un Studio hébergé (le Studio Server) avec OIDC, depuis la 4.2.3 ([ADR 0029](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/docs/dev/adr/0029-remote-mcp.md)).
 Pour le MCP local sur votre propre dossier de jeu, voir [MCP local : brancher chaque client](FR-Studio-Configurer-MCP) et
 [Les outils MCP](FR-Studio-Outils-MCP).
 
@@ -124,15 +124,18 @@ documentation par le MCP stdio local de la même version du moteur, sans `--serv
   rôle, vos pans, votre nom dans le journal et dans l'audit. L'agent d'un reviewer ne peut pas écrire (403).
 - **Une 423 comme vous.** Un pan tenu par un autre membre refuse l'écriture, et l'outil renvoie le message qui le
   nomme.
-- **Pas de révision de base.** Un agent n'envoie pas de `x-studio-base` : ses écritures sont calculées par le serveur
-  sur le fichier tel qu'il est maintenant et vérifiées par la garde de validation, mais pas refusées parce que
-  quelqu'un a écrit le fichier depuis la lecture de l'agent.
+- **Un fichier entier, d'après ce qu'il a lu.** `set_storyboard` et `set_layout` envoient en `x-studio-base` la
+  révision à laquelle l'agent a lu (ou écrit) ce fichier pour la dernière fois : un fichier écrit depuis par quelqu'un
+  d'autre est refusé (409), et l'agent le relit (4.7.2). Ses autres écritures n'envoient pas de base : calculées par le
+  serveur sur le fichier tel qu'il est maintenant et vérifiées par la garde de validation. Sur `/mcp`, les révisions
+  sont gardées par jeton par l'instance qui a servi la lecture : un nouveau jeton, ou une autre instance, écrit sans
+  base.
 - **Appliquée une fois.** Chaque écriture porte son propre identifiant d'opération.
 - **Les notes.** Une note qu'un agent ajoute sans auteur est signée `ai`, enregistrée quand même au nom de votre membre
   (en HTTP, le serveur ne voit jamais le nom du client MCP).
 - **Retiré, arrêté.** Un membre retiré est refusé à l'appel suivant ; ses jetons sont révoqués avec lui.
 
-> **Garantie** · `mcp-bearer-only` · référencée · exécutée sur `85346d670dff` · portée relue
+> **Garantie** · `mcp-bearer-only` · référencée · exécutée sur `39dbd36027e6` · portée relue
 > `/mcp` demande un jeton Bearer, et refuse un jeton d'une autre audience, le cookie de session, un non-membre et un
 > GET.
 
@@ -182,10 +185,10 @@ sur votre compte refuse tous les jetons émis avant maintenant, mais un serveur 
 
 ## Références
 
-- [ADR 0029](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/docs/dev/adr/0029-remote-mcp.md), [`studio-server/src/server/mcp.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/studio-server/src/server/mcp.ts).
-- [`tools/studio/http-backend.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/tools/studio/http-backend.ts), [`tools/mcp/tools-server.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/tools/mcp/tools-server.ts).
+- [ADR 0029](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/docs/dev/adr/0029-remote-mcp.md), [`studio-server/src/server/mcp.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/server/mcp.ts).
+- [`tools/studio/http-backend.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tools/studio/http-backend.ts), [`tools/mcp/tools-server.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tools/mcp/tools-server.ts).
 - [La ligne de commande du serveur](FR-Equipe-CLI-Du-Serveur#login).
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/team.remote-mcp.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20team.remote-mcp%20(fr%2C%204.7.1))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/team.remote-mcp.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20team.remote-mcp%20(fr%2C%204.7.2))

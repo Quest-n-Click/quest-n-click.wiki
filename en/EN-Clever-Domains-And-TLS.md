@@ -136,11 +136,11 @@ The apps' domain lists in Clever Cloud, your DNS zone, and later the configurati
 
 ## References
 
-- The game origin's cookie: [`studio-server/src/server/play.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/studio-server/src/server/play.ts); the origins
-  checked: [`studio-server/src/server/config.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/studio-server/src/server/config.ts).
-- Spike S §7 and §9: [`docs/dev/SPIKE-4.2.1-CLEVER.md`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/docs/dev/SPIKE-4.2.1-CLEVER.md).
+- The game origin's cookie: [`studio-server/src/server/play.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/server/play.ts); the origins
+  checked: [`studio-server/src/server/config.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/server/config.ts).
+- Spike S §7 and §9: [`docs/dev/SPIKE-4.2.1-CLEVER.md`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/docs/dev/SPIKE-4.2.1-CLEVER.md).
 - [Security](EN-Clever-Security), for the cookie policies.
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/clever.domains-tls.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20clever.domains-tls%20(en%2C%204.7.1))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/clever.domains-tls.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20clever.domains-tls%20(en%2C%204.7.2))

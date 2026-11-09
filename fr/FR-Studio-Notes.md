@@ -109,11 +109,11 @@ Undo dans l'en-tête ne couvre pas les notes ; une note supprimée revient avec 
 
 ## Références
 
-- [`src/studio/notes.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/src/studio/notes.ts) ; les opérations `getNotes`, `addNote`, `editNote`, `deleteNote`
-  de [`studio-server/src/ops/core.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/studio-server/src/ops/core.ts).
+- [`src/studio/notes.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/src/studio/notes.ts) ; les opérations `getNotes`, `addNote`, `editNote`, `deleteNote`
+  de [`studio-server/src/ops/core.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/ops/core.ts).
 - Les routes `GET/POST notes`, `PUT/DELETE notes/:id` : [API du Studio](FR-Studio-API). Travailler avec une IA en
   général : [Travailler avec une IA](FR-Creer-Travailler-Avec-Une-IA).
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/studio.notes.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.notes%20(fr%2C%204.7.1))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/studio.notes.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.notes%20(fr%2C%204.7.2))

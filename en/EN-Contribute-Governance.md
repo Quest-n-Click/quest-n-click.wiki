@@ -17,7 +17,7 @@ gates, by a second reading and by that maintainer.
 ## Why it works this way
 
 **One person decides, in writing.** The maintainer arbitrates every disagreement (D3). A decision is a dated line in
-[`docs/dev/DECISIONS.md`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/docs/dev/DECISIONS.md), written by the assistant who received it and never without a
+[`docs/dev/DECISIONS.md`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/docs/dev/DECISIONS.md), written by the assistant who received it and never without a
 human decision, with the maintainer's own words quoted, often in French with the English beside them. The exchange that
 leads to it lives in `docs/dev/LOG.md`, committed, in English (D3). A decision that would look surprising without its
 context also gets an architecture decision record in `docs/dev/adr/` ([Decisions and ADRs](EN-Contribute-Decisions)).
@@ -61,7 +61,7 @@ assistant never writes an approved carry attestation on its own. « tu peux sign
 
 ## The charter of v3
 
-[`docs/dev/CHARTER.md`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/docs/dev/CHARTER.md) set the rules when v3 was co-developed by two AI assistants, Claude
+[`docs/dev/CHARTER.md`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/docs/dev/CHARTER.md) set the rules when v3 was co-developed by two AI assistants, Claude
 and Codex, with the maintainer arbitrating. Its rules, in short:
 
 1. **Roles**: two assistants, same rules; the human arbitrates, every disagreement ends as a line in `DECISIONS.md`.
@@ -100,10 +100,10 @@ and Codex, with the maintainer arbitrating. Its rules, in short:
 ## Decisions and ADRs
 
 - D3 (arbitration, the exchange in English), D9 (cadence), D12 (passes reported), D18 and D38 (what "stable" needs),
-  D30 and D37 (signatures), D50 (the documentation): [`docs/dev/DECISIONS.md`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/docs/dev/DECISIONS.md).
-- [ADR 0024](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/docs/dev/adr/0024-pass-surfaces-and-carry-attestations.md): a pass is bound to its surface, and
+  D30 and D37 (signatures), D50 (the documentation): [`docs/dev/DECISIONS.md`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/docs/dev/DECISIONS.md).
+- [ADR 0024](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/docs/dev/adr/0024-pass-surfaces-and-carry-attestations.md): a pass is bound to its surface, and
   carried only by a signed attestation.
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/contribute.governance.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.governance%20(en%2C%204.7.1))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/contribute.governance.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.governance%20(en%2C%204.7.2))

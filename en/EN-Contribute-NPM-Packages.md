@@ -3,7 +3,7 @@
 > [Français](FR-Contribuer-Paquets-NPM) · Reference · Published, partly reviewed by a person · Applies from: 4.3.0
 
 The engine ships as five npm packages, packed from the files git tracks by
-[`scripts/pack.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/85346d670dff4b6c686e507f78533ff95a07f28b/scripts/pack.mjs) and attached to every GitHub release. This page says what each package
+[`scripts/pack.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/scripts/pack.mjs) and attached to every GitHub release. This page says what each package
 holds, how the packages are checked, and where publishing them to the npm registry stands. How to install them as a
 user is in [Package reference](EN-Install-Package).
 
@@ -228,4 +228,4 @@ Provenance is not made by a dry run, so it is first seen on the stable tag's sta
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/contribute.npm-packages.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.npm-packages%20(en%2C%204.7.1))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/contribute.npm-packages.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.npm-packages%20(en%2C%204.7.2))

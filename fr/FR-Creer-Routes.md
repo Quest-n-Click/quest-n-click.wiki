@@ -123,35 +123,35 @@ et les rejeux gardent l'endroit où il se trouve, et le solveur prouve que les o
    `solve` laisse passer le temps jusqu'au prochain arrêt d'une route (le choix « Route <id> » dans un chemin). `lint`
    ajoute les quatre codes ci-dessous.
 
-> **Garantie** · `routes-clock-steps` · référencée · exécutée sur `85346d670dff` · portée relue
+> **Garantie** · `routes-clock-steps` · référencée · exécutée sur `39dbd36027e6` · portée relue
 > Le monde avance par ticks entiers : `n` ticks d'un coup laissent exactement le même état que `n` ticks un par un, donc
 > une partie ne dépend pas de la fréquence d'images.
 
-> **Garantie** · `routes-offscreen` · référencée · exécutée sur `85346d670dff` · portée relue
+> **Garantie** · `routes-offscreen` · référencée · exécutée sur `39dbd36027e6` · portée relue
 > Une route continue que sa salle soit affichée ou non : après les mêmes ticks, le personnage est au même endroit et à
 > la même étape.
 
-> **Garantie** · `routes-hold` · référencée · exécutée sur `85346d670dff` · portée relue
+> **Garantie** · `routes-hold` · référencée · exécutée sur `39dbd36027e6` · portée relue
 > Un clic sur un personnage en route le retient du clic jusqu'à la fin de cette action ; les autres routes continuent.
 
-> **Garantie** · `routes-shut-door` · référencée · exécutée sur `85346d670dff` · portée relue
+> **Garantie** · `routes-shut-door` · référencée · exécutée sur `39dbd36027e6` · portée relue
 > Une sortie fermée retient le personnage devant elle ; il la franchit au tick qui suit son ouverture.
 
-> **Garantie** · `routes-suspend` · référencée · exécutée sur `85346d670dff` · portée relue
+> **Garantie** · `routes-suspend` · référencée · exécutée sur `39dbd36027e6` · portée relue
 > Suspendue, une route garde son étape, sa position et l'attente restante ; une reprise hors de la salle de l'étape est
 > refusée et signalée (`route-resume-misplaced`).
 
-> **Garantie** · `routes-arrival` · référencée · exécutée sur `85346d670dff` · portée relue
+> **Garantie** · `routes-arrival` · référencée · exécutée sur `39dbd36027e6` · portée relue
 > Deux commandes d'arrivée ne s'exécutent jamais en même temps, ni pendant l'action du joueur.
 
-> **Garantie** · `routes-saves` · référencée · exécutée sur `85346d670dff` · portée relue
+> **Garantie** · `routes-saves` · référencée · exécutée sur `39dbd36027e6` · portée relue
 > Une sauvegarde faite en pleine marche, en pleine attente ou devant une porte fermée se recharge dans le même monde ;
 > une sauvegarde d'avant la 4.6.0 se charge, et ses routes commencent à partir d'elle.
 
-> **Garantie** · `routes-replay` · référencée · exécutée sur `85346d670dff` · portée relue
+> **Garantie** · `routes-replay` · référencée · exécutée sur `39dbd36027e6` · portée relue
 > Une session dont les actions chevauchent l'horloge du monde se rejoue jusqu'au même état.
 
-> **Garantie** · `routes-solver` · référencée · exécutée sur `85346d670dff` · portée relue
+> **Garantie** · `routes-solver` · référencée · exécutée sur `39dbd36027e6` · portée relue
 > Le solveur laisse passer le temps jusqu'au prochain arrêt d'une route et prouve que les occasions qu'elle ouvre
 > restent accessibles.
 
@@ -224,4 +224,4 @@ et les rejeux gardent l'endroit où il se trouve, et le solveur prouve que les o
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.routes.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.routes%20(fr%2C%204.7.1))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.routes.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.routes%20(fr%2C%204.7.2))
