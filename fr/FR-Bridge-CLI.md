@@ -137,7 +137,8 @@ verrous (cinq secondes au plus) et sort avec le code 0. Il journalise des lignes
 première `{"event":"bridge.listening","url":…,"game":…,"tenants":…,"store":…,"pid":…}`.
 
 - `--tenants` : un dossier par tenant, tous sur un stockage SQL.
-- `--trust-proxy` seul fait confiance à la boucle locale ; avec une liste, à ces adresses ou réseaux IPv4.
+- `--trust-proxy` seul fait confiance à la boucle locale ; avec une liste, à ces adresses ou réseaux IPv4. Un réseau
+  mal formé (`10.0.0.0/`, `/33`) est refusé au démarrage (4.7.3, #483).
 - `--tenant-header` : une requête peut nommer son tenant dans `X-Web-Scumm-Tenant`.
 - Les variables [`BRIDGE_STORE`](FR-Reference-Variables-D-Environnement#bridge-store),
   [`BRIDGE_STORE_FILE`](FR-Reference-Variables-D-Environnement#bridge-store-file) et
@@ -632,4 +633,4 @@ La route du Bridge en 4.1.1 ; la partie des connecteurs en 4.1.9. Ce que garde c
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/bridge.cli.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20bridge.cli%20(fr%2C%204.7.2))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/bridge.cli.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20bridge.cli%20(fr%2C%204.7.3))

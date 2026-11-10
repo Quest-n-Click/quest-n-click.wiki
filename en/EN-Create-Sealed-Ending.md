@@ -1,6 +1,6 @@
 # The sealed ending
 
-> [Français](FR-Creer-Fin-Scellee) · How-to · Published, reviewed by a person · Applies from: 4.1.2
+> [Français](FR-Creer-Fin-Scellee) · How-to · Published, partly reviewed by a person · Applies from: 4.1.2
 
 The sealed ending is an optional module: the last texts of your game (a scratch ticket, a headline, a final card with
 photos) are encrypted into one file with a password, so they are never in the game's code. A player who opens the
@@ -81,7 +81,8 @@ a save). `{ reveal: true }` is the old name. Right before it, the script plays w
 the sofa, the lock melting away…).
 
 The ending texts are **never** in the game content: they live in `games/<GAME>/private/ending.config.ts`. If the file
-cannot be read or decrypted, the game shows "…" instead of the ending.
+cannot be read or decrypted, the game shows "…" instead of the ending, and the game goes on: nothing is saved as
+finished, so the player can try again (4.7.3, #475). A wrong typed password is asked again; an empty answer gives up.
 
 <a name="steps"></a>
 
@@ -98,7 +99,7 @@ cannot be read or decrypted, the game shows "…" instead of the ending.
    Fix the import path in the copy: the example imports `../../scripts/seal-types`; from `private/` it is
    `../../../scripts/seal-types`. Its `password` must be the same as `ending.password` in `games/<GAME>/game.ts` (or
    what the player will type). The demo game's example is
-   [`games/demo/ending.config.example.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/games/demo/ending.config.example.ts).
+   [`games/demo/ending.config.example.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/games/demo/ending.config.example.ts).
 
 <!-- step: seal -->
 2. **Seal one outcome.** Only the chosen outcome is encrypted:
@@ -125,7 +126,7 @@ cannot be read or decrypted, the game shows "…" instead of the ending.
 
 ## The configuration and the two commands
 
-The private configuration (`EndingConfig`, [`scripts/seal-types.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/scripts/seal-types.ts)):
+The private configuration (`EndingConfig`, [`scripts/seal-types.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/scripts/seal-types.ts)):
 
 | Field | Meaning |
 |---|---|
@@ -136,14 +137,14 @@ The private configuration (`EndingConfig`, [`scripts/seal-types.ts`](https://git
 | `lines` | common lines, added after the outcome's own |
 | `judgeGuess` | `false`: the sealed file does not carry the outcome, and the guess is not judged (a test version) |
 
-**`npm run seal -- --outcome=<key>`** ([`scripts/seal.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/scripts/seal.ts)) reads
+**`npm run seal -- --outcome=<key>`** ([`scripts/seal.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/scripts/seal.ts)) reads
 `games/<GAME>/private/ending.config.ts`; without it, it uses the committed example and warns ("using the EXAMPLE
 configuration"). A missing or unknown `--outcome` stops it with the list of keys. It encrypts `{ ticket, headline,
 message, photos, lines, outcome }` with AES-GCM (256-bit key derived from the password by PBKDF2, SHA-256, 120 000
 iterations; the password is compared without accents, case, spaces or punctuation) and writes
 `public/data/dossier.bin`.
 
-**`npm run check:spoilers`** ([`scripts/check-spoilers.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/scripts/check-spoilers.ts)) needs `dist/` (it stops
+**`npm run check:spoilers`** ([`scripts/check-spoilers.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/scripts/check-spoilers.ts)) needs `dist/` (it stops
 with "dist/ not found: run npm run build first."). It looks in every `.js`, `.html`, `.css`, `.json` and `.txt` file of
 `dist/` for every outcome's headline, ticket text (when longer than two words) and lines, and the first line of the
 message; it refuses a private file in `dist/` (a `private` folder, a `*ending.config*` or `*reveal.config*` file) and a
@@ -198,11 +199,11 @@ public/data/dossier.bin` brings back the committed file.
 
 ## References
 
-- [`src/engine/ending/seal.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/src/engine/ending/seal.ts) (the format and the encryption),
-  [`src/engine/ending/index.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/src/engine/ending/index.ts) (the player side).
+- [`src/engine/ending/seal.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/src/engine/ending/seal.ts) (the format and the encryption),
+  [`src/engine/ending/index.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/src/engine/ending/index.ts) (the player side).
 - [Built-in minigames](EN-Create-Minigames) (`scratch`), [Skin and fonts](EN-Create-Skin-And-Fonts) (the confetti and the
   sounds), [Game commands](EN-Create-Game-Commands).
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.sealed-ending.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.sealed-ending%20(en%2C%204.7.2))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.sealed-ending.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.sealed-ending%20(en%2C%204.7.3))

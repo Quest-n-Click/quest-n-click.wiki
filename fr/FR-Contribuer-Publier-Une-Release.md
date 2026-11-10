@@ -4,7 +4,7 @@
 
 Comment une version de quest'n'click se fabrique, pour le mainteneur : un candidate run sur main, un tag signé qui le
 nomme, une release qui publie les fichiers de ce run sans rien reconstruire, puis une relecture. Les commandes sont
-`npm run ship -- …` ([`tools/release/ship.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tools/release/ship.mjs)) ; chacune écrit son PID dans
+`npm run ship -- …` ([`tools/release/ship.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tools/release/ship.mjs)) ; chacune écrit son PID dans
 `.cache/pids/ship-<commande>.pid` (`SHIP_PIDS` choisit le dossier) : pour en arrêter une, on arrête ce PID, pas un
 motif.
 
@@ -90,7 +90,9 @@ sous son ancre est gardée, jamais doublée, et les puces du CHANGELOG de la rel
 pour son auteur, 4.7.0), les pages de
 transition, la sauvegarde de référence (listée dans `tests/fixtures/saves/index.json`), le run de référence, la fiche
 des passes et `passIssues`, la ligne de release actuelle du README (à la place de la précédente, 4.7.0), la
-ligne de base de qualité ; un commit, les relectures humaines des docs, puis la pull request.
+ligne de base de qualité, avec le budget de première visite du jeu mesuré (`initialJsKB`) remis à sa mesure plus 2 Ko
+(4.7.3, [Référence de qualité](FR-Contribuer-Reference-De-Qualite#context-and-versions)) ; un commit, les relectures
+humaines des docs, puis la pull request.
 
 Sa récupération (`fetch`) du `main` de l'organisation est tentée quatre fois, à 15 s d'intervalle, chaque essai raté
 signalé, avant qu'elle s'arrête (4.7.0, #410 : pendant la release de la 4.6.0, une seule connexion SSH refusée se lisait
@@ -171,8 +173,39 @@ version que nomme sa branche : fusionnez quand chaque point est ✔, et le merge
 Une fois la pull request de release fusionnée, sur un `main` à jour :
 
 ```sh
-npm run release -- 4.5.4          # --dry-run dit ce qu'elle refuserait ; --key=<clé.pub> si git signe autrement
+npm run release -- 4.5.4          # --dry-run affiche le rapport des barrières et ne fait rien ; --key=<clé.pub> si git signe autrement
 ```
+
+Avant de rien faire (4.7.3, #471), elle juge chaque barrière qui pourrait l'arrêter plus tard et les affiche ensemble,
+une ligne chacune : les vérifications préalables ci-dessous, la `ci` de main sur le commit de release (ce que `ship
+tag` attend), les barrières humaines de la doc sur l'arbre de ce commit, son candidat, et ce que `ship tag` vérifie
+lui-même (la section du CHANGELOG à ce commit, le tag stable précédent ancêtre de ce commit, les releases immuables
+activées). `✔` passe ; `…` est attendu (un candidat ou la `ci` de main qui tourne encore, ou en échec à sa première
+tentative et dû pour son unique relance, la commande de relance affichée) ; `⚠` continue avec un avertissement
+(`--docs-revision`) ; `✖` refuse ; `–` n'a pas été vérifié (pas de commit de release, `gh` non connecté). Un seul `✖`
+et rien n'est fait : chaque barrière rouge est nommée, pas seulement la première rencontrée, puis une ligne `next:`.
+Quand le candidat du commit de release manque, ou est rouge sans relance (annulé par un candidat plus récent de la
+version, ou rouge après sa relance), le rapport cherche un commit plus récent de main toujours à la version et le
+nomme, avec le run de son candidat quand l'un est vert ou en cours, et la commande en entier (le second arrêt de la
+4.7.2 disait `--commit=<its sha>` sans le SHA) :
+
+```text
+the gates of 4.7.2, release commit 25929cd, before anything is done:
+  ✔  preflight: main at 4.7.2, up to date and clean, its CHANGELOG section, the signing key in allowed_signers, gh and npm (lostinbrittany) signed in
+  ✔  main's ci on 25929cd: green (run 42522822757)
+  ✔  the docs' human gates on 25929cd: they hold
+  ✖  the candidate of 25929cd: candidate run 42522822642 was cancelled after connector-archive-e2e failed (…): a later candidate of 4.7.2 cancels a red one, and this one is not re-run. A later candidate of 4.7.2 is green on 39dbd36 (run 42638395971, …): npm run release -- 4.7.2 --commit=39dbd360…
+  ✔  tag: CHANGELOG section at 25929cd, v4.7.1 is an ancestor, immutable releases on
+✖  1 gate refuses (candidate): nothing was done
+   next: npm run release -- 4.7.2 --commit=39dbd360…
+```
+
+Elle ne choisit jamais ce commit d'elle-même : le commit de release est celui que la pull request de release a
+fusionné, et en publier un plus récent livre ce qui a été fusionné après lui, ce qui revient au mainteneur
+(`--commit`, plus bas). `--dry-run` affiche le même rapport et ne fait rien d'autre (sauf le worktree temporaire de la
+doc) ; son code de sortie est le verdict, 0 quand aucune barrière ne refuse (attentes comprises) et 1 quand l'une
+refuse : lancez-la d'abord pour savoir si une release passerait.
+
 
 Elle refuse d'abord ce qui échouerait plus tard (`package.json` pas à la version, une autre branche (sur
 `release/<version>`, où `prepare` la laisse, le refus donne la ligne à lancer : `git switch main && git pull --ff-only
@@ -180,7 +213,8 @@ Elle refuse d'abord ce qui échouerait plus tard (`package.json` pas à la versi
 signature SSH, `gh` ou `npm` non connectés, un utilisateur npm qui n'est pas propriétaire). Puis elle trouve le
 candidat que le merge a lancé sur ce commit (`--start-candidate` en lance un s'il n'y en a pas) et l'attend (environ
 90 minutes), en disant combien de jobs sont faits et lesquels tournent à chaque changement et toutes les cinq minutes,
-en relançant une fois ses jobs en échec (le run entier s'il a été annulé avant qu'un job échoue). Cette fois est celle
+en relançant une fois ses jobs en échec (le run entier s'il a été annulé avant qu'un job échoue ; jamais un verdict de
+mutation, plus bas). Cette fois est celle
 du run : son numéro de tentative dit qu'il a été relancé, par la commande ou à la main, si bien qu'une relance de la
 commande ne le relance jamais une seconde fois (4.5.5, #348) ; il en va de même pour la relance de la `ci` de main par
 `ship`. Une tentative qui tourne encore au bout de 3 heures arrête la commande, avec le lien du run et la même
@@ -229,6 +263,36 @@ par #412), publiez sur ce commit avec son propre candidat :
 git log --first-parent --oneline <le remote de l'organisation>/main   # nomme le merge de la correction
 npm run release -- <version> --commit=<sha du merge de la correction> --start-candidate
 ```
+
+Un verdict de mutation n'est jamais relancé (4.7.3, #471). Un shard de mutation rouge sur des survivants que
+`docs/dev/mutants.json` ne nomme pas (ou sur une de ses entrées qui ne tient pas) échoue de la même façon à chaque essai :
+son verdict ne dépend que de ses entrées. Le candidat 42527046788 de la 4.7.2 a pourtant été relancé, et a passé 72
+minutes à faire échouer de nouveau les six mêmes shards. Un tel shard le dit désormais dans une annotation
+`mutation verdict` de son job (écrite par `candidate.yml` depuis le rapport du shard,
+`tools/release/mutation-verdict.ts`), et la commande la lit : elle s'arrête à la première, alors que le run tourne
+encore, et ne relance jamais le candidat, même quand d'autres jobs sont rouges à côté. L'arrêt liste chaque shard rouge et ses
+survivants (`fichier:ligne opérateur: avant → après`), les autres jobs rouges, puis la suite : tuer chaque survivant par
+un test, ou le nommer ([Tests de mutation](FR-Contribuer-Tests-De-Mutation)), fusionner la correction sur main, puis
+publier ce merge avec son propre candidat. Le rapport des barrières le dit d'abord, sur la ligne du candidat, si bien
+que `--dry-run` le montre avant que rien ne soit attendu :
+
+```text
+  ✖  the candidate of 5fc74d4: candidate run 42527046788: mutation survivors, not re-run (…): a re-run measures the same inputs and finds them again
+       ✖ mutation / mutation (studio-auth-1of1): studio-auth shard 1/1: 3 survivors not named in docs/dev/mutants.json
+           studio-server/src/server/auth/gate.ts:152 condition true: !flight → true
+           studio-server/src/server/auth/gate.ts:162 condition true: !(e instanceof DefinitiveRefusal) → true
+           studio-server/src/server/auth/routes.ts:44 operator: > → >=
+       ✖ mutation / mutation (runs-1of1): runs shard 1/1: 1 survivor not named in docs/dev/mutants.json
+           bridge/src/runs-store.ts:459 condition false: tenantId === undefined → false
+       …
+       also red: mutation / merge failure, candidate-gate failure (not re-run either: the fix's candidate runs them again)
+       Kill each survivor with a test, or name it in docs/dev/mutants.json with its reason (…); merge the fix on main, then: npm run release -- 4.7.2 --commit=<the fix's merge sha> --start-candidate
+✖  1 gate refuses (candidate): nothing was done
+   next: kill or name each survivor above, merge the fix on main, then npm run release -- 4.7.2 --commit=<the fix's merge sha> --start-candidate
+```
+
+Un job de mutation mort autrement (annulé, hors délai, un runner perdu, `npm ci` en échec) n'écrit aucun verdict, et le
+candidat garde son unique relance.
 
 Quand la `ci` de main est rouge sur le merge de release lui-même, pour une raison corrigée seulement après lui, la
 release ne peut pas reposer sur ce commit : `release.yml` exige une `ci` de main verte sur le commit tagué
@@ -446,7 +510,7 @@ npm run ship -- preflight-stable --candidate=<run> [--version=4.2.0]
 ```
 
 Il ne signe rien, ne publie rien et ne change aucun réglage
-([`tools/release/preflight.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tools/release/preflight.mjs)). Il dit, vérification par vérification, `ok`,
+([`tools/release/preflight.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tools/release/preflight.mjs)). Il dit, vérification par vérification, `ok`,
 `missing` (une étape encore à faire) ou `blocked` (quelque chose ne va pas) :
 
 - la clé de signature, locale et enregistrée ;
@@ -502,6 +566,7 @@ vérifiée).
 | ship tag : « no git remote here points to Quest-n-Click/quest-n-click » | Seul un fork est un remote ici | `git remote add upstream git@github.com:Quest-n-Click/quest-n-click.git` |
 | release : « the checkout is on release/<version> » | `prepare` laisse le checkout sur sa branche | `git switch main && git pull --ff-only <le remote de l'organisation> main`, puis la commande de release |
 | release : « candidate run … failed again (attempt 2) » | Le candidat a échoué après son unique relance | Un échec passager : le `gh run rerun` affiché, puis la commande de nouveau ; une correction fusionnée sur main : `npm run release -- <version> --commit=<sha du merge de la correction> --start-candidate` |
+| release : « candidate run …: mutation survivors, not re-run » | Un shard de mutation est rouge sur des survivants que personne n'a nommés : une relance les retrouverait | Tuer chaque survivant listé par un test, ou le nommer dans `docs/dev/mutants.json` ; fusionner la correction sur main, puis `npm run release -- <version> --commit=<sha du merge de la correction> --start-candidate` |
 | release.yml : « names no candidate run » | Le tag a été fait sans `--candidate` | Taguer la version suivante (ou `rc.N+1`) avec `--candidate` : le ruleset refuse de supprimer un tag |
 | release.yml : « run … is not a green candidate started on main » | Le run est celui d'une pull request, d'une autre branche, ou rouge | Lancer `candidate` à la main sur main pour ce SHA |
 | release.yml : « has no candidate-site » (ou `-surfaces`, `-signing`, `-remix`, `-pack`, `-sbom`, `-image`) | Un candidat antérieur à l'étape | Lancer un nouveau candidat |
@@ -532,13 +597,13 @@ tagué sous le numéro de pré-version suivant.
 
 ## Références
 
-- [`tools/release/ship.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tools/release/ship.mjs), [`tools/release/candidate.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tools/release/candidate.mjs),
-  [`tools/release/artifacts.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tools/release/artifacts.mjs), [`tools/release/preflight.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tools/release/preflight.mjs),
-  [`tools/release/signing.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tools/release/signing.mjs), [`tools/release/main-ci.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tools/release/main-ci.mjs).
-- [`.github/workflows/release.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/.github/workflows/release.yml), [`.github/workflows/candidate.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/.github/workflows/candidate.yml).
+- [`tools/release/ship.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tools/release/ship.mjs), [`tools/release/candidate.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tools/release/candidate.mjs),
+  [`tools/release/artifacts.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tools/release/artifacts.mjs), [`tools/release/preflight.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tools/release/preflight.mjs),
+  [`tools/release/signing.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tools/release/signing.mjs), [`tools/release/main-ci.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tools/release/main-ci.mjs).
+- [`.github/workflows/release.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/.github/workflows/release.yml), [`.github/workflows/candidate.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/.github/workflows/candidate.yml).
 - D30, D37, D38, D55 ; ADR 0024. [Passes de terrain](FR-Contribuer-Passes-De-Terrain), [Paquets npm](FR-Contribuer-Paquets-NPM),
   [Stabilité et support](FR-Demarrer-Stabilite#releases).
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/contribute.releasing.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.releasing%20(fr%2C%204.7.2))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/contribute.releasing.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.releasing%20(fr%2C%204.7.3))

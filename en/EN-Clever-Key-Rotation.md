@@ -81,7 +81,7 @@ refresh token and id_token (AES-256-GCM). It is a ring, comma-separated: the **f
 checked: log in again" (401) and logs in again. The Bearer tokens of the CLI and the MCP are not sealed with this key
 and are not affected.
 
-> **Guarantee** · `unreadable-session-ends` · referenced · executed on `39dbd36027e6` · scope reviewed
+> **Guarantee** · `unreadable-session-ends` · referenced · executed on `ad7ba55173d7` · scope reviewed
 > A session whose sealed refresh token can no longer be opened (its key left the ring) ends at its next check, with a
 > 401, rather than living unchecked to its absolute lifetime.
 
@@ -203,17 +203,17 @@ removed from the ring cannot be brought back for the sessions it sealed: they ha
 
 ## References
 
-- The ring: [`studio-server/src/server/auth/store.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/server/auth/store.ts) (`Sealer`); the
-  checks: [`studio-server/src/server/auth/gate.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/server/auth/gate.ts); the refresh errors:
-  [`studio-server/src/server/auth/oidc.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/server/auth/oidc.ts); the job keys:
-  [`studio-server/src/worker/job.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/worker/job.ts); the builds' signature:
-  [`studio-server/src/server/builds.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/server/builds.ts).
+- The ring: [`studio-server/src/server/auth/store.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/server/auth/store.ts) (`Sealer`); the
+  checks: [`studio-server/src/server/auth/gate.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/server/auth/gate.ts); the refresh errors:
+  [`studio-server/src/server/auth/oidc.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/server/auth/oidc.ts); the job keys:
+  [`studio-server/src/worker/job.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/worker/job.ts); the builds' signature:
+  [`studio-server/src/server/builds.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/server/builds.ts).
 - [`STUDIO_SESSION_KEY`](EN-Reference-Environment-Variables#studio-session-key),
   [`STUDIO_WORKER_KEY`](EN-Reference-Environment-Variables#studio-worker-key),
   [`STUDIO_GIT_KEY`](EN-Reference-Environment-Variables#studio-git-key),
   [`STUDIO_METRICS_TOKEN`](EN-Reference-Environment-Variables#studio-metrics-token).
-- The test behind the guarantee: [`tests/studio-auth.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tests/studio-auth.test.ts).
+- The test behind the guarantee: [`tests/studio-auth.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tests/studio-auth.test.ts).
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/clever.key-rotation.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20clever.key-rotation%20(en%2C%204.7.2))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/clever.key-rotation.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20clever.key-rotation%20(en%2C%204.7.3))

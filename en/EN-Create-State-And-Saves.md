@@ -17,8 +17,8 @@ when an installed game updates itself.
 ## What a save holds, and what it does not
 
 A save is the **state of the game in progress** (`GameState`,
-[src/engine/core/types/state.ts](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/src/engine/core/types/state.ts)), wrapped in an envelope that names the game,
-its `saveVersion`, the time and the world (`SaveEnvelopeV4`, [src/engine/core/save.ts](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/src/engine/core/save.ts)).
+[src/engine/core/types/state.ts](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/src/engine/core/types/state.ts)), wrapped in an envelope that names the game,
+its `saveVersion`, the time and the world (`SaveEnvelopeV4`, [src/engine/core/save.ts](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/src/engine/core/save.ts)).
 
 **Persistent: in the save.**
 
@@ -66,12 +66,12 @@ unless you write it into the state. Which of flags, variables and events to use 
 ## What is guaranteed
 
 **Where saves live.** The autosave and the manual slots live in IndexedDB
-([src/engine/dom/save-store.ts](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/src/engine/dom/save-store.ts)). Writes are serialised, and each committed write
+([src/engine/dom/save-store.ts](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/src/engine/dom/save-store.ts)). Writes are serialised, and each committed write
 is **read back and compared** before the save counts as done
-([ADR 0005](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/docs/dev/adr/0005-indexeddb-read-back.md)). A browser without IndexedDB (a private window, a locked
-profile) gets the localStorage store ([src/engine/dom/storage.ts](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/src/engine/dom/storage.ts)), announced once.
+([ADR 0005](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/docs/dev/adr/0005-indexeddb-read-back.md)). A browser without IndexedDB (a private window, a locked
+profile) gets the localStorage store ([src/engine/dom/storage.ts](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/src/engine/dom/storage.ts)), announced once.
 
-> **Guarantee** · `save-read-back` · referenced · executed on `39dbd36027e6` · scope reviewed
+> **Guarantee** · `save-read-back` · referenced · executed on `ad7ba55173d7` · scope reviewed
 > The autosave is written to IndexedDB without an error, and found again, identical, after the database is reopened.
 
 Each write is read back and verified before it counts (`whenIdle()` rejects when the copy does not match).
@@ -86,7 +86,7 @@ still there, and the page keeps showing it). The player's app acts on it:
 
 Each case shows `ui.saveFailed` (English default "Save failed").
 
-> **Guarantee** · `save-refused-write-reported` · referenced · executed on `39dbd36027e6` · scope reviewed
+> **Guarantee** · `save-refused-write-reported` · referenced · executed on `ad7ba55173d7` · scope reviewed
 > A write refused by the browser (a full quota) makes `whenIdle()` reject and is reported; the state is kept in
 > memory.
 
@@ -101,10 +101,10 @@ Each case shows `ui.saveFailed` (English default "Save failed").
   moving character's room that disappeared, which falls back to the character's home room). The player sees
   `ui.saveAdjusted` ("Save adjusted for this version") with the list, and Continue keeps working.
 
-> **Guarantee** · `save-refused-untouched` · referenced · executed on `39dbd36027e6` · scope reviewed
+> **Guarantee** · `save-refused-untouched` · referenced · executed on `ad7ba55173d7` · scope reviewed
 > A save of another game, a corrupt shape or a missing current room is refused without changing the game in progress.
 
-> **Guarantee** · `save-stale-pruned` · referenced · executed on `39dbd36027e6` · scope reviewed
+> **Guarantee** · `save-stale-pruned` · referenced · executed on `ad7ba55173d7` · scope reviewed
 > Stale references that resuming does not need are pruned, and the player is warned once.
 
 **Across releases of the engine.** A save written by any release of the 3.x or 4.x line loads in every later 4.x: the
@@ -230,13 +230,13 @@ migrations: [
 ```
 
 A step goes from `from` to `from + 1`; keys are old ids, values new ones. The complete `Migration` type
-([src/engine/core/types/game.ts](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/src/engine/core/types/game.ts)):
+([src/engine/core/types/game.ts](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/src/engine/core/types/game.ts)):
 
 | Field | What it carries |
 |---|---|
 | `renameFlag`, `dropFlag` | Flags. |
-| `renameItem`, `dropItem` | Items, in the active player's inventory and in `used`. |
-| `renameRoom` | The current room, the hero's positions, `visited`, the room part of prop and actor keys, `where`. |
+| `renameItem`, `dropItem` | Items, in the inventory and `used` of every playable character. |
+| `renameRoom` | The current room, the hero's positions, the other players' rooms and positions, `visited`, the room part of prop and actor keys, `where`. |
 | `renameProp`, `renameActor` | `room.prop` → `room.prop`, `room.actor` → `room.actor`. |
 | `renamePlace` | Unlocked map places. |
 | `renameCounter`, `dropCounter` | The counters of `once` / `nth` / `cycle` / `random` blocks. |
@@ -246,15 +246,12 @@ A step goes from `from` to `from + 1`; keys are old ids, values new ones. The co
 | `renamePlayer` | The active player and the other players' records. |
 | `renameCharacter` | Moving characters in `where`. |
 
-`renameItem` and `dropItem` do not reach the inventories of the other playable characters (`players`): an item id
-renamed there is no longer known, and loading prunes it with the warning below.
-
 The chain is applied in order on a copy, until the save reaches `saveVersion`
-([src/engine/core/migrate.ts](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/src/engine/core/migrate.ts)). The validator refuses two steps from the same
+([src/engine/core/migrate.ts](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/src/engine/core/migrate.ts)). The validator refuses two steps from the same
 version, a `from` that is not below `saveVersion`, and a renamed target that does not exist; it warns when a version
 has no step (`no migration from version <n>: those saves start a new game`).
 
-> **Guarantee** · `migration-newer-save-refused` · referenced · executed on `39dbd36027e6` · scope reviewed
+> **Guarantee** · `migration-newer-save-refused` · referenced · executed on `ad7ba55173d7` · scope reviewed
 > An older save is migrated by the game's steps; a save newer than the game is refused, never read in part.
 
 A save with no path to `saveVersion` is not loaded: the player starts a new game. Map positional counter and topic keys
@@ -271,13 +268,13 @@ version, an installed game finds it on its next visit online, and the player's s
 1. **The update waits for a verified save.** The page shows `ui.updateAvailable` ("A new version is ready.") with a
    button `ui.updateNow` ("Save and update"). On a tap, a game in progress is saved first, and the new version is
    activated only after the store confirms the write (`offerUpdate` in
-   [src/engine/dom/update.ts](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/src/engine/dom/update.ts)). If the write is refused, the update does not happen,
+   [src/engine/dom/update.ts](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/src/engine/dom/update.ts)). If the write is refused, the update does not happen,
    `ui.saveFailed` is shown, and the button can be tapped again. On the title screen there is no live state: the
    autosave already on disk is the progress.
 2. **The new version reads the old save** with your `migrations`, as above: migrated, adjusted with a warning, or
    refused (and then a new game).
 3. **Until the player taps**, the open page keeps the version it loaded, offline included. The new service worker
-   waits (`registerType: 'prompt'`, `skipWaiting: false` in [vite.config.ts](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/vite.config.ts)); a browser
+   waits (`registerType: 'prompt'`, `skipWaiting: false` in [vite.config.ts](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/vite.config.ts)); a browser
    switches to it by itself only once every tab of the game is closed, and the autosave written after each action is
    then the progress.
 
@@ -287,14 +284,14 @@ version, an installed game finds it on its next visit online, and the player's s
 
 On a hosted Studio, the previews of every revision share one origin, so a save made in one revision can be resumed in
 another. A preview build asks first when the content differs (Resume here, Restart, Stay in revision N); the
-player's builds never ask. That is [ADR 0026](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/docs/dev/adr/0026-saves-across-revisions.md); see
+player's builds never ask. That is [ADR 0026](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/docs/dev/adr/0026-saves-across-revisions.md); see
 [Preview, apply, undo](EN-Studio-Preview-Apply-Undo).
 
 <a name="why"></a>
 
 ## Why it works this way
 
-- **Read back before it counts** ([ADR 0005](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/docs/dev/adr/0005-indexeddb-read-back.md)). Browsers lose writes:
+- **Read back before it counts** ([ADR 0005](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/docs/dev/adr/0005-indexeddb-read-back.md)). Browsers lose writes:
   a full quota, a private window, a tab killed during a write, evicted storage. A save the player believes is there
   and is not is the worst bug a long game can have. The cost is one more read per save, and an asynchronous store
   everywhere.
@@ -311,13 +308,13 @@ player's builds never ask. That is [ADR 0026](https://github.com/Quest-n-Click/q
 
 ## References
 
-- [src/engine/core/save.ts](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/src/engine/core/save.ts), [src/engine/core/migrate.ts](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/src/engine/core/migrate.ts),
-  [src/engine/dom/save-store.ts](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/src/engine/dom/save-store.ts), [src/engine/dom/update.ts](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/src/engine/dom/update.ts).
-- ADRs: [0005](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/docs/dev/adr/0005-indexeddb-read-back.md) (read back),
-  [0026](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/docs/dev/adr/0026-saves-across-revisions.md) (saves across Studio revisions).
+- [src/engine/core/save.ts](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/src/engine/core/save.ts), [src/engine/core/migrate.ts](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/src/engine/core/migrate.ts),
+  [src/engine/dom/save-store.ts](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/src/engine/dom/save-store.ts), [src/engine/dom/update.ts](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/src/engine/dom/update.ts).
+- ADRs: [0005](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/docs/dev/adr/0005-indexeddb-read-back.md) (read back),
+  [0026](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/docs/dev/adr/0026-saves-across-revisions.md) (saves across Studio revisions).
 - The save file's format, field by field: [File formats](EN-Engine-File-Formats).
 - What the project promises across versions: [Stability and support](EN-Start-Stability).
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.state-saves.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.state-saves%20(en%2C%204.7.2))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.state-saves.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.state-saves%20(en%2C%204.7.3))

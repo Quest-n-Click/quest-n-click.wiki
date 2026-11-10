@@ -108,7 +108,7 @@ Each release is built from the commit its candidate tested. The candidate makes 
 image, the SBOMs, the runs and the baseline, and the release publishes those very files; the release itself makes only
 the built game, its assets manifest, the proved Remix catalogues, the reference speedrun and the sums, from the same
 commit. Every file is published with its SHA-256 sum and a provenance attestation
-([the list](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tools/release/artifacts.mjs), [Releasing](EN-Contribute-Releasing)).
+([the list](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tools/release/artifacts.mjs), [Releasing](EN-Contribute-Releasing)).
 
 <a name="references"></a>
 
@@ -119,4 +119,4 @@ commit. Every file is published with its SHA-256 sum and a provenance attestatio
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/start.features.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20start.features%20(en%2C%204.7.2))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/start.features.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20start.features%20(en%2C%204.7.3))

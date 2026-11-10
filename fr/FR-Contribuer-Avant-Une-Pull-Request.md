@@ -197,7 +197,7 @@ qu'elle était écrite :
 ## Résultat attendu, et comment le vérifier
 
 Chaque commande ci-dessus finit au vert. Sur la pull request, `pr-gate` passe au vert une fois que chaque job du plan
-a réussi ([La CI expliquée](FR-Contribuer-CI)) ; un job que le plan épargne dit « not needed by the plan » et réussit.
+a réussi ([La CI expliquée](FR-Contribuer-CI)) ; un job que le plan épargne apparaît comme sauté, et `pr-gate` accepte ce saut.
 
 <a name="common-errors"></a>
 
@@ -210,7 +210,7 @@ a réussi ([La CI expliquée](FR-Contribuer-CI)) ; un job que le plan épargne d
 | `✖ this branch changes the code and carries no fragment` | Pas de `changes/<slug>.md` | Écrivez-le ([Conventions](FR-Contribuer-Conventions#changes-fragments)) |
 | `✖ behaviour moved from tests/quality-baseline.json` | Une empreinte, un verdict, une sauvegarde de référence ou la surface d'API a bougé, ou un chiffre du README est en retard | [La référence de qualité](FR-Contribuer-Reference-De-Qualite) |
 | `test:assets` échoue à l'import | Modules Python absents | `python3 -m pip install --require-hashes -r requirements.txt` |
-| Le job de couverture de la CI avertit « coverage ratchet » | Un seuil est à trois points ou plus sous ce que les tests atteignent | Pas bloquant sur une pull request ; relevez-le ([Le cliquet de couverture](FR-Contribuer-Cliquet-De-Couverture)) |
+| Le job de couverture de la CI échoue sur « coverage ratchet » | Un seuil est à trois points ou plus sous ce que les tests atteignent | Bloquant sur une pull request depuis la 4.7.0 (#410) ; relevez-le ([Le cliquet de couverture](FR-Contribuer-Cliquet-De-Couverture)) |
 
 <a name="files-changed"></a>
 
@@ -236,8 +236,8 @@ interrompue peut laisser des workers Vitest en marche : arrêtez-les par leur nu
 - [Quels tests tournent quand](FR-Contribuer-Quels-Tests-Tournent-Quand), [La CI expliquée](FR-Contribuer-CI).
 - [Conventions](FR-Contribuer-Conventions), [La référence de qualité](FR-Contribuer-Reference-De-Qualite),
   [Le cliquet de couverture](FR-Contribuer-Cliquet-De-Couverture).
-- [`CONTRIBUTING.md`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/CONTRIBUTING.md), [`.github/PULL_REQUEST_TEMPLATE.md`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/.github/PULL_REQUEST_TEMPLATE.md).
+- [`CONTRIBUTING.md`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/CONTRIBUTING.md), [`.github/PULL_REQUEST_TEMPLATE.md`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/.github/PULL_REQUEST_TEMPLATE.md).
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/contribute.before-a-pr.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.before-a-pr%20(fr%2C%204.7.2))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/contribute.before-a-pr.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.before-a-pr%20(fr%2C%204.7.3))

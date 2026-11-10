@@ -59,8 +59,8 @@ when you run a Reality Bridge, its leaderboards rank the runs its isolated worke
 The engine's run clock observes the game and never writes its state; the run's random draws come from a seeded
 generator; the inputs are recorded in chunks chained by SHA-256 and sealed into the `.wsrun`. A verifier replays them
 on the real game and recomputes everything. The design is in
-[ADR 0016](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/docs/dev/adr/0016-run-clock-and-envelope.md) (the clock, the seeded generator, the chained proof) and
-[ADR 0017](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/docs/dev/adr/0017-speedrun-verdicts-and-trust.md) (verdicts and trust); the clock and the generator
+[ADR 0016](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/docs/dev/adr/0016-run-clock-and-envelope.md) (the clock, the seeded generator, the chained proof) and
+[ADR 0017](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/docs/dev/adr/0017-speedrun-verdicts-and-trust.md) (verdicts and trust); the clock and the generator
 are explained in [Execution model](EN-Engine-Execution-Model#time-and-randomness).
 
 > **Limit** · `not-anti-cheat`
@@ -133,12 +133,12 @@ are explained in [Execution model](EN-Engine-Execution-Model#time-and-randomness
 `speedrun:verify` prints `✔  <verdict> (<code>): <reason>`, then the trust, the game and the engine, the world and its
 leaderboard key, and the recomputed IGT, active IGT and steps; with `--json`, the whole result as canonical JSON. A run of your own, played honestly to the finish, gives `valid` (`ok`) for an IGT category and
 `valid-unranked` (`rta-unverifiable`) for an RTA one. The repository's own example is
-[`tests/fixtures/speedrun/reference-any.wsrun`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tests/fixtures/speedrun/reference-any.wsrun): a complete Any% run
-of the reference chapter (schema 2, made by [`tools/speedrun/reference-run.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tools/speedrun/reference-run.ts)),
+[`tests/fixtures/speedrun/reference-any.wsrun`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tests/fixtures/speedrun/reference-any.wsrun): a complete Any% run
+of the reference chapter (schema 2, made by [`tools/speedrun/reference-run.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tools/speedrun/reference-run.ts)),
 verified by a test and by the release workflow, which attaches it to every release. 4.1.15's schema 1 file is kept as a
 golden fixture (`reference-any.v1.wsrun`).
 
-> **Guarantee** · `altered-run-refused` · referenced · executed on `39dbd36027e6` · scope reviewed
+> **Guarantee** · `altered-run-refused` · referenced · executed on `ad7ba55173d7` · scope reviewed
 > A copy of the reference run altered after it was sealed is refused, with its reason, and `speedrun:verify` exits 1.
 
 <a name="common-errors"></a>
@@ -200,16 +200,16 @@ The rules carry their version: a change never requalifies an old run (`rulesVers
 `unsupported-version`). The validator refuses unknown events, ids that name nothing, a start equal to the finish, a
 category without an input, a Reality policy without `reality`, a split that is its own ancestor; it warns about a flag
 never set and a category that does not require `logic`. A category defined in content only touches no engine code:
-[`tests/speedrun-manifest.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tests/speedrun-manifest.test.ts) proves it with a fixture game.
+[`tests/speedrun-manifest.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tests/speedrun-manifest.test.ts) proves it with a fixture game.
 
-The reference chapter ([`games/reference/game.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/games/reference/game.ts)) declares Any%, Any% No Hints, Real
+The reference chapter ([`games/reference/game.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/games/reference/game.ts)) declares Any%, Any% No Hints, Real
 Time, Remix Fixed (`WS-0000-02DZ`), Remix Random, Daily, Mystery and Any% (wheel proved).
 
 <a name="worlds"></a>
 
 ## Worlds: Story, Fixed, Random, Daily, Mystery
 
-Since 4.1.16 (D29, [ADR 0019](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/docs/dev/adr/0019-run-world-binding.md)) the world a run is played in is `world`:
+Since 4.1.16 (D29, [ADR 0019](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/docs/dev/adr/0019-run-world-binding.md)) the world a run is played in is `world`:
 
 - `{ policy: 'story' }` (the default when `world` is absent);
 - `'fixed'` with its published `fixedSeed`;
@@ -229,7 +229,7 @@ random run in it), with a deprecation warning from the validator.
 - **RTA**: the page's monotonic clock from the start trigger to the finish. Never reproducible, never an authority: a
   run timed on `rta` replays as valid but stays unranked without a witness.
 - **IGT** (`logicalTime`): the sum of the declared durations of what the engine ran
-  ([`src/engine/core/timing.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/src/engine/core/timing.ts), `TIMING_VERSION = 1`): a line 2.2 s whatever its
+  ([`src/engine/core/timing.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/src/engine/core/timing.ts), `TIMING_VERSION = 1`): a line 2.2 s whatever its
   text or language, a walk its distance over the walk speed between logical anchors, a `wait`, an animation, a camera
   pan, a motion their milliseconds; a skipped cutscene costs nothing. Think time is not in it. In microticks (1 ms =
   1,000), a `bigint` written as a decimal string.
@@ -266,7 +266,7 @@ proof.
 the same inputs in two worlds are two runs. Every hash is over `canonicalJson`. The exported trust is always `local`.
 A schema 1 file (4.1.14, 4.1.15) is still read, as a Story run.
 
-> **Guarantee** · `schema1-not-requalified` · referenced · executed on `39dbd36027e6` · scope reviewed
+> **Guarantee** · `schema1-not-requalified` · referenced · executed on `ad7ba55173d7` · scope reviewed
 > A schema 1 run offered to a Remix category is refused (`legacy-world-missing`), never requalified from its seed.
 
 The format, field by field, is in [File formats](EN-Engine-File-Formats).
@@ -307,7 +307,7 @@ leaderboard.
 What `replay-valid` proves (4.1.17): the run replays on the game, category and world it names; its chain, draws, final
 state and logical time agree; each minigame result that came with a **transcript** is the result its answers give (the
 code wheel's answers, by their place in the author's list, judged again on the wheel the world makes;
-[ADR 0020](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/docs/dev/adr/0020-minigame-transcripts.md)). It does not prove that a person produced those answers, that `inputsUsed`, the pauses
+[ADR 0020](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/docs/dev/adr/0020-minigame-transcripts.md)). It does not prove that a person produced those answers, that `inputsUsed`, the pauses
 or the RTA are complete, that a printed wheel was used, or that the envelope was not made outside the player: that is
 `server-witnessed` or `moderator-verified`, never "anti-cheat".
 
@@ -339,8 +339,8 @@ What the Bridge guarantees about signals is in [Bridge guarantees](EN-Bridge-Gua
 
 ## Leaderboards on the Bridge
 
-[`bridge/src/runs.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/bridge/src/runs.ts) is mounted by `npm run bridge -- serve` when the configuration has a
-`runs` section (4.1.16; `bridgeServer`'s `runs` option for a host of your own); [`bridge/src/daily.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/bridge/src/daily.ts)
+[`bridge/src/runs.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/bridge/src/runs.ts) is mounted by `npm run bridge -- serve` when the configuration has a
+`runs` section (4.1.16; `bridgeServer`'s `runs` option for a host of your own); [`bridge/src/daily.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/bridge/src/daily.ts)
 by a `daily` section. Both keep their records in the SQL store (`--store=sqlite:<file>` for one machine, or
 `BRIDGE_STORE=postgres://…` for several instances; `serve` refuses them on the JSON-lines journal), migrations 0002 to
 0004. They survive a restart.
@@ -363,7 +363,7 @@ workers share one queue: a run is **created once** (its key is unique: two insta
 one), **claimed by one worker** under a lease, and **claimed again** when its worker died and the lease expired; a
 worker that lost its lease cannot store a verdict. The HTTP process never replays.
 
-**The worker.** Each worker is an isolated process ([`tools/speedrun/worker.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tools/speedrun/worker.ts)): a
+**The worker.** Each worker is an isolated process ([`tools/speedrun/worker.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tools/speedrun/worker.ts)): a
 bounded heap, killed with its process group at its time budget, an environment holding only `PATH`, the game package's
 folder and the heap size (no secret of the Bridge), fetch, WebSocket, TCP, UDP and DNS refused in-process, the package
 checked against its approved fingerprint, its answer signed with a one-time key.
@@ -460,14 +460,14 @@ word, like RTA). The player's accessibility options are in [Accessibility](EN-Pl
 
 ## References
 
-- [ADR 0016](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/docs/dev/adr/0016-run-clock-and-envelope.md), [ADR 0017](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/docs/dev/adr/0017-speedrun-verdicts-and-trust.md),
-  [ADR 0019](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/docs/dev/adr/0019-run-world-binding.md), [ADR 0020](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/docs/dev/adr/0020-minigame-transcripts.md).
-- The types: [`src/engine/core/types/speedrun.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/src/engine/core/types/speedrun.ts); the verifier:
-  [`src/engine/tools/speedrun/verify.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/src/engine/tools/speedrun/verify.ts) and
-  [`tools/speedrun/verify.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tools/speedrun/verify.ts).
+- [ADR 0016](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/docs/dev/adr/0016-run-clock-and-envelope.md), [ADR 0017](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/docs/dev/adr/0017-speedrun-verdicts-and-trust.md),
+  [ADR 0019](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/docs/dev/adr/0019-run-world-binding.md), [ADR 0020](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/docs/dev/adr/0020-minigame-transcripts.md).
+- The types: [`src/engine/core/types/speedrun.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/src/engine/core/types/speedrun.ts); the verifier:
+  [`src/engine/tools/speedrun/verify.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/src/engine/tools/speedrun/verify.ts) and
+  [`tools/speedrun/verify.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tools/speedrun/verify.ts).
 - [Remix](EN-Create-Remix), [File formats](EN-Engine-File-Formats), [Speedrun for players](EN-Play-Speedrun),
   [Install and run the Bridge](EN-Bridge-Install-And-Run).
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.speedrun.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.speedrun%20(en%2C%204.7.2))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.speedrun.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.speedrun%20(en%2C%204.7.3))

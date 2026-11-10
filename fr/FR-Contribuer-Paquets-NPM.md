@@ -3,7 +3,7 @@
 > [English](EN-Contribute-NPM-Packages) · Référence · Publiée, relue en partie par une personne · S'applique depuis : 4.3.0
 
 Le moteur se livre en cinq paquets npm, empaquetés depuis les fichiers que git suit par
-[`scripts/pack.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/scripts/pack.mjs) et joints à chaque release GitHub. Cette page dit ce que contient chaque
+[`scripts/pack.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/scripts/pack.mjs) et joints à chaque release GitHub. Cette page dit ce que contient chaque
 paquet, comment les paquets sont vérifiés, et où en est leur publication sur le registre npm. Pour les installer en
 tant qu'utilisateur : [Référence du paquet](FR-Installer-Paquet).
 
@@ -65,7 +65,8 @@ node scripts/pack.mjs --out=.cache/pack --publish-dry-run   # et ce que `npm pub
   les archives du candidat lui-même, `--tarballs=`) : les archives utilisées comme un tiers les utilise. Il lit chaque
   archive (nom, version, licence, binaires, exports, aucune dépendance `file:` ni `link:`, aucun chemin du dépôt ; les
   fichiers du bundle de documentation contre leur sha256) ; crée un jeu sur une release plus ancienne (`--from`, 4.1.17
-  par défaut), le fait passer au candidat comme son auteur le ferait (désinstaller l'ancien paquet, installer
+  par défaut ; `previous`, la release la plus récente avant le candidat, résolue comme le fait `upgrade-check` : les
+  lignes du candidat sous Ubuntu Node 22, macOS et Windows, 4.1.17 sous Node 24), le fait passer au candidat comme son auteur le ferait (désinstaller l'ancien paquet, installer
   `@quest-n-click/engine`, `npx quest-n-click migrate`), joue une ancienne sauvegarde et une nouvelle partie jusqu'à la fin ;
   appelle `read_doc`, `list_docs` et `search_docs` par un vrai client MCP en stdio ; lance `create-quest-n-click` depuis son archive ;
   installe le Bridge (init, doctor, serve sur SQLite, et sur Postgres quand `CONSUMER_PG_URL` est défini) et les
@@ -244,4 +245,4 @@ mise en scène du tag stable, avant l'approbation.
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/contribute.npm-packages.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.npm-packages%20(fr%2C%204.7.2))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/contribute.npm-packages.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.npm-packages%20(fr%2C%204.7.3))

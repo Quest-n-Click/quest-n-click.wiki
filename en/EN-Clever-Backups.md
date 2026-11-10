@@ -63,8 +63,8 @@ before an upgrade. With the journal shipped since, a backup restores the game to
    clever env set --alias my-game-studio STUDIO_BACKUP_KEEP 14      # optional; 14 when absent
    ```
 
-   The repository's [`clevercloud/cron.json`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/clevercloud/cron.json) runs
-   [`ops/studio/backup-cron.sh`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/ops/studio/backup-cron.sh) at 03:17 UTC every day. Clever Cloud installs a
+   The repository's [`clevercloud/cron.json`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/clevercloud/cron.json) runs
+   [`ops/studio/backup-cron.sh`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/ops/studio/backup-cron.sh) at 03:17 UTC every day. Clever Cloud installs a
    repository's crons on every app and every instance deployed from it, so the script does nothing unless the app sets
    `STUDIO_BACKUP_CRON=1`, and nothing on another instance than number 0 (`INSTANCE_NUMBER`). It then runs
    `npm run -s studio-server -- backup --to-bucket --keep "${STUDIO_BACKUP_KEEP:-14}"`. A variable change applies at
@@ -109,7 +109,7 @@ before an upgrade. With the journal shipped since, a backup restores the game to
    The bucket holds all three together: a backup survives the loss of the database, not of the bucket or its
    credentials.
 
-> **Guarantee** · `backup-keep-own-only` · referenced · executed on `39dbd36027e6` · scope reviewed
+> **Guarantee** · `backup-keep-own-only` · referenced · executed on `ad7ba55173d7` · scope reviewed
 > `--keep n` deletes only backups this command wrote (keys `backups/<date>-r<revision>.json`) past the n most recent,
 > the one just written counting as one of them: never another object of the bucket, nor a file of another name under
 > `backups/`.
@@ -217,14 +217,14 @@ backup restored after a collection loses only the previews, builds and prepared 
 
 ## References
 
-- [`studio-server/src/ops/backup.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/ops/backup.ts) (what is kept, and why),
-  [`studio-server/src/ops/backup-bucket.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/ops/backup-bucket.ts),
-  [`studio-server/src/ops/gc.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/ops/gc.ts),
-  [`ops/studio/backup-cron.sh`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/ops/studio/backup-cron.sh), [`clevercloud/cron.json`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/clevercloud/cron.json).
+- [`studio-server/src/ops/backup.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/ops/backup.ts) (what is kept, and why),
+  [`studio-server/src/ops/backup-bucket.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/ops/backup-bucket.ts),
+  [`studio-server/src/ops/gc.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/ops/gc.ts),
+  [`ops/studio/backup-cron.sh`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/ops/studio/backup-cron.sh), [`clevercloud/cron.json`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/clevercloud/cron.json).
 - [`STUDIO_BACKUP_CRON`](EN-Reference-Environment-Variables#studio-backup-cron),
   [`STUDIO_BACKUP_KEEP`](EN-Reference-Environment-Variables#studio-backup-keep).
 - [Retention](EN-Clever-Retention), [Restore drill](EN-Clever-Restore-Drill), [RPO and RTO](EN-Clever-RPO-And-RTO).
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/clever.backups.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20clever.backups%20(en%2C%204.7.2))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/clever.backups.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20clever.backups%20(en%2C%204.7.3))

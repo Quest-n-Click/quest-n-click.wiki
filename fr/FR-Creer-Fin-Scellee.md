@@ -1,6 +1,6 @@
 # La fin scellée
 
-> [English](EN-Create-Sealed-Ending) · Procédure · Publiée, relue par une personne · S'applique depuis : 4.1.2
+> [English](EN-Create-Sealed-Ending) · Procédure · Publiée, relue en partie par une personne · S'applique depuis : 4.1.2
 
 La fin scellée est un module facultatif : les derniers textes de votre jeu (un ticket à gratter, une annonce, une carte
 finale avec photos) sont chiffrés dans un seul fichier avec un mot de passe, et ne sont donc jamais dans le code du
@@ -81,7 +81,9 @@ chiffré), les confettis (`skin.icons.confetti`, `skin.sounds.confetti`) et le j
 famille autour du canapé, le cadenas qui fond…).
 
 Les textes de la fin ne sont **jamais** dans le contenu du jeu : ils sont dans `games/<GAME>/private/ending.config.ts`.
-Si le fichier ne peut être lu ou déchiffré, le jeu affiche « … » à la place de la fin.
+Si le fichier ne peut être lu ou déchiffré, le jeu affiche « … » à la place de la fin, et la partie continue : rien
+n'est enregistré comme terminé, le joueur peut réessayer (4.7.3, #475). Un mot de passe tapé faux est redemandé ; une
+réponse vide abandonne.
 
 <a name="steps"></a>
 
@@ -98,7 +100,7 @@ Si le fichier ne peut être lu ou déchiffré, le jeu affiche « … » à la pl
    Corrigez le chemin de l'import dans la copie : l'exemple importe `../../scripts/seal-types` ; depuis `private/`,
    c'est `../../../scripts/seal-types`. Son `password` doit être identique à `ending.password` dans
    `games/<GAME>/game.ts` (ou à ce que tapera le joueur). L'exemple du jeu de démo est
-   [`games/demo/ending.config.example.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/games/demo/ending.config.example.ts).
+   [`games/demo/ending.config.example.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/games/demo/ending.config.example.ts).
 
 <!-- step: seal -->
 2. **Sceller une issue.** Seule l'issue choisie est chiffrée :
@@ -125,7 +127,7 @@ Si le fichier ne peut être lu ou déchiffré, le jeu affiche « … » à la pl
 
 ## La configuration et les deux commandes
 
-La configuration privée (`EndingConfig`, [`scripts/seal-types.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/scripts/seal-types.ts)) :
+La configuration privée (`EndingConfig`, [`scripts/seal-types.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/scripts/seal-types.ts)) :
 
 | Champ | Sens |
 |---|---|
@@ -136,14 +138,14 @@ La configuration privée (`EndingConfig`, [`scripts/seal-types.ts`](https://gith
 | `lines` | des lignes communes, ajoutées après celles de l'issue |
 | `judgeGuess` | `false` : le fichier scellé ne porte pas l'issue, et le pronostic n'est pas jugé (une version de test) |
 
-**`npm run seal -- --outcome=<key>`** ([`scripts/seal.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/scripts/seal.ts)) lit
+**`npm run seal -- --outcome=<key>`** ([`scripts/seal.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/scripts/seal.ts)) lit
 `games/<GAME>/private/ending.config.ts` ; sans lui, il prend l'exemple versionné et prévient (« using the EXAMPLE
 configuration »). Un `--outcome` absent ou inconnu l'arrête avec la liste des clés. Il chiffre `{ ticket, headline,
 message, photos, lines, outcome }` en AES-GCM (clé de 256 bits dérivée du mot de passe par PBKDF2, SHA-256, 120 000
 itérations ; le mot de passe est comparé sans accents, casse, espaces ni ponctuation) et écrit
 `public/data/dossier.bin`.
 
-**`npm run check:spoilers`** ([`scripts/check-spoilers.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/scripts/check-spoilers.ts)) a besoin de `dist/` (il
+**`npm run check:spoilers`** ([`scripts/check-spoilers.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/scripts/check-spoilers.ts)) a besoin de `dist/` (il
 s'arrête sur « dist/ not found: run npm run build first. »). Il cherche dans chaque fichier `.js`, `.html`, `.css`,
 `.json` et `.txt` de `dist/` l'annonce, le texte du ticket (au-delà de deux mots) et les lignes de chaque issue, et la
 première ligne du message ; il refuse un fichier privé dans `dist/` (un dossier `private`, un fichier
@@ -198,11 +200,11 @@ Sceller de nouveau avec un autre `--outcome` remplace le fichier ; le précéden
 
 ## Références
 
-- [`src/engine/ending/seal.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/src/engine/ending/seal.ts) (le format et le chiffrement),
-  [`src/engine/ending/index.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/src/engine/ending/index.ts) (le côté lecteur).
+- [`src/engine/ending/seal.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/src/engine/ending/seal.ts) (le format et le chiffrement),
+  [`src/engine/ending/index.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/src/engine/ending/index.ts) (le côté lecteur).
 - [Mini-jeux intégrés](FR-Creer-Mini-Jeux) (`scratch`), [Habillage et polices](FR-Creer-Habillage-Et-Polices) (les confettis et
   les sons), [Commandes du jeu](FR-Creer-Commandes-Du-Jeu).
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.sealed-ending.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.sealed-ending%20(fr%2C%204.7.2))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.sealed-ending.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.sealed-ending%20(fr%2C%204.7.3))

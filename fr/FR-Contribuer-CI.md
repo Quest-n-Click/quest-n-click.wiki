@@ -1,10 +1,10 @@
 # La CI expliquée
 
-> [English](EN-Contribute-CI) · Référence + dépannage · Publiée, relue en partie par une personne · S'applique depuis : 4.5.0
+> [English](EN-Contribute-CI) · Référence + dépannage · Publiée, écrite et vérifiée par une IA, pas relue par une personne · S'applique depuis : 4.5.0
 
-Ce que GitHub Actions lance sur le dépôt du moteur, pourquoi un job a tourné ou a dit « not needed by the plan », et que
-faire quand l'un d'eux est rouge. Les workflows sont dans [`.github/workflows/`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/.github/workflows/ci.yml) ; le
-plan qui décide de ce que lance une pull request est [`tools/ci-plan.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tools/ci-plan.ts). Quelle suite de tests
+Ce que GitHub Actions lance sur le dépôt du moteur, pourquoi un job a tourné ou a été sauté par le plan, et que faire
+quand l'un d'eux est rouge. Les workflows sont dans [`.github/workflows/`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/.github/workflows/ci.yml) ; le
+plan qui décide de ce que lance une pull request est [`tools/ci-plan.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tools/ci-plan.ts). Quelle suite de tests
 tourne dans quel job, c'est [Quels tests tournent quand](FR-Contribuer-Quels-Tests-Tournent-Quand).
 
 <details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
@@ -22,8 +22,7 @@ tourne dans quel job, c'est [Quels tests tournent quand](FR-Contribuer-Quels-Tes
 | `ci` | une pull request ; un push sur `main` ; à la main. Un tag n'en lance aucun (4.5.3, #291) : son commit est l'un de ceux de `main`, déjà passé | les trois paliers ci-dessous | la pull request (`pr-gate`) ; une release (le run de `main` sur le SHA du tag doit être vert) |
 | `candidate` | la fusion de la pull request de release : un push sur `main` qui change la version de `package.json` (4.5.4) ; à la main sur `main` pour un SHA (`gh workflow run candidate --ref main -f sha=<sha complet>`) ; une pull request étiquetée `full-ci` (pour information) | le seul passage de tests de la release depuis 4.5.3 : `release-check:ci` et toutes les familles lourdes sur un SHA exact (les ensembles de mutation lisent le cache que remplit la nightly), puis `candidate-gate`, qui écrit et atteste `candidate-manifest.json` | un tag doit nommer un run vert de ce workflow, lancé sur `main` ([Publier une release](FR-Contribuer-Publier-Une-Release)) |
 | `release` | le push d'un tag `v*` (4.5.3, #291) | aucun test à lui : le commit sur les premiers parents de `main`, le `ci` de `main` vert sur ce SHA, le tag stable précédent pour ancêtre, le candidat que nomme le tag vert sur ce SHA avec chaque fichier de son manifeste ; puis la release faite avec ces fichiers, `ship verify`, `npm-stage` (les paquets npm préparés pour qu'un propriétaire les approuve), `docs-publish` (4.5.0) et la revalidation du site | la publication |
-| `nightly` | chaque jour à 20:17 UTC, que GitHub lance dans la nuit (un run qui démarre pendant la journée de travail à Paris ne lance rien, voir plus bas) ; à la main (`-f jobs=mutation` : les jobs de mutation seulement, pour préchauffer le cache ci-dessous, pour une pull request de release dont la relecture durera plus de deux heures environ ; `release -- prepare` le lançait de la 4.5.5 à la 4.7.0, next, #410) | noms npm, suite lourde, fuzz des connecteurs (une minute chacun), corpus des abstractions (500 graines, quatre morceaux), chaque ensemble de mutation repris de zéro (chaque morceau réussi enregistré dans le cache que lit le candidat, 4.5.5), charges du Bridge sur SQLite et Postgres, matrice de preuve, cross-runtime avec 500 graines Remix, le worker dans un conteneur | rien directement ; une nuit rouge est un bug à corriger avant la prochaine release, et ouvre une issue `nightly-red` (voir plus bas) |
-| `prove` | chaque dimanche à 20:00 UTC, lancé dans la nuit du lundi (avec le même filtre) ; à la main (`game`, `rooms`) | `prove:game`, les playtests committés (`--strict`), et le banc d'essai sur un jeu généré de 100 lieux (téléversé sous `bench`) | jamais une barrière |
+| `nightly` | chaque jour à 20:17 UTC, que GitHub lance dans la nuit (un run qui démarre pendant la journée de travail à Paris ne lance rien, voir plus bas) ; à la main (`-f jobs=mutation` : les jobs de mutation seulement, pour préchauffer le cache ci-dessous, pour une pull request de release dont la relecture durera plus de deux heures environ ; `release -- prepare` le lançait de la 4.5.5 à la 4.7.0, next, #410) | noms npm, suite lourde, fuzz des connecteurs (une minute chacun), corpus des abstractions (500 graines, quatre morceaux), chaque ensemble de mutation repris de zéro (chaque morceau réussi enregistré dans le cache que lit le candidat, 4.5.5), charges du Bridge sur SQLite et Postgres, matrice de preuve, cross-runtime avec 500 graines Remix, le worker dans un conteneur et les playtests committés (`--strict`, #518) | rien directement ; une nuit rouge est un bug à corriger avant la prochaine release, et ouvre une issue `nightly-red` (voir plus bas) |
 | `mutation` | à la main : `gh workflow run mutation --ref main -f set=<ensemble> -f ref=<branche ou SHA> [-f file=<chemin>]` | un ensemble de mutation, mesuré sur un runner, son rapport gardé en artefact | rien |
 | `qualify` | une pull request ou un push sur `main` qui touche `ops/`, `scripts/ops-qualify*`, `scripts/pack.mjs`, `bridge/`, `package.json` ou le fichier de verrouillage ; à la main | `npm run ops:qualify` : le profil de qualification du Bridge sous Docker | le profil ne pourrit pas entre deux candidats |
 | `docs-publish` | appelé par `release` après `ship verify` ; à la main (`revision`, `rollback`, `promote`, `preview`) | le wiki et l'enregistrement de publication (4.5.0) | la publication de la documentation |
@@ -44,24 +43,29 @@ version, sur `main`, d'un autre SHA, encore en cours avec un job déjà rouge (4
 **Les runs planifiés démarrent la nuit, jamais pendant la journée de travail** (4.5.6, #372). GitHub lance un run
 planifié quand il a de la place, pas à l'heure de son cron, et pour ce dépôt c'est des heures plus tard à chaque fois :
 du 6 au 26 octobre 2026, la nightly, alors prévue à 03:17 UTC, a démarré avec 4 h 36 min à 7 h 44 min de retard (de
-07:53 à 11:01 UTC), et le `prove` hebdomadaire, alors prévu le lundi à 04:00 UTC, avec 5 h 37 min à 7 h 40 min de
-retard. Les deux tournaient en pleine journée de travail et prenaient les runners du candidat d'une release et de ses
-pull requests. Leurs crons démarrent désormais la veille au soir : la nightly à 20:17 UTC chaque jour, le `prove` le
-dimanche à 20:00 UTC. Avec les retards mesurés, la nightly démarre alors entre 00:53 et 04:01 UTC et le `prove` entre
-01:37 et 03:40 UTC, au plus tard à 06:01 à Paris en été (UTC+2), 05:01 en hiver (UTC+1). Si GitHub en lance un à
-l'heure, il tourne le soir, à 21:00 à Paris ou plus tard. Les deux workflows commencent aussi par un job `guard`,
-quelques secondes de Node sans `npm ci` ([`tools/schedule-guard.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tools/schedule-guard.ts)) : un run planifié
+07:53 à 11:01 UTC), et le `prove` hebdomadaire (retiré dans #518), alors prévu le lundi à 04:00 UTC, avec 5 h 37 min
+à 7 h 40 min de retard. Les deux tournaient en pleine journée de travail et prenaient les runners du candidat d'une
+release et de ses pull requests. Le cron de la nightly démarre désormais la veille au soir, à 20:17 UTC chaque jour.
+Avec les retards mesurés, elle démarre alors entre 00:53 et 04:01 UTC, au plus tard à 06:01 à Paris en été (UTC+2),
+05:01 en hiver (UTC+1). Si GitHub la lance à l'heure, elle tourne le soir, à 21:00 à Paris ou plus tard. Le workflow
+commence aussi par un job `guard`,
+quelques secondes de Node sans `npm ci` ([`tools/schedule-guard.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tools/schedule-guard.ts)) : un run planifié
 qui démarre malgré tout pendant la journée de travail à Paris, de 07:00 à 20:00 heure de Paris tous les jours (de 06:00
 à 19:00 UTC en hiver, de 05:00 à 18:00 UTC en été), le dit dans une notice et dans le résumé du run, et tous les autres
 jobs sont sautés ; le run reste vert et ne prend aucun autre runner. Un run lancé à la main (`workflow_dispatch`) n'est
 jamais filtré, pas plus que le préchauffage du cache de mutation que lance `release -- prepare` ; une nuit sautée se
-relance à la main si besoin, ou attend la suivante.
+relance à la main si besoin, ou attend la suivante. Le `guard` de la nightly saute aussi une nuit planifiée sur le
+commit que la dernière nuit planifiée terminée (verte ou rouge) a déjà testé, et nomme ce run dans le résumé (#519) : son
+rapport est sauté avec elle, donc une issue `nightly-red` ouverte reste ouverte et ne reçoit pas de nouveau commentaire. Une nuit rouge pour une raison extérieure (une erreur réseau, un problème de
+runner) reste donc rouge jusqu'au prochain commit : le texte de la nuit rouge dans l'issue, et le résumé du `guard` après
+une nuit rouge, le disent et donnent la commande qui relance la nightly à la main, tous les jobs :
+`gh workflow run nightly --ref main` (#538).
 
 **Une nuit rouge ouvre une issue** (4.5.6, #379). Une nightly rouge ne prévenait personne, hormis la croix sur la page
 Actions : le 26 octobre 2026, l'une d'elles a été découverte au candidat de la release suivante, avec un jour de retard.
 Le dernier job de la nightly, `report`, attend tous les autres et tourne quels que soient leurs résultats, dès que le
 run a tourné (pas quand le `guard` l'a sauté ; un `guard` en échec compte aussi comme rouge).
-[`tools/nightly-report.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tools/nightly-report.ts) lit leurs résultats : un job en échec, hors délai ou annulé
+[`tools/nightly-report.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tools/nightly-report.ts) lit leurs résultats : un job en échec, hors délai ou annulé
 ouvre une issue avec le label `nightly-red` (le job crée le label s'il manque), ou commente celle déjà ouverte ; une
 série de nuits rouges fait donc une seule issue, pas une par nuit. Son texte donne la date, le commit, le lien du run,
 les jobs rouges et, pour un gate de mutation en échec, les mutants survivants que `docs/dev/mutants.json` ne nomme pas,
@@ -70,7 +74,7 @@ Une nuit verte commente « Green again on <run> » et la ferme. Un préchauffage
 signale un gate rouge comme une nuit, puisque le candidat de la release échouerait dessus, mais un préchauffage vert ne
 ferme jamais l'issue : il a sauté tous les autres jobs. `report` est le seul job du workflow avec `issues: write` ; tous
 les autres gardent le jeton en lecture seule. Les jobs marqués `continue-on-error` (les noms npm, le fuzz des
-connecteurs, les ensembles de mutation mesurés) ne bloquent rien et n'ouvrent rien. Rien ne se ferme à la main : le
+connecteurs) ne bloquent rien et n'ouvrent rien. Rien ne se ferme à la main : le
 correctif arrive sur `main`, et la nuit verte suivante ferme l'issue.
 
 <a name="tiers"></a>
@@ -93,16 +97,16 @@ correctif arrive sur `main`, et la nuit verte suivante ferme l'issue.
   changement, partagés en quatre (`--shard=<i>/4`, 4.5.4). Le partage suit la durée enregistrée de chaque fichier, non
   leur nombre (4.5.5, #349, [plus bas](#shards)). Quand le changement touche le code du produit (la barrière
   `coverage` du plan : le moteur, un jeu, le Bridge, le Studio et son serveur, la CLI et les paquets, les sauvegardes
-  de référence, les outils d'écriture), chaque fragment tourne sous couverture V8 et garde un rapport blob ;
-  `coverage` fusionne les quatre (`test:merge` : les planchers de `tests/coverage-floors.json` sur toute la suite), puis lance le
-  cliquet : un avertissement sur une pull request, un échec sur `main`
-  ([Le cliquet de couverture](FR-Contribuer-Cliquet-De-Couverture)). Sinon (la doc, un workflow, les outils de release et du
-  wiki, des tests seuls), les fragments passent les mêmes fichiers sans couverture (`test:unit`). Dans les deux cas,
-  `coverage`, la vérification que le ruleset exige, est rouge quand un fragment n'est pas vert.
+  de référence, les outils d'écriture) ou un test (4.7.3, #520 : un test peut porter un fichier au-dessus de son
+  plancher), chaque fragment tourne sous couverture V8 et garde un rapport blob ; `coverage` fusionne les quatre
+  (`test:merge` : les planchers de `tests/coverage-floors.json` sur toute la suite), puis lance le cliquet, strict sur
+  une pull request comme sur `main` (4.7.0, #410 ; [Le cliquet de couverture](FR-Contribuer-Cliquet-De-Couverture)). Sinon
+  (la doc, un workflow, les outils de release et du wiki), les fragments passent les mêmes fichiers sans couverture (`test:unit`). Dans les deux cas,
+  `coverage` est rouge quand un fragment n'est pas vert, et `pr-gate` avec lui.
 
 **Le deuxième palier, ce que le changement peut casser.** Chaque job a besoin de `plan` (la plupart aussi de `check`)
-et lit sa barrière dans le plan : il fait son vrai travail, ou une seule étape qui dit « not needed by the plan » et
-réussit.
+et lit sa barrière dans le plan dans un `if:` au niveau du job : il tourne quand sa barrière est vraie et apparaît
+comme sauté (`skipped`) quand elle est fausse (#529).
 
 | Job | Barrière | Lance |
 |---|---|---|
@@ -116,17 +120,23 @@ réussit.
 | `fresh-install` | `freshInstall` | le moteur empaqueté, un jeu créé hors du dépôt, installé, construit et joué |
 | `external-consumer` (Ubuntu, macOS, Windows) | `freshInstall` | les archives installées hors du dépôt sur trois systèmes |
 | `upgrade` | `upgrade` | un jeu de la release précédente passé à ce moteur, sa vieille sauvegarde jouée jusqu'au bout |
-| `reality-xcheck`, `connectors`, `bridge-postgres`, `reality` (Chromium, WebKit) | `reality` | les échantillons de Biscuit en JavaScript et en Rust, les connecteurs contre un vrai Bridge avec leur fuzz, le Bridge sur Postgres 16, le jeu à signaux de bout en bout |
+| `reality-xcheck`, `connectors`, `bridge-postgres`, `reality` (Chromium, WebKit) | `reality` | les échantillons de Biscuit en JavaScript et en Rust, les connecteurs contre un vrai Bridge avec leur fuzz, puis joués de bout en bout depuis les archives que le job emballe face à un Bridge depuis la sienne (`connector-archive-e2e`, que le candidat lance sur les archives qu'il publie ; next, #471), le Bridge sur Postgres 16, le jeu à signaux de bout en bout |
 | `studio-hosted` | `studioHosted` | le Studio Server sur Postgres et S3 (SeaweedFS) avec un vrai Keycloak, puis le Studio hébergé sous Chromium et Firefox |
 | `cross-runtime` | aucune (chaque changement) | le même texte canonique, les mêmes preuves de speedrun et les mêmes mondes Remix sous Node, Chromium, WebKit et Firefox |
 
 **Le troisième palier, hors du chemin de la pull request** : les ensembles de mutation sur une pull request étiquetée
 `full-ci` (`ci` ne les lance nulle part ailleurs), la nightly, et le candidat, le seul passage de tests de la release.
+Les trois lancent les ensembles de mutation par un seul workflow réutilisable, `.github/workflows/mutation-run.yml`,
+appelé depuis un job nommé `mutation` (4.7.3, #525) : ses vérifications s'appellent `mutation / plan`,
+`mutation / mutation (<ensemble>-<i>of<n>)` et `mutation / merge`, et un job qui dépend de `mutation` est rouge dès que
+l'une d'elles l'est.
 `release` ne reteste rien : il vérifie que le `ci` de `main` et le candidat étaient verts sur le SHA du tag.
 
-**`pr-gate`** lit le résultat de chaque job : chacun doit être `success` ; les jobs de mutation peuvent être `skipped`
-là où ils ne tournent pas ; `pwa-firefox`, instable jusqu'à la correction de #257, est signalé par un avertissement et
-ne le fait pas échouer (4.5.4). C'est la seule vérification qui résume une pull request.
+**`pr-gate`** lit le résultat de chaque job : chacun doit être `success` ; un job à barrière peut être `skipped`
+seulement quand sa barrière est fausse dans le plan (sauté avec la barrière vraie, en échec ou annulé, il est rouge),
+le job `mutation` là où il ne tourne pas ; `pwa-firefox`, instable jusqu'à la correction de #257, est signalé par
+un avertissement et ne le fait pas échouer (4.5.4). C'est la seule vérification qui résume une pull request, et la
+seule que le ruleset de `main` exige : un job rouge, `windows` compris, bloque la fusion à travers elle.
 
 Plus aucun job ne déploie GitHub Pages (4.5.2, voir [le site](#pages-only)).
 
@@ -139,8 +149,8 @@ Plus aucun job ne déploie GitHub Pages (4.5.2, voir [le site](#pages-only)).
 
 Le `--shard` de Vitest donne à chaque fragment le même nombre de fichiers, dans l'ordre d'un hachage de leurs chemins,
 quel que soit leur coût : en 4.5.4 le quatrième fragment passait ses tests en une minute et demie et les trois autres
-en trois à quatre. Depuis 4.5.5 le séquenceur de `vite.config.ts` ([`tools/unit-shards.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tools/unit-shards.ts))
-partage selon la durée de chaque fichier, enregistrée dans [`tools/unit-durations.json`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tools/unit-durations.json).
+en trois à quatre. Depuis 4.5.5 le séquenceur de `vite.config.ts` ([`tools/unit-shards.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tools/unit-shards.ts))
+partage selon la durée de chaque fichier, enregistrée dans [`tools/unit-durations.json`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tools/unit-durations.json).
 Le temps d'un fragment est compté comme le plus grand de son fichier le plus long et du total de ses fichiers divisé
 par deux (un runner en traite à peu près deux et demi à la fois) : le fichier le plus long d'abord, chacun au fragment
 qu'il laisse le plus court. Un fragment qui contient un fichier de trois minutes reçoit moins à côté, puisqu'il ne peut
@@ -190,17 +200,19 @@ l'union de ce que demandent ses fichiers :
 | tout autre fichier de `src/engine/` (le cœur) | tout |
 | `src/studio/` | `coverage`, `e2e`, `studioHosted`, `node24`, `windows` |
 | `bridge/` | `coverage`, `reality`, `freshInstall`, `node24`, `windows` (et `studioHosted` pour sa couche SQL) |
+| `connectors/`, `games/signals/`, les scripts et outils de Reality, `scripts/connector-archive-e2e.mjs`, `scripts/npm-install.mjs` | `coverage`, `reality`, `node24`, `windows` |
 | `games/demo/` | `coverage`, `e2e`, `reference`, `node24`, `windows` |
 | `games/reference/`, `games/heroes/` | `coverage`, `reference`, `node24` |
-| `games/_template/`, `cli/`, `scripts/{pack,fresh-install,external-consumer,new-game}.mjs` | `coverage`, `secondGame`, `freshInstall`, `upgrade`, `node24`, `windows` |
+| `games/_template/`, `cli/`, `scripts/{fresh-install,external-consumer,new-game}.mjs` | `coverage`, `secondGame`, `freshInstall`, `upgrade`, `node24`, `windows` |
+| `scripts/pack.mjs`, `scripts/lib/archive-harness.mjs` | les mêmes, et `reality` (4.7.3, #471 : le job des connecteurs emballe les archives et les joue ; le harnais ouvre aussi `reference`, comme la règle de création qui le prenait jusque-là) |
 | `studio-server/` | les barrières de création et `studioHosted` |
-| `tools/wiki.ts` et `tools/wiki/` (sauf `docs`, `docs-load`, `glossary`, `manifest`, `page` et `site`, que le Studio et le serveur MCP lisent), et les tests du wiki `tests/wiki-*.test.ts` | `windows` (4.5.6, #367 : ils lisent des pages, des chemins et des fins de ligne qu'une copie Windows donne autrement ; les tests de #363 n'échouaient que là, vus d'abord sur une pull request de release) |
+| `tools/wiki.ts` et `tools/wiki/` (sauf `docs`, `docs-load`, `glossary`, `manifest`, `page` et `site`, que le Studio et le serveur MCP lisent), et les tests du wiki `tests/wiki-*.test.ts` | `windows` (4.5.6, #367 : ils lisent des pages, des chemins et des fins de ligne qu'une copie Windows donne autrement ; les tests de #363 n'échouaient que là, vus d'abord sur une pull request de release), et `coverage` pour les tests (4.7.3, #520) |
 | `tools/release/`, les outils du dépôt (`tools/mutate.ts`, `tools/changes.ts`, `tools/quality-baseline.ts`…, `scripts/release-notes.mjs`) | le palier rapide seulement (4.5.4) |
 | `scripts/ci-playwright-deps.sh` (les paquets système de Playwright sur le runner, 4.5.5, #353) | `studioHosted` |
 | `tools/studio/diff-rooms.ts` (les lieux que dessine le diff sémantique, dont se servent les captures du Studio hébergé) | les barrières de création et `studioHosted` (4.5.5, #349 : la règle ci-dessous le prenait d'abord jusque-là) |
 | les autres `tools/` et `scripts/` | les barrières de création (`coverage`, `node24`, `windows`, `secondGame`, `freshInstall`, `upgrade`, `reference`) |
-| les tests du Studio hébergé et ses fichiers de CI (`tests/studio-{server,worker,collab,keycloak,client,diff-captures}.test.ts`, `ops/studio/{ci,keycloak}/`) | `studioHosted` |
-| les autres `tests/` | le palier rapide seulement (4.5.4) |
+| les tests du Studio hébergé et ses fichiers de CI (`tests/studio-{server,worker,collab,keycloak,client,diff-captures}.test.ts`, `ops/studio/{ci,keycloak}/`) | `studioHosted`, et `coverage` pour les tests (4.7.3, #520) |
+| les autres `tests/` | `coverage` (4.7.3, #520 : un test peut porter un fichier au-dessus de son plancher, et le cliquet strict demande à la pull request, non à `main`, de le relever) |
 | un chemin qu'aucune règle ne connaît | tout |
 
 Une erreur de git lance tout aussi : le plan ne décide jamais qu'il n'a pas besoin d'être vérifié. **`docs`** est vrai
@@ -227,7 +239,7 @@ retirez l'étiquette et remettez-la pour le relancer sur la nouvelle tête.
 
 Depuis la 4.5.2, la `ci` du moteur ne déploie plus GitHub Pages (D52). Le site web du projet, `https://quest-n-click.cleverapps.io` (le dépôt
 `Quest-n-Click/quest-n-click-site`), sert la démo sous `/demo/` depuis le `quest-n-click-v<version>-web.tar.gz` de la
-dernière release (construit par le candidat sous `BASE_PATH=/demo/`, sommé et attesté par la release) et la dernière
+dernière release (construit par le candidat sous `BASE_PATH=/demo/`, vérifié par `check:spoilers` (la `ci` vérifie le même build), sommé et attesté par la release) et la dernière
 documentation sous `/docs/<id de page>` (`/fr/docs/<id de page>` en français) ; il n'y a plus de documentation versionnée en ligne, la documentation
 d'une version est le `quest-n-click-docs-<version>.tar.gz` de sa release. Le site prend une release de lui-même (son
 `POST /api/revalidate`, sinon toutes les heures). Le job `pages` et les runs `pages-only` que lançait `docs-publish`
@@ -257,7 +269,7 @@ d'une version est le `quest-n-click-docs-<version>.tar.gz` de sa release. Le sit
    | `node-24` | `npm run test:node` sous Node 24 |
    | `e2e`, `reference`, `second-game` | `npm run build:game`, `npm run preview -- --port 5173 &`, puis la commande de la ligne `npm run e2e -- http://127.0.0.1:5173/ --game demo --prod …` (`E2E_BROWSER=webkit` pour une ligne WebKit) |
    | `fresh-install`, `external-consumer`, `upgrade` | `npm run fresh-install`, `npm run external-consumer`, `npm run upgrade-check -- --from=previous` |
-   | `mutation (<ensemble>)` | `npm run test:mutation:core -- --set=<ensemble>` ([Tests de mutation](FR-Contribuer-Tests-De-Mutation)) |
+   | `mutation / mutation (<ensemble>-<i>of<n>)` | `npm run test:mutation:core -- --set=<ensemble>` ([Tests de mutation](FR-Contribuer-Tests-De-Mutation)) |
 
    Une ligne e2e qui échoue téléverse ses captures en artefact : lisez-les d'abord.
 
@@ -278,16 +290,16 @@ d'une version est le `quest-n-click-docs-<version>.tar.gz` de sa release. Le sit
 | La passe Firefox d'`e2e:studio-hosted` expire à l'étape 6d (préparer les assets) | `studio-hosted` | Un vrai bug (une interrogation d'état en retard écrasait le panneau), corrigé en 4.3.0 (#210). S'il revient, c'est une régression, pas une instabilité | corrigé en 4.3.0 |
 | `apt-get update` reste bloqué de longues minutes sur le miroir Ubuntu du runner | chaque job qui installe ffmpeg | `scripts/ci-ffmpeg.sh` : d'abord un ffmpeg statique depuis le CDN de GitHub (BtbN/FFmpeg-Builds), apt seulement s'il échoue, en deux essais. Le téléchargement d'apt est limité à quatre minutes par commande par un `timeout` que lance sudo (parent direct d'apt-get, tué avant que dpkg démarre) ; l'installation, depuis le cache d'apt, ne l'est pas, et attend un verrou encore tenu. Les étapes d'installation ont 20 minutes. Vu le 7 oct. 2026 | 4.1.15, 4.5.6 (#374) |
 | `toomanyrequests` en tirant une image de Docker Hub | `bridge-postgres`, `mutation`, les services de la nightly et du candidat | Images tirées de `mirror.gcr.io` au même condensé. Vu sur deux jobs le 9 oct. 2026 | 4.1.18 |
-| `npm ci`, `pip install` ou `playwright install --with-deps` échoue sur une erreur réseau, ou reste bloqué sur un miroir lent | tout job | Chaque étape d'installation est tentée trois fois, à 15 s d'intervalle. Sous Linux chaque essai a sa propre limite (`timeout <n>m`, au plus un tiers des minutes de l'étape) : un essai bloqué est coupé et le suivant démarre ; le `timeout-minutes` de l'étape laisse la place des trois. Les jobs macOS et Windows (`windows`, `external-consumer`) n'ont que la limite de l'étape, faute de `timeout`. Vu sur #338 (25 oct. 2026, apt à quelques ko/s, le premier essai a pris toute l'étape). apt lui-même n'est jamais sous `timeout` : tuer `playwright install --with-deps` laissait son apt-get tenir le verrou de dpkg, et les nouveaux essais échouaient aussitôt (#350). Les paquets système de Playwright passent par `scripts/ci-playwright-deps.sh`, en trois essais. Chacun télécharge d'abord, `apt-get update` puis les fichiers des paquets manquants, bornés à 2 et 3 minutes (un `timeout` lancé par sudo, parent direct d'apt-get, qui le tue avant que dpkg démarre), puis les installe sans limite. Un nouvel essai met le premier miroir apt du runner (`azure.archive.ubuntu.com`) en dernier : apt quitte un miroir sur un fichier en échec, jamais sur un miroir lent (#373, 40 ko/s pendant toute l'étape sur un seul essai). apt échoue aussi de lui-même quand le miroir n'envoie rien pendant une minute, et attend un verrou encore tenu. Puis le téléchargement des navigateurs garde sa limite par essai | 4.5.5 (#340, #353), 4.5.6 (#373) |
+| `npm ci`, `pip install` ou `playwright install --with-deps` échoue sur une erreur réseau, ou reste bloqué sur un miroir lent | tout job | `npm ci` passe par l'action locale `.github/actions/setup` (#524), qui lance `node scripts/npm-install.mjs ci` (4.7.3, #539) : nouvel essai seulement sur une erreur du registre qu'un essai plus tard peut passer (un 404 sur une archive, ETARGET, le réseau, un 5xx ou un 429) ou sur un essai qui dépasse sa limite, quatre essais au plus, à 30, 60 puis 120 s d'intervalle. Son entrée `timeout` donne les minutes d'un essai, 3 pour tous les jobs (4.7.3, #531), sauf sous Windows (npm y passe par cmd.exe, que la limite tuerait à la place de npm) et dans `external-consumer` (`timeout: 0`) ; l'étape qui l'appelle a 17 minutes, 4 × 3 pour les essais, 3,5 pour les pauses et une de marge. Chaque autre étape d'installation est tentée trois fois, à 15 s d'intervalle. Sous Linux chaque essai a sa propre limite (`timeout <n>m`, au plus un tiers des minutes de l'étape) : un essai bloqué est coupé et le suivant démarre ; le `timeout-minutes` de l'étape laisse la place des trois. Les jobs macOS et Windows (`windows`, `external-consumer`) n'ont que la limite de l'étape, faute de `timeout`. Vu sur #338 (25 oct. 2026, apt à quelques ko/s, le premier essai a pris toute l'étape). apt lui-même n'est jamais sous `timeout` : tuer `playwright install --with-deps` laissait son apt-get tenir le verrou de dpkg, et les nouveaux essais échouaient aussitôt (#350). Les paquets système de Playwright passent par `scripts/ci-playwright-deps.sh`, en trois essais. Chacun télécharge d'abord, `apt-get update` puis les fichiers des paquets manquants, bornés à 2 et 3 minutes (un `timeout` lancé par sudo, parent direct d'apt-get, qui le tue avant que dpkg démarre), puis les installe sans limite. Un nouvel essai met le premier miroir apt du runner (`azure.archive.ubuntu.com`) en dernier : apt quitte un miroir sur un fichier en échec, jamais sur un miroir lent (#373, 40 ko/s pendant toute l'étape sur un seul essai). apt échoue aussi de lui-même quand le miroir n'envoie rien pendant une minute, et attend un verrou encore tenu. Puis le téléchargement des navigateurs garde sa limite par essai | 4.5.5 (#340, #353), 4.5.6 (#373), next (#524, #539) |
 | Un test unitaire dépasse les 5 s de vitest dans un run chargé, vert seul | `unit`, `windows`, un `npm test` local | Le coût réduit là où il vient du montage : la carte du scénario importe le dossier du jeu une fois par état de ses fichiers, la publication du wiki copie un dépôt semé une fois et lit sa pointe sans clone. Là où les processus sont le sujet du test (de vraies étapes bash, des push git, des découpes Python, des marches en temps réel, le paquet du wiki entier), le bloc pose sa limite avec un commentaire qui dit pourquoi ; rien n'est sauté. Vu sur `unit (3)` de #311 (25 oct. 2026, la carte du scénario) et en local (#356) | 4.5.5 (#356) |
 | L'éditeur de salle sous Firefox ne répond plus après « Reload view » (`shown undefined`, puis « the run did not end within 8 min ») | `studio-hosted`, étape 4b | Muet 15 s : « Reload view » une fois de plus (un nouveau document, qui répond), dit dans le journal, comme l'étape 6b depuis #264. Vu le 24 oct. 2026 | 4.5.5 (#356) |
 | `<url> due to access control checks` de WebKit sur les images du chat, chaque vérification passée | `e2e:pwa` WebKit | WebKit le dit de tout chargement en mode CORS qui échoue, y compris un chargement interrompu (l'échange de palette charge ces images avec `crossOrigin`). Chaque fichier ainsi signalé est redemandé hors ligne de la même façon : dessiné, un avertissement (« reported, not counted ») ; refusé de nouveau, un échec. Vu sur #305 (25 oct. 2026) | 4.5.5 (#356) |
 | `e2e:a11y` s'arrête sur « neither a title button nor a running game exists » | `e2e` Chromium (clavier) | Le parcours lisait l'écran titre avant qu'il soit dessiné : il attend désormais jusqu'à 15 s un bouton du titre ou une partie lancée. Vu le 25 oct. 2026 | 4.5.5 (#356) |
 | WebKit ne sait pas naviguer hors ligne sous Playwright | `e2e:pwa` WebKit, `reality` WebKit | `--allow-skip` : cette étape dit « skipped », jamais comptée comme une preuve ; une personne vérifie Safari hors ligne avant chaque release ([Passes de terrain](FR-Contribuer-Passes-De-Terrain)) | 3.1.1 |
 
-> **Limite** · `windows-not-required`
-> Le job `windows` lance la suite unitaire sans les fichiers qui supposent POSIX ; ce n'est pas une vérification
-> exigée par les règles du dépôt tant que le mainteneur ne l'y ajoute pas.
+> **Limite** · `windows-posix-files`
+> Le job `windows` lance la suite unitaire sans les fichiers qui supposent POSIX : ces fichiers ne tournent jamais
+> sous Windows.
 
 <a name="related"></a>
 
@@ -299,4 +311,4 @@ d'une version est le `quest-n-click-docs-<version>.tar.gz` de sa release. Le sit
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/contribute.ci.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.ci%20(fr%2C%204.7.2))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/contribute.ci.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.ci%20(fr%2C%204.7.3))

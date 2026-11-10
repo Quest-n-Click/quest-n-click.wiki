@@ -3,7 +3,7 @@
 > [Français](FR-Contribuer-Paquets-NPM) · Reference · Published, partly reviewed by a person · Applies from: 4.3.0
 
 The engine ships as five npm packages, packed from the files git tracks by
-[`scripts/pack.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/scripts/pack.mjs) and attached to every GitHub release. This page says what each package
+[`scripts/pack.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/scripts/pack.mjs) and attached to every GitHub release. This page says what each package
 holds, how the packages are checked, and where publishing them to the npm registry stands. How to install them as a
 user is in [Package reference](EN-Install-Package).
 
@@ -62,7 +62,9 @@ node scripts/pack.mjs --out=.cache/pack --publish-dry-run   # and what `npm publ
 - **`npm run external-consumer`** (CI job `external-consumer`, and in the candidate on Ubuntu, macOS and Windows on the
   candidate's own archives, `--tarballs=`): the archives used the way a third party uses them. It reads each archive
   (name, version, licence, binaries, exports, no `file:` or `link:` dependency, no checkout path; the documentation
-  bundle's files against their sha256); creates a game on an older release (`--from`, 4.1.17 by default), moves it to
+  bundle's files against their sha256); creates a game on an older release (`--from`, 4.1.17 by default; `previous`,
+  the newest release older than the candidate, as `upgrade-check` resolves it: the candidate's rows on Ubuntu Node 22,
+  macOS and Windows, 4.1.17 on Node 24), moves it to
   the candidate as its author would (uninstall the old package, install `@quest-n-click/engine`, `npx quest-n-click migrate`),
   plays an old save and a new game to the ending; calls `read_doc`, `list_docs` and `search_docs` through a real MCP
   client over stdio; runs `create-quest-n-click` from its archive; installs the Bridge (init, doctor, serve on SQLite, and on
@@ -228,4 +230,4 @@ Provenance is not made by a dry run, so it is first seen on the stable tag's sta
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/contribute.npm-packages.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.npm-packages%20(en%2C%204.7.2))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/contribute.npm-packages.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.npm-packages%20(en%2C%204.7.3))

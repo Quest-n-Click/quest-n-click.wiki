@@ -147,10 +147,10 @@ personnage.
 
 ## Identifiants liés
 
-- `CharacterDef`, `ActorDef`, `MouthSet` dans [`src/engine/core/types/content.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/src/engine/core/types/content.ts).
+- `CharacterDef`, `ActorDef`, `MouthSet` dans [`src/engine/core/types/content.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/src/engine/core/types/content.ts).
 - [Salles : acteurs](FR-Creer-Salles#actors), [dialogues](FR-Creer-Dialogues), [héros](FR-Creer-Heros),
   [images](FR-Creer-Images), [voix](FR-Creer-Voix).
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.characters.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.characters%20(fr%2C%204.7.2))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.characters.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.characters%20(fr%2C%204.7.3))

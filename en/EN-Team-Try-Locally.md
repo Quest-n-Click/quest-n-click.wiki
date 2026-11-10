@@ -137,7 +137,7 @@ that game exported at its head. Every step prints something you can check.
 
 ## The full team mode with compose.yml
 
-[`ops/studio/compose.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/ops/studio/compose.yml) starts, on the loopback only, Postgres (`127.0.0.1:55432`,
+[`ops/studio/compose.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/ops/studio/compose.yml) starts, on the loopback only, Postgres (`127.0.0.1:55432`,
 user `studio`), MinIO, an S3 store (`127.0.0.1:59000`), and Keycloak (`127.0.0.1:58080`) with the test realm
 `web-scumm` and one test user, `lea@example.org`, password `lea-local-only`, email verified:
 
@@ -183,4 +183,4 @@ It is a starting point, not a turnkey setup. On top of it you still need:
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/team.try-locally.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20team.try-locally%20(en%2C%204.7.2))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/team.try-locally.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20team.try-locally%20(en%2C%204.7.3))

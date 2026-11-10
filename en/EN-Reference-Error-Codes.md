@@ -43,14 +43,14 @@ part filled at run time is written with `…` in that place.
   Studio](EN-Team-Write-Refused-423), [the Bridge's 409 and 503](EN-Bridge-Troubleshooting).
 
 The sections from "Studio API" to "Exit codes of the checking commands" are generated from the code and from
-[`wiki/data/errors.json`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/wiki/data/errors.json) (`npm run wiki -- generate reference.error-codes`, in the engine
+[`wiki/data/errors.json`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/wiki/data/errors.json) (`npm run wiki -- generate reference.error-codes`, in the engine
 repository): a status the code raises and the register does not describe fails `npm run wiki -- check`.
 
 <a name="dev-server-answers"></a>
 
 ## The dev server's own answers
 
-The local Studio's API (`/__studio/api/*`, [`tools/studio/plugin.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tools/studio/plugin.ts)) also answers,
+The local Studio's API (`/__studio/api/*`, [`tools/studio/plugin.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tools/studio/plugin.ts)) also answers,
 outside the `StudioError`s listed below:
 
 | Status | Message | When |
@@ -67,7 +67,7 @@ outside the `StudioError`s listed below:
 
 ## The Bridge's other answers
 
-Besides its `BridgeError`s, the Bridge's server ([`bridge/src/server.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/bridge/src/server.ts)) answers:
+Besides its `BridgeError`s, the Bridge's server ([`bridge/src/server.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/bridge/src/server.ts)) answers:
 
 | Status | Body | When |
 |---|---|---|
@@ -92,74 +92,74 @@ A malformed request: a field missing or of the wrong type, an id that is not one
 
 Messages:
 
-- `2,000 revisions at most between from and to` ([`studio-server/src/ops/core.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/ops/core.ts))
-- `` `about` must be a string `` ([`studio-server/src/ops/core.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/ops/core.ts), [`studio-server/src/ops/routes.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/ops/routes.ts))
-- `` `after` is a revision number `` ([`studio-server/src/server/http.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/server/http.ts))
-- `` `at` must be [x, y] `` ([`studio-server/src/ops/core.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/ops/core.ts), [`studio-server/src/ops/routes.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/ops/routes.ts))
-- `` `cell` must be like r1c2, or pose/t1 in a talk kit `` ([`tools/studio/assets.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tools/studio/assets.ts))
-- `` `cells` is empty `` ([`tools/studio/assets.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tools/studio/assets.ts))
-- `` `cells` must be a list like r1c1,r2c3 `` ([`tools/studio/assets.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tools/studio/assets.ts))
-- `` `data` (base64) is required `` ([`studio-server/src/server/hosted-assets.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/server/hosted-assets.ts), [`tools/studio/assets.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tools/studio/assets.ts))
-- `` `data` is empty or not base64 `` ([`studio-server/src/server/hosted-assets.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/server/hosted-assets.ts), [`tools/studio/assets.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tools/studio/assets.ts))
-- `` `email` is required `` ([`studio-server/src/server/auth/routes.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/server/auth/routes.ts))
-- `` `file` must be a plain file name ending in … `` ([`tools/studio/assets.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tools/studio/assets.ts))
-- `` `good` and `bad` are revision numbers `` ([`studio-server/src/server/http.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/server/http.ts))
-- `` `grid` must be COLSxROWS, e.g. 6x4 `` ([`tools/studio/assets.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tools/studio/assets.ts))
-- `` `id` must be letters, digits and _ (not starting with a digit) `` ([`studio-server/src/ops/core.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/ops/core.ts), [`studio-server/src/ops/routes.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/ops/routes.ts))
-- `` `key` must be auto, always or never `` ([`tools/studio/assets.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tools/studio/assets.ts))
-- `` `kind` must be music or sfx `` ([`tools/studio/assets.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tools/studio/assets.ts))
-- `` `kind` must be prop, hotspot or actor `` ([`studio-server/src/ops/core.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/ops/core.ts), [`studio-server/src/ops/routes.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/ops/routes.ts))
-- `` `messages` must be a non-empty array `` ([`tools/studio/assistant.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tools/studio/assistant.ts))
-- `` `name` is required for a prop or a hotspot `` ([`studio-server/src/ops/core.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/ops/core.ts))
-- `` `name` must be letters, digits, _ and - `` ([`tools/studio/assets.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tools/studio/assets.ts))
-- `` `path` is a relative path of the game `` ([`studio-server/src/server/play.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/server/play.ts))
-- `` `path` is required `` ([`studio-server/src/ops/core.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/ops/core.ts))
-- `` `provider.apiKey` must be a string `` ([`tools/studio/assistant.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tools/studio/assistant.ts))
-- `` `provider.baseUrl` is not a valid URL `` ([`tools/studio/assistant.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tools/studio/assistant.ts))
-- `` `provider.baseUrl` must be an http(s) URL `` ([`tools/studio/assistant.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tools/studio/assistant.ts))
-- `` `provider.kind` must be openai, anthropic or ollama `` ([`tools/studio/assistant.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tools/studio/assistant.ts))
-- `` `provider.model` is required `` ([`tools/studio/assistant.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tools/studio/assistant.ts))
-- `` `resolved` is true or false `` ([`studio-server/src/server/comments.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/server/comments.ts))
-- `` `role` is owner, dev or reviewer `` ([`studio-server/src/server/auth/routes.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/server/auth/routes.ts))
-- `` `room` is required `` ([`studio-server/src/ops/routes.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/ops/routes.ts))
-- `` `sheetId` must be a sheet of art/ (not decor) `` ([`tools/studio/assets.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tools/studio/assets.ts))
-- `` `sheetId` must be letters, digits, _ and - (not "decor") `` ([`tools/studio/assets.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tools/studio/assets.ts))
-- `` `span` names one span `` ([`studio-server/src/server/http.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/server/http.ts))
-- `` `spans` is a list of span names (room:<id>, lang:<code>, game, items, …) `` ([`studio-server/src/server/http.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/server/http.ts))
-- `` `text` is required `` ([`studio-server/src/ops/core.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/ops/core.ts), [`tools/studio/assistant.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tools/studio/assistant.ts))
-- `` `value` must be a string or null `` ([`studio-server/src/ops/core.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/ops/core.ts))
-- `` `…` must be a string `` ([`studio-server/src/ops/routes.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/ops/routes.ts))
-- `a comment is a text of 1 to … characters` ([`studio-server/src/server/comments.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/server/comments.ts))
-- `a decor must be a PNG or a JPEG image` ([`tools/studio/assets.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tools/studio/assets.ts))
-- `a logout token is form-encoded` ([`studio-server/src/server/auth/routes.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/server/auth/routes.ts))
-- `an anchor is a stable id of the game (letters, digits, . : @ - _)` ([`studio-server/src/server/comments.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/server/comments.ts))
-- `custom provider URLs are disabled (set WEB_SCUMM_ALLOW_CUSTOM_PROVIDER=1 to opt in)` ([`tools/studio/assistant.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tools/studio/assistant.ts))
-- `custom providers must use HTTPS and cannot target local or private network hosts` ([`tools/studio/assistant.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tools/studio/assistant.ts))
-- `each message is { role: "user" | "assistant", content: string }` ([`tools/studio/assistant.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tools/studio/assistant.ts))
-- `from and to are revisions, from ≤ to` ([`studio-server/src/ops/core.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/ops/core.ts))
-- `image not in the manifest: "…"` ([`studio-server/src/ops/core.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/ops/core.ts))
-- `invalid checkpoint: "…"` ([`studio-server/src/ops/core.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/ops/core.ts))
-- `invalid room id: "…"` ([`studio-server/src/ops/core.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/ops/core.ts))
-- `logout_token is required` ([`studio-server/src/server/auth/routes.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/server/auth/routes.ts))
-- `malformed voice id "…"` ([`studio-server/src/ops/routes.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/ops/routes.ts))
-- `not a cell of a … grid: "…"` ([`tools/studio/assets.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tools/studio/assets.ts))
-- `not a path in the game: "…"` ([`studio-server/src/ops/journal.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/ops/journal.ts))
-- `npm run assets only prepares a game under games/<id>/` ([`tools/studio/assets.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tools/studio/assets.ts))
-- `provider URLs cannot contain credentials` ([`tools/studio/assistant.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tools/studio/assistant.ts))
-- `ref must be a branch of the repository or a commit` ([`studio-server/src/server/git.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/server/git.ts))
-- `the body is a JSON object` ([`studio-server/src/server/play.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/server/play.ts))
-- `the body is not valid JSON` ([`studio-server/src/server/http.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/server/http.ts), [`tools/studio/assets.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tools/studio/assets.ts), [`tools/studio/plugin.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tools/studio/plugin.ts))
-- `the body must be a JSON object` ([`studio-server/src/server/http.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/server/http.ts), [`tools/studio/assets.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tools/studio/assets.ts), [`tools/studio/assistant.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tools/studio/assistant.ts), [`tools/studio/plugin.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tools/studio/plugin.ts))
-- `the last message must be the user's` ([`tools/studio/assistant.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tools/studio/assistant.ts))
-- `the layout must be an object` ([`studio-server/src/ops/core.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/ops/core.ts))
-- `the logout token is not valid` ([`studio-server/src/server/auth/routes.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/server/auth/routes.ts))
-- `the logout token was already used` ([`studio-server/src/server/auth/routes.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/server/auth/routes.ts))
-- `unknown character: "…"` ([`studio-server/src/ops/core.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/ops/core.ts))
-- `unknown checkpoint: "…"` ([`studio-server/src/ops/diagnose.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/ops/diagnose.ts))
-- `x-studio-base must be a revision` ([`studio-server/src/server/http.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/server/http.ts))
-- `x-studio-client must be 8 to 64 letters, digits, - or _` ([`studio-server/src/server/http.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/server/http.ts))
-- `x-studio-fences is a JSON object of span → fence` ([`studio-server/src/server/http.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/server/http.ts))
-- `x-studio-op must be 8 to 64 letters, digits, - or _` ([`studio-server/src/server/http.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/server/http.ts))
+- `2,000 revisions at most between from and to` ([`studio-server/src/ops/core.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/ops/core.ts))
+- `` `about` must be a string `` ([`studio-server/src/ops/core.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/ops/core.ts), [`studio-server/src/ops/routes.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/ops/routes.ts))
+- `` `after` is a revision number `` ([`studio-server/src/server/http.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/server/http.ts))
+- `` `at` must be [x, y] `` ([`studio-server/src/ops/core.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/ops/core.ts), [`studio-server/src/ops/routes.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/ops/routes.ts))
+- `` `cell` must be like r1c2, or pose/t1 in a talk kit `` ([`tools/studio/assets.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tools/studio/assets.ts))
+- `` `cells` is empty `` ([`tools/studio/assets.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tools/studio/assets.ts))
+- `` `cells` must be a list like r1c1,r2c3 `` ([`tools/studio/assets.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tools/studio/assets.ts))
+- `` `data` (base64) is required `` ([`studio-server/src/server/hosted-assets.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/server/hosted-assets.ts), [`tools/studio/assets.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tools/studio/assets.ts))
+- `` `data` is empty or not base64 `` ([`studio-server/src/server/hosted-assets.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/server/hosted-assets.ts), [`tools/studio/assets.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tools/studio/assets.ts))
+- `` `email` is required `` ([`studio-server/src/server/auth/routes.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/server/auth/routes.ts))
+- `` `file` must be a plain file name ending in … `` ([`tools/studio/assets.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tools/studio/assets.ts))
+- `` `good` and `bad` are revision numbers `` ([`studio-server/src/server/http.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/server/http.ts))
+- `` `grid` must be COLSxROWS, e.g. 6x4 `` ([`tools/studio/assets.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tools/studio/assets.ts))
+- `` `id` must be letters, digits and _ (not starting with a digit) `` ([`studio-server/src/ops/core.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/ops/core.ts), [`studio-server/src/ops/routes.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/ops/routes.ts))
+- `` `key` must be auto, always or never `` ([`tools/studio/assets.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tools/studio/assets.ts))
+- `` `kind` must be music or sfx `` ([`tools/studio/assets.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tools/studio/assets.ts))
+- `` `kind` must be prop, hotspot or actor `` ([`studio-server/src/ops/core.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/ops/core.ts), [`studio-server/src/ops/routes.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/ops/routes.ts))
+- `` `messages` must be a non-empty array `` ([`tools/studio/assistant.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tools/studio/assistant.ts))
+- `` `name` is required for a prop or a hotspot `` ([`studio-server/src/ops/core.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/ops/core.ts))
+- `` `name` must be letters, digits, _ and - `` ([`tools/studio/assets.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tools/studio/assets.ts))
+- `` `path` is a relative path of the game `` ([`studio-server/src/server/play.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/server/play.ts))
+- `` `path` is required `` ([`studio-server/src/ops/core.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/ops/core.ts))
+- `` `provider.apiKey` must be a string `` ([`tools/studio/assistant.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tools/studio/assistant.ts))
+- `` `provider.baseUrl` is not a valid URL `` ([`tools/studio/assistant.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tools/studio/assistant.ts))
+- `` `provider.baseUrl` must be an http(s) URL `` ([`tools/studio/assistant.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tools/studio/assistant.ts))
+- `` `provider.kind` must be openai, anthropic or ollama `` ([`tools/studio/assistant.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tools/studio/assistant.ts))
+- `` `provider.model` is required `` ([`tools/studio/assistant.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tools/studio/assistant.ts))
+- `` `resolved` is true or false `` ([`studio-server/src/server/comments.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/server/comments.ts))
+- `` `role` is owner, dev or reviewer `` ([`studio-server/src/server/auth/routes.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/server/auth/routes.ts))
+- `` `room` is required `` ([`studio-server/src/ops/routes.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/ops/routes.ts))
+- `` `sheetId` must be a sheet of art/ (not decor) `` ([`tools/studio/assets.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tools/studio/assets.ts))
+- `` `sheetId` must be letters, digits, _ and - (not "decor") `` ([`tools/studio/assets.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tools/studio/assets.ts))
+- `` `span` names one span `` ([`studio-server/src/server/http.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/server/http.ts))
+- `` `spans` is a list of span names (room:<id>, lang:<code>, game, items, …) `` ([`studio-server/src/server/http.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/server/http.ts))
+- `` `text` is required `` ([`studio-server/src/ops/core.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/ops/core.ts), [`tools/studio/assistant.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tools/studio/assistant.ts))
+- `` `value` must be a string or null `` ([`studio-server/src/ops/core.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/ops/core.ts))
+- `` `…` must be a string `` ([`studio-server/src/ops/routes.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/ops/routes.ts))
+- `a comment is a text of 1 to … characters` ([`studio-server/src/server/comments.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/server/comments.ts))
+- `a decor must be a PNG or a JPEG image` ([`tools/studio/assets.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tools/studio/assets.ts))
+- `a logout token is form-encoded` ([`studio-server/src/server/auth/routes.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/server/auth/routes.ts))
+- `an anchor is a stable id of the game (letters, digits, . : @ - _)` ([`studio-server/src/server/comments.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/server/comments.ts))
+- `custom provider URLs are disabled (set WEB_SCUMM_ALLOW_CUSTOM_PROVIDER=1 to opt in)` ([`tools/studio/assistant.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tools/studio/assistant.ts))
+- `custom providers must use HTTPS and cannot target local or private network hosts` ([`tools/studio/assistant.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tools/studio/assistant.ts))
+- `each message is { role: "user" | "assistant", content: string }` ([`tools/studio/assistant.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tools/studio/assistant.ts))
+- `from and to are revisions, from ≤ to` ([`studio-server/src/ops/core.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/ops/core.ts))
+- `image not in the manifest: "…"` ([`studio-server/src/ops/core.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/ops/core.ts))
+- `invalid checkpoint: "…"` ([`studio-server/src/ops/core.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/ops/core.ts))
+- `invalid room id: "…"` ([`studio-server/src/ops/core.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/ops/core.ts))
+- `logout_token is required` ([`studio-server/src/server/auth/routes.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/server/auth/routes.ts))
+- `malformed voice id "…"` ([`studio-server/src/ops/routes.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/ops/routes.ts))
+- `not a cell of a … grid: "…"` ([`tools/studio/assets.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tools/studio/assets.ts))
+- `not a path in the game: "…"` ([`studio-server/src/ops/journal.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/ops/journal.ts))
+- `npm run assets only prepares a game under games/<id>/` ([`tools/studio/assets.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tools/studio/assets.ts))
+- `provider URLs cannot contain credentials` ([`tools/studio/assistant.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tools/studio/assistant.ts))
+- `ref must be a branch of the repository or a commit` ([`studio-server/src/server/git.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/server/git.ts))
+- `the body is a JSON object` ([`studio-server/src/server/play.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/server/play.ts))
+- `the body is not valid JSON` ([`studio-server/src/server/http.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/server/http.ts), [`tools/studio/security.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tools/studio/security.ts))
+- `the body must be a JSON object` ([`studio-server/src/server/http.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/server/http.ts), [`tools/studio/security.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tools/studio/security.ts))
+- `the last message must be the user's` ([`tools/studio/assistant.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tools/studio/assistant.ts))
+- `the layout must be an object` ([`studio-server/src/ops/core.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/ops/core.ts))
+- `the logout token is not valid` ([`studio-server/src/server/auth/routes.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/server/auth/routes.ts))
+- `the logout token was already used` ([`studio-server/src/server/auth/routes.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/server/auth/routes.ts))
+- `unknown character: "…"` ([`studio-server/src/ops/core.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/ops/core.ts))
+- `unknown checkpoint: "…"` ([`studio-server/src/ops/diagnose.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/ops/diagnose.ts))
+- `x-studio-base must be a revision` ([`studio-server/src/server/http.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/server/http.ts))
+- `x-studio-client must be 8 to 64 letters, digits, - or _` ([`studio-server/src/server/http.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/server/http.ts))
+- `x-studio-fences is a JSON object of span → fence` ([`studio-server/src/server/http.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/server/http.ts))
+- `x-studio-op must be 8 to 64 letters, digits, - or _` ([`studio-server/src/server/http.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/server/http.ts))
 - and 12 message(s) built at run time.
 
 <a name="studio-401"></a>
@@ -170,8 +170,8 @@ Not signed in, or the credentials are not valid: a hosted Studio's session is mi
 
 Messages:
 
-- `an access token is required` ([`studio-server/src/server/mcp.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/server/mcp.ts))
-- `the metrics need their token` ([`studio-server/src/server/http.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/server/http.ts))
+- `an access token is required` ([`studio-server/src/server/mcp.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/server/mcp.ts))
+- `the metrics need their token` ([`studio-server/src/server/http.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/server/http.ts))
 - and 2 message(s) built at run time.
 
 <a name="studio-403"></a>
@@ -182,13 +182,13 @@ Signed in, and not allowed: not a member of this project, a role too low for the
 
 Messages:
 
-- `a reviewer resolves their own threads` ([`studio-server/src/server/comments.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/server/comments.ts))
-- `forbidden` ([`studio-server/src/server/auth/gate.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/server/auth/gate.ts))
-- `not a member of this project` ([`studio-server/src/server/auth/gate.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/server/auth/gate.ts))
-- `only its author changes a comment's text` ([`studio-server/src/server/comments.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/server/comments.ts))
-- `only who started a job, or an owner, cancels it` ([`studio-server/src/server/jobs.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/server/jobs.ts))
-- `origin refused` ([`studio-server/src/server/auth/gate.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/server/auth/gate.ts))
-- `the game is opened from a browser session` ([`studio-server/src/server/http.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/server/http.ts))
+- `a reviewer resolves their own threads` ([`studio-server/src/server/comments.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/server/comments.ts))
+- `forbidden` ([`studio-server/src/server/auth/gate.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/server/auth/gate.ts))
+- `not a member of this project` ([`studio-server/src/server/auth/gate.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/server/auth/gate.ts))
+- `only its author changes a comment's text` ([`studio-server/src/server/comments.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/server/comments.ts))
+- `only who started a job, or an owner, cancels it` ([`studio-server/src/server/jobs.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/server/jobs.ts))
+- `origin refused` ([`studio-server/src/server/auth/gate.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/server/auth/gate.ts))
+- `the game is opened from a browser session` ([`studio-server/src/server/http.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/server/http.ts))
 - and 1 message(s) built at run time.
 
 <a name="studio-404"></a>
@@ -199,27 +199,27 @@ What the request names is not there: a room, a note, a line, a revision, a build
 
 Messages:
 
-- `comments are a shared Studio's` ([`studio-server/src/server/http.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/server/http.ts))
-- `cutting a sheet needs the hosted Studio's processing worker` ([`studio-server/src/server/hosted-assets.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/server/hosted-assets.ts))
-- `no build …` ([`studio-server/src/server/builds.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/server/builds.ts), [`studio-server/src/server/http.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/server/http.ts))
-- `no comment …` ([`studio-server/src/server/comments.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/server/comments.ts))
-- `no commit … in the repository` ([`studio-server/src/server/git.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/server/git.ts))
-- `no defineGame({...}) in the game folder` ([`studio-server/src/ops/core.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/ops/core.ts))
-- `no job …` ([`studio-server/src/server/http.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/server/http.ts), [`studio-server/src/server/jobs.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/server/jobs.ts))
-- `no line "…" in the game` ([`studio-server/src/ops/core.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/ops/core.ts))
-- `no revision … yet` ([`studio-server/src/ops/core.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/ops/core.ts))
-- `no storyboard.json in this game` ([`studio-server/src/ops/core.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/ops/core.ts))
-- `no such file` ([`studio-server/src/server/http.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/server/http.ts))
-- `no such note: "…"` ([`studio-server/src/ops/core.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/ops/core.ts))
-- `not found` ([`studio-server/src/server/http.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/server/http.ts))
-- `preparing the assets needs a hosted Studio with its processing worker` ([`studio-server/src/server/http.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/server/http.ts))
-- `published builds are a hosted Studio's` ([`studio-server/src/server/http.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/server/http.ts))
-- `room "…" is not in the game (index.ts / game.ts)` ([`studio-server/src/ops/core.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/ops/core.ts))
-- `the engine's upgrade needs a hosted Studio with its processing worker` ([`studio-server/src/server/http.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/server/http.ts))
-- `the health of revisions is a hosted Studio's` ([`studio-server/src/server/http.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/server/http.ts))
-- `this Studio has no Git repository (config git)` ([`studio-server/src/server/http.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/server/http.ts))
-- `unknown room: "…"` ([`studio-server/src/ops/core.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/ops/core.ts))
-- `… does not exist in the repository` ([`studio-server/src/server/git.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/server/git.ts))
+- `comments are a shared Studio's` ([`studio-server/src/server/http.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/server/http.ts))
+- `cutting a sheet needs the hosted Studio's processing worker` ([`studio-server/src/server/hosted-assets.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/server/hosted-assets.ts))
+- `no build …` ([`studio-server/src/server/builds.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/server/builds.ts), [`studio-server/src/server/http.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/server/http.ts))
+- `no comment …` ([`studio-server/src/server/comments.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/server/comments.ts))
+- `no commit … in the repository` ([`studio-server/src/server/git.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/server/git.ts))
+- `no defineGame({...}) in the game folder` ([`studio-server/src/ops/core.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/ops/core.ts))
+- `no job …` ([`studio-server/src/server/http.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/server/http.ts), [`studio-server/src/server/jobs.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/server/jobs.ts))
+- `no line "…" in the game` ([`studio-server/src/ops/core.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/ops/core.ts))
+- `no revision … yet` ([`studio-server/src/ops/core.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/ops/core.ts))
+- `no storyboard.json in this game` ([`studio-server/src/ops/core.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/ops/core.ts))
+- `no such file` ([`studio-server/src/server/http.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/server/http.ts))
+- `no such note: "…"` ([`studio-server/src/ops/core.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/ops/core.ts))
+- `not found` ([`studio-server/src/server/http.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/server/http.ts))
+- `preparing the assets needs a hosted Studio with its processing worker` ([`studio-server/src/server/http.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/server/http.ts))
+- `published builds are a hosted Studio's` ([`studio-server/src/server/http.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/server/http.ts))
+- `room "…" is not in the game (index.ts / game.ts)` ([`studio-server/src/ops/core.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/ops/core.ts))
+- `the engine's upgrade needs a hosted Studio with its processing worker` ([`studio-server/src/server/http.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/server/http.ts))
+- `the health of revisions is a hosted Studio's` ([`studio-server/src/server/http.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/server/http.ts))
+- `this Studio has no Git repository (config git)` ([`studio-server/src/server/http.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/server/http.ts))
+- `unknown room: "…"` ([`studio-server/src/ops/core.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/ops/core.ts))
+- `… does not exist in the repository` ([`studio-server/src/server/git.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/server/git.ts))
 
 <a name="studio-409"></a>
 
@@ -229,22 +229,22 @@ A conflict, nothing overwritten: a file changed since the revision you read (the
 
 Messages:
 
-- `"…" already exists in room "…"` ([`studio-server/src/ops/core.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/ops/core.ts))
-- `build … belongs to another history of the game (an import or a restore since)` ([`studio-server/src/server/builds.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/server/builds.ts))
-- `build …: the revision's snapshot rebuilt from the journal is not the one published` ([`studio-server/src/server/builds.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/server/builds.ts))
-- `cannot … "…": the journal has no such operation` ([`studio-server/src/ops/core.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/ops/core.ts))
-- `cannot … "…": … changed since` ([`studio-server/src/ops/core.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/ops/core.ts))
-- `cannot … "…": … was written again at revision …` ([`studio-server/src/ops/core.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/ops/core.ts))
-- `the job has already ended (…)` ([`studio-server/src/server/jobs.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/server/jobs.ts))
-- `too late: the job is writing its result` ([`studio-server/src/server/jobs.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/server/jobs.ts))
-- `undo is not available on this shared Studio` ([`studio-server/src/server/http.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/server/http.ts))
-- `… cell(s) of "…" already exist: name the cells to recut (cells), or upload into a new sheet id` ([`tools/studio/assets.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tools/studio/assets.ts))
-- `… changed since revision … (now …)` ([`studio-server/src/ops/journal.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/ops/journal.ts))
-- `… changed while this edit was being checked; try again` ([`studio-server/src/ops/journal.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/ops/journal.ts))
-- `… changed while this edit was being prepared; try again` ([`studio-server/src/ops/journal.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/ops/journal.ts))
-- `… is not a file` ([`studio-server/src/ops/journal.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/ops/journal.ts))
-- `… moved while pushing: import it first, never forced` ([`studio-server/src/server/git.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/server/git.ts))
-- `…: the folder does not match the head; try again` ([`studio-server/src/server/git.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/server/git.ts))
+- `"…" already exists in room "…"` ([`studio-server/src/ops/core.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/ops/core.ts))
+- `build … belongs to another history of the game (an import or a restore since)` ([`studio-server/src/server/builds.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/server/builds.ts))
+- `build …: the revision's snapshot rebuilt from the journal is not the one published` ([`studio-server/src/server/builds.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/server/builds.ts))
+- `cannot … "…": the journal has no such operation` ([`studio-server/src/ops/core.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/ops/core.ts))
+- `cannot … "…": … changed since` ([`studio-server/src/ops/core.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/ops/core.ts))
+- `cannot … "…": … was written again at revision …` ([`studio-server/src/ops/core.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/ops/core.ts))
+- `the job has already ended (…)` ([`studio-server/src/server/jobs.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/server/jobs.ts))
+- `too late: the job is writing its result` ([`studio-server/src/server/jobs.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/server/jobs.ts))
+- `undo is not available on this shared Studio` ([`studio-server/src/server/http.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/server/http.ts))
+- `… cell(s) of "…" already exist: name the cells to recut (cells), or upload into a new sheet id` ([`tools/studio/assets.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tools/studio/assets.ts))
+- `… changed since revision … (now …)` ([`studio-server/src/ops/journal.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/ops/journal.ts))
+- `… changed while this edit was being checked; try again` ([`studio-server/src/ops/journal.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/ops/journal.ts))
+- `… changed while this edit was being prepared; try again` ([`studio-server/src/ops/journal.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/ops/journal.ts))
+- `… is not a file` ([`studio-server/src/ops/journal.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/ops/journal.ts))
+- `… moved while pushing: import it first, never forced` ([`studio-server/src/server/git.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/server/git.ts))
+- `…: the folder does not match the head; try again` ([`studio-server/src/server/git.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/server/git.ts))
 
 <a name="studio-413"></a>
 
@@ -254,10 +254,10 @@ Too big: a request body over the route's bound (`body too large`), an upload ove
 
 Messages:
 
-- `an upload is … MiB at most` ([`studio-server/src/server/hosted-assets.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/server/hosted-assets.ts))
-- `body too large` ([`studio-server/src/server/auth/routes.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/server/auth/routes.ts), [`studio-server/src/server/http.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/server/http.ts), [`tools/studio/assets.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tools/studio/assets.ts), [`tools/studio/assistant.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tools/studio/assistant.ts), [`tools/studio/plugin.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tools/studio/plugin.ts))
-- `more than 64 MiB to import` ([`studio-server/src/server/git.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/server/git.ts))
-- `more than … files to import` ([`studio-server/src/server/git.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/server/git.ts))
+- `an upload is … MiB at most` ([`studio-server/src/server/hosted-assets.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/server/hosted-assets.ts))
+- `body too large` ([`studio-server/src/server/auth/routes.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/server/auth/routes.ts), [`studio-server/src/server/http.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/server/http.ts), [`tools/studio/security.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tools/studio/security.ts))
+- `more than 64 MiB to import` ([`studio-server/src/server/git.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/server/git.ts))
+- `more than … files to import` ([`studio-server/src/server/git.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/server/git.ts))
 
 <a name="studio-415"></a>
 
@@ -267,9 +267,9 @@ The wrong kind of content: a write that is not sent as JSON, a sound on a hosted
 
 Messages:
 
-- `a sound on a hosted Studio is an .ogg, .mp3 or .wav file` ([`studio-server/src/server/hosted-assets.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/server/hosted-assets.ts))
-- `a write is sent as JSON` ([`studio-server/src/server/auth/gate.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/server/auth/gate.ts))
-- `the file is not … sound: its bytes say otherwise` ([`studio-server/src/server/hosted-assets.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/server/hosted-assets.ts))
+- `a sound on a hosted Studio is an .ogg, .mp3 or .wav file` ([`studio-server/src/server/hosted-assets.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/server/hosted-assets.ts))
+- `a write is sent as JSON` ([`studio-server/src/server/auth/gate.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/server/auth/gate.ts))
+- `the file is not … sound: its bytes say otherwise` ([`studio-server/src/server/hosted-assets.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/server/hosted-assets.ts))
 
 <a name="studio-422"></a>
 
@@ -279,25 +279,25 @@ Understood and refused: the edit would add validation errors (the answer lists t
 
 Messages:
 
-- `refused: the edit adds … validation error(s): …` ([`studio-server/src/ops/core.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/ops/core.ts))
-- `refused: the prepared assets would lose … image(s) or sound(s) the game had (…): prepare them on a local Studio` ([`studio-server/src/server/prepared.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/server/prepared.ts))
-- `refused: …; nothing was written` ([`studio-server/src/server/engine-upgrade.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/server/engine-upgrade.ts))
-- `spans.json: not JSON (…)` ([`studio-server/src/ops/spans.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/ops/spans.ts))
-- `spans.json: not a file` ([`studio-server/src/ops/spans.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/ops/spans.ts))
-- `spans.json: … bytes, at most …` ([`studio-server/src/ops/spans.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/ops/spans.ts))
-- `the commit holds no game at "…"` ([`studio-server/src/server/git.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/server/git.ts))
-- `the cut is refused: …` ([`studio-server/src/server/remote-executor.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/server/remote-executor.ts))
-- `the migration cannot run: …` ([`studio-server/src/server/remote-executor.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/server/remote-executor.ts))
-- `the migration is refused: …` ([`studio-server/src/server/remote-executor.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/server/remote-executor.ts))
-- `the prepared assets are refused: …` ([`studio-server/src/server/remote-executor.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/server/remote-executor.ts))
-- `… is a link or a submodule: not imported` ([`studio-server/src/server/git.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/server/git.ts))
-- `… is not a folder of the repository (a file, a link or a submodule): not read` ([`studio-server/src/server/git.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/server/git.ts))
-- `…: "…" is an engine file, its span is the engine's` ([`studio-server/src/ops/spans.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/ops/spans.ts))
-- `…: "…" is not a path relative to the game folder` ([`studio-server/src/ops/spans.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/ops/spans.ts))
-- `…: "…" names no span a client may take (…)` ([`studio-server/src/ops/spans.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/ops/spans.ts))
-- `…: a key of … characters, at most …` ([`studio-server/src/ops/spans.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/ops/spans.ts))
-- `…: an object { "<path>, <folder>/ or <glob>": "<span>" }` ([`studio-server/src/ops/spans.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/ops/spans.ts))
-- `…: … entries, at most …` ([`studio-server/src/ops/spans.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/ops/spans.ts))
+- `refused: the edit adds … validation error(s): …` ([`studio-server/src/ops/core.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/ops/core.ts))
+- `refused: the prepared assets would lose … image(s) or sound(s) the game had (…): prepare them on a local Studio` ([`studio-server/src/server/prepared.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/server/prepared.ts))
+- `refused: …; nothing was written` ([`studio-server/src/server/engine-upgrade.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/server/engine-upgrade.ts))
+- `spans.json: not JSON (…)` ([`studio-server/src/ops/spans.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/ops/spans.ts))
+- `spans.json: not a file` ([`studio-server/src/ops/spans.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/ops/spans.ts))
+- `spans.json: … bytes, at most …` ([`studio-server/src/ops/spans.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/ops/spans.ts))
+- `the commit holds no game at "…"` ([`studio-server/src/server/git.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/server/git.ts))
+- `the cut is refused: …` ([`studio-server/src/server/remote-executor.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/server/remote-executor.ts))
+- `the migration cannot run: …` ([`studio-server/src/server/remote-executor.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/server/remote-executor.ts))
+- `the migration is refused: …` ([`studio-server/src/server/remote-executor.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/server/remote-executor.ts))
+- `the prepared assets are refused: …` ([`studio-server/src/server/remote-executor.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/server/remote-executor.ts))
+- `… is a link or a submodule: not imported` ([`studio-server/src/server/git.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/server/git.ts))
+- `… is not a folder of the repository (a file, a link or a submodule): not read` ([`studio-server/src/server/git.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/server/git.ts))
+- `…: "…" is an engine file, its span is the engine's` ([`studio-server/src/ops/spans.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/ops/spans.ts))
+- `…: "…" is not a path relative to the game folder` ([`studio-server/src/ops/spans.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/ops/spans.ts))
+- `…: "…" names no span a client may take (…)` ([`studio-server/src/ops/spans.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/ops/spans.ts))
+- `…: a key of … characters, at most …` ([`studio-server/src/ops/spans.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/ops/spans.ts))
+- `…: an object { "<path>, <folder>/ or <glob>": "<span>" }` ([`studio-server/src/ops/spans.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/ops/spans.ts))
+- `…: … entries, at most …` ([`studio-server/src/ops/spans.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/ops/spans.ts))
 - and 2 message(s) built at run time.
 
 <a name="studio-423"></a>
@@ -308,7 +308,7 @@ A span (a room, a language, the game…) is held by another member of a hosted S
 
 Messages:
 
-- `your lease on … ended or was taken again: take it again` ([`studio-server/src/server/leases.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/server/leases.ts))
+- `your lease on … ended or was taken again: take it again` ([`studio-server/src/server/leases.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/server/leases.ts))
 
 <a name="studio-429"></a>
 
@@ -318,11 +318,11 @@ Too much at once, try again later: a build or an asset preparation is already ru
 
 Messages:
 
-- `a build is being made: try again when it is done` ([`studio-server/src/server/builds.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/server/builds.ts))
-- `the assets are being prepared: try again when it is done` ([`studio-server/src/server/prepared.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/server/prepared.ts))
-- `the engine's upgrade is running: try again when it is done` ([`studio-server/src/server/engine-upgrade.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/server/engine-upgrade.ts))
-- `too many jobs are waiting: try again when one is done` ([`studio-server/src/server/jobs.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/server/jobs.ts))
-- `… open comments at most each: resolve some first` ([`studio-server/src/server/comments.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/server/comments.ts))
+- `a build is being made: try again when it is done` ([`studio-server/src/server/builds.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/server/builds.ts))
+- `the assets are being prepared: try again when it is done` ([`studio-server/src/server/prepared.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/server/prepared.ts))
+- `the engine's upgrade is running: try again when it is done` ([`studio-server/src/server/engine-upgrade.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/server/engine-upgrade.ts))
+- `too many jobs are waiting: try again when one is done` ([`studio-server/src/server/jobs.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/server/jobs.ts))
+- `… open comments at most each: resolve some first` ([`studio-server/src/server/comments.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/server/comments.ts))
 
 <a name="studio-500"></a>
 
@@ -332,11 +332,11 @@ The game or the Studio itself failed: the game does not load (a syntax error, a 
 
 Messages:
 
-- `a write on a shared Studio says who writes` ([`studio-server/src/server/main.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/server/main.ts))
-- `no cell "…/…" after the write` ([`tools/studio/assets.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tools/studio/assets.ts))
-- `refused: the edit would break … (…)` ([`studio-server/src/ops/core.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/ops/core.ts))
-- `the game does not load: …` ([`studio-server/src/ops/core.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/ops/core.ts))
-- `…: invalid JSON (…)` ([`studio-server/src/ops/core.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/ops/core.ts))
+- `a write on a shared Studio says who writes` ([`studio-server/src/server/main.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/server/main.ts))
+- `no cell "…/…" after the write` ([`tools/studio/assets.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tools/studio/assets.ts))
+- `refused: the edit would break … (…)` ([`studio-server/src/ops/core.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/ops/core.ts))
+- `the game does not load: …` ([`studio-server/src/ops/core.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/ops/core.ts))
+- `…: invalid JSON (…)` ([`studio-server/src/ops/core.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/ops/core.ts))
 - and 1 message(s) built at run time.
 
 <a name="studio-501"></a>
@@ -347,7 +347,7 @@ Not available here: a screenshot or the captures of a diff without Playwright or
 
 Messages:
 
-- `a reality policy is solved on a local Studio` ([`studio-server/src/ops/core.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/ops/core.ts))
+- `a reality policy is solved on a local Studio` ([`studio-server/src/ops/core.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/ops/core.ts))
 - and 2 message(s) built at run time.
 
 <a name="studio-502"></a>
@@ -358,8 +358,8 @@ A service behind the Studio Server failed: a `git` command or a push to the game
 
 Messages:
 
-- `git …: …` ([`studio-server/src/server/git.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/server/git.ts))
-- `the push failed: …` ([`studio-server/src/server/git.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/server/git.ts))
+- `git …: …` ([`studio-server/src/server/git.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/server/git.ts))
+- `the push failed: …` ([`studio-server/src/server/git.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/server/git.ts))
 
 <a name="studio-503"></a>
 
@@ -369,9 +369,9 @@ Not now, nothing lost: another process is writing this game, the edit cannot be 
 
 Messages:
 
-- `another process is writing this game; try again` ([`studio-server/src/ops/journal.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/ops/journal.ts))
-- `the edit cannot be judged now: …` ([`studio-server/src/ops/core.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/ops/core.ts))
-- `the identity provider cannot be reached: the session is suspended` ([`studio-server/src/server/auth/gate.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/server/auth/gate.ts))
+- `another process is writing this game; try again` ([`studio-server/src/ops/journal.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/ops/journal.ts))
+- `the edit cannot be judged now: …` ([`studio-server/src/ops/core.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/ops/core.ts))
+- `the identity provider cannot be reached: the session is suspended` ([`studio-server/src/server/auth/gate.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/server/auth/gate.ts))
 
 <a name="studio-504"></a>
 
@@ -381,10 +381,10 @@ The processing worker of a hosted Studio did not answer in time (a preparation, 
 
 Messages:
 
-- `…: the diagnostic is unknown for now` ([`studio-server/src/server/remote-executor.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/server/remote-executor.ts))
-- `…: try again` ([`studio-server/src/server/remote-executor.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/server/remote-executor.ts))
-- `…: try again, or cut it on a local Studio` ([`studio-server/src/server/remote-executor.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/server/remote-executor.ts))
-- `…: try again, or prepare on a local Studio` ([`studio-server/src/server/remote-executor.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/server/remote-executor.ts))
+- `…: the diagnostic is unknown for now` ([`studio-server/src/server/remote-executor.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/server/remote-executor.ts))
+- `…: try again` ([`studio-server/src/server/remote-executor.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/server/remote-executor.ts))
+- `…: try again, or cut it on a local Studio` ([`studio-server/src/server/remote-executor.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/server/remote-executor.ts))
+- `…: try again, or prepare on a local Studio` ([`studio-server/src/server/remote-executor.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/server/remote-executor.ts))
 
 <a name="bridge"></a>
 
@@ -400,11 +400,11 @@ The request is not what the route reads: not JSON, a field missing or malformed,
 
 Messages:
 
-- `` `id` names the delivery (deduplication) `` ([`bridge/src/server.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/bridge/src/server.ts))
-- `` `through` is a sequence the Bridge sent `` ([`bridge/src/bridge.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/bridge/src/bridge.ts))
-- `` `…` is missing or malformed `` ([`bridge/src/bridge.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/bridge/src/bridge.ts))
-- `a revocation id is hex` ([`bridge/src/bridge.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/bridge/src/bridge.ts))
-- `not JSON` ([`bridge/src/server.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/bridge/src/server.ts))
+- `` `id` names the delivery (deduplication) `` ([`bridge/src/server.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/bridge/src/server.ts))
+- `` `through` is a sequence the Bridge sent `` ([`bridge/src/bridge.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/bridge/src/bridge.ts))
+- `` `…` is missing or malformed `` ([`bridge/src/bridge.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/bridge/src/bridge.ts))
+- `a revocation id is hex` ([`bridge/src/bridge.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/bridge/src/bridge.ts))
+- `not JSON` ([`bridge/src/server.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/bridge/src/server.ts))
 
 <a name="bridge-401-admin"></a>
 
@@ -414,7 +414,7 @@ An operator route (`/v1/admin/…`, as `quest-n-click-bridge revoke` calls it) w
 
 Messages:
 
-- `not the operator` ([`bridge/src/bridge.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/bridge/src/bridge.ts))
+- `not the operator` ([`bridge/src/bridge.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/bridge/src/bridge.ts))
 
 <a name="bridge-401-capability"></a>
 
@@ -424,9 +424,9 @@ The player's link to the Bridge (its capability) is unknown, revoked, expired or
 
 Messages:
 
-- `link expired: pair again` ([`bridge/src/bridge.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/bridge/src/bridge.ts))
-- `link too old: pair again` ([`bridge/src/bridge.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/bridge/src/bridge.ts))
-- `unknown or revoked link` ([`bridge/src/bridge.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/bridge/src/bridge.ts))
+- `link expired: pair again` ([`bridge/src/bridge.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/bridge/src/bridge.ts))
+- `link too old: pair again` ([`bridge/src/bridge.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/bridge/src/bridge.ts))
+- `unknown or revoked link` ([`bridge/src/bridge.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/bridge/src/bridge.ts))
 
 <a name="bridge-401-revoked"></a>
 
@@ -436,7 +436,7 @@ The connector's token was revoked while its signal was being proposed: grant a n
 
 Messages:
 
-- `token revoked` ([`bridge/src/bridge.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/bridge/src/bridge.ts))
+- `token revoked` ([`bridge/src/bridge.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/bridge/src/bridge.ts))
 
 <a name="bridge-401-signature"></a>
 
@@ -446,7 +446,7 @@ A webhook delivery whose HMAC signature does not match the webhook's secret.
 
 Messages:
 
-- `bad webhook signature` ([`bridge/src/server.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/bridge/src/server.ts))
+- `bad webhook signature` ([`bridge/src/server.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/bridge/src/server.ts))
 
 <a name="bridge-401-token"></a>
 
@@ -456,8 +456,8 @@ A connector's token that cannot be read, or that was revoked, on a pairing confi
 
 Messages:
 
-- `token revoked` ([`bridge/src/bridge.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/bridge/src/bridge.ts))
-- `unreadable token` ([`bridge/src/bridge.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/bridge/src/bridge.ts))
+- `token revoked` ([`bridge/src/bridge.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/bridge/src/bridge.ts))
+- `unreadable token` ([`bridge/src/bridge.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/bridge/src/bridge.ts))
 
 <a name="bridge-403-denied"></a>
 
@@ -467,7 +467,7 @@ The connector's token is valid and does not allow this: it may not pair (granted
 
 Messages:
 
-- `this token may not pair (…)` ([`bridge/src/bridge.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/bridge/src/bridge.ts))
+- `this token may not pair (…)` ([`bridge/src/bridge.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/bridge/src/bridge.ts))
 
 <a name="bridge-404-game"></a>
 
@@ -477,7 +477,7 @@ A pairing asked for a game this Bridge does not serve (its `gameId` is another).
 
 Messages:
 
-- `not a game of this Bridge` ([`bridge/src/bridge.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/bridge/src/bridge.ts))
+- `not a game of this Bridge` ([`bridge/src/bridge.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/bridge/src/bridge.ts))
 
 <a name="bridge-404-hook"></a>
 
@@ -487,7 +487,7 @@ No webhook of that name in the Bridge's configuration.
 
 Messages:
 
-- `no such webhook` ([`bridge/src/server.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/bridge/src/server.ts))
+- `no such webhook` ([`bridge/src/server.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/bridge/src/server.ts))
 
 <a name="bridge-404-pairing"></a>
 
@@ -497,7 +497,7 @@ The pairing code is unknown or expired: the player starts a new pairing.
 
 Messages:
 
-- `unknown or expired code` ([`bridge/src/bridge.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/bridge/src/bridge.ts))
+- `unknown or expired code` ([`bridge/src/bridge.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/bridge/src/bridge.ts))
 
 <a name="bridge-404-player"></a>
 
@@ -507,8 +507,8 @@ The player is unknown to this Bridge, or was revoked (`quest-n-click-bridge revo
 
 Messages:
 
-- `unknown or revoked player` ([`bridge/src/bridge.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/bridge/src/bridge.ts), [`bridge/src/store-memory.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/bridge/src/store-memory.ts), [`bridge/src/store-sql.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/bridge/src/store-sql.ts))
-- `unknown player` ([`bridge/src/bridge.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/bridge/src/bridge.ts))
+- `unknown or revoked player` ([`bridge/src/bridge.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/bridge/src/bridge.ts), [`bridge/src/store-memory.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/bridge/src/store-memory.ts), [`bridge/src/store-sql.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/bridge/src/store-sql.ts))
+- `unknown player` ([`bridge/src/bridge.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/bridge/src/bridge.ts))
 
 <a name="bridge-404-tenant"></a>
 
@@ -518,7 +518,7 @@ A Bridge serving several tenants found none for this request.
 
 Messages:
 
-- `no tenant here` ([`bridge/src/server.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/bridge/src/server.ts))
+- `no tenant here` ([`bridge/src/server.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/bridge/src/server.ts))
 
 <a name="bridge-409-pairing"></a>
 
@@ -528,7 +528,7 @@ The pairing code was already confirmed, by this connector or another one: the pl
 
 Messages:
 
-- `already confirmed` ([`bridge/src/bridge.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/bridge/src/bridge.ts))
+- `already confirmed` ([`bridge/src/bridge.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/bridge/src/bridge.ts))
 
 <a name="bridge-410-pairing"></a>
 
@@ -538,7 +538,7 @@ The pairing was already claimed: the player's capability was handed out once and
 
 Messages:
 
-- `already claimed` ([`bridge/src/bridge.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/bridge/src/bridge.ts))
+- `already claimed` ([`bridge/src/bridge.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/bridge/src/bridge.ts))
 
 <a name="bridge-413-size"></a>
 
@@ -548,7 +548,7 @@ The request body is over the Bridge's bound.
 
 Messages:
 
-- `a request body is at most … bytes` ([`bridge/src/server.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/bridge/src/server.ts))
+- `a request body is at most … bytes` ([`bridge/src/server.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/bridge/src/server.ts))
 
 <a name="bridge-422-event"></a>
 
@@ -558,7 +558,7 @@ The webhook does not map that event to a signal (its configuration lists the eve
 
 Messages:
 
-- `this webhook does not know that event` ([`bridge/src/server.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/bridge/src/server.ts))
+- `this webhook does not know that event` ([`bridge/src/server.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/bridge/src/server.ts))
 
 <a name="bridge-422-signal"></a>
 
@@ -568,7 +568,7 @@ The signal is not in the game's Reality manifest.
 
 Messages:
 
-- `signal … is not in the game's manifest` ([`bridge/src/bridge.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/bridge/src/bridge.ts))
+- `signal … is not in the game's manifest` ([`bridge/src/bridge.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/bridge/src/bridge.ts))
 
 <a name="bridge-422-source"></a>
 
@@ -578,7 +578,7 @@ The signal is declared for another source than the connector that sends it.
 
 Messages:
 
-- `signal … comes from …` ([`bridge/src/bridge.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/bridge/src/bridge.ts))
+- `signal … comes from …` ([`bridge/src/bridge.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/bridge/src/bridge.ts))
 
 <a name="bridge-429-pairings"></a>
 
@@ -588,7 +588,7 @@ Too many pairing codes wait for a confirmation: try again in a minute.
 
 Messages:
 
-- `too many codes waiting for a confirmation: try again in a minute` ([`bridge/src/bridge.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/bridge/src/bridge.ts))
+- `too many codes waiting for a confirmation: try again in a minute` ([`bridge/src/bridge.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/bridge/src/bridge.ts))
 
 <a name="bridge-429-pending"></a>
 
@@ -598,7 +598,7 @@ The player has too many signals waiting to be delivered.
 
 Messages:
 
-- `the player has too many signals waiting` ([`bridge/src/bridge.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/bridge/src/bridge.ts))
+- `the player has too many signals waiting` ([`bridge/src/bridge.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/bridge/src/bridge.ts))
 
 <a name="bridge-429-quota"></a>
 
@@ -608,7 +608,7 @@ Too many signals this minute for the player (the Bridge's per-minute quota).
 
 Messages:
 
-- `too many signals this minute` ([`bridge/src/bridge.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/bridge/src/bridge.ts))
+- `too many signals this minute` ([`bridge/src/bridge.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/bridge/src/bridge.ts))
 
 <a name="bridge-429-rate"></a>
 
@@ -618,8 +618,8 @@ Too many requests from this address: the answer carries `Retry-After: 60`.
 
 Messages:
 
-- `too many pairing codes from this address: try again in a few minutes` ([`bridge/src/server.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/bridge/src/server.ts))
-- `too many requests from this address: try again in a minute` ([`bridge/src/server.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/bridge/src/server.ts))
+- `too many pairing codes from this address: try again in a few minutes` ([`bridge/src/server.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/bridge/src/server.ts))
+- `too many requests from this address: try again in a minute` ([`bridge/src/server.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/bridge/src/server.ts))
 
 <a name="bridge-429-streams"></a>
 
@@ -629,14 +629,14 @@ Too many open event streams: for this player, or for this instance of the Bridge
 
 Messages:
 
-- `at most … open streams for a player` ([`bridge/src/bridge.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/bridge/src/bridge.ts))
-- `this instance holds as many streams as it may: try again` ([`bridge/src/bridge.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/bridge/src/bridge.ts))
+- `at most … open streams for a player` ([`bridge/src/bridge.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/bridge/src/bridge.ts))
+- `this instance holds as many streams as it may: try again` ([`bridge/src/bridge.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/bridge/src/bridge.ts))
 
 <a name="solver"></a>
 
 ## Solver statuses
 
-The one status of a solver run or of a proof by chapters ([`src/engine/tools/status.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/src/engine/tools/status.ts)): the command line, its `--json`, the Studio's Check tab and the MCP `solve` tool all read it.
+The one status of a solver run or of a proof by chapters ([`src/engine/tools/status.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/src/engine/tools/status.ts)): the command line, its `--json`, the Studio's Check tab and the MCP `solve` tool all read it.
 
 | Status | Exit code | Means |
 |---|---|---|
@@ -658,7 +658,7 @@ What a script or a CI job reads after the command.
 
 ### `npm run validate`
 
-[`tools/validate.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tools/validate.ts).
+[`tools/validate.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tools/validate.ts).
 
 | Code | Means |
 |---|---|
@@ -669,7 +669,7 @@ What a script or a CI job reads after the command.
 
 ### `npm run solve`
 
-[`tools/solve.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tools/solve.ts).
+[`tools/solve.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tools/solve.ts).
 
 | Code | Means |
 |---|---|
@@ -681,7 +681,7 @@ What a script or a CI job reads after the command.
 
 ### `npm run solve:reality`
 
-[`tools/solve-reality.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tools/solve-reality.ts).
+[`tools/solve-reality.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tools/solve-reality.ts).
 
 | Code | Means |
 |---|---|
@@ -692,7 +692,7 @@ What a script or a CI job reads after the command.
 
 ### `npm run lint`
 
-[`tools/lint.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tools/lint.ts).
+[`tools/lint.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tools/lint.ts).
 
 | Code | Means |
 |---|---|
@@ -703,7 +703,7 @@ What a script or a CI job reads after the command.
 
 ### `npm run doctor`
 
-[`tools/doctor.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tools/doctor.ts).
+[`tools/doctor.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tools/doctor.ts).
 
 | Code | Means |
 |---|---|
@@ -714,7 +714,7 @@ What a script or a CI job reads after the command.
 
 ### `npm run speedrun:verify`
 
-[`tools/speedrun/verify.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tools/speedrun/verify.ts).
+[`tools/speedrun/verify.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tools/speedrun/verify.ts).
 
 | Code | Means |
 |---|---|
@@ -726,7 +726,7 @@ What a script or a CI job reads after the command.
 
 ### `npm run e2e:canonical`
 
-[`scripts/e2e-canonical.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/scripts/e2e-canonical.mjs).
+[`scripts/e2e-canonical.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/scripts/e2e-canonical.mjs).
 
 | Code | Means |
 |---|---|
@@ -738,7 +738,7 @@ What a script or a CI job reads after the command.
 
 ### `npm run e2e:remix`
 
-[`scripts/e2e-remix.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/scripts/e2e-remix.mjs).
+[`scripts/e2e-remix.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/scripts/e2e-remix.mjs).
 
 | Code | Means |
 |---|---|
@@ -750,7 +750,7 @@ What a script or a CI job reads after the command.
 
 ### `npm run e2e:speedrun`
 
-[`scripts/e2e-speedrun.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/scripts/e2e-speedrun.mjs).
+[`scripts/e2e-speedrun.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/scripts/e2e-speedrun.mjs).
 
 | Code | Means |
 |---|---|
@@ -762,7 +762,7 @@ What a script or a CI job reads after the command.
 
 ### `npm run e2e:pwa`
 
-[`scripts/e2e-pwa.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/scripts/e2e-pwa.mjs).
+[`scripts/e2e-pwa.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/scripts/e2e-pwa.mjs).
 
 | Code | Means |
 |---|---|
@@ -774,7 +774,7 @@ What a script or a CI job reads after the command.
 
 ### `npm run e2e:remix-speedrun`
 
-[`scripts/e2e-remix-speedrun.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/scripts/e2e-remix-speedrun.ts).
+[`scripts/e2e-remix-speedrun.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/scripts/e2e-remix-speedrun.ts).
 
 | Code | Means |
 |---|---|
@@ -790,7 +790,7 @@ What a script or a CI job reads after the command.
 
 Besides 0 and 1 above, `npm run lint` exits **2** when it found no error but the solver's search it runs first was
 truncated: "never run" and "never reached" are then information, not verdicts. Raise `--max`, or prove by chapters
-([`tools/lint.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tools/lint.ts)).
+([`tools/lint.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tools/lint.ts)).
 
 > **Limit** · `register-scope`
 > The register lists what the code raises with a structure: `new StudioError(<message>, <status>)` in
@@ -809,4 +809,4 @@ truncated: "never run" and "never reached" are then information, not verdicts. R
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/reference.error-codes.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20reference.error-codes%20(en%2C%204.7.2))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/reference.error-codes.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20reference.error-codes%20(en%2C%204.7.3))

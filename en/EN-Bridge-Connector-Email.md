@@ -169,7 +169,7 @@ repository, `npx quest-n-click-connector email …` with the package `quest-n-cl
   `email.expunge-unsupported` once. A message refused for good is flagged (`\Flagged`) and kept for the operator. A message refused for a reason that may pass (the Bridge away or busy, a
   quota) stays unseen and is read again at the next poll.
 
-> **Guarantee** · `bridge-email-unseen-when-away` · referenced · executed on `39dbd36027e6` · scope reviewed
+> **Guarantee** · `bridge-email-unseen-when-away` · referenced · executed on `ad7ba55173d7` · scope reviewed
 > A message whose signal could not reach the Bridge (the Bridge away) stays unseen and is read again by a later poll;
 > one refused for good is flagged.
 
@@ -195,7 +195,7 @@ The `email` section:
 | `webhook.port`, `webhook.host` | —, `127.0.0.1` | Where `POST /v1/inbound` listens |
 | `webhook.secretFile` | (required) | The HMAC secret's file |
 | `webhook.toleranceS` | 300 | How far the timestamp may be from now, in seconds |
-| `webhook.perMinutePerIp` | 120 | Posts a minute per address |
+| `webhook.perMinutePerIp` | 120 | Posts a minute per address (an IPv6 address counts by its /64, next) |
 | `imap.host`, `imap.port` | —, 993 | The mailbox's server, over TLS |
 | `imap.user`, `imap.passwordFile` | (required) | Its login |
 | `imap.mailbox` | `INBOX` | The folder polled (a dedicated one is best) |
@@ -210,7 +210,8 @@ The `email` section:
 - In a worker thread with a 64 MB heap and 2 seconds; at most 256 KB, 3 levels of multipart, 64 parts, 200 headers;
   HTML becomes inert text; a message with an attachment is refused; a message without a `Message-ID` is refused.
 - The player is the recipient's tag (`gate+p-…@<domain>`, with `domain` set) or the sender who sent a pairing code
-  (subject `PAIR ABCD2345`, `LINK …`, `CODE …` or the code alone).
+  (subject `PAIR ABCD2345`, `LINK …`, `CODE …` or the code alone). A code alone that the Bridge refuses, from a sender
+  already known, is read as an answer: a subject like `Treasure` is a word, not a failed pairing.
 - The first answer whose words all appear in the subject or the text (whole words, any case) proposes its signal,
   else `otherwise`.
 - The key is `sha256('email:' + Message-ID)`: a message delivered twice is one signal. The payload is a hash of the
@@ -233,11 +234,11 @@ The `email` section:
 
 ## References
 
-- The code: [`connectors/src/email/connector.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/connectors/src/email/connector.ts),
-  [`imap.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/connectors/src/email/imap.ts), [`mime.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/connectors/src/email/mime.ts).
-- The threat model: [`docs/dev/threat-models/email.md`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/docs/dev/threat-models/email.md).
-- Tested by [`tests/connectors-email.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tests/connectors-email.test.ts).
+- The code: [`connectors/src/email/connector.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/connectors/src/email/connector.ts),
+  [`imap.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/connectors/src/email/imap.ts), [`mime.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/connectors/src/email/mime.ts).
+- The threat model: [`docs/dev/threat-models/email.md`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/docs/dev/threat-models/email.md).
+- Tested by [`tests/connectors-email.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tests/connectors-email.test.ts).
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/bridge.connector-email.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20bridge.connector-email%20(en%2C%204.7.2))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/bridge.connector-email.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20bridge.connector-email%20(en%2C%204.7.3))

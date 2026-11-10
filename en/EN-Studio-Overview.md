@@ -22,7 +22,7 @@ machine: every change is written to files under `games/<id>/` (in a created proj
 an AI assistant or a teammate edits with git. The room you edit is drawn by the engine itself (`src/engine/dom`), so a
 change shows as the game will show it.
 
-The Studio is one page, `studio.html` (entry [`src/studio/main.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/src/studio/main.ts)). Any dev server of the
+The Studio is one page, `studio.html` (entry [`src/studio/main.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/src/studio/main.ts)). Any dev server of the
 repository serves it at `/__studio/`, `npm run dev` too; `npm run studio` also opens it in your browser. A production
 build leaves it out, unless it is built on purpose as a static demo ([Demo mode](EN-Studio-Demo-Mode)).
 
@@ -145,4 +145,4 @@ engine view reloads).
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/studio.overview.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.overview%20(en%2C%204.7.2))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/studio.overview.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.overview%20(en%2C%204.7.3))

@@ -47,8 +47,8 @@ les lignes de npm lui-même (ce dont un client MCP a besoin avec `npm run -s mcp
 > Les scripts du dépôt du moteur n’existent pas dans un projet créé : là, `npm run validate` n’existe pas, utilisez
 > `npx quest-n-click validate` (ou `npm run quest-n-click -- validate`).
 
-Les sections ci-dessous sont générées depuis `package.json`, depuis [`cli/create.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/cli/create.mjs) et depuis
-les descriptions de [`wiki/data/npm-scripts.json`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/wiki/data/npm-scripts.json) (`npm run wiki -- generate
+Les sections ci-dessous sont générées depuis `package.json`, depuis [`cli/create.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/cli/create.mjs) et depuis
+les descriptions de [`wiki/data/npm-scripts.json`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/wiki/data/npm-scripts.json) (`npm run wiki -- generate
 reference.npm-scripts`) : un script ajouté sans description, ou une description dont le script a disparu, fait
 échouer `npm run wiki -- check`.
 
@@ -556,9 +556,9 @@ Les tests d’images et de la chaîne d’assets qui passent par Python (`tests/
 
 #### `npm run test:coverage`
 
-La suite sous couverture V8 (sans les tests lourds), face aux planchers de `tests/coverage-floors.json` (lus par `vite.config.ts`, 4.6.0) ; puis `npx tsx tools/coverage-ratchet.ts --strict` échoue sur un plancher en retard d’au moins trois points sur ce que les tests atteignent (CI sur main et les tags, release-check, 4.1.8 ; un avertissement sur une pull request, 4.1.9).
+La suite sous couverture V8 (sans les tests lourds), face aux planchers de `tests/coverage-floors.json` (lus par `vite.config.ts`, 4.6.0) ; puis `npx tsx tools/coverage-ratchet.ts --strict` échoue sur un plancher en retard d’au moins trois points sur ce que les tests atteignent (CI sur main et les tags, release-check, 4.1.8 ; sur une pull request aussi depuis la 4.7.0, #410).
 
-- Lance : `vitest run --coverage --exclude tests/ownership.test.ts --exclude tests/audit.test.ts --exclude tests/canonical.test.ts --exclude tests/memo.test.ts --exclude tests/reference-proof.test.ts --exclude tests/solver-oracle.test.ts --exclude tests/dominance.test.ts --exclude tests/partition.test.ts --exclude tests/checkpoint-matrix.test.ts`
+- Lance : `npm run test:unit -- --coverage`
 
 <a name="test-heavy"></a>
 
@@ -623,7 +623,7 @@ Un ensemble de mutation (4.1.16) : l’enveloppe et le `h0` d’une course, l’
 
 La suite unitaire sans les tests liés à Python (`tests/pixel.test.ts`, `tests/studio-assets.test.ts`, `tests/talk-tools.test.ts`) ni ceux qui saturent le processeur (les fichiers de `test:heavy`) ; `npm run check` la lance, les lourds tournent la nuit.
 
-- Lance : `vitest run --exclude tests/pixel.test.ts --exclude tests/studio-assets.test.ts --exclude tests/talk-tools.test.ts --exclude tests/ownership.test.ts --exclude tests/audit.test.ts --exclude tests/canonical.test.ts --exclude tests/memo.test.ts --exclude tests/reference-proof.test.ts --exclude tests/solver-oracle.test.ts --exclude tests/dominance.test.ts --exclude tests/partition.test.ts --exclude tests/checkpoint-matrix.test.ts`
+- Lance : `npm run test:unit -- --exclude tests/pixel.test.ts --exclude tests/studio-assets.test.ts --exclude tests/talk-tools.test.ts`
 
 <a name="test-unit"></a>
 
@@ -883,7 +883,7 @@ Vérifie qu’aucun texte de la fin scellée, quelle que soit l’issue, n’app
 
 #### `npm run connector-archive-e2e`
 
-Les quatre connecteurs joués de bout en bout depuis leur archive face à un Bridge depuis la sienne (4.1.19) : email par webhook et par IMAP (un serveur propre au script), Telnet, SSH et Open Badge ; le job `connector-archive-e2e` du candidat. Les vrais fournisseurs et l’exposition restent une passe humaine (`connectors-real-security`).
+Les quatre connecteurs joués de bout en bout depuis leur archive face à un Bridge depuis la sienne (4.1.19) : email par webhook et par IMAP (un serveur propre au script), Telnet, SSH et Open Badge ; le job `connector-archive-e2e` du candidat, et une étape du job `connectors` des pull requests sur les archives qu’il emballe (4.7.3, #471). Les vrais fournisseurs et l’exposition restent une passe humaine (`connectors-real-security`).
 
 - Lance : `node scripts/connector-archive-e2e.mjs`
 - Utilisation : `npm run connector-archive-e2e -- [--tarballs=<dir>] [--keep]`
@@ -895,7 +895,7 @@ Les quatre connecteurs joués de bout en bout depuis leur archive face à un Bri
 Les quatre archives utilisées comme un tiers les utilise, sous Linux, macOS et Windows (4.1.18) : lues (noms, versions, licences, exécutables, exports, dépendances), un jeu fait sur l’ancienne version amené à elles (depuis 4.3.0 comme son auteur le ferait : l’ancien paquet `web-scumm` désinstallé, `quest-n-click` installé, migrate, verify, build, sa sauvegarde et une nouvelle partie jouées jusqu’au bout via `@quest-n-click/engine/testing`), `create-quest-n-click`, le Bridge (SQLite, Postgres avec `CONSUMER_PG_URL`) et un scénario de connecteur (un code d’appairage, une lettre signée acceptée, son doublon, une contrefaçon refusée) ; aucun module du dépôt. Le candidat le lance sur ses propres archives.
 
 - Lance : `node scripts/external-consumer.mjs`
-- Utilisation : `npm run external-consumer -- [--tarballs=<dir>] [--from=4.1.17] [--dir=<folder>] [--keep]`
+- Utilisation : `npm run external-consumer -- [--tarballs=<dir>] [--from=<version|previous|tgz>] [--dir=<folder>] [--keep]`
 
 <a name="field-bundle"></a>
 
@@ -1009,9 +1009,9 @@ La release en deux commandes (4.5.4) : `<x.y.z>` après le merge de la pull requ
 
 #### `npm run release-check`
 
-Ce que lance la CI, d’un coup : doctor `--release`, quality, build, la couverture et son cliquet strict, verify:release, prove:game, `solve --audit-abstractions`, la contre-vérification Rust (`--require-rust`), chaque ensemble de mutation (`--set=all`), les paquets avec `--publish-dry-run`, `audit:deps` et `npm audit --audit-level=high`.
+Ce que lance la CI, d’un coup : doctor `--release`, game, quality, build:game, la couverture et son cliquet strict, verify:release, prove:game, `solve --audit-abstractions`, la contre-vérification Rust (`--require-rust`), chaque ensemble de mutation (`--set=all`), les paquets avec `--publish-dry-run`, `audit:deps` et `npm audit --audit-level=high`.
 
-- Lance : `npm run doctor -- --release && npm run quality && npm run build && npm run test:coverage && npx tsx tools/coverage-ratchet.ts --strict && npm run verify:release && npm run prove:game && npm run solve -- --audit-abstractions && npm run reality:xcheck -- --require-rust && npm run test:mutation:core -- --set=all && node scripts/pack.mjs --out=.cache/pack --publish-dry-run && npm run audit:deps && npm audit --audit-level=high`
+- Lance : `npm run doctor -- --release && npm run game && npm run quality && npm run build:game && npm run test:coverage && npx tsx tools/coverage-ratchet.ts --strict && npm run verify:release && npm run prove:game && npm run solve -- --audit-abstractions && npm run reality:xcheck -- --require-rust && npm run test:mutation:core -- --set=all && node scripts/pack.mjs --out=.cache/pack --publish-dry-run && npm run audit:deps && npm audit --audit-level=high`
 
 <a name="release-check-ci"></a>
 
@@ -1019,7 +1019,7 @@ Ce que lance la CI, d’un coup : doctor `--release`, quality, build, la couvert
 
 La même chose sans les ensembles de mutation (4.1.10 ; le workflow de publication les lance en jobs à côté), la couverture rapportée pour GitHub Actions et en JSON dans `.cache/test-report/vitest.json`.
 
-- Lance : `npm run doctor -- --release && npm run quality && npm run build && npm run test:coverage -- --reporter=default --reporter=github-actions --reporter=json --outputFile.json=.cache/test-report/vitest.json && npx tsx tools/coverage-ratchet.ts && npm run verify:release && npm run prove:game && npm run solve -- --audit-abstractions && npm run reality:xcheck -- --require-rust && node scripts/pack.mjs --out=.cache/pack --publish-dry-run && npm run audit:deps && npm audit --audit-level=high`
+- Lance : `npm run doctor -- --release && npm run game && npm run quality && npm run build:game && npm run test:coverage -- --reporter=default --reporter=github-actions --reporter=json --outputFile.json=.cache/test-report/vitest.json && npx tsx tools/coverage-ratchet.ts && npm run verify:release && npm run prove:game && npm run solve -- --audit-abstractions && npm run reality:xcheck -- --require-rust && node scripts/pack.mjs --out=.cache/pack --publish-dry-run && npm run audit:deps && npm audit --audit-level=high`
 
 <a name="release-check-local"></a>
 
@@ -1352,4 +1352,4 @@ La commande du moteur elle-même, pour toutes les autres (`doctor`, `validate`, 
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/reference.npm-scripts.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20reference.npm-scripts%20(fr%2C%204.7.2))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/reference.npm-scripts.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20reference.npm-scripts%20(fr%2C%204.7.3))

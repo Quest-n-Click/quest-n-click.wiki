@@ -25,7 +25,7 @@ domain. Each deploy builds the game again from the pushed commit.
 Two cases, with different set-ups:
 
 - **The engine repository** (a game in `games/<id>/`): `npm start` serves `dist/` with sirv
-  ([`scripts/start.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/scripts/start.mjs)), on every interface, on `$PORT` (8080 when unset), every file with
+  ([`scripts/start.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/scripts/start.mjs)), on every interface, on `$PORT` (8080 when unset), every file with
   `Cache-Control` `max-age=3600`. The launcher exists since 4.1.8. `public/assets` is committed in this repository, so
   the deploy needs Vite only, not Python.
 - **A created project** (`quest-n-click create`): it has no `start` script and no static server (the engine package
@@ -152,9 +152,9 @@ version, revert the commit and `clever deploy` again; players' caches and saves 
 
 ## References
 
-- [`scripts/start.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/scripts/start.mjs) (`npm start`), [`package.json`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/package.json) (`build:web`).
-- [`tools/game.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tools/game.ts): how `GAME` chooses the game.
-- [`cli/quest-n-click.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/cli/quest-n-click.mjs) and [`scripts/pack.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/scripts/pack.mjs): a created
+- [`scripts/start.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/scripts/start.mjs) (`npm start`), [`package.json`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/package.json) (`build:web`).
+- [`tools/game.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tools/game.ts): how `GAME` chooses the game.
+- [`cli/quest-n-click.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/cli/quest-n-click.mjs) and [`scripts/pack.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/scripts/pack.mjs): a created
   project's commands, and the package without `sirv-cli`.
 - The variables: [`CC_POST_BUILD_HOOK`](EN-Reference-Environment-Variables#cc-post-build-hook),
   [`CC_NODE_DEV_DEPENDENCIES`](EN-Reference-Environment-Variables#cc-node-dev-dependencies),
@@ -162,4 +162,4 @@ version, revert the commit and `clever deploy` again; players' caches and saves 
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.clever-static.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.clever-static%20(en%2C%204.7.2))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.clever-static.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.clever-static%20(en%2C%204.7.3))

@@ -1,6 +1,6 @@
 # Known limits
 
-> [Français](FR-Equipe-Limites-Connues) · Reference · Published, reviewed by a person · Applies from: 4.4.0
+> [Français](FR-Equipe-Limites-Connues) · Reference · Published, partly reviewed by a person · Applies from: 4.4.0
 
 What the team Studio (the Studio Server) does not do, or does only within bounds, as of the current code. Each limit
 says where it applies; the pages linked give the details.
@@ -41,7 +41,7 @@ says where it applies; the pages linked give the details.
 > Each revision's preview is kept, with no expiry: `gc` never collects a blob a preview names. The base
 > `/preview/<rev>/` is written into the page and its code, so few files are shared between revisions (under 1 MB of
 > code per revision for the demo game: a design figure, not a measure, from
-> [the 4.2.2 preview spike](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/docs/dev/SPIKE-4.2.2-PREVIEW.md), 18 Oct 2026).
+> [the 4.2.2 preview spike](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/docs/dev/SPIKE-4.2.2-PREVIEW.md), 18 Oct 2026).
 
 > **Limit** · `game-frame-idle`
 > A game frame left idle past its 15-minute game session shows nothing new: "Reload view" (or the Play tab) opens it
@@ -65,7 +65,8 @@ says where it applies; the pages linked give the details.
 > after each burst of changes. A bisection names the first failing revision in at most ⌈log₂ n⌉ judgements, never who
 > made it. A solver cut short says "unknown", never "valid", and stops a bisection; a revision that fails to be judged
 > five times says "cannot be judged". An older verdict is shown greyed, never green. A Check run holds the instance's
-> reads while the worker runs its diagnostics: a write waits for it. See
+> lock only while it packs the game's files for the worker: a write, and the reads behind it, do not wait for the
+> worker's run, and the result says the revision it was packed at. See
 > [Health and metrics routes](EN-Team-Health-And-Metrics#game-health).
 
 <a name="worker"></a>
@@ -164,4 +165,4 @@ says where it applies; the pages linked give the details.
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/team.limits.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20team.limits%20(en%2C%204.7.2))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/team.limits.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20team.limits%20(en%2C%204.7.3))

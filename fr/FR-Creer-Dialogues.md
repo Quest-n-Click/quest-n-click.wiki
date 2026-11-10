@@ -1,6 +1,6 @@
 # Dialogues
 
-> [English](EN-Create-Dialogues) · Tutoriel + référence · Publiée, relue par une personne · S'applique depuis : 4.3.0
+> [English](EN-Create-Dialogues) · Tutoriel + référence · Publiée, relue en partie par une personne · S'applique depuis : 4.3.0
 
 Comment écrire une conversation avec un personnage : des sujets qui apparaissent et changent, des choix, le « Au
 revoir » du menu, et ce qui rend une réplique lisible sur un téléphone. La première partie construit une conversation
@@ -35,7 +35,8 @@ ouvre le menu des sujets ; « Au revoir » le ferme.
 <!-- step: topics -->
 1. **Les sujets.** Dans la salle, `talk` liste les sujets par acteur : chacun a un `id` stable, la réplique que dit le
    héros (`topic`) et ce qui suit (`do`). Parler à l'acteur ouvre le menu ; choisir un sujet fait dire la réplique au
-   héros, puis lance `do`, et le menu revient jusqu'à ce que le joueur choisisse « Au revoir ».
+   héros, puis lance `do`, et le menu revient jusqu'à ce que le joueur choisisse « Au revoir ». Un sujet dont le `do`
+   change de salle (`goto`) ou termine le jeu ferme la conversation.
 
 <!-- step: gag -->
 2. **Un gag qui change.** Enveloppez la réponse dans `nth` (ou `cycle`, `random`) : une réponse différente à chaque
@@ -180,4 +181,4 @@ Les dialogues dans la conception d'un jeu entier : [concevoir les énigmes](FR-C
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.dialogues.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.dialogues%20(fr%2C%204.7.2))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.dialogues.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.dialogues%20(fr%2C%204.7.3))

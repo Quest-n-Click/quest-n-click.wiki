@@ -1,6 +1,6 @@
 # Solver options
 
-> [Français](FR-Creer-Options-Du-Solveur) · Reference · Published, reviewed by a person · Applies from: 4.1.13
+> [Français](FR-Creer-Options-Du-Solveur) · Reference · Published, partly reviewed by a person · Applies from: 4.1.13
 
 Every option of `solve`, the solver's command, and of the tools around it: what it does, its default, and since when.
 What the answers mean (a winning path, a proof, `truncated`) is in [What the solver proves](EN-Create-What-The-Solver-Proves).
@@ -79,7 +79,7 @@ is refused (exit 2).
   (`checkpoint_mismatch` otherwise). A chapter starts from at most 1 000 distinct boundary states; past that, it is
   `truncated` and the proof stops there.
 - `--goal=100%` searches for a state where every objective that is not optional holds at once (4.1.12,
-  [ADR 0014](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/docs/dev/adr/0014-objectives.md)). Exit 2 for a game that declares none. An objective whose `done`
+  [ADR 0014](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/docs/dev/adr/0014-objectives.md)). Exit 2 for a game that declares none. An objective whose `done`
   the content can take back may make it unreachable; the validator warns about it.
 
 ```sh
@@ -101,7 +101,7 @@ npm run solve -- --goal=100%
 `--checkpoint=<file>` writes the search down every `--checkpoint-every` seconds (300 by default) and when a budget
 stops it: the store, the frontier in its order, the counters. `--resume` takes it up from that file, to the same
 verdict and the same witness as a search that never stopped
-([`tests/checkpoint.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tests/checkpoint.test.ts) kills a real process with SIGKILL at 30 % and resumes
+([`tests/checkpoint.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tests/checkpoint.test.ts) kills a real process with SIGKILL at 30 % and resumes
 it). A snapshot belongs to one search: the game and the options that change what is found are its fingerprint, and
 another search ignores it (the profile says why). A finished search removes its file. The checkpoint covers the whole
 game's search; `--chapters` runs several searches and does not use it. It needs the compact representation.
@@ -112,7 +112,7 @@ npm run solve -- --prove --checkpoint=p.ckpt --checkpoint-every=300 --mem=3500
 npm run solve -- --prove --checkpoint=p.ckpt --resume --max=200000
 ```
 
-> **Guarantee** · `checkpoint-resume-same-proof` · referenced · executed on `39dbd36027e6` · scope reviewed
+> **Guarantee** · `checkpoint-resume-same-proof` · referenced · executed on `ad7ba55173d7` · scope reviewed
 > A search cut by its budget is written down, and a bigger budget takes it up to the same proof as a search that
 > never stopped.
 
@@ -122,8 +122,8 @@ npm run solve -- --prove --checkpoint=p.ckpt --resume --max=200000
 
 `--workers=N` expands the frontier a batch at a time (`--batch`, 64 by default) on worker threads; `auto` takes the
 cores but one, at most 8. The merge stays in the batch's order, so the result depends on the batch, never on the number
-of workers ([`tests/workers.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tests/workers.test.ts),
-[`tests/partition.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tests/partition.test.ts)). Since 4.1.13 the search shares its visited table with the
+of workers ([`tests/workers.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tests/workers.test.ts),
+[`tests/partition.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tests/partition.test.ts)). Since 4.1.13 the search shares its visited table with the
 workers (the 64-bit hash of every stored state): a worker sends a state the search has already stored back without its
 engine state. The exact keys stay the authority: a worker's "already stored" that the search does not confirm is
 expanded again in the search's thread. Each node goes first to the worker its room hashes to, and an idle worker steals
@@ -193,7 +193,7 @@ How to read it:
 
 The heat map on the puzzle graph (Check tab) shows the same numbers on the rules and rooms; "why is this live?" on a
 card explains why the solver keeps a thing in its state.
-[`docs/dev/PROOF-PROFILE.md`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/docs/dev/PROOF-PROFILE.md) is this profile for each instance of the proof matrix.
+[`docs/dev/PROOF-PROFILE.md`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/docs/dev/PROOF-PROFILE.md) is this profile for each instance of the proof matrix.
 
 <a name="output"></a>
 
@@ -218,7 +218,7 @@ A solver run depends only on the engine's code, the game (content, layouts, cust
 game folder) and the options. `solve` (every mode), `--chapters` and `lint` keep each result in `.cache/proofs/` and
 give it back when none of that changed, saying so: `(from the proof cache, key …)`, and `cached` in `--json`. The
 build, `verify:game`, `prove:game` and `release-check` ask the same questions several times; on the demo a warm proof
-took 0.17 s instead of 2.4 s cold when the cache arrived (3.3.0, [`CHANGELOG.md`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/CHANGELOG.md)).
+took 0.17 s instead of 2.4 s cold when the cache arrived (3.3.0, [`CHANGELOG.md`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/CHANGELOG.md)).
 
 - `--no-cache` (on `solve`) or `PROOF_CACHE=0` runs again without reading or writing it.
 - `PROOF_CACHE_DIR=<folder>` moves it.
@@ -237,7 +237,7 @@ took 0.17 s instead of 2.4 s cold when the cache arrived (3.3.0, [`CHANGELOG.md`
 - `--ownership=off`: no canonical owner (who holds an item no condition reads) in a proof.
 - `--symmetry`: two items the game treats alike are folded in a proof. Off by default.
 - `--representation=objects`: every state stored whole, as in 4.1.8: the reference the differential tests compare with.
-  The default is `compact` ([ADR 0015](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/docs/dev/adr/0015-compact-state.md)).
+  The default is `compact` ([ADR 0015](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/docs/dev/adr/0015-compact-state.md)).
 
 What each of these changes in a verdict is in [What the solver proves](EN-Create-What-The-Solver-Proves#abstractions).
 
@@ -285,7 +285,7 @@ npm run bench -- --rooms=40 --prove --v3
 - `bench -- --matrix [--eras] [--max=20000]`: the 3.3 reference table, the proof on 20 or 40 rooms × 1, 2 or 3
   characters, and where the time goes (`--eras`: characters confined to eras).
 - `bench -- --rooms=40 [--prove --v3]`: a generated game of that size, every tool timed on it; `--prove` adds the
-  exhaustive proof, `--v3` generates it with stable ids. The weekly `prove` workflow runs it on 100 rooms.
+  exhaustive proof, `--v3` generates it with stable ids. Run it by hand: no workflow runs it (#518).
 
 The measures are in [Benchmarks](EN-Contribute-Benchmarks#profile).
 
@@ -309,4 +309,4 @@ See [Which tests run when](EN-Contribute-Which-Tests-Run-When).
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.solver-options.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.solver-options%20(en%2C%204.7.2))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.solver-options.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.solver-options%20(en%2C%204.7.3))

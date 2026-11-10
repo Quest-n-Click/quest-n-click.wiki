@@ -144,10 +144,10 @@ sheet.
 
 ## Related identifiers
 
-- `CharacterDef`, `ActorDef`, `MouthSet` in [`src/engine/core/types/content.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/src/engine/core/types/content.ts).
+- `CharacterDef`, `ActorDef`, `MouthSet` in [`src/engine/core/types/content.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/src/engine/core/types/content.ts).
 - [Rooms: actors](EN-Create-Rooms#actors), [dialogues](EN-Create-Dialogues), [heroes](EN-Create-Heroes),
   [images](EN-Create-Images), [voices](EN-Create-Voices).
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.characters.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.characters%20(en%2C%204.7.2))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.characters.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.characters%20(en%2C%204.7.3))

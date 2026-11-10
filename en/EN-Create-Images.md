@@ -282,7 +282,7 @@ After the first visit the game caches every image and sound for offline play (`o
 | `decodedAudioMB` | the largest score decoded | 3.6 |
 | `offlineTotalKB` | the full warm-up | 3.6 |
 | `transitionPeakMB` | two scores, a bridge and a stinger decoded at once | 3.6.1 |
-| `initialJsKB` | the JavaScript of a first visit, checked on the build by `npm run verify:dist`, in bytes (`initialJsKB` × 1024, unrounded, 4.6.0) | 3.9 |
+| `initialJsKB` | the JavaScript of a first visit, checked on the build by `npm run verify:dist`, in bytes (`initialJsKB` × 1024, unrounded, 4.6.0); each release resets the default game's to its measure plus 2 KB (4.7.3) | 3.9 |
 
 `npm run weight` checks them, and a release requires them: see [Build and release](EN-Create-Build-And-Release).
 
@@ -680,14 +680,14 @@ The design reasons behind these rules are in [Puzzle design](EN-Create-Puzzle-De
 
 ## References
 
-- [`tools/prompts.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tools/prompts.ts), [`tools/cut-sheet.py`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tools/cut-sheet.py),
-  [`tools/check-alpha.py`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tools/check-alpha.py), [`tools/pick-bg.py`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tools/pick-bg.py),
-  [`tools/refs.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tools/refs.ts), [`tools/assets.py`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tools/assets.py),
-  [`src/engine/dom/assets.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/src/engine/dom/assets.ts) (the `?v=` version on asset URLs).
+- [`tools/prompts.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tools/prompts.ts), [`tools/cut-sheet.py`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tools/cut-sheet.py),
+  [`tools/check-alpha.py`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tools/check-alpha.py), [`tools/pick-bg.py`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tools/pick-bg.py),
+  [`tools/refs.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tools/refs.ts), [`tools/assets.py`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tools/assets.py),
+  [`src/engine/dom/assets.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/src/engine/dom/assets.ts) (the `?v=` version on asset URLs).
 - [Image toolchain](EN-Install-Image-Toolchain) · [Assets and cutting in the Studio](EN-Studio-Assets) ·
   [Asset provenance](EN-Create-Asset-Provenance) · [Review pages](EN-Create-Review-Pages) ·
   [Sound effects](EN-Create-Sound-Effects).
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.images.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.images%20(en%2C%204.7.2))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.images.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.images%20(en%2C%204.7.3))

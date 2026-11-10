@@ -3,8 +3,8 @@
 > [Français](FR-Contribuer-Licences-Et-Credits) · Reference · Published, partly reviewed by a person · Applies from: 4.3.0
 
 What licence covers each part of quest'n'click, who made what, and where a sound or an image may come from. The files
-of the repository are the legal texts: [`LICENSE`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/LICENSE) (the code), [`LICENSE-ASSETS`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/LICENSE-ASSETS)
-(the sample game's art and audio) and [`CREDITS.md`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/CREDITS.md); this page summarises them in both languages.
+of the repository are the legal texts: [`LICENSE`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/LICENSE) (the code), [`LICENSE-ASSETS`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/LICENSE-ASSETS)
+(the sample game's art and audio) and [`CREDITS.md`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/CREDITS.md); this page summarises them in both languages.
 
 <details><summary>Audience, context, and the statuses of what this page rests on</summary>
 
@@ -41,6 +41,10 @@ shipped commercially ([Asset provenance](EN-Create-Asset-Provenance)).
 quest'n'click (formerly web-scumm) engine and tools: MIT License, (c) 2026 Wano. Built with Vite, Vitest, Howler,
 earcut, navmesh, Tweakpane, Playwright and zod.
 
+- navmesh 2.3.1 (MIT, Michael Hadley), with the javascript-astar its build contains (MIT, Brian Grinstead), is carried
+  in the engine under `src/engine/core/nav/navmesh/` (4.7.3), their `LICENSE` beside it. Its `vendored.json` names both
+  for a build's `THIRD_PARTY_NOTICES.txt` and the engine's SBOM, where javascript-astar is a component of its own, nested
+  in navmesh's; that record missing fails the build and the SBOM rather than leaving navmesh out.
 - The Biscuit test vectors under `bridge/test-vectors/biscuit/` come from the Biscuit project (Apache-2.0, their
   `LICENSE` beside them).
 - The SSH connector (`@quest-n-click/connectors`, 4.1.9) runs on ssh2 (MIT, Brian White) and its dependencies asn1
@@ -108,4 +112,4 @@ Disney or the ScummVM project, and ships none of their code, data or art.
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/contribute.licences.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.licences%20(en%2C%204.7.2))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/contribute.licences.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.licences%20(en%2C%204.7.3))

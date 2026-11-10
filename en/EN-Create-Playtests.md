@@ -1,6 +1,6 @@
 # Playtests
 
-> [Français](FR-Creer-Playtests) · How-to · Published, reviewed by a person · Applies from: 3.9.0
+> [Français](FR-Creer-Playtests) · How-to · Published, partly reviewed by a person · Applies from: 3.9.0
 
 The solver tells you the game can be finished. It cannot tell you where a person gets stuck. A playtest can: players
 share their session from the pause menu, you drop the files into the game, and `playtests` replays them on the current
@@ -84,7 +84,7 @@ minute, write it down: it is a missing Look line, a vague hint, or an exit nobod
    text, no name), the time of each input, the device family (`ios`, `android` or `desktop`, nothing finer), and the
    near misses: a tap on nothing within 24 px of a target, by room and target. The tester sends it the way they like.
 
-> **Guarantee** · `session-ids-only` · referenced · executed on `39dbd36027e6` · scope reviewed
+> **Guarantee** · `session-ids-only` · referenced · executed on `ad7ba55173d7` · scope reviewed
 > A shared playtest session has a timestamp on every step and an empty journal, and a line the game said during the
 > play is not in the file.
 
@@ -122,7 +122,7 @@ minute, write it down: it is a missing Look line, a vague hint, or an exit nobod
    - without `--strict` (what `verify:game`, `npm run build` and a created project's `verify` and `build` run), a
      diverged session is reported, not an error, so a content change never blocks a push;
    - with `--strict` (the release gate: `verify:release` and `release-check` in the engine repository, `quest-n-click
-     release` in a created project, and the weekly `prove` workflow), a diverged session is an error, exit 1:
+     release` in a created project, and every night in the engine repository's `nightly`), a diverged session is an error, exit 1:
      re-record it or delete it.
 
    `--strict` alone asks for no number of sessions: zero sessions pass it, and it says so.
@@ -201,11 +201,11 @@ A session is a plain file: delete it, or replace it with a fresh recording. Noth
 
 ## References
 
-- [`tools/playtests.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tools/playtests.ts), [`src/engine/tools/playtests.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/src/engine/tools/playtests.ts)
-- [`tests/playtests.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tests/playtests.test.ts)
+- [`tools/playtests.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tools/playtests.ts), [`src/engine/tools/playtests.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/src/engine/tools/playtests.ts)
+- [`tests/playtests.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tests/playtests.test.ts)
 - [Checking your game](EN-Create-Checking-Your-Game), [What the solver proves](EN-Create-What-The-Solver-Proves)
 - [Field passes](EN-Contribute-Field-Passes#playtesters), [Privacy](EN-Play-Privacy)
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.playtests.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.playtests%20(en%2C%204.7.2))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.playtests.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.playtests%20(en%2C%204.7.3))

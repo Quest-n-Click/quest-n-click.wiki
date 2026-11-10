@@ -192,7 +192,7 @@ The roadmap of the v1.3 to v2 milestones held its own list, run at every milesto
 ## Expected result, and how to check it
 
 Every command above ends green. On the pull request, `pr-gate` is green once every job of the plan succeeded
-([CI explained](EN-Contribute-CI)); a job the plan spares says "not needed by the plan" and succeeds.
+([CI explained](EN-Contribute-CI)); a job the plan spares shows as skipped, and `pr-gate` accepts that skip.
 
 <a name="common-errors"></a>
 
@@ -205,7 +205,7 @@ Every command above ends green. On the pull request, `pr-gate` is green once eve
 | `✖ this branch changes the code and carries no fragment` | No `changes/<slug>.md` | Write it ([Conventions](EN-Contribute-Conventions#changes-fragments)) |
 | `✖ behaviour moved from tests/quality-baseline.json` | A digest, a verdict, a golden save or the API surface moved, or a README figure lags | [The quality baseline](EN-Contribute-Quality-Baseline) |
 | `test:assets` fails at import | Python modules missing | `python3 -m pip install --require-hashes -r requirements.txt` |
-| CI's coverage job warns "coverage ratchet" | A floor is three points or more below what the tests reach | Not blocking on a pull request; raise it ([The coverage ratchet](EN-Contribute-Coverage-Ratchet)) |
+| CI's coverage job fails on "coverage ratchet" | A floor is three points or more below what the tests reach | Blocking on a pull request since 4.7.0 (#410); raise it ([The coverage ratchet](EN-Contribute-Coverage-Ratchet)) |
 
 <a name="files-changed"></a>
 
@@ -229,8 +229,8 @@ can leave Vitest workers running: stop them by their process id (`ps` then `kill
 - [Which tests run when](EN-Contribute-Which-Tests-Run-When), [CI explained](EN-Contribute-CI).
 - [Conventions](EN-Contribute-Conventions), [The quality baseline](EN-Contribute-Quality-Baseline),
   [The coverage ratchet](EN-Contribute-Coverage-Ratchet).
-- [`CONTRIBUTING.md`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/CONTRIBUTING.md), [`.github/PULL_REQUEST_TEMPLATE.md`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/.github/PULL_REQUEST_TEMPLATE.md).
+- [`CONTRIBUTING.md`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/CONTRIBUTING.md), [`.github/PULL_REQUEST_TEMPLATE.md`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/.github/PULL_REQUEST_TEMPLATE.md).
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/contribute.before-a-pr.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.before-a-pr%20(en%2C%204.7.2))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/contribute.before-a-pr.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.before-a-pr%20(en%2C%204.7.3))

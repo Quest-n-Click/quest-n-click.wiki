@@ -144,8 +144,8 @@ journée entière) passe par la restauration d'une sauvegarde : voir [Sauvegarde
 - [Concepts](FR-Equipe-Concepts), [Rôles et actions](FR-Equipe-Roles).
 - [Reprendre après un bail perdu, une déconnexion ou un aperçu périmé](FR-Equipe-Reprise).
 - [Commentaires](FR-Equipe-Commentaires), [Carte et diff sémantique](FR-Equipe-Carte-Et-Diff).
-- [`src/studio/api.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/src/studio/api.ts) (ce qu'envoie le Studio), [`src/studio/spans.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/src/studio/spans.ts).
+- [`src/studio/api.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/src/studio/api.ts) (ce qu'envoie le Studio), [`src/studio/spans.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/src/studio/spans.ts).
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/team.day-to-day.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20team.day-to-day%20(fr%2C%204.7.2))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/team.day-to-day.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20team.day-to-day%20(fr%2C%204.7.3))

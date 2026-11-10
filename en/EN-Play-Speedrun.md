@@ -180,12 +180,12 @@ deleted with the token the Bridge gave at submission ([Privacy](EN-Play-Privacy#
 
 - [Speedrun for authors](EN-Create-Speedrun): categories, timing, verification, leaderboards, trust levels.
 - [Accessibility](EN-Play-Accessibility#fairness): options that never count as cheats.
-- Design: [ADR 0016](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/docs/dev/adr/0016-run-clock-and-envelope.md) (the clock, the seeded generator, the chained
-  proof), [ADR 0017](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/docs/dev/adr/0017-speedrun-verdicts-and-trust.md) (verdicts and trust).
-- The code: [`tools/speedrun/overlay.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tools/speedrun/overlay.mjs),
-  [`tools/speedrun/livesplit.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tools/speedrun/livesplit.mjs),
-  [`tools/speedrun/local.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tools/speedrun/local.mjs).
+- Design: [ADR 0016](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/docs/dev/adr/0016-run-clock-and-envelope.md) (the clock, the seeded generator, the chained
+  proof), [ADR 0017](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/docs/dev/adr/0017-speedrun-verdicts-and-trust.md) (verdicts and trust).
+- The code: [`tools/speedrun/overlay.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tools/speedrun/overlay.mjs),
+  [`tools/speedrun/livesplit.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tools/speedrun/livesplit.mjs),
+  [`tools/speedrun/local.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tools/speedrun/local.mjs).
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/play.speedrun.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20play.speedrun%20(en%2C%204.7.2))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/play.speedrun.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20play.speedrun%20(en%2C%204.7.3))

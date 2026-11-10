@@ -1,6 +1,6 @@
 # Concepts : révision, transaction, pan, bail, aperçu, build
 
-> [English](EN-Team-Concepts) · Explication · Publiée, relue par une personne · S'applique depuis : 4.2.3
+> [English](EN-Team-Concepts) · Explication · Publiée, relue en partie par une personne · S'applique depuis : 4.2.3
 
 Le Studio d'équipe emploie quelques mots dans ses messages, ses écrans et son API. Cette page dit ce que chacun veut
 dire, pourquoi il existe, et où on le croise. Le code et l'interface sont en anglais : un *span* est un **pan**, un
@@ -21,7 +21,7 @@ dire, pourquoi il existe, et où on le croise. Le code et l'interface sont en an
 Plusieurs personnes modifient une même copie vivante d'un jeu en même temps. Pour chaque changement, le serveur doit
 répondre à trois questions : est-il bien arrivé (et une seule fois), quelle version chacun regarde-t-il, et qui a le
 droit d'écrire quoi en ce moment. Chaque concept ci-dessous répond à l'une d'elles
-([ADR 0025](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/docs/dev/adr/0025-studio-server.md)).
+([ADR 0025](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/docs/dev/adr/0025-studio-server.md)).
 
 <a name="transaction"></a>
 
@@ -35,7 +35,8 @@ elle est confirmée par son commit PostgreSQL, une fois ses contenus dans le buc
 Une écriture peut porter un **identifiant d'opération** (`x-studio-op`, 8 à 64 lettres, chiffres, `-` ou `_`). Une
 nouvelle tentative avec le même identifiant reçoit la première réponse et n'est appliquée qu'une fois ; la réponse
 revient avec `x-studio-replayed: 1`. Le Studio, la CLI et le MCP en envoient un à chaque écriture. Les réponses sont
-gardées 7 jours, et ne sont rendues qu'au membre qui a écrit.
+gardées 7 jours, et ne sont rendues qu'au membre qui a écrit : le même identifiant envoyé par un autre membre
+est une écriture à part, appliquée comme les autres (4.7.3, #485).
 
 <a name="revision"></a>
 
@@ -55,7 +56,7 @@ La **révision de base** est celle qu'un éditeur a lue avant d'écrire. Le Stud
 ## Pan
 
 Chaque fichier du jeu appartient à exactement un **pan**, décidé par son chemin
-([`studio-server/src/ops/spans.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/ops/spans.ts)) :
+([`studio-server/src/ops/spans.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/ops/spans.ts)) :
 
 | Pan | Fichiers |
 |---|---|
@@ -162,10 +163,10 @@ complète est dans [Rôles et actions](FR-Equipe-Roles).
 
 ## Décisions et ADR
 
-- [ADR 0025](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/docs/dev/adr/0025-studio-server.md) : transactions, un propriétaire par fichier, révisions.
-- [ADR 0026](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/docs/dev/adr/0026-saves-across-revisions.md) : les sauvegardes d'une révision à l'autre.
+- [ADR 0025](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/docs/dev/adr/0025-studio-server.md) : transactions, un propriétaire par fichier, révisions.
+- [ADR 0026](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/docs/dev/adr/0026-saves-across-revisions.md) : les sauvegardes d'une révision à l'autre.
 - [Ce qui tourne où](FR-Equipe-Ce-Qui-Tourne-Ou) : les morceaux qui portent tout cela.
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/team.concepts.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20team.concepts%20(fr%2C%204.7.2))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/team.concepts.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20team.concepts%20(fr%2C%204.7.3))

@@ -1,6 +1,6 @@
 # Dialogues
 
-> [Français](FR-Creer-Dialogues) · Tutorial + reference · Published, reviewed by a person · Applies from: 4.3.0
+> [Français](FR-Creer-Dialogues) · Tutorial + reference · Published, partly reviewed by a person · Applies from: 4.3.0
 
 How to write a conversation with a character: talk topics that appear and change, choices, the menu's "Bye", and
 what makes lines read well on a phone. The first part builds one conversation step by step; the second lists the
@@ -35,7 +35,8 @@ menu; "Bye" closes it.
 <!-- step: topics -->
 1. **Topics.** In the room, `talk` lists the topics per actor: each has a stable `id`, the line the hero says
    (`topic`) and what follows (`do`). Talking to the actor opens the menu; picking a topic makes the hero say it, then
-   runs `do`, and the menu comes back until the player picks "Bye".
+   runs `do`, and the menu comes back until the player picks "Bye". A topic whose `do` changes room (`goto`) or ends
+   the game closes the conversation.
 
 <!-- step: gag -->
 2. **A gag that changes.** Wrap the answer in `nth` (or `cycle`, `random`): a different answer each time, the last
@@ -173,4 +174,4 @@ More on dialogue in the design of a whole game: [puzzle design](EN-Create-Puzzle
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.dialogues.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.dialogues%20(en%2C%204.7.2))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.dialogues.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.dialogues%20(en%2C%204.7.3))

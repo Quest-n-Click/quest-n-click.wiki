@@ -1,6 +1,6 @@
 # Limites connues
 
-> [English](EN-Team-Known-Limits) · Référence · Publiée, relue par une personne · S'applique depuis : 4.4.0
+> [English](EN-Team-Known-Limits) · Référence · Publiée, relue en partie par une personne · S'applique depuis : 4.4.0
 
 Ce que le Studio d'équipe (le Studio Server) ne fait pas, ou ne fait que dans certaines bornes, d'après le code
 actuel. Chaque limite dit où elle s'applique ; les pages liées donnent le détail.
@@ -43,7 +43,7 @@ actuel. Chaque limite dit où elle s'applique ; les pages liées donnent le dét
 > L'aperçu de chaque révision est gardé, sans expiration : `gc` ne ramasse jamais un blob qu'un aperçu nomme. La base
 > `/preview/<rev>/` est écrite dans la page et son code, si bien que peu de fichiers sont partagés d'une révision à
 > l'autre (moins de 1 Mo de code par révision pour le jeu de démo : un chiffre de conception, pas une mesure, tiré
-> [du spike d'aperçu de la 4.2.2](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/docs/dev/SPIKE-4.2.2-PREVIEW.md), 18 octobre 2026).
+> [du spike d'aperçu de la 4.2.2](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/docs/dev/SPIKE-4.2.2-PREVIEW.md), 18 octobre 2026).
 
 > **Limite** · `game-frame-idle`
 > Un cadre de jeu resté inactif au-delà de sa session de jeu de 15 minutes ne montre plus rien de neuf : « Reload
@@ -69,8 +69,9 @@ actuel. Chaque limite dit où elle s'applique ; les pages liées donnent le dét
 > plus), sur le worker, après chaque rafale de modifications. Une bissection nomme la première révision en échec en
 > ⌈log₂ n⌉ jugements au plus, jamais qui l'a faite. Un solveur interrompu dit « inconnu », jamais « valide », et arrête
 > une bissection ; une révision qui n'a pas pu être jugée cinq fois dit « ne peut être jugée ». Un verdict plus ancien
-> est affiché en gris, jamais en vert. Une passe de l'onglet Check retient les lectures de l'instance pendant que le
-> worker exécute ses diagnostics : une écriture l'attend. Voir
+> est affiché en gris, jamais en vert. Une passe de l'onglet Check ne tient le verrou de l'instance que le temps
+> d'empaqueter les fichiers du jeu pour le worker : une écriture, et les lectures derrière elle, n'attendent pas
+> l'exécution du worker, et le résultat dit la révision à laquelle il a été empaqueté. Voir
 > [Routes de santé et de métriques](FR-Equipe-Sante-Et-Metriques#game-health).
 
 <a name="worker"></a>
@@ -175,4 +176,4 @@ actuel. Chaque limite dit où elle s'applique ; les pages liées donnent le dét
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/team.limits.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20team.limits%20(fr%2C%204.7.2))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/team.limits.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20team.limits%20(fr%2C%204.7.3))

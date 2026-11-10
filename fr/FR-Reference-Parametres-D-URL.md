@@ -19,7 +19,7 @@ par une page de développement ; les autres marchent dans tous les builds, celui
 
 - `?dev`, `?edit=<lieu>` et `&at=<checkpoint>` n’activent les outils de dev que sur le serveur de dev, dans un build de
   démo du Studio ([studio.demo-mode](FR-Studio-Mode-Demo)) et dans les prévisualisations d’une révision d’un Studio
-  hébergé ([`src/main.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/src/main.ts)). Sans eux, le jeu du joueur est le même dans tous les builds ; un build
+  hébergé ([`src/main.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/src/main.ts)). Sans eux, le jeu du joueur est le même dans tous les builds ; un build
   de production les ignore.
 - Tous les autres paramètres ci-dessous sont lus par le moteur dans tous les builds.
 
@@ -48,7 +48,7 @@ par une page de développement ; les autres marchent dans tous les builds, celui
 ## `?dev` : le calque et le panneau DEV
 
 `/?dev` démarre le jeu sur son premier checkpoint avec la trace du moteur activée, le calque de débogage et le panneau
-DEV ([`src/engine/dev/`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/src/engine/dev/index.ts)).
+DEV ([`src/engine/dev/`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/src/engine/dev/index.ts)).
 
 - **Calque**, affiché par-dessus la scène :
   - zones cliquables en bleu, accessoires en violet, personnages en vert ;
@@ -167,4 +167,4 @@ session que le serveur affiche dans son URL. Donné une fois, il est gardé dans
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/reference.dev-url-parameters.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20reference.dev-url-parameters%20(fr%2C%204.7.2))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/reference.dev-url-parameters.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20reference.dev-url-parameters%20(fr%2C%204.7.3))

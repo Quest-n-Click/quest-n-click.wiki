@@ -1,6 +1,6 @@
 # Concepts: revision, transaction, span, lease, preview, build
 
-> [Français](FR-Equipe-Concepts) · Explanation · Published, reviewed by a person · Applies from: 4.2.3
+> [Français](FR-Equipe-Concepts) · Explanation · Published, partly reviewed by a person · Applies from: 4.2.3
 
 The team Studio uses a few words in its messages, its screens and its API. This page says what each one means, why it
 exists, and where you meet it. The words are the same in French and English in the code: *span* is *pan*, *lease* is
@@ -20,7 +20,7 @@ exists, and where you meet it. The words are the same in French and English in t
 
 Several people edit one live copy of a game at the same time. The server must answer three questions for every
 change: did it land (and only once), which version is everyone looking at, and who may write what right now. Each
-concept below answers one of them ([ADR 0025](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/docs/dev/adr/0025-studio-server.md)).
+concept below answers one of them ([ADR 0025](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/docs/dev/adr/0025-studio-server.md)).
 
 <a name="transaction"></a>
 
@@ -33,7 +33,8 @@ contents are in the bucket.
 
 A write may carry an **operation id** (`x-studio-op`, 8 to 64 letters, digits, `-` or `_`). A retry with the same id
 gets the first answer and is applied once; the answer comes back with `x-studio-replayed: 1`. The Studio, the CLI and
-the MCP send one with every write. Answers are kept 7 days, and only given back to the member who wrote.
+the MCP send one with every write. Answers are kept 7 days, and only given back to the member who wrote: the same id
+sent by another member is a write of its own, applied as any other (4.7.3, #485).
 
 <a name="revision"></a>
 
@@ -52,7 +53,7 @@ The **base revision** is the revision an editor read before writing. The Studio 
 ## Span
 
 Every file of the game belongs to exactly one **span**, decided by its path
-([`studio-server/src/ops/spans.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/ops/spans.ts)):
+([`studio-server/src/ops/spans.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/ops/spans.ts)):
 
 | Span | Files |
 |---|---|
@@ -154,10 +155,10 @@ matrix is [Roles and actions](EN-Team-Roles).
 
 ## Decisions and ADRs
 
-- [ADR 0025](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/docs/dev/adr/0025-studio-server.md): transactions, one owner per file, revisions.
-- [ADR 0026](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/docs/dev/adr/0026-saves-across-revisions.md): saves across revisions.
+- [ADR 0025](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/docs/dev/adr/0025-studio-server.md): transactions, one owner per file, revisions.
+- [ADR 0026](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/docs/dev/adr/0026-saves-across-revisions.md): saves across revisions.
 - [What runs where](EN-Team-What-Runs-Where): the parts that hold all this.
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/team.concepts.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20team.concepts%20(en%2C%204.7.2))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/team.concepts.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20team.concepts%20(en%2C%204.7.3))

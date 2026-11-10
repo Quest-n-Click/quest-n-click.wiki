@@ -29,7 +29,7 @@ The engine repository. The baseline dates from 4.1.0 "Clarity" (frozen before th
 the measured games from 4.4.0; the two writes (a pull request's, the release's) and the first visit in bytes from 4.6.0
 (#405).
 
-What it measures, as of 4.4.0 ([`tools/quality-baseline.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tools/quality-baseline.ts)):
+What it measures, as of 4.4.0 ([`tools/quality-baseline.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tools/quality-baseline.ts)):
 
 | Part | What is frozen | Rule |
 |---|---|---|
@@ -48,7 +48,10 @@ quality:baseline` writes the behaviour only: the games, the golden saves, the su
 behaviour, `referenceStates`. The test counts, the first visit and the other README figures are written by the release,
 `npm run quality:baseline -- --release --dist` (the `quality baseline` step of `npm run release -- prepare`, after a
 build). The first visit is held by each game's budget, compared in bytes (`initialJsKB` × 1024): one byte over fails,
-with a margin of about 2 KB over the size measured, which each release resets on purpose.
+with a margin of 2 KB over the size measured, which each release resets. The same step writes the measured game's
+`initialJsKB` back to its `initialJsBytes` plus 2 KB, rounded up to the KB – down too when the first visit shrank – and
+prints the old and the new budget (4.7.3). It measures the default game only: another game's budget, such as the
+reference chapter's, is reset by hand with the same rule.
 
 <a name="prerequisites"></a>
 
@@ -154,10 +157,10 @@ moved since the release (more tests, the first visit in bytes) that is not a fai
 
 ## References
 
-- [`tools/quality-baseline.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tools/quality-baseline.ts), [`tests/quality-baseline.json`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tests/quality-baseline.json).
+- [`tools/quality-baseline.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tools/quality-baseline.ts), [`tests/quality-baseline.json`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tests/quality-baseline.json).
 - [Before a pull request](EN-Contribute-Before-A-Pull-Request#steps), [The dev loop](EN-Contribute-Dev-Loop),
   [Benchmarks](EN-Contribute-Benchmarks).
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/contribute.quality-baseline.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.quality-baseline%20(en%2C%204.7.2))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/contribute.quality-baseline.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.quality-baseline%20(en%2C%204.7.3))

@@ -286,7 +286,7 @@ deadline, no loss, no luck. A game that wants those leans on a `custom` minigame
 
 ## Decisions and references
 
-- The sample game: [`games/demo/`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/games/demo/game.ts) (`game.ts`, `rooms/`, `cast.ts`, `rules.ts`,
+- The sample game: [`games/demo/`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/games/demo/game.ts) (`game.ts`, `rooms/`, `cast.ts`, `rules.ts`,
   `storyboard.json`).
 - Checking a game like a player, and the checklist before sharing the link: [Playtests](EN-Create-Playtests),
   [Checking your game](EN-Create-Checking-Your-Game).
@@ -295,4 +295,4 @@ deadline, no loss, no luck. A game that wants those leans on a `custom` minigame
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.puzzle-design.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.puzzle-design%20(en%2C%204.7.2))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.puzzle-design.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.puzzle-design%20(en%2C%204.7.3))

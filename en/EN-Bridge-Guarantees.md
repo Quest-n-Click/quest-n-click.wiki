@@ -45,11 +45,11 @@ The lookup, the sequence and the write are one step. In one process, proposals f
 `(tenant, player, dedupe_key)` and `(tenant, player, sequence)` (`bridge/migrations/0001.up.sql`). Two connectors, or
 two instances, proposing the same key at the same instant: one acceptance.
 
-> **Guarantee** · `bridge-duplicate-200` · referenced · executed on `39dbd36027e6` · scope reviewed
+> **Guarantee** · `bridge-duplicate-200` · referenced · executed on `ad7ba55173d7` · scope reviewed
 > A signal proposed again with a `dedupeKey` the Bridge already accepted for that player is answered 200, with the
 > first signal's sequence and `"duplicate": true`; the player receives it once.
 
-> **Guarantee** · `bridge-dedupe-concurrent` · referenced · executed on `39dbd36027e6` · scope reviewed
+> **Guarantee** · `bridge-dedupe-concurrent` · referenced · executed on `ad7ba55173d7` · scope reviewed
 > Fifty proposals of one key at once give one acceptance and one id; a hundred distinct keys at once give the
 > sequences 1 to 100, none shared.
 
@@ -72,7 +72,7 @@ a signal that arrives ahead of a gap waits until the gap is filled, then the cur
 - There is no order between two players, nor between two tenants.
 - With several instances, a signal accepted by one reaches a stream another holds, in order, once each.
 
-> **Guarantee** · `bridge-sequences-contiguous` · referenced · executed on `39dbd36027e6` · scope reviewed
+> **Guarantee** · `bridge-sequences-contiguous` · referenced · executed on `ad7ba55173d7` · scope reviewed
 > Whatever the interleaving of concurrent proposals and their repeats, a player's sequences are 1..n with no gap and
 > no duplicate, and a `dedupeKey` is accepted once.
 
@@ -93,14 +93,14 @@ The save keeps the last sequence received without a gap and the ids applied abov
 of the session, `{ external: { id, sequence, signal, source, receivedAt, playerId } }`: `npm run replay` applies it
 offline, with no Bridge.
 
-> **Guarantee** · `bridge-ack-after-durable-save` · referenced · executed on `39dbd36027e6` · scope reviewed
+> **Guarantee** · `bridge-ack-after-durable-save` · referenced · executed on `ad7ba55173d7` · scope reviewed
 > The client acknowledges a signal only after the save that holds it is durable, and only through the contiguous
 > cursor.
 
-> **Guarantee** · `bridge-resume-from-durable` · referenced · executed on `39dbd36027e6` · scope reviewed
+> **Guarantee** · `bridge-resume-from-durable` · referenced · executed on `ad7ba55173d7` · scope reviewed
 > In polling, a signal handed to the game and not acknowledged is asked for again from the acknowledged cursor.
 
-> **Guarantee** · `bridge-session-replays-offline` · referenced · executed on `39dbd36027e6` · scope reviewed
+> **Guarantee** · `bridge-session-replays-offline` · referenced · executed on `ad7ba55173d7` · scope reviewed
 > A session with signals replays offline, with no Bridge, to the same state.
 
 <a name="unavailability"></a>
@@ -122,7 +122,7 @@ signal plays on, and what arrives later is applied when it arrives. An instance 
 transaction is committed or not there (`tests/bridge-fanout.test.ts` kills one instance of three during 1 000
 proposals).
 
-> **Guarantee** · `bridge-busy-503` · referenced · executed on `39dbd36027e6` · scope reviewed
+> **Guarantee** · `bridge-busy-503` · referenced · executed on `ad7ba55173d7` · scope reviewed
 > A SQLite store busy longer than its wait answers 503 with `Retry-After: 1` within two seconds. Once the lock is
 > free, the next proposal is accepted with sequence 1.
 
@@ -145,11 +145,11 @@ revocations ([Several tenants](EN-Bridge-Multi-Tenant)). On a server holding sev
 - A tenant of a shared deployment signs `WorldSignalV2`, which names its tenant: a signal of A presented to a player
   of B is refused `audience-mismatch`, even under one shared event key.
 
-> **Guarantee** · `bridge-tenant-token-bound` · referenced · executed on `39dbd36027e6` · scope reviewed
+> **Guarantee** · `bridge-tenant-token-bound` · referenced · executed on `ad7ba55173d7` · scope reviewed
 > A connector token bound to its tenant is refused by another tenant (403), even when both tenants share one Biscuit
 > root.
 
-> **Guarantee** · `bridge-tenant-routing` · referenced · executed on `39dbd36027e6` · scope reviewed
+> **Guarantee** · `bridge-tenant-routing` · referenced · executed on `ad7ba55173d7` · scope reviewed
 > One server holding several tenants routes each request by `Host`, by the tenant header only when allowed, and
 > answers 404 to a request that names no tenant it holds.
 
@@ -176,10 +176,10 @@ A signal reaches the game as the event of the same name, like a player's input:
 - The save and the session hold the player id, the cursor and the ids applied: never a token, an email, a message
   or a payload.
 
-> **Guarantee** · `bridge-applied-once` · referenced · executed on `39dbd36027e6` · scope reviewed
+> **Guarantee** · `bridge-applied-once` · referenced · executed on `ad7ba55173d7` · scope reviewed
 > The engine applies a declared signal once, records it in the session, and saves it with the state.
 
-> **Guarantee** · `bridge-save-bound-to-player` · referenced · executed on `39dbd36027e6` · scope reviewed
+> **Guarantee** · `bridge-save-bound-to-player` · referenced · executed on `ad7ba55173d7` · scope reviewed
 > The first delivery binds the save to its player; a delivery for another player is a mismatch and changes nothing.
 
 <a name="proof"></a>
@@ -203,10 +203,10 @@ witness plays it, and warns `fallback-unplayed` when the game finishes without t
 fallback is declared on a rule nobody needs: declare the action the witness plays, or make the declared one the way
 through). How to read a solver's result in general: [What the solver proves](EN-Create-What-The-Solver-Proves).
 
-> **Guarantee** · `bridge-proof-closed` · referenced · executed on `39dbd36027e6` · scope reviewed
+> **Guarantee** · `bridge-proof-closed` · referenced · executed on `ad7ba55173d7` · scope reviewed
 > In the closed world the solver finishes the game through the fallback, never through a signal.
 
-> **Guarantee** · `bridge-proof-adversarial` · referenced · executed on `39dbd36027e6` · scope reviewed
+> **Guarantee** · `bridge-proof-adversarial` · referenced · executed on `ad7ba55173d7` · scope reviewed
 > In the adversarial world, duplicates and every order of the declared signals never lose the game.
 
 A speedrun's category says what it accepts from outside: `forbidden` (a signal in the run is `reality-forbidden`),
@@ -215,7 +215,7 @@ signature with the Bridge's public keys, `--keys` or `GET /v1/keys`; no proof is
 (the same proof, in a category of its own, since a live signal's latency and availability cannot be reproduced;
 without the keys the verifier cannot conclude, `no-keyring`). Details: [Speedrun for authors](EN-Create-Speedrun).
 
-> **Guarantee** · `bridge-speedrun-reality-proof` · referenced · executed on `39dbd36027e6` · scope reviewed
+> **Guarantee** · `bridge-speedrun-reality-proof` · referenced · executed on `ad7ba55173d7` · scope reviewed
 > A run whose Reality proof is missing gets the code `signal-missing`, an altered one `signal-signature`, and one
 > signed by another key the verdict `missing-reality-proof`. Without a keyring the verdict is `inconclusive`
 > (`no-keyring`).
@@ -251,4 +251,4 @@ ids, never a secret. Retention, export and deletion:
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/bridge.guarantees.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20bridge.guarantees%20(en%2C%204.7.2))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/bridge.guarantees.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20bridge.guarantees%20(en%2C%204.7.3))

@@ -128,7 +128,7 @@ Sur votre machine, dans le dépôt du moteur où les deux applications sont lié
    clever env set --alias my-game-studio STUDIO_CONFIG_JSON "$(node -p 'JSON.stringify(JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")))' ~/secrets/my-game/studio.config.json)"
    ```
 
-   Le [`ops/studio/studio.config.example.json`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/ops/studio/studio.config.example.json) du dépôt est le même
+   Le [`ops/studio/studio.config.example.json`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/ops/studio/studio.config.example.json) du dépôt est le même
    exemple. La configuration ne contient aucun secret.
 
 <!-- step: worker-vars -->
@@ -185,6 +185,7 @@ une configuration refusée l’arrête avec une ligne qui nomme le champ ([Premi
 | `STUDIO_METRICS_TOKEN: 32 characters at least (openssl rand -base64 32)` | Un jeton trop court | Étape 2 |
 | `STUDIO_CONFIG_JSON: unknown key "…"` | Une coquille, ou un champ d’une version plus récente | La liste des champs plus bas |
 | `trustProxy is required when the server is reachable beyond the loopback` | `trustProxy` omis avec OIDC | Gardez-le |
+| `trustProxy: not an address or an IPv4 network a.b.c.d/0-32: …` | Un réseau mal formé, comme `10.0.0.0/` | Écrivez le préfixe : `10.0.0.0/8` |
 | `<NAME>_FILE (…) is readable by others: chmod 600` | Un fichier de secret aux droits trop larges (hors de Clever) | `chmod 600` |
 
 <a name="files-changed"></a>
@@ -269,13 +270,13 @@ qui compte pour les limites de débit par adresse.
 
 ## Références
 
-- Le chargeur : [`studio-server/src/server/config.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/server/config.ts) ; l’exemple :
-  [`ops/studio/studio.config.example.json`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/ops/studio/studio.config.example.json) ; les commandes :
-  [`studio-server/src/server/main.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/studio-server/src/server/main.ts).
+- Le chargeur : [`studio-server/src/server/config.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/server/config.ts) ; l’exemple :
+  [`ops/studio/studio.config.example.json`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/ops/studio/studio.config.example.json) ; les commandes :
+  [`studio-server/src/server/main.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/server/main.ts).
 - [Variables d’environnement](FR-Reference-Variables-D-Environnement#studio-config-json) ;
-  [ADR 0027](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/docs/dev/adr/0027-studio-oidc-sessions-tokens.md) (les secrets en variables sur Clever).
+  [ADR 0027](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/docs/dev/adr/0027-studio-oidc-sessions-tokens.md) (les secrets en variables sur Clever).
 - Ensuite : [Premier déploiement](FR-Clever-Premier-Deploiement).
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/clever.configuration.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20clever.configuration%20(fr%2C%204.7.2))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/clever.configuration.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20clever.configuration%20(fr%2C%204.7.3))

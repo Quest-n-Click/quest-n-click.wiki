@@ -42,15 +42,18 @@ demandez.
   de l'assistant exige alors ce jeton, dans l'en-tête `x-web-scumm-token`, le paramètre `?token=` de l'URL affichée, ou
   le cookie que pose cette URL (`web_scumm_studio`, `HttpOnly`, `SameSite=Strict`). Les noms d'hôte permis sont les
   adresses IPv4 réseau de la machine (`WEB_SCUMM_STUDIO_HOSTS`, posé par la commande).
+- **Le `private/` d'un jeu n'est jamais servi** (4.7.3, #477) : les planches brutes et la configuration de la vraie
+  fin restent sur le disque. Le serveur de développement refuse tout chemin sous un dossier `private/` (403), en mode
+  LAN comme en boucle locale, jeton ou non.
 - **Jamais sur Internet.** N'exposez pas le port de développement à Internet : le jeton protège une session sur votre
   réseau, pas un serveur public. Pour mettre un Studio en ligne, c'est le Studio hébergé
   ([Ce qui tourne où](FR-Equipe-Ce-Qui-Tourne-Ou)).
 
-> **Garantie** · `lan-token-same-origin` · référencée · exécutée sur `39dbd36027e6` · portée relue
+> **Garantie** · `lan-token-same-origin` · référencée · exécutée sur `ad7ba55173d7` · portée relue
 > En mode réseau local, le Studio répond 401 à une requête sans le jeton de la session, et 403 à une écriture dont
 > l'`Origin` est un autre site, même avec le jeton.
 
-> **Garantie** · `own-names-only` · référencée · exécutée sur `39dbd36027e6` · portée relue
+> **Garantie** · `own-names-only` · référencée · exécutée sur `ad7ba55173d7` · portée relue
 > Un `Host` qui n'est pas cette machine (ou une adresse que sert `studio:lan`) est refusé, même avec un `Origin` qui
 > correspond.
 
@@ -75,7 +78,7 @@ demandez.
 
 Le TypeScript d'un jeu et ses commandes personnalisées sont du code de confiance, pas des données isolées : le Studio,
 le validateur et le solveur les exécutent sur votre machine. N'ouvrez que des jeux de confiance, comme pour tout projet
-sur lequel vous lancez `npm install`. Voir [`SECURITY.md`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/SECURITY.md).
+sur lequel vous lancez `npm install`. Voir [`SECURITY.md`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/SECURITY.md).
 
 > **Limite** · `lan-is-not-public`
 > Le jeton réseau local est une commodité pour un téléphone sur votre propre réseau : il s'affiche dans le terminal et
@@ -103,8 +106,8 @@ sur lequel vous lancez `npm install`. Voir [`SECURITY.md`](https://github.com/Qu
 
 ## Décisions et ADR
 
-- Sources : [`tools/studio/security.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tools/studio/security.ts), [`tools/serve-args.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tools/serve-args.ts),
-  [`tools/studio/assistant.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tools/studio/assistant.ts), [`vite.config.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/vite.config.ts).
+- Sources : [`tools/studio/security.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tools/studio/security.ts), [`tools/serve-args.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tools/serve-args.ts),
+  [`tools/studio/assistant.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tools/studio/assistant.ts), [`vite.config.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/vite.config.ts).
 - Les variables : [`WEB_SCUMM_STUDIO_TOKEN`](FR-Reference-Variables-D-Environnement#web-scumm-studio-token),
   [`WEB_SCUMM_STUDIO_HOSTS`](FR-Reference-Variables-D-Environnement#web-scumm-studio-hosts),
   [`WEB_SCUMM_LAN`](FR-Reference-Variables-D-Environnement#web-scumm-lan),
@@ -113,4 +116,4 @@ sur lequel vous lancez `npm install`. Voir [`SECURITY.md`](https://github.com/Qu
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/studio.security.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.security%20(fr%2C%204.7.2))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/studio.security.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.security%20(fr%2C%204.7.3))

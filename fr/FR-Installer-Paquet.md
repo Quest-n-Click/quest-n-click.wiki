@@ -62,11 +62,13 @@ interne.
 
 ### Dépendances
 
-Les dépendances d'exécution du moteur (`earcut`, `howler`, `navmesh`, `zod`) et ce dont les outils ont besoin dans un
+Les dépendances d'exécution du moteur (`earcut`, `howler`, `zod`) et ce dont les outils ont besoin dans un
 projet de jeu : Vite et `vite-plugin-pwa`, `tsx`, `@typescript/typescript6` (l'API du compilateur qu'utilisent les
 outils), `@types/node`, `@types/howler`, Tweakpane, le SDK MCP. Les tests et Playwright restent dehors : c'est pourquoi
 `quest-n-click doctor` demande un contournement dans un projet créé ([doctor](FR-Installer-Doctor#in-created-project)).
-Le paquet ne porte pas de verrou : npm résout ces plages à l'installation.
+Le paquet ne porte pas de verrou : npm résout ces plages à l'installation. Depuis next, navmesh (les chemins des zones
+de marche) est porté par le moteur (`src/engine/core/nav/navmesh/`) au lieu d'être installé : son paquet déclare une
+dépendance git, que npm 12 refuse (`EALLOWGIT`), et aucune dépendance du moteur ne vient donc de git.
 
 <a name="docs-bundle"></a>
 
@@ -182,9 +184,9 @@ propriétaire approuve avec sa 2FA, et la 4.5.2 a été la première publiée) :
   arrête `pack`)
 - [Installer depuis l'archive de la release](FR-Installer-Depuis-Archive), [Ligne de commande](FR-Reference-CLI),
   [Paquets npm](FR-Contribuer-Paquets-NPM)
-- [`scripts/pack.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/scripts/pack.mjs), [`scripts/fresh-install.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/scripts/fresh-install.mjs),
-  [`scripts/external-consumer.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/scripts/external-consumer.mjs)
+- [`scripts/pack.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/scripts/pack.mjs), [`scripts/fresh-install.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/scripts/fresh-install.mjs),
+  [`scripts/external-consumer.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/scripts/external-consumer.mjs)
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/install.package.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.package%20(fr%2C%204.7.2))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/install.package.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.package%20(fr%2C%204.7.3))

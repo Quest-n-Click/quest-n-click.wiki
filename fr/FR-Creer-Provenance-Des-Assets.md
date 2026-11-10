@@ -111,7 +111,7 @@ Sur votre machine, à la racine du dépôt du moteur (`npm run …`) ou du proje
    npm run release -- --commercial         # avec validate --commercial en plus
    ```
 
-> **Garantie** · `provenance-lock-detects-change` · référencée · exécutée sur `39dbd36027e6` · portée relue
+> **Garantie** · `provenance-lock-detects-change` · référencée · exécutée sur `ad7ba55173d7` · portée relue
 > Après `--lock`, un fichier dont les octets ont changé, un asset livré depuis, un fichier manquant ou une entrée dont
 > la licence a été modifiée est signalé.
 
@@ -238,12 +238,12 @@ Les budgets de poids et les vérifications de traduction que lancent les mêmes 
 
 ## Références
 
-- [`tools/provenance.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tools/provenance.ts), [`tools/provenance-files.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tools/provenance-files.ts),
-  [`src/engine/tools/provenance.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/src/engine/tools/provenance.ts), [`tools/dist.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tools/dist.ts),
-  [`tests/provenance.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/39dbd36027e6d11e4d1f338c0c3620d1028ee166/tests/provenance.test.ts).
+- [`tools/provenance.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tools/provenance.ts), [`tools/provenance-files.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tools/provenance-files.ts),
+  [`src/engine/tools/provenance.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/src/engine/tools/provenance.ts), [`tools/dist.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tools/dist.ts),
+  [`tests/provenance.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tests/provenance.test.ts).
 - [Build et release](FR-Creer-Construire-Et-Publier) · [Images](FR-Creer-Images) · [Bruitages](FR-Creer-Bruitages) ·
   [Voix](FR-Creer-Voix) · [Licences et crédits](FR-Contribuer-Licences-Et-Credits).
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.asset-provenance.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.asset-provenance%20(fr%2C%204.7.2))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.asset-provenance.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.asset-provenance%20(fr%2C%204.7.3))
