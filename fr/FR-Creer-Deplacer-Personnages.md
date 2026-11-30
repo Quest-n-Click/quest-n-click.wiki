@@ -155,7 +155,7 @@ le garde s'arrête est gardé dans la sauvegarde.
    ```
 
    Le cachot a une brique descellée qui ramène au hall. Le jeu entier est une fixture de test,
-   [`tests/fixtures/classics.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tests/fixtures/classics.ts) (`mansion`), et la mécanique est décrite dans
+   [`tests/fixtures/classics.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/tests/fixtures/classics.ts) (`mansion`), et la mécanique est décrite dans
    [mécaniques classiques](FR-Creer-Mecaniques-Classiques#nurse-on-patrol).
 
 <!-- step: checkpoints -->
@@ -177,7 +177,7 @@ le garde s'arrête est gardé dans la sauvegarde.
 > Aucune condition ne lit l'endroit où se tient un personnage dans une salle, ni ce qu'il voit. Représentez « le garde
 > est à la porte » par un drapeau que pose le script, et « le garde est dans cette salle » par `{ actorIn }`.
 
-> **Garantie** · `patrol-turn-by-turn` · référencée · exécutée sur `ad7ba55173d7` · portée relue
+> **Garantie** · `patrol-turn-by-turn` · référencée · exécutée sur `93f257739f79` · portée relue
 > Un personnage que déplace un script attrape le héros tour par tour : quand le héros entre dans sa salle, ou quand
 > elle entre dans la sienne.
 
@@ -191,7 +191,7 @@ le garde s'arrête est gardé dans la sauvegarde.
 - `npm run solve` va jusqu'au bout, et son chemin montre les tours du script comme des étapes
   (`Script edna_patrols`) : le solveur attend que la patrouille bouge, puis agit.
 
-> **Garantie** · `patrol-solved` · référencée · exécutée sur `ad7ba55173d7` · portée relue
+> **Garantie** · `patrol-solved` · référencée · exécutée sur `93f257739f79` · portée relue
 > Le solveur prouve le jeu de l'infirmière en patrouille : il laisse tourner son script et attend qu'elle parte.
 
 <a name="common-errors"></a>
@@ -231,10 +231,10 @@ migration (`renameScript`, `renameScriptStep`, `dropScript`) quand des joueurs o
 
 - [Scripts et événements](FR-Creer-Scripts-Evenements), [drapeaux, variables et événements](FR-Creer-Drapeaux-Variables-Evenements), [conditions](FR-Creer-Conditions),
   [mécaniques classiques](FR-Creer-Mecaniques-Classiques).
-- [`src/engine/core/movement.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/src/engine/core/movement.ts),
-  [`src/engine/core/script-runtime.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/src/engine/core/script-runtime.ts),
-  [`tests/classics.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tests/classics.test.ts).
+- [`src/engine/core/movement.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/src/engine/core/movement.ts),
+  [`src/engine/core/script-runtime.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/src/engine/core/script-runtime.ts),
+  [`tests/classics.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/tests/classics.test.ts).
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.moving-characters.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.moving-characters%20(fr%2C%204.7.3))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.moving-characters.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.moving-characters%20(fr%2C%204.7.4))

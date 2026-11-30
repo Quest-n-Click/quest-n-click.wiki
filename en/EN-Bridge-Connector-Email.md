@@ -169,7 +169,7 @@ repository, `npx quest-n-click-connector email …` with the package `quest-n-cl
   `email.expunge-unsupported` once. A message refused for good is flagged (`\Flagged`) and kept for the operator. A message refused for a reason that may pass (the Bridge away or busy, a
   quota) stays unseen and is read again at the next poll.
 
-> **Guarantee** · `bridge-email-unseen-when-away` · referenced · executed on `ad7ba55173d7` · scope reviewed
+> **Guarantee** · `bridge-email-unseen-when-away` · referenced · executed on `93f257739f79` · scope reviewed
 > A message whose signal could not reach the Bridge (the Bridge away) stays unseen and is read again by a later poll;
 > one refused for good is flagged.
 
@@ -234,11 +234,11 @@ The `email` section:
 
 ## References
 
-- The code: [`connectors/src/email/connector.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/connectors/src/email/connector.ts),
-  [`imap.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/connectors/src/email/imap.ts), [`mime.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/connectors/src/email/mime.ts).
-- The threat model: [`docs/dev/threat-models/email.md`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/docs/dev/threat-models/email.md).
-- Tested by [`tests/connectors-email.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tests/connectors-email.test.ts).
+- The code: [`connectors/src/email/connector.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/connectors/src/email/connector.ts),
+  [`imap.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/connectors/src/email/imap.ts), [`mime.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/connectors/src/email/mime.ts).
+- The threat model: [`docs/dev/threat-models/email.md`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/docs/dev/threat-models/email.md).
+- Tested by [`tests/connectors-email.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/tests/connectors-email.test.ts).
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/bridge.connector-email.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20bridge.connector-email%20(en%2C%204.7.3))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/bridge.connector-email.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20bridge.connector-email%20(en%2C%204.7.4))

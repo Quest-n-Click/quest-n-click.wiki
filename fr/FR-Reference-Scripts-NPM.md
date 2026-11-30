@@ -47,8 +47,8 @@ les lignes de npm lui-même (ce dont un client MCP a besoin avec `npm run -s mcp
 > Les scripts du dépôt du moteur n’existent pas dans un projet créé : là, `npm run validate` n’existe pas, utilisez
 > `npx quest-n-click validate` (ou `npm run quest-n-click -- validate`).
 
-Les sections ci-dessous sont générées depuis `package.json`, depuis [`cli/create.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/cli/create.mjs) et depuis
-les descriptions de [`wiki/data/npm-scripts.json`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/wiki/data/npm-scripts.json) (`npm run wiki -- generate
+Les sections ci-dessous sont générées depuis `package.json`, depuis [`cli/create.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/cli/create.mjs) et depuis
+les descriptions de [`wiki/data/npm-scripts.json`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/wiki/data/npm-scripts.json) (`npm run wiki -- generate
 reference.npm-scripts`) : un script ajouté sans description, ou une description dont le script a disparu, fait
 échouer `npm run wiki -- check`.
 
@@ -1352,4 +1352,4 @@ La commande du moteur elle-même, pour toutes les autres (`doctor`, `validate`, 
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/reference.npm-scripts.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20reference.npm-scripts%20(fr%2C%204.7.3))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/reference.npm-scripts.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20reference.npm-scripts%20(fr%2C%204.7.4))

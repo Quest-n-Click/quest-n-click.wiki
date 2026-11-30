@@ -3,7 +3,7 @@
 > [English](EN-Contribute-Security-Policy) · Référence · Publiée, relue en partie par une personne · S'applique depuis : 4.2.5
 
 Comment signaler une vulnérabilité de quest'n'click, quelles versions reçoivent un correctif, et ce à quoi les outils
-de développement font confiance ou non. Le fichier [`SECURITY.md`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/SECURITY.md) du dépôt dit la même chose en
+de développement font confiance ou non. Le fichier [`SECURITY.md`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/SECURITY.md) du dépôt dit la même chose en
 anglais ; cette page en est la référence, dans les deux langues. La sécurité d'un Studio hébergé a sa propre page
 ([Sécurité sur Clever Cloud](FR-Clever-Securite)), celle du Reality Bridge aussi ([Sécurité du Bridge](FR-Bridge-Securite)).
 
@@ -61,7 +61,7 @@ sort comme un correctif de cette ligne.
 - `npm run studio:lan` et `npm run dev:lan` sont des modes réseau local explicites : ils génèrent un **jeton de
   capacité valable une session**, exigent des **écritures de même origine** et affichent l'URL autorisée.
 
-> **Garantie** · `lan-token-required` · référencée · exécutée sur `ad7ba55173d7` · portée relue
+> **Garantie** · `lan-token-required` · référencée · exécutée sur `93f257739f79` · portée relue
 > Sur le réseau local, le Studio refuse une requête sans le jeton de la session, et une écriture venant d'une autre
 > origine. Le test couvre la vérification des requêtes par le Studio. Ce qu'un navigateur du même réseau peut lire : le
 > dossier `private/` d'un jeu est refusé à tous (4.7.3, #477, `tests/vite-private.test.ts`) ; les autres fichiers que
@@ -100,7 +100,7 @@ de quelqu'un en qui vous n'avez pas confiance comme vous lanceriez son programme
 - Un appel au fournisseur **ne suit jamais de redirection**, **abandonne après 60 s** et lit **au plus 8 Mo** de
   réponse.
 
-> **Garantie** · `policy-provider-no-redirect` · référencée · exécutée sur `ad7ba55173d7` · portée relue
+> **Garantie** · `policy-provider-no-redirect` · référencée · exécutée sur `93f257739f79` · portée relue
 > Un fournisseur qui répond par une redirection est refusé avec une erreur.
 
 ### Contraintes
@@ -133,4 +133,4 @@ questions de licence trouvent leur réponse dans [Licences et crédits](FR-Contr
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/contribute.security-policy.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.security-policy%20(fr%2C%204.7.3))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/contribute.security-policy.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.security-policy%20(fr%2C%204.7.4))

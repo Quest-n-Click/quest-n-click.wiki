@@ -116,7 +116,7 @@ Rien ne tourne sur le téléphone : il ouvre seulement une URL.
   pas de jeton : le téléphone joue, et toute écriture faite depuis le téléphone via le Studio ou l'éditeur est refusée
   avec un 403. Modifiez sur la machine elle-même.
 
-> **Garantie** · `lan-writes-need-token` · référencée · exécutée sur `ad7ba55173d7` · portée relue
+> **Garantie** · `lan-writes-need-token` · référencée · exécutée sur `93f257739f79` · portée relue
 > En mode réseau local, le Studio répond 401 à une requête sans le jeton, et 403 à une écriture dont l'`Origin` est
 > un autre site même avec le jeton. Le test fait tourner la garde sur un serveur HTTP local ; il ne lance pas Vite.
 
@@ -164,11 +164,11 @@ Arrêtez le serveur avec `Ctrl+C` : le jeton disparaît avec lui, et `npm run de
 
 ## Références
 
-- [`tools/serve.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tools/serve.ts) et [`tools/serve-args.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tools/serve-args.ts) : ce que lancent
+- [`tools/serve.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/tools/serve.ts) et [`tools/serve-args.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/tools/serve-args.ts) : ce que lancent
   `dev:lan` et `studio:lan`, le jeton et le bandeau.
-- [`tools/studio/security.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tools/studio/security.ts) : le jeton, les noms et l'origine vérifiés à chaque
+- [`tools/studio/security.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/tools/studio/security.ts) : le jeton, les noms et l'origine vérifiés à chaque
   écriture.
-- [`vite.config.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/vite.config.ts) : `server.host`, `127.0.0.1` sauf si `WEB_SCUMM_LAN=1`.
+- [`vite.config.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/vite.config.ts) : `server.host`, `127.0.0.1` sauf si `WEB_SCUMM_LAN=1`.
 - [Votre premier jeu](FR-Creer-Premier-Jeu), [La boucle de travail](FR-Creer-Boucle-De-Travail),
   [Sécurité locale et réseau local](FR-Studio-Securite).
 - Ensuite : [Référence du DSL](FR-Creer-Reference-DSL) pour chaque champ, [Mécaniques classiques](FR-Creer-Mecaniques-Classiques) pour des
@@ -177,4 +177,4 @@ Arrêtez le serveur avec `Ctrl+C` : le jeton disparaît avec lui, et `npm run de
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.lan-testing.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.lan-testing%20(fr%2C%204.7.3))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.lan-testing.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.lan-testing%20(fr%2C%204.7.4))

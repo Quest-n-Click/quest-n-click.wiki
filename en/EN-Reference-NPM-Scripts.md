@@ -47,8 +47,8 @@ own lines (what an MCP client needs for `npm run -s mcp`).
 > The scripts of the engine repository are not in a created project: there, `npm run validate` does not exist, use
 > `npx quest-n-click validate` (or `npm run quest-n-click -- validate`).
 
-The sections below are generated from `package.json`, from [`cli/create.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/cli/create.mjs) and from the
-descriptions of [`wiki/data/npm-scripts.json`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/wiki/data/npm-scripts.json) (`npm run wiki -- generate
+The sections below are generated from `package.json`, from [`cli/create.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/cli/create.mjs) and from the
+descriptions of [`wiki/data/npm-scripts.json`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/wiki/data/npm-scripts.json) (`npm run wiki -- generate
 reference.npm-scripts`): a script added without a description, or a description whose script is gone, fails
 `npm run wiki -- check`.
 
@@ -1352,4 +1352,4 @@ The engine's command itself, for every other command (`doctor`, `validate`, `sol
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/reference.npm-scripts.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20reference.npm-scripts%20(en%2C%204.7.3))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/reference.npm-scripts.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20reference.npm-scripts%20(en%2C%204.7.4))

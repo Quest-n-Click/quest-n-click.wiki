@@ -33,7 +33,7 @@ prennent tous une. La forme exacte de chaque condition est aussi dans la [réfé
 | `{ actorIn: ['grandpa', 'house'] }` | le personnage mobile est dans cette salle ([faire bouger les personnages](FR-Creer-Deplacer-Personnages)). |
 | `{ player: 'laverne' }` | ce personnage est celui que le joueur contrôle maintenant ([héros](FR-Creer-Heros)). |
 
-Le code est [`src/engine/core/cond.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/src/engine/core/cond.ts). L'explication de règle du Studio montre quelle
+Le code est [`src/engine/core/cond.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/src/engine/core/cond.ts). L'explication de règle du Studio montre quelle
 partie d'une condition échoue, et pourquoi ([explication de règle](FR-Studio-Explication-Des-Regles)).
 
 ```room-example
@@ -72,7 +72,7 @@ partie d'une condition échoue, et pourquoi ([explication de règle](FR-Studio-E
 
 `{ seen: clé }` lit ce que la sauvegarde retient de ce qui n'arrive qu'une fois : un sujet entendu, un écouteur `once`
 déclenché, une option `once` choisie. Dans un jeu en schéma 3, les clés sont faites des ids stables
-([`src/engine/core/keys.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/src/engine/core/keys.ts)) :
+([`src/engine/core/keys.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/src/engine/core/keys.ts)) :
 
 | Chose | Clé en schéma 3 | Clé sans ids (schéma 2) |
 |---|---|---|
@@ -103,10 +103,10 @@ gardé) : le journal ne reprend jamais un objectif accompli ([chapitres et objec
 
 ## Identifiants liés
 
-- `Cond` dans [`src/engine/core/types/content.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/src/engine/core/types/content.ts) ; `check` et `explainCond`
+- `Cond` dans [`src/engine/core/types/content.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/src/engine/core/types/content.ts) ; `check` et `explainCond`
   dans `cond.ts`.
 - [Réactions](FR-Creer-Reactions), [commandes](FR-Creer-Commandes-Du-Jeu), [la référence du DSL](FR-Creer-Reference-DSL).
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.conditions.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.conditions%20(fr%2C%204.7.3))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.conditions.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.conditions%20(fr%2C%204.7.4))

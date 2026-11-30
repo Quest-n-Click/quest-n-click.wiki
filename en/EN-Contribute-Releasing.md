@@ -4,7 +4,7 @@
 
 How a version of quest'n'click is made, for the maintainer: a candidate run on main, a signed tag that names it, a
 release that publishes that run's files and nothing rebuilt, then a read-back. The commands are
-`npm run ship -- …` ([`tools/release/ship.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tools/release/ship.mjs)); every one writes its PID to
+`npm run ship -- …` ([`tools/release/ship.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/tools/release/ship.mjs)); every one writes its PID to
 `.cache/pids/ship-<command>.pid` (`SHIP_PIDS` chooses the folder): to stop one, stop that PID, not a pattern.
 
 <details><summary>Audience, context, and the statuses of what this page rests on</summary>
@@ -78,7 +78,8 @@ branch `release/<version>`, it runs what a release branch did by hand, in this o
 and writes the version in place of each fragment's `next` mark), the LOG's release entry, the branches' pending acks
 folded into `wiki/translations.json` and `wiki/reviews.json` (`npm run wiki -- acks --fold`; what no longer holds its
 text is printed, and repeated in the stop), the `next` mark written as the version in the wiki and the code's comments
-(4.7.1, #443), the records of the pairs and claims it touches carried over so nothing is left to review (step `next
+(4.7.1, #443) and in `wiki/data/`, the sources of the wiki's generated parts, which are then checked against them
+(4.7.4, #550), the records of the pairs and claims it touches carried over so nothing is left to review (step `next
 mark`, `tools/next-mark.ts`; [Conventions](EN-Contribute-Conventions#next-mark)), the upgrade notes' section (en and fr;
 a section already written ahead under its anchor is kept, never doubled, the release's CHANGELOG bullets put in a
 comment at its end for its author, 4.7.0), the transition pages, the golden save (listed in
@@ -472,7 +473,7 @@ npm run ship -- tag 4.2.0-rc.2 <sha> --candidate=<run> --sign
 npm run ship -- preflight-stable --candidate=<run> [--version=4.2.0]
 ```
 
-It signs nothing, publishes nothing and changes no setting ([`tools/release/preflight.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tools/release/preflight.mjs)).
+It signs nothing, publishes nothing and changes no setting ([`tools/release/preflight.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/tools/release/preflight.mjs)).
 It says, one check at a time, `ok`, `missing` (a step still to take) or `blocked` (something wrong):
 
 - the signing key, local and registered;
@@ -555,13 +556,13 @@ release run. A tag not yet released can be left alone and a new candidate tagged
 
 ## References
 
-- [`tools/release/ship.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tools/release/ship.mjs), [`tools/release/candidate.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tools/release/candidate.mjs),
-  [`tools/release/artifacts.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tools/release/artifacts.mjs), [`tools/release/preflight.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tools/release/preflight.mjs),
-  [`tools/release/signing.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tools/release/signing.mjs), [`tools/release/main-ci.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tools/release/main-ci.mjs).
-- [`.github/workflows/release.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/.github/workflows/release.yml), [`.github/workflows/candidate.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/.github/workflows/candidate.yml).
+- [`tools/release/ship.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/tools/release/ship.mjs), [`tools/release/candidate.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/tools/release/candidate.mjs),
+  [`tools/release/artifacts.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/tools/release/artifacts.mjs), [`tools/release/preflight.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/tools/release/preflight.mjs),
+  [`tools/release/signing.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/tools/release/signing.mjs), [`tools/release/main-ci.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/tools/release/main-ci.mjs).
+- [`.github/workflows/release.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/.github/workflows/release.yml), [`.github/workflows/candidate.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/.github/workflows/candidate.yml).
 - D30, D37, D38, D55; ADR 0024. [Field passes](EN-Contribute-Field-Passes), [npm packages](EN-Contribute-NPM-Packages),
   [Stability and support](EN-Start-Stability#releases).
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/contribute.releasing.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.releasing%20(en%2C%204.7.3))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/contribute.releasing.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.releasing%20(en%2C%204.7.4))

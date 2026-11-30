@@ -135,10 +135,10 @@ code, ni données, ni images. Licences : le code sous MIT ; les images, bruitage
 
 ## Décisions et ADR
 
-- D47 (le nouveau nom), D8 (le jeu privé figé en 3.1.0) : [`docs/dev/DECISIONS.md`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/docs/dev/DECISIONS.md).
-- [ADR 0002](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/docs/dev/adr/0002-declarative-content.md) (le contenu déclaratif),
-  [ADR 0003](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/docs/dev/adr/0003-solver-runs-the-engine.md) (le solveur fait tourner le moteur).
+- D47 (le nouveau nom), D8 (le jeu privé figé en 3.1.0) : [`docs/dev/DECISIONS.md`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/docs/dev/DECISIONS.md).
+- [ADR 0002](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/docs/dev/adr/0002-declarative-content.md) (le contenu déclaratif),
+  [ADR 0003](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/docs/dev/adr/0003-solver-runs-the-engine.md) (le solveur fait tourner le moteur).
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/start.what-it-is.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20start.what-it-is%20(fr%2C%204.7.3))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/start.what-it-is.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20start.what-it-is%20(fr%2C%204.7.4))

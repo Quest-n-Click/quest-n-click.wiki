@@ -41,7 +41,7 @@ says where it applies; the pages linked give the details.
 > Each revision's preview is kept, with no expiry: `gc` never collects a blob a preview names. The base
 > `/preview/<rev>/` is written into the page and its code, so few files are shared between revisions (under 1 MB of
 > code per revision for the demo game: a design figure, not a measure, from
-> [the 4.2.2 preview spike](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/docs/dev/SPIKE-4.2.2-PREVIEW.md), 18 Oct 2026).
+> [the 4.2.2 preview spike](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/docs/dev/SPIKE-4.2.2-PREVIEW.md), 18 Oct 2026).
 
 > **Limit** · `game-frame-idle`
 > A game frame left idle past its 15-minute game session shows nothing new: "Reload view" (or the Play tab) opens it
@@ -165,4 +165,4 @@ says where it applies; the pages linked give the details.
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/team.limits.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20team.limits%20(en%2C%204.7.3))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/team.limits.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20team.limits%20(en%2C%204.7.4))

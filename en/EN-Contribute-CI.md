@@ -3,8 +3,8 @@
 > [Français](FR-Contribuer-CI) · Reference + troubleshooting · Published, written and self-checked by an AI, not reviewed by a person · Applies from: 4.5.0
 
 What GitHub Actions runs on the engine repository, why a job ran or was skipped by the plan, and what to do when one is
-red. The workflows are in [`.github/workflows/`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/.github/workflows/ci.yml); the plan that decides what a
-pull request runs is [`tools/ci-plan.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tools/ci-plan.ts). Which test suite runs in which job is
+red. The workflows are in [`.github/workflows/`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/.github/workflows/ci.yml); the plan that decides what a
+pull request runs is [`tools/ci-plan.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/tools/ci-plan.ts). Which test suite runs in which job is
 [Which tests run when](EN-Contribute-Which-Tests-Run-When).
 
 <details><summary>Audience, context, and the statuses of what this page rests on</summary>
@@ -46,7 +46,7 @@ in #518), then due on Monday at 04:00 UTC, 5 h 37 min to 7 h 40 min late. Both r
 runners from a release's candidate and its pull requests. The nightly's cron now starts the evening before, at 20:17
 UTC every day. With the delays measured, it then starts between 00:53 and 04:01 UTC, at the latest 06:01 in Paris in
 summer (UTC+2), 05:01 in winter (UTC+1). Should GitHub start it on time, it runs in the evening, at 21:00 in Paris or
-later. The workflow also starts with a `guard` job, a few seconds of Node without `npm ci` ([`tools/schedule-guard.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tools/schedule-guard.ts)): a scheduled
+later. The workflow also starts with a `guard` job, a few seconds of Node without `npm ci` ([`tools/schedule-guard.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/tools/schedule-guard.ts)): a scheduled
 run that still starts in the Paris working day, 07:00 to 20:00 Paris time on any day (06:00 to 19:00 UTC in winter,
 05:00 to 18:00 UTC in summer), says so in a notice and in the run's summary, and every other job is skipped, so the run
 stays green and takes no other runner. A run by hand (`workflow_dispatch`) is never guarded, nor is the warm-up of the
@@ -60,7 +60,7 @@ give the command that runs the nightly again by hand, every job: `gh workflow ru
 **A red night opens an issue** (4.5.6, #379). A red nightly used to tell nobody but the cross on the Actions page: on
 26 October 2026 one was found at the next release's candidate, a day late. The nightly's last job, `report`, needs
 every other job and runs whatever their results, when the run ran (not when the `guard` skipped it; a failed `guard` is
-red too). [`tools/nightly-report.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tools/nightly-report.ts) reads their results: a job that failed, timed out
+red too). [`tools/nightly-report.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/tools/nightly-report.ts) reads their results: a job that failed, timed out
 or was cancelled opens an issue labelled `nightly-red` (the job creates the label if it is missing), or comments on the
 one already open, so a red streak is one issue, not one a night. Its text gives the date, the commit, the run's link,
 the red jobs, and for a failed mutation gate the surviving mutants that `docs/dev/mutants.json` does not name, read
@@ -138,8 +138,8 @@ No job deploys GitHub Pages any more (4.5.2, see [the site](#pages-only)).
 
 Vitest's own `--shard` gives each shard the same number of files, in the order of a hash of their paths, whatever
 they cost: in 4.5.4 the fourth shard ran its tests in a minute and a half and the three others in three to four.
-Since 4.5.5 the sequencer of `vite.config.ts` ([`tools/unit-shards.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tools/unit-shards.ts)) splits by each
-file's duration, recorded in [`tools/unit-durations.json`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tools/unit-durations.json). A shard's time is
+Since 4.5.5 the sequencer of `vite.config.ts` ([`tools/unit-shards.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/tools/unit-shards.ts)) splits by each
+file's duration, recorded in [`tools/unit-durations.json`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/tools/unit-durations.json). A shard's time is
 counted as the larger of its longest file and its files' total over two (a runner works on about two and a half at
 once): the longest file first, each to the shard it leaves the shortest. A shard that holds a file of three minutes
 gets less beside it, since it cannot end before that file; inside a shard the longest file starts first. A file the
@@ -292,4 +292,4 @@ started (4.5.0 to 4.5.1) are gone.
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/contribute.ci.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.ci%20(en%2C%204.7.3))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/contribute.ci.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.ci%20(en%2C%204.7.4))

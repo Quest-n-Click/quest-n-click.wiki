@@ -38,7 +38,7 @@ skin: {
 },
 ```
 
-Le type est `SkinDef`, dans [src/engine/core/types/game.ts](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/src/engine/core/types/game.ts).
+Le type est `SkinDef`, dans [src/engine/core/types/game.ts](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/src/engine/core/types/game.ts).
 
 <a name="skin-icons"></a>
 
@@ -71,10 +71,10 @@ son omis, ou un id sans fichier, ne joue rien.
 | `readable` | La famille vers laquelle le réglage « Police lisible » bascule `--font-ui` (une famille adaptée à la dyslexie, par exemple). | Aucune : le réglage n’est pas proposé. |
 
 La valeur est un **nom de famille de police CSS**. Le moteur fournit trois familles avec leurs règles `@font-face`
-([src/engine/dom/style.css](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/src/engine/dom/style.css)), toutes sous licence OFL : Galmuri11 (un sous-ensemble
+([src/engine/dom/style.css](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/src/engine/dom/style.css)), toutes sous licence OFL : Galmuri11 (un sous-ensemble
 latin de 125 Ko), DotGothic16 et Press Start 2P. Chaque famille d’interface reçoit une pile de repli : la famille, puis
 DotGothic16 (pour le japonais et les symboles qui manquent à Galmuri11), puis `'Courier New'`, puis `monospace`
-([src/engine/dom/fonts.ts](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/src/engine/dom/fonts.ts)). Galmuri11 est dessinée avec un `size-adjust`, si bien que
+([src/engine/dom/fonts.ts](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/src/engine/dom/fonts.ts)). Galmuri11 est dessinée avec un `size-adjust`, si bien que
 le texte d’un jeu garde sa taille.
 
 - Un jeu qui veut l’allure de la 4.2 et d’avant pose `skin.fonts.ui: 'DotGothic16'`.
@@ -109,7 +109,7 @@ joueur aide, et chaque lieu se joue toujours en paysage.
 
 Les textes d’interface sont dans `ui`, dans `game.ts`, dont `tapToContinue` (« ▼ toucher pour continuer ») et `ok`
 (le bouton du mot de passe). Les clés que le moteur affiche de lui-même ont une **valeur anglaise par défaut** quand le
-jeu les omet ([src/engine/dom/ui-defaults.ts](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/src/engine/dom/ui-defaults.ts)). En 4.4.0, ce sont :
+jeu les omet ([src/engine/dom/ui-defaults.ts](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/src/engine/dom/ui-defaults.ts)). En 4.4.0, ce sont :
 
 | Groupe | Clés |
 |---|---|
@@ -146,4 +146,4 @@ Dans le dépôt du moteur, `npm run e2e -- --lang <xx>` échoue aussi dès que l
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.skin-fonts.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.skin-fonts%20(fr%2C%204.7.3))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.skin-fonts.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.skin-fonts%20(fr%2C%204.7.4))

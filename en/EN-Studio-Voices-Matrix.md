@@ -127,11 +127,11 @@ A status, actor or note change is undoable from the header during the session; o
 
 ## References
 
-- [`src/studio/voices.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/src/studio/voices.ts), [`src/studio/hero-matrix.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/src/studio/hero-matrix.ts),
-  [`src/engine/tools/hero-matrix.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/src/engine/tools/hero-matrix.ts), [`tools/voices.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tools/voices.ts).
+- [`src/studio/voices.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/src/studio/voices.ts), [`src/studio/hero-matrix.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/src/studio/hero-matrix.ts),
+  [`src/engine/tools/hero-matrix.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/src/engine/tools/hero-matrix.ts), [`tools/voices.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/tools/voices.ts).
 - The routes `GET voices[/:lang]`, `PUT voices/:lang/:id`, `GET voices/:lang/csv` and `GET hero-matrix`
   (`{ langs, flags, columns, rows, truncated? }`): [Studio API](EN-Studio-API).
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/studio.voices-matrix.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.voices-matrix%20(en%2C%204.7.3))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/studio.voices-matrix.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.voices-matrix%20(en%2C%204.7.4))

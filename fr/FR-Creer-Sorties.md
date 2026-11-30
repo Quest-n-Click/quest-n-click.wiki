@@ -38,7 +38,7 @@ exits: {
 ```
 
 Ce qu’en fait le moteur quand il compile le jeu (`normalizeExits` dans
-[src/engine/core/define.ts](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/src/engine/core/define.ts)) :
+[src/engine/core/define.ts](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/src/engine/core/define.ts)) :
 
 1. **Un hotspot du même id**, de kind `exit` (plus les kinds ajoutés dans `kind`), visible quand `visible` tient. On le
    place dans le layout comme toute zone, et sa ligne de regard va dans le `look` du lieu, comme pour tout hotspot.
@@ -63,7 +63,7 @@ cette carte (voir [Pages de relecture](FR-Creer-Pages-De-Relecture)). Ce que fai
 
 `exits` est un dictionnaire dans un lieu : la clé est l’id de la sortie (c’est aussi l’id de son hotspot), la valeur
 un objet avec les champs ci-dessous. Le type est `ExitDef`, dans
-[src/engine/core/types/content.ts](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/src/engine/core/types/content.ts).
+[src/engine/core/types/content.ts](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/src/engine/core/types/content.ts).
 
 | Champ | Type | Sens |
 |---|---|---|
@@ -139,4 +139,4 @@ Les sorties déclarées existent depuis la 1.4.0 « Scale ». `onTap` et `input.
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.exits.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.exits%20(fr%2C%204.7.3))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.exits.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.exits%20(fr%2C%204.7.4))

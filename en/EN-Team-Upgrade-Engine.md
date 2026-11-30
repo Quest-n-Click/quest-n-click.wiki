@@ -29,7 +29,7 @@ or two revisions, or a refusal that leaves the head as it was.
 ## Context and versions
 
 A hosted Studio with its worker, from 4.2.3; the rename of the former name from 4.3.0 (D47). The code is
-[`studio-server/src/server/engine-upgrade.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/server/engine-upgrade.ts). A local Studio has no
+[`studio-server/src/server/engine-upgrade.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/studio-server/src/server/engine-upgrade.ts). A local Studio has no
 such route: run `quest-n-click migrate` in the project (see [Upgrade](EN-Install-Upgrade)).
 
 In the 4.2.x line the content format is frozen (D40): the schema migration is for a game made on 4.1.x.
@@ -121,7 +121,7 @@ The rename is written **without an undo** (an undo would bring back imports that
 earlier history stays reachable; a backup taken before is the way back. A worker that refuses, times out or leaves no
 result while the guard asks never counts as the game not loading: the write fails (503) and the next one asks again.
 
-> **Guarantee** · `engine-upgrade-judged-first` · referenced · executed on `ad7ba55173d7` · scope reviewed
+> **Guarantee** · `engine-upgrade-judged-first` · referenced · executed on `93f257739f79` · scope reviewed
 > A game the migration would break is refused before anything is written, and the head stays intact.
 
 > **Limit** · `engine-upgrade-scope`
@@ -170,8 +170,8 @@ the former name, every TypeScript source that imported `web-scumm/…` (from 4.5
 ## References
 
 - [Upgrade](EN-Install-Upgrade), [Upgrade notes: 4.3](EN-Install-Upgrade-Notes-4-3).
-- [`tests/studio-engine-upgrade.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tests/studio-engine-upgrade.test.ts).
+- [`tests/studio-engine-upgrade.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/tests/studio-engine-upgrade.test.ts).
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/team.upgrade-engine.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20team.upgrade-engine%20(en%2C%204.7.3))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/team.upgrade-engine.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20team.upgrade-engine%20(en%2C%204.7.4))

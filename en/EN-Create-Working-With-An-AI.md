@@ -121,9 +121,9 @@ delete an asset; a note in `notes.json` rather than a guess.
 reads and edits a game exactly as the Studio does, and the human sees the result live in `npm run studio`, which
 watches the files.
 
-- Server: [`tools/mcp/server.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tools/mcp/server.ts), SDK `@modelcontextprotocol/sdk` 1.x. Its version is the
+- Server: [`tools/mcp/server.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/tools/mcp/server.ts), SDK `@modelcontextprotocol/sdk` 1.x. Its version is the
   engine's, read from `package.json`.
-- The tools are defined once, in [`tools/studio/tools.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tools/studio/tools.ts), and shared with the Studio's
+- The tools are defined once, in [`tools/studio/tools.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/tools/studio/tools.ts), and shared with the Studio's
   Assistant ([The Assistant](EN-Studio-Assistant)). Each one, with its arguments: [MCP tools](EN-Studio-MCP-Tools).
   In short: `list_rooms`, `get_room`, `set_layout`, `set_text`, `set_value`, `add_entity`, `get_storyboard`,
   `set_storyboard`, `get_notes`, `add_note`, `validate`, `solve`, `content_report`, `get_ir`, `world_graph`,
@@ -246,12 +246,12 @@ Every write is a file change in your working copy: `git diff` shows it and `git 
 
 ## References
 
-- [`AGENTS.md`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/AGENTS.md): the rules and commands for any assistant.
-- [`tools/mcp/server.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tools/mcp/server.ts), [`tools/studio/tools.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tools/studio/tools.ts).
+- [`AGENTS.md`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/AGENTS.md): the rules and commands for any assistant.
+- [`tools/mcp/server.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/tools/mcp/server.ts), [`tools/studio/tools.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/tools/studio/tools.ts).
 - [Local MCP: setting up each client](EN-Studio-MCP-Setup), [MCP tools](EN-Studio-MCP-Tools),
   [Remote MCP](EN-Team-Remote-MCP), [The Assistant](EN-Studio-Assistant).
 - [Production template](EN-Create-Production-Template), [Contributing with AI agents](EN-Contribute-AI-Agents).
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.working-with-ai.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.working-with-ai%20(en%2C%204.7.3))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.working-with-ai.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.working-with-ai%20(en%2C%204.7.4))

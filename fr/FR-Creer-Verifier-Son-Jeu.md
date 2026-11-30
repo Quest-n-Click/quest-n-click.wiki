@@ -292,7 +292,7 @@ npm run e2e -- http://localhost:5173/
 `npm run e2e` prend le chemin du solveur (`npm run solve -- --json`, ses `steps`) et le tapote. Il ne passe que si
 l'exécution du solveur est `solved` (son code de sortie, son statut et ses pas sont vérifiés) **et** que le moteur
 lui-même signale la fin (`state.done`) : un jeu tronqué ou non résolu est un échec, jamais « le meilleur chemin rejoué
-quand même ». [`games/demo/e2e.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/games/demo/e2e.mjs) est l'exemple d'un script e2e propre à un jeu : il part
+quand même ». [`games/demo/e2e.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/games/demo/e2e.mjs) est l'exemple d'un script e2e propre à un jeu : il part
 de l'écran titre, joue pour de vrai les mini-jeux des tuyaux et de la cueillette et le ticket à gratter de la fin
 scellée au lieu de les passer, puis vérifie la carte finale.
 
@@ -301,7 +301,7 @@ scellée au lieu de les passer, puis vérifie la carte finale.
 > dans le navigateur et les vérifications visuelles, d'accessibilité, de performance et de musique tournent dans le
 > dépôt du moteur.
 
-**En CI** (le [`.github/workflows/ci.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/.github/workflows/ci.yml) du dépôt du moteur) : chaque push sur
+**En CI** (le [`.github/workflows/ci.yml`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/.github/workflows/ci.yml) du dépôt du moteur) : chaque push sur
 `main`, chaque tag et chaque pull request lancent `npm run build:game` (les garde-fous du jeu, le bundle, les audits
 des spoilers et des assets) et `npm run prove:game` sur le jeu d'exemple ; les jobs plus lourds (l'e2e de production
 dans plusieurs navigateurs, les parties au clavier et en français, un second jeu fait depuis le modèle…) tournent
@@ -381,12 +381,12 @@ Rien à défaire : une vérification ne change pas le jeu. Pour repartir de zér
 
 ## Références
 
-- [`tools/validate.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tools/validate.ts), [`tools/solve.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tools/solve.ts), [`tools/lint.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tools/lint.ts),
-  [`cli/quest-n-click.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/cli/quest-n-click.mjs)
+- [`tools/validate.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/tools/validate.ts), [`tools/solve.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/tools/solve.ts), [`tools/lint.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/tools/lint.ts),
+  [`cli/quest-n-click.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/cli/quest-n-click.mjs)
 - [Ce que prouve le solveur](FR-Creer-Ce-Que-Prouve-Le-Solveur), [Options du solveur](FR-Creer-Options-Du-Solveur), [Playtests](FR-Creer-Playtests)
 - [L'onglet Check du Studio](FR-Studio-Verifier), [Outils MCP](FR-Studio-Outils-MCP)
 - [Scripts npm](FR-Reference-Scripts-NPM), [CLI](FR-Reference-CLI)
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.checking.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.checking%20(fr%2C%204.7.3))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.checking.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.checking%20(fr%2C%204.7.4))

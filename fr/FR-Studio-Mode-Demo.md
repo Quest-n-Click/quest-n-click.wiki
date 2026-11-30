@@ -51,12 +51,12 @@ le navigateur.
 
 - **Build.** `npm run build:studio-demo` (c'est-à-dire `STUDIO=1 VITE_STUDIO_DEMO=1 vite build`) ; la CI pose les deux
   variables sur son `npm run build`. Avec `STUDIO=1`, le build écrit d'abord `public/studio-demo/snapshot.json`
-  ([`tools/studio/snapshot.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tools/studio/snapshot.ts), aussi `npm run studio-snapshot` ; ignoré par git) :
+  ([`tools/studio/snapshot.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/tools/studio/snapshot.ts), aussi `npm run studio-snapshot` ; ignoré par git) :
   `{ game, rooms: { <id>: { def, layout, texts, file } }, storyboard, notes, docs: { CONTENT_GUIDE }, assets }`, tout
   ce que le Studio lit dans l'API. Sans `STUDIO=1`, ni `studio.html` ni l'instantané n'atteignent `dist/`. Le code du
   Studio et des outils de dev va dans `dist/assets/tools/`, hors du précache du service worker.
-- **Backend.** [`src/studio/api.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/src/studio/api.ts) définit l'interface `Api` ; celle du serveur de dev est
-  la valeur par défaut. Celle du navigateur ([`src/studio/api-browser.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/src/studio/api-browser.ts)) sert quand
+- **Backend.** [`src/studio/api.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/src/studio/api.ts) définit l'interface `Api` ; celle du serveur de dev est
+  la valeur par défaut. Celle du navigateur ([`src/studio/api-browser.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/src/studio/api-browser.ts)) sert quand
   le build le dit (`VITE_STUDIO_DEMO=1`) ou quand `GET /__studio/api/game` répond 404 (ou une page à la place du JSON).
   Elle charge l'instantané et rejoue les modifications gardées dans le `localStorage` sous
   `web-scumm.studio-demo.<jeu>` : une liste de patchs `{ kind: 'text', room, path, value }` (remplacement, `[+]`
@@ -65,7 +65,7 @@ le navigateur.
   `{ kind: 'note', note }`, `{ kind: 'note-edit', id, text, about?, edited }`, `{ kind: 'note-delete', id }`. Un
   layout ou un storyboard plus récent remplace le précédent ; modifier ou supprimer une note ajoutée en démo réécrit son
   patch `note`.
-- **Vérifications.** Validate et Solve tournent dans la page ([`src/engine/tools/validate.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/src/engine/tools/validate.ts),
+- **Vérifications.** Validate et Solve tournent dans la page ([`src/engine/tools/validate.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/src/engine/tools/validate.ts),
   `solve.ts`) sur le vrai module du jeu avec les modifications appliquées : layouts, entités ajoutées, et chaque texte
   dont le chemin atteint une chaîne du lieu compilé (lignes de Regarder, noms, indices, sujets, répliques de `on` /
   `talk` / `onEnter`…). Export Markdown télécharge `storyboard.md`. Pas d'événements : rien sur le disque à surveiller.
@@ -121,7 +121,7 @@ d'eux, sinon les pages `ready` du dépôt (jamais un brouillon). L'Assistant de 
    `GAME_DIR=<dossier>` choisissent le jeu, comme pour chaque outil ; un patch fait sur un autre jeu est appliqué avec
    un avertissement (`⚠ the patch was made on "<jeu>", the current game is "<jeu>"`).
 
-> **Garantie** · `apply-replays-demo` · référencée · exécutée sur `ad7ba55173d7` · portée relue
+> **Garantie** · `apply-replays-demo` · référencée · exécutée sur `93f257739f79` · portée relue
 > `studio-apply` écrit les modifications de la démo dans une copie du jeu, qui se relit ensuite comme la démo la
 > montrait.
 
@@ -161,10 +161,10 @@ fichiers ordinaires : `git checkout -- games/<id>`.
 
 ## Références
 
-- [`studio-server/src/ops/apply.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/ops/apply.ts), [`src/studio/demo-patch.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/src/studio/demo-patch.ts),
-  [`src/studio/api-browser.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/src/studio/api-browser.ts).
+- [`studio-server/src/ops/apply.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/studio-server/src/ops/apply.ts), [`src/studio/demo-patch.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/src/studio/demo-patch.ts),
+  [`src/studio/api-browser.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/src/studio/api-browser.ts).
 - [Jouer en ligne et essayer le Studio de démo](FR-Demarrer-Jouer-En-Ligne).
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/studio.demo-mode.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.demo-mode%20(fr%2C%204.7.3))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/studio.demo-mode.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.demo-mode%20(fr%2C%204.7.4))

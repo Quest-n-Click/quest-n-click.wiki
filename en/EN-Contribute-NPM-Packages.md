@@ -3,7 +3,7 @@
 > [Français](FR-Contribuer-Paquets-NPM) · Reference · Published, partly reviewed by a person · Applies from: 4.3.0
 
 The engine ships as five npm packages, packed from the files git tracks by
-[`scripts/pack.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/scripts/pack.mjs) and attached to every GitHub release. This page says what each package
+[`scripts/pack.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/scripts/pack.mjs) and attached to every GitHub release. This page says what each package
 holds, how the packages are checked, and where publishing them to the npm registry stands. How to install them as a
 user is in [Package reference](EN-Install-Package).
 
@@ -31,7 +31,9 @@ The engine's package takes only tracked paths under its roots (`src/`, `tools/`,
 stops the pack ("git add or commit them, or add them to .gitignore") rather than being left out silently. The Bridge,
 the connectors and the Studio Server carry their versioned lock as `npm-shrinkwrap.json`; a lock that no longer fits
 its manifest stops the pack: `npm run locks` makes it again (review the diff, commit it), and `npm run locks -- --check`
-says whether each lock still fits without the network.
+says whether each lock still fits without the network. An archive of theirs packed without its `npm-shrinkwrap.json`
+stops the pack too, and its SBOM is refused rather than read from the root lock (4.7.4, #546): npm 12 leaves the file out
+of `npm pack`, npm 10 and 11 keep it.
 
 From 4.2.5 to 4.2.x each package was also packed under its former web-scumm name, an alias with the same files and
 version (D47). 4.3.0 packs the new names only; `npx quest-n-click migrate` moves a game off the old ones.
@@ -230,4 +232,4 @@ Provenance is not made by a dry run, so it is first seen on the stable tag's sta
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/contribute.npm-packages.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.npm-packages%20(en%2C%204.7.3))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/contribute.npm-packages.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.npm-packages%20(en%2C%204.7.4))

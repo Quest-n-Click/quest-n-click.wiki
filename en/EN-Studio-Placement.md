@@ -147,7 +147,7 @@ zones (green) and the links between zones.
 
 > **Limit** · `stage-save-blocked`
 > **Save stage** stays off while a mask closes no surface or a zone has no link: the validator refuses both too
-> ([`src/engine/tools/validate-stage.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/src/engine/tools/validate-stage.ts)).
+> ([`src/engine/tools/validate-stage.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/src/engine/tools/validate-stage.ts)).
 
 <a name="layout-fields"></a>
 
@@ -208,8 +208,8 @@ Before saving: **Reload (undo)**. After: the Studio's Undo (one step per save), 
 ## References
 
 - [Geometry: placement, walk zones, masks, layers, camera](EN-Create-Geometry), [Dev URL parameters](EN-Reference-Dev-URL-Parameters#edit).
-- [`src/studio/rooms-stage.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/src/studio/rooms-stage.ts), [`src/studio/rooms-bridge.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/src/studio/rooms-bridge.ts).
+- [`src/studio/rooms-stage.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/src/studio/rooms-stage.ts), [`src/studio/rooms-bridge.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/src/studio/rooms-bridge.ts).
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/studio.placement.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.placement%20(en%2C%204.7.3))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/studio.placement.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.placement%20(en%2C%204.7.4))

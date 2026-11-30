@@ -69,9 +69,9 @@ tout texte anglais par défaut visible (voir [Traductions](FR-Creer-Traductions)
 
 - [Réglages](FR-Jouer-Reglages#language), [Dépannage pour les joueurs](FR-Jouer-Depannage#no-sound).
 - Pour les auteurs : [Traductions](FR-Creer-Traductions), [Voix](FR-Creer-Voix).
-- Le code : [`src/engine/boot.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/src/engine/boot.ts) (`pickLanguage`, les voix de la langue choisie),
-  [`src/engine/core/voice-key.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/src/engine/core/voice-key.ts).
+- Le code : [`src/engine/boot.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/src/engine/boot.ts) (`pickLanguage`, les voix de la langue choisie),
+  [`src/engine/core/voice-key.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/src/engine/core/voice-key.ts).
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/play.languages.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20play.languages%20(fr%2C%204.7.3))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/play.languages.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20play.languages%20(fr%2C%204.7.4))

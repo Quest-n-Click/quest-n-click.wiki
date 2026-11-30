@@ -103,8 +103,8 @@ keys on or off when a verb has a `key` (4.3.0). Preferences stay in the browser,
 ## Related
 
 - [Accessibility](EN-Play-Accessibility), [Controls](EN-Play-Controls), [Languages](EN-Play-Languages).
-- The code: [`src/engine/dom/settings.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/src/engine/dom/settings.ts).
+- The code: [`src/engine/dom/settings.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/src/engine/dom/settings.ts).
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/play.settings.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20play.settings%20(en%2C%204.7.3))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/play.settings.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20play.settings%20(en%2C%204.7.4))

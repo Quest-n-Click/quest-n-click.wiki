@@ -25,8 +25,8 @@ service: pairing, connectors under Biscuit capabilities, a demonstration webhook
 Since 4.1.10 it keeps its state in a store (the 4.1.9 JSON-lines journal, SQLite, or Postgres), and one deployment
 may run several instances and serve several tenants. What a Bridge is, for authors:
 [The Reality Bridge: what it is](EN-Bridge-What-It-Is) and [Signals and the manifest](EN-Bridge-Signals-And-Manifest).
-Why it is built this way: [`docs/dev/THREAT-MODEL.md`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/docs/dev/THREAT-MODEL.md) and
-[`docs/dev/threat-models/constellation.md`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/docs/dev/threat-models/constellation.md).
+Why it is built this way: [`docs/dev/THREAT-MODEL.md`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/docs/dev/THREAT-MODEL.md) and
+[`docs/dev/threat-models/constellation.md`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/docs/dev/threat-models/constellation.md).
 
 <a name="what-you-get"></a>
 
@@ -305,7 +305,7 @@ from the `quest-n-click-bridge` archive, one Postgres, two tenants, every image 
 and unprivileged, the database password and URL as secret files (`BRIDGE_STORE_FILE`), Postgres never published.
 `npm run ops:qualify` (in the engine repository, with Docker) brings it up, kills an instance during proposals, holds a
 stream on another, checks the tenants apart, then backs up, destroys the topology with its database and restores it
-([`ops/qualify/README.md`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/ops/qualify/README.md)). The `distributed` profile stays experimental until a
+([`ops/qualify/README.md`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/ops/qualify/README.md)). The `distributed` profile stays experimental until a
 person's pass behind a real domain (24 to 48 hours) has passed.
 
 <a name="leaderboards"></a>
@@ -407,15 +407,15 @@ and `/healthz` counts moderations accepted and refused.
 
 ## References
 
-- The commands: [`bridge/src/cli.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/bridge/src/cli.ts), [`bridge/src/cli-store.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/bridge/src/cli-store.ts);
-  the routes: [`bridge/src/server.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/bridge/src/server.ts); the limits:
-  [`bridge/src/config.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/bridge/src/config.ts).
+- The commands: [`bridge/src/cli.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/bridge/src/cli.ts), [`bridge/src/cli-store.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/bridge/src/cli-store.ts);
+  the routes: [`bridge/src/server.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/bridge/src/server.ts); the limits:
+  [`bridge/src/config.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/bridge/src/config.ts).
 - [The Bridge's command line](EN-Bridge-CLI) · [Backup and restore](EN-Bridge-Backup-And-Restore) ·
   [Several tenants](EN-Bridge-Multi-Tenant) · [Security](EN-Bridge-Security) ·
   [Troubleshooting](EN-Bridge-Troubleshooting).
-- The design: [ADR 0009](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/docs/dev/adr/0009-reality-store.md); the threat model of several instances:
-  [`docs/dev/threat-models/constellation.md`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/docs/dev/threat-models/constellation.md).
+- The design: [ADR 0009](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/docs/dev/adr/0009-reality-store.md); the threat model of several instances:
+  [`docs/dev/threat-models/constellation.md`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/docs/dev/threat-models/constellation.md).
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/bridge.install-run.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20bridge.install-run%20(en%2C%204.7.3))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/bridge.install-run.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20bridge.install-run%20(en%2C%204.7.4))

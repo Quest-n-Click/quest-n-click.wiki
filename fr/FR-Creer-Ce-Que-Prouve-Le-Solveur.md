@@ -17,11 +17,11 @@ s'arrête.
 
 ## Le solveur fait tourner le vrai moteur
 
-`solve` ([`src/engine/tools/solve/`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/src/engine/tools/solve/search.ts)) explore le jeu depuis « Nouvelle
+`solve` ([`src/engine/tools/solve/`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/src/engine/tools/solve/search.ts)) explore le jeu depuis « Nouvelle
 partie » avec le même `Engine` que le joueur et un présentateur muet (`FakePresenter`). Il n'y a pas de second modèle
 du contenu : ce que le solveur trouve, un joueur peut le faire, et ses chemins se rejouent comme des sessions
 (`npm run replay` dans le dépôt du moteur). Le chemin de `solve()` jusqu'au verdict est décrit dans
-[`src/engine/BOUNDARIES.md`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/src/engine/BOUNDARIES.md), « Inside the solver ». Les commandes et leurs options
+[`src/engine/BOUNDARIES.md`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/src/engine/BOUNDARIES.md), « Inside the solver ». Les commandes et leurs options
 sont dans [Options du solveur](FR-Creer-Options-Du-Solveur) ; la place du solveur parmi vos vérifications est dans
 [Vérifier son jeu](FR-Creer-Verifier-Son-Jeu).
 
@@ -42,12 +42,12 @@ atteignables et affiche `Proof solved: the ending stays reachable from every one
 `solved` obtenu avec `--prove` est une preuve. La phrase du témoin le dit elle-même : « only --prove checks every
 state, every answer of a choice included ».
 
-> **Garantie** · `witness-not-proof` · référencée · exécutée sur `ad7ba55173d7` · portée relue
+> **Garantie** · `witness-not-proof` · référencée · exécutée sur `93f257739f79` · portée relue
 > Un chemin gagnant n'est pas une preuve : sur un jeu dont la dernière porte ne s'ouvre que pour l'un des héros
 > proposés à l'intro, le témoin dit `solved` et `--prove` dit `softlocks`, et seule une preuve résolue dit « stays
 > reachable from every one ».
 
-> **Garantie** · `truncated-never-solved` · référencée · exécutée sur `ad7ba55173d7` · portée relue
+> **Garantie** · `truncated-never-solved` · référencée · exécutée sur `93f257739f79` · portée relue
 > Une preuve (`--prove`) arrêtée par son budget d'états, de temps ou de mémoire répond `truncated`, jamais `solved`.
 
 **Une preuve avec abstractions.** Par défaut, `--prove` replie les états qui ne diffèrent que par ce qui ne peut pas
@@ -85,7 +85,7 @@ lieux de la carte atteints), pas le nombre d'états ni les chemins : c'est juste
 ## Un seul statut
 
 Une exécution du solveur et une preuve par chapitres portent un seul statut, avec son code de sortie et sa phrase
-([`src/engine/tools/status.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/src/engine/tools/status.ts)). `npm run solve` affiche la phrase et sort avec le
+([`src/engine/tools/status.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/src/engine/tools/status.ts)). `npm run solve` affiche la phrase et sort avec le
 code ; `--json` porte `status`, `exit` et `headline` ; l'onglet Check du Studio affiche la phrase ; l'outil MCP
 `solve` rend les trois. Aucun ne formule son propre verdict.
 
@@ -122,8 +122,8 @@ travaille sur un seul lieu.
 ## Comment un état est gardé
 
 Un état, c'est ce que le contenu peut encore distinguer : les flags, objets, props, compteurs, scripts et positions
-vivants (les *dimensions*, [`solve/abstractions.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/src/engine/tools/solve/abstractions.ts)). Depuis la 4.1.13
-([ADR 0015](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/docs/dev/adr/0015-compact-state.md)), la recherche garde chaque état vu comme un indice dans des
+vivants (les *dimensions*, [`solve/abstractions.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/src/engine/tools/solve/abstractions.ts)). Depuis la 4.1.13
+([ADR 0015](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/docs/dev/adr/0015-compact-state.md)), la recherche garde chaque état vu comme un indice dans des
 colonnes plates : son parent, la longueur de son chemin, son dernier pas, son lieu et son sac, chaque chaîne internée
 une seule fois. Sa clé, ce sont ses paires (dimension, valeur) internées et triées : deux états ont la même clé
 exactement quand leurs dimensions sont égales, aucune collision de hachage ne peut donc les fusionner. L'état du
@@ -132,7 +132,7 @@ moteur n'est gardé que tant que le nœud attend d'être développé.
 Sur les instances ouvertes de la matrice de preuve, le tas est ainsi divisé par 16 à 20 (1,6 Ko par état sur o21 au
 lieu de 31,6, mesuré pour la 4.1.13 le 7 octobre 2026, [Benchmarks](FR-Contribuer-Mesures-De-Performance)) ; le temps par état
 est celui du moteur et ne change pas. `--representation=objects` garde le stockage de la 4.1.8 : la référence à
-laquelle les tests différentiels comparent ([`tests/solver-oracle.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tests/solver-oracle.test.ts) : les
+laquelle les tests différentiels comparent ([`tests/solver-oracle.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/tests/solver-oracle.test.ts) : les
 mêmes verdicts, chemins et ensembles atteignables).
 
 <a name="abstractions"></a>
@@ -159,7 +159,7 @@ recherche explicite (`npm run solve -- --audit-abstractions` ; `npm run audit:co
 
 **La dominance** (un état sans plus de progrès qu'un état déjà vu) n'élague que **les témoins**, avec `--dominance`.
 Dans une preuve elle changerait des verdicts sur des jeux générés
-([`tests/dominance.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tests/dominance.test.ts)) : elle y reste donc désactivée et le profil dit pourquoi.
+([`tests/dominance.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/tests/dominance.test.ts)) : elle y reste donc désactivée et le profil dit pourquoi.
 Un témoin qui ne trouve rien avec la dominance est relancé sans elle, donc `unsolved` n'est jamais de son fait.
 
 **La réduction d'ordre partiel** (`--por=sleep|stubborn`) n'a pas de preuve d'équivalence pour les blocages :
@@ -171,7 +171,7 @@ Un témoin qui ne trouve rien avec la dominance est relancé sans elle, donc `un
 
 L'espace d'états d'un jeu d'aventure est le produit de tout ce qui peut varier indépendamment. Le solveur demande
 d'abord au graphe de puzzles ce qui peut encore changer l'issue (`liveness` dans
-[`src/engine/tools/puzzle.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/src/engine/tools/puzzle.ts)) : les lieux, les lieux de la carte, les joueurs, la
+[`src/engine/tools/puzzle.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/src/engine/tools/puzzle.ts)) : les lieux, les lieux de la carte, les joueurs, la
 fin et les objectifs de chapitre sont vivants ; une action est vivante quand un de ses effets atteint quelque chose de
 vivant ; une chose (objet, flag, prop, position d'un personnage, événement) est vivante quand une action vivante la
 lit. Le reste sort de l'état et des actions essayées : un flag que seul son poseur lit (un marqueur « regardé »), une
@@ -228,21 +228,21 @@ Bridge est dans [Garanties du Bridge](FR-Bridge-Garanties#proof).
 
 ## La matrice de preuve
 
-[`docs/dev/PROOF-MATRIX.md`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/docs/dev/PROOF-MATRIX.md) est la classe de jeux sur laquelle le solveur est mesuré
+[`docs/dev/PROOF-MATRIX.md`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/docs/dev/PROOF-MATRIX.md) est la classe de jeux sur laquelle le solveur est mesuré
 depuis la 4.1.13 : douze jeux générés de 20 à 40 lieux et trois personnages jouables, six contraints (des murs entre
 les zones des personnages) et six ouverts, avec objets transférables, puzzles croisés, dialogues, scripts, événements
 et actions destructrices. `npm run prove:matrix` (dépôt du moteur) prouve chacun dans son propre processus sous les
 budgets publiés (10 000 000 états, 10 minutes sur le Mac du mainteneur, 20 sur le runner de la CI, 4 Go de tas) et
 échoue sur un faux verdict. Il tourne chaque nuit, jamais sur une pull request. Une instance qui ne finit pas est
 `unknown`, jamais `proved` : le rapport d'écart de la matrice dit quel budget l'a arrêtée et quelle dimension a
-grossi. [`docs/dev/PROOF-PROFILE.md`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/docs/dev/PROOF-PROFILE.md) donne le profil de chaque instance.
+grossi. [`docs/dev/PROOF-PROFILE.md`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/docs/dev/PROOF-PROFILE.md) donne le profil de chaque instance.
 
 <a name="why"></a>
 
 ## Pourquoi
 
 Un modèle du jeu écrit pour le solveur dériverait du moteur, et une preuve prouverait alors le modèle, pas le jeu
-([ADR 0003](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/docs/dev/adr/0003-solver-runs-the-engine.md)). Faire tourner le vrai moteur garantit que chaque
+([ADR 0003](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/docs/dev/adr/0003-solver-runs-the-engine.md)). Faire tourner le vrai moteur garantit que chaque
 chemin affiché par le solveur est un chemin qu'un joueur peut jouer, et qu'il se rejoue comme une session.
 
 <a name="alternatives"></a>
@@ -269,11 +269,11 @@ pas à une explosion d'états.
 
 ## Décisions et ADR
 
-- [ADR 0003, le solveur fait tourner le vrai moteur](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/docs/dev/adr/0003-solver-runs-the-engine.md)
-- [ADR 0015, l'état compact](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/docs/dev/adr/0015-compact-state.md)
-- [ADR 0014, les objectifs](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/docs/dev/adr/0014-objectives.md) (`--goal=100%`)
+- [ADR 0003, le solveur fait tourner le vrai moteur](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/docs/dev/adr/0003-solver-runs-the-engine.md)
+- [ADR 0015, l'état compact](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/docs/dev/adr/0015-compact-state.md)
+- [ADR 0014, les objectifs](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/docs/dev/adr/0014-objectives.md) (`--goal=100%`)
 - [Benchmarks](FR-Contribuer-Mesures-De-Performance), [Architecture](FR-Contribuer-Architecture#solver)
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.solver-proofs.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.solver-proofs%20(fr%2C%204.7.3))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.solver-proofs.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.solver-proofs%20(fr%2C%204.7.4))

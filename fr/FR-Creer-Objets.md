@@ -110,11 +110,11 @@ validateur refuse un `hintItem` qui n'est pas un objet.
 
 ## Identifiants liés
 
-- `ItemDef` dans [`src/engine/core/types/content.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/src/engine/core/types/content.ts) ; `gain`, `lose`, `used`,
+- `ItemDef` dans [`src/engine/core/types/content.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/src/engine/core/types/content.ts) ; `gain`, `lose`, `used`,
   `transfer` ([commandes](FR-Creer-Commandes-Du-Jeu#world)) ; `{ has }` ([conditions](FR-Creer-Conditions)).
 - `npm run lint` signale un objet jamais gagné (`item-never-gained`) et une fausse piste que rien n'utilise
   (`item-red-herring`) ([vérifier son jeu](FR-Creer-Verifier-Son-Jeu)).
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.items.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.items%20(fr%2C%204.7.3))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.items.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.items%20(fr%2C%204.7.4))

@@ -128,12 +128,12 @@ deploy ends keeps 10 to 16 s of 503. A `/readyz` alert must tolerate that ([Moni
 
 ## Decisions and ADRs
 
-- The lease: [`studio-server/src/server/service-lease.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/server/service-lease.ts) (master plan
-  §4, P8); [ADR 0025](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/docs/dev/adr/0025-studio-server.md).
-- The measures: [`docs/dev/SPIKE-4.2.1-CLEVER.md`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/docs/dev/SPIKE-4.2.1-CLEVER.md) §2,
-  [`docs/dev/QUALIF-4.2.3-REFERENCE.md`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/docs/dev/QUALIF-4.2.3-REFERENCE.md) §5 and §5 bis.
+- The lease: [`studio-server/src/server/service-lease.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/studio-server/src/server/service-lease.ts) (master plan
+  §4, P8); [ADR 0025](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/docs/dev/adr/0025-studio-server.md).
+- The measures: [`docs/dev/SPIKE-4.2.1-CLEVER.md`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/docs/dev/SPIKE-4.2.1-CLEVER.md) §2,
+  [`docs/dev/QUALIF-4.2.3-REFERENCE.md`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/docs/dev/QUALIF-4.2.3-REFERENCE.md) §5 and §5 bis.
 - A 503 seen by a member: [Troubleshooting](EN-Clever-Troubleshooting#deploy-503).
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/clever.redeploys.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20clever.redeploys%20(en%2C%204.7.3))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/clever.redeploys.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20clever.redeploys%20(en%2C%204.7.4))

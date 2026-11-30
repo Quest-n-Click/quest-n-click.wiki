@@ -106,13 +106,13 @@ onEnter: [{ if: 'bell_rang_once', then: [{ say: ['butler', 'You rang?'] }] }],
 
 ## Decisions and ADRs
 
-- [ADR 0002, content is data](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/docs/dev/adr/0002-declarative-content.md): listeners and flags are data the tools
+- [ADR 0002, content is data](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/docs/dev/adr/0002-declarative-content.md): listeners and flags are data the tools
   read.
-- [ADR 0003, the solver runs the real engine](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/docs/dev/adr/0003-solver-runs-the-engine.md): every flag is part
+- [ADR 0003, the solver runs the real engine](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/docs/dev/adr/0003-solver-runs-the-engine.md): every flag is part
   of the state it explores.
 - References: [commands, logic](EN-Create-Game-Commands#logic), [conditions](EN-Create-Conditions),
   [scripts and events](EN-Create-Scripts-Events), the generated [DSL reference](EN-Create-DSL-Reference).
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.flags-variables-events.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.flags-variables-events%20(en%2C%204.7.3))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.flags-variables-events.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.flags-variables-events%20(en%2C%204.7.4))

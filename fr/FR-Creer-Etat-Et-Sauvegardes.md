@@ -17,8 +17,8 @@ suivante, et ce qui se passe quand un jeu installé se met à jour.
 ## Ce que contient une sauvegarde, et ce qu’elle ne contient pas
 
 Une sauvegarde est **l’état de la partie en cours** (`GameState`,
-[src/engine/core/types/state.ts](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/src/engine/core/types/state.ts)), dans une enveloppe qui nomme le jeu, son
-`saveVersion`, l’heure et le monde (`SaveEnvelopeV4`, [src/engine/core/save.ts](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/src/engine/core/save.ts)).
+[src/engine/core/types/state.ts](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/src/engine/core/types/state.ts)), dans une enveloppe qui nomme le jeu, son
+`saveVersion`, l’heure et le monde (`SaveEnvelopeV4`, [src/engine/core/save.ts](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/src/engine/core/save.ts)).
 
 **Persistant : dans la sauvegarde.**
 
@@ -67,13 +67,13 @@ choisir un drapeau, une variable ou un événement : [Drapeaux, variables et év
 ## Ce qui est garanti
 
 **Où vivent les sauvegardes.** L’autosauvegarde et les emplacements manuels vivent dans IndexedDB
-([src/engine/dom/save-store.ts](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/src/engine/dom/save-store.ts)). Les écritures passent une par une, et chaque
+([src/engine/dom/save-store.ts](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/src/engine/dom/save-store.ts)). Les écritures passent une par une, et chaque
 écriture validée est **relue et comparée** avant que la sauvegarde compte comme faite
-([ADR 0005](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/docs/dev/adr/0005-indexeddb-read-back.md)). Un navigateur sans IndexedDB (fenêtre privée, profil
-verrouillé) reçoit le stockage localStorage ([src/engine/dom/storage.ts](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/src/engine/dom/storage.ts)), annoncé une
+([ADR 0005](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/docs/dev/adr/0005-indexeddb-read-back.md)). Un navigateur sans IndexedDB (fenêtre privée, profil
+verrouillé) reçoit le stockage localStorage ([src/engine/dom/storage.ts](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/src/engine/dom/storage.ts)), annoncé une
 fois.
 
-> **Garantie** · `save-read-back` · référencée · exécutée sur `ad7ba55173d7` · portée relue
+> **Garantie** · `save-read-back` · référencée · exécutée sur `93f257739f79` · portée relue
 > L’autosauvegarde est écrite dans IndexedDB sans erreur, et retrouvée, identique, après la réouverture de la base.
 
 Chaque écriture est relue et vérifiée avant de compter (`whenIdle()` rejette quand la copie ne correspond pas).
@@ -89,7 +89,7 @@ sauvegarde est toujours là, et la page continue de la montrer). L’application
 
 Chaque cas affiche `ui.saveFailed` (valeur anglaise par défaut « Save failed »).
 
-> **Garantie** · `save-refused-write-reported` · référencée · exécutée sur `ad7ba55173d7` · portée relue
+> **Garantie** · `save-refused-write-reported` · référencée · exécutée sur `93f257739f79` · portée relue
 > Une écriture refusée par le navigateur (quota plein) fait rejeter `whenIdle()` et elle est signalée ; l’état reste
 > en mémoire.
 
@@ -105,11 +105,11 @@ emplacement, un fichier importé), `parseSave` la confronte au jeu :
   d’étape a disparu, le lieu disparu d’un personnage mobile, qui revient alors dans son lieu d’origine). Le joueur voit
   `ui.saveAdjusted` (« Save adjusted for this version ») avec la liste, et Continuer marche toujours.
 
-> **Garantie** · `save-refused-untouched` · référencée · exécutée sur `ad7ba55173d7` · portée relue
+> **Garantie** · `save-refused-untouched` · référencée · exécutée sur `93f257739f79` · portée relue
 > La sauvegarde d’un autre jeu, une forme corrompue ou un lieu courant absent est refusée sans rien changer à la partie
 > en cours.
 
-> **Garantie** · `save-stale-pruned` · référencée · exécutée sur `ad7ba55173d7` · portée relue
+> **Garantie** · `save-stale-pruned` · référencée · exécutée sur `93f257739f79` · portée relue
 > Les références périmées dont la reprise n’a pas besoin sont élaguées, et le joueur est prévenu une fois.
 
 **D’une version du moteur à l’autre.** Une sauvegarde écrite par n’importe quelle release des lignées 3.x ou 4.x se
@@ -244,7 +244,7 @@ migrations: [
 ```
 
 Une étape va de `from` à `from + 1` ; les clés sont les anciens ids, les valeurs les nouveaux. Le type `Migration`
-complet ([src/engine/core/types/game.ts](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/src/engine/core/types/game.ts)) :
+complet ([src/engine/core/types/game.ts](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/src/engine/core/types/game.ts)) :
 
 | Champ | Ce qu’il convertit |
 |---|---|
@@ -261,11 +261,11 @@ complet ([src/engine/core/types/game.ts](https://github.com/Quest-n-Click/quest-
 | `renameCharacter` | Les personnages mobiles dans `where`. |
 
 La chaîne s’applique dans l’ordre, sur une copie, jusqu’à ce que la sauvegarde atteigne `saveVersion`
-([src/engine/core/migrate.ts](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/src/engine/core/migrate.ts)). Le validateur refuse deux étapes depuis la même
+([src/engine/core/migrate.ts](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/src/engine/core/migrate.ts)). Le validateur refuse deux étapes depuis la même
 version, un `from` qui n’est pas inférieur à `saveVersion`, et une cible renommée qui n’existe pas ; il avertit quand une
 version n’a pas d’étape (`no migration from version <n>: those saves start a new game`).
 
-> **Garantie** · `migration-newer-save-refused` · référencée · exécutée sur `ad7ba55173d7` · portée relue
+> **Garantie** · `migration-newer-save-refused` · référencée · exécutée sur `93f257739f79` · portée relue
 > Une sauvegarde plus ancienne est migrée par les étapes du jeu ; une sauvegarde plus récente que le jeu est refusée,
 > jamais lue à moitié.
 
@@ -285,14 +285,14 @@ rencontre votre nouveau contenu.
 1. **La mise à jour attend une sauvegarde vérifiée.** La page affiche `ui.updateAvailable` (« A new version is
    ready. ») avec un bouton `ui.updateNow` (« Save and update »). Au tap, une partie en cours est d’abord sauvegardée,
    et la nouvelle version n’est activée qu’une fois l’écriture confirmée par le stockage (`offerUpdate` dans
-   [src/engine/dom/update.ts](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/src/engine/dom/update.ts)). Si l’écriture est refusée, la mise à jour n’a pas lieu,
+   [src/engine/dom/update.ts](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/src/engine/dom/update.ts)). Si l’écriture est refusée, la mise à jour n’a pas lieu,
    `ui.saveFailed` s’affiche, et le bouton peut être touché de nouveau. Sur l’écran titre, il n’y a pas d’état vivant :
    l’autosauvegarde déjà enregistrée est la progression.
 2. **La nouvelle version lit l’ancienne sauvegarde** avec vos `migrations`, comme plus haut : migrée, ajustée avec un
    avertissement, ou refusée (et alors une nouvelle partie).
 3. **Tant que le joueur ne touche pas le bouton**, la page ouverte garde la version qu’elle a chargée, hors ligne
    compris. Le nouveau service worker attend (`registerType: 'prompt'`, `skipWaiting: false` dans
-   [vite.config.ts](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/vite.config.ts)) ; un navigateur ne passe de lui-même à la nouvelle version qu’une fois tous
+   [vite.config.ts](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/vite.config.ts)) ; un navigateur ne passe de lui-même à la nouvelle version qu’une fois tous
    les onglets du jeu fermés, et c’est alors l’autosauvegarde écrite après chaque action qui fait foi.
 
 > **Limite** · `update-needs-migrations`
@@ -303,14 +303,14 @@ rencontre votre nouveau contenu.
 Sur un Studio hébergé, les aperçus de toutes les révisions partagent la même origine : une sauvegarde faite dans une
 révision peut être reprise dans une autre. Une version d’aperçu demande d’abord quand le contenu diffère (Resume here,
 Restart, Stay in revision N) ; les versions destinées aux joueurs ne demandent jamais. C’est
-l’[ADR 0026](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/docs/dev/adr/0026-saves-across-revisions.md) ; voir
+l’[ADR 0026](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/docs/dev/adr/0026-saves-across-revisions.md) ; voir
 [Aperçu, application, annulation](FR-Studio-Apercu-Application-Annulation).
 
 <a name="why"></a>
 
 ## Pourquoi ça marche ainsi
 
-- **Relire avant de compter** ([ADR 0005](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/docs/dev/adr/0005-indexeddb-read-back.md)). Les navigateurs perdent
+- **Relire avant de compter** ([ADR 0005](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/docs/dev/adr/0005-indexeddb-read-back.md)). Les navigateurs perdent
   des écritures : quota plein, fenêtre privée, onglet tué pendant une écriture, stockage évincé. Une sauvegarde que le
   joueur croit présente et qui ne l’est pas est le pire bug d’un long jeu. Le prix : une lecture de plus par
   sauvegarde, et un stockage asynchrone partout.
@@ -329,13 +329,13 @@ l’[ADR 0026](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78
 
 ## Références
 
-- [src/engine/core/save.ts](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/src/engine/core/save.ts), [src/engine/core/migrate.ts](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/src/engine/core/migrate.ts),
-  [src/engine/dom/save-store.ts](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/src/engine/dom/save-store.ts), [src/engine/dom/update.ts](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/src/engine/dom/update.ts).
-- ADR : [0005](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/docs/dev/adr/0005-indexeddb-read-back.md) (relecture),
-  [0026](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/docs/dev/adr/0026-saves-across-revisions.md) (sauvegardes d’une révision du Studio à l’autre).
+- [src/engine/core/save.ts](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/src/engine/core/save.ts), [src/engine/core/migrate.ts](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/src/engine/core/migrate.ts),
+  [src/engine/dom/save-store.ts](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/src/engine/dom/save-store.ts), [src/engine/dom/update.ts](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/src/engine/dom/update.ts).
+- ADR : [0005](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/docs/dev/adr/0005-indexeddb-read-back.md) (relecture),
+  [0026](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/docs/dev/adr/0026-saves-across-revisions.md) (sauvegardes d’une révision du Studio à l’autre).
 - Le format du fichier de sauvegarde, champ par champ : [Formats de fichiers](FR-Moteur-Formats-De-Fichiers).
 - Ce que le projet promet d’une version à l’autre : [Stabilité et support](FR-Demarrer-Stabilite).
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.state-saves.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.state-saves%20(fr%2C%204.7.3))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.state-saves.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.state-saves%20(fr%2C%204.7.4))

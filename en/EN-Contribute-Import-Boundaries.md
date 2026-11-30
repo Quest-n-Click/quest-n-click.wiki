@@ -3,8 +3,8 @@
 > [Français](FR-Contribuer-Frontieres-D-Import) · Reference · Published, partly reviewed by a person · Applies from: 4.1.14
 
 What each folder of `src/engine/` may import, where each responsibility of the engine, the player and the solver
-lives, and what is public. The source is [`src/engine/BOUNDARIES.md`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/src/engine/BOUNDARIES.md);
-[`tests/boundaries.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tests/boundaries.test.ts) checks the rules on every run of the unit suite.
+lives, and what is public. The source is [`src/engine/BOUNDARIES.md`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/src/engine/BOUNDARIES.md);
+[`tests/boundaries.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/tests/boundaries.test.ts) checks the rules on every run of the unit suite.
 
 <details><summary>Audience, context, and the statuses of what this page rests on</summary>
 
@@ -34,7 +34,7 @@ Outside `src/engine/`, the test also holds two rules of 4.1.1: **the engine neve
 and the server stay out of every game), and **the Bridge reaches neither the Studio, the tools, nor a game**: only the
 protocol it shares with the player.
 
-> **Guarantee** · `core-imports-no-dom` · referenced · executed on `ad7ba55173d7` · scope reviewed
+> **Guarantee** · `core-imports-no-dom` · referenced · executed on `93f257739f79` · scope reviewed
 > The core imports none of the engine's other layers: no DOM layer (`dom/`), no tools, no dev code, no minigames, no
 > `ending/`, no Studio. A static import that breaks this fails the unit suite. The check reads the import statements of
 > the files; it cannot see a module reached through a global or an `eval`.
@@ -178,4 +178,4 @@ the tools' code. They may move between minor versions.
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/contribute.boundaries.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.boundaries%20(en%2C%204.7.3))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/contribute.boundaries.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.boundaries%20(en%2C%204.7.4))

@@ -3,7 +3,7 @@
 > [Français](FR-Contribuer-Code-De-Conduite) · Reference · Published, partly reviewed by a person · Applies from: 4.2.5
 
 The rule everyone follows in the project's spaces: issues, pull requests, discussions, reviews. The repository's
-[`CODE_OF_CONDUCT.md`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/CODE_OF_CONDUCT.md) is the English text; this page is its reference in both languages.
+[`CODE_OF_CONDUCT.md`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/CODE_OF_CONDUCT.md) is the English text; this page is its reference in both languages.
 
 <details><summary>Audience, context, and the statuses of what this page rests on</summary>
 
@@ -63,4 +63,4 @@ written for a project this size.
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/contribute.code-of-conduct.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.code-of-conduct%20(en%2C%204.7.3))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/contribute.code-of-conduct.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.code-of-conduct%20(en%2C%204.7.4))

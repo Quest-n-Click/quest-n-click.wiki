@@ -152,10 +152,10 @@ game, a second model of the content or a real-time loop is left out rather than 
 ## Decisions and ADRs
 
 - D10 (no Phaser, no general physics engine), D18 (the 4.1.x programme), D38 (what 4.2.0 promises), D50 (Clever Cloud
-  only for the hosted Studio's documentation): [`docs/dev/DECISIONS.md`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/docs/dev/DECISIONS.md).
-- [ADR 0012](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/docs/dev/adr/0012-canvas-backend.md): Canvas 2D stays the complete backend.
+  only for the hosted Studio's documentation): [`docs/dev/DECISIONS.md`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/docs/dev/DECISIONS.md).
+- [ADR 0012](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/docs/dev/adr/0012-canvas-backend.md): Canvas 2D stays the complete backend.
 - [Stability and support](EN-Start-Stability): what is promised, surface by surface.
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/index.not-supported.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20index.not-supported%20(en%2C%204.7.3))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/index.not-supported.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20index.not-supported%20(en%2C%204.7.4))

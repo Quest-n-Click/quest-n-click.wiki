@@ -91,9 +91,9 @@ None.
 
 ## References
 
-- [`src/studio/music.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/src/studio/music.ts) (through the game's director, `src/engine/dom/director.ts`).
+- [`src/studio/music.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/src/studio/music.ts) (through the game's director, `src/engine/dom/director.ts`).
 - [Music in stems](EN-Create-Music#tools), [Audio toolchain](EN-Install-Audio-Toolchain).
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/studio.music.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.music%20(en%2C%204.7.3))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/studio.music.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.music%20(en%2C%204.7.4))

@@ -29,7 +29,7 @@ ou deux révisions, ou bien un refus qui laisse la tête telle qu'elle était.
 ## Contexte et versions
 
 Un Studio hébergé avec son worker, depuis la 4.2.3 ; le renommage de l'ancien nom depuis la 4.3.0 (D47). Le code est
-[`studio-server/src/server/engine-upgrade.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/server/engine-upgrade.ts). Un Studio local n'a
+[`studio-server/src/server/engine-upgrade.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/studio-server/src/server/engine-upgrade.ts). Un Studio local n'a
 pas cette route : lancez `quest-n-click migrate` dans le projet (voir [Mettre à jour](FR-Installer-Mise-A-Jour)).
 
 Dans la ligne 4.2.x, le format du contenu est gelé (D40) : la migration du schéma vise un jeu fait sur une 4.1.x.
@@ -125,7 +125,7 @@ l'historique antérieur de l'owner reste accessible ; une sauvegarde faite avant
 refuse, dépasse son délai ou ne laisse aucun résultat pendant que la garde l'interroge ne compte jamais comme un jeu
 qui ne se charge pas : l'écriture échoue (503) et la suivante redemande.
 
-> **Garantie** · `engine-upgrade-judged-first` · référencée · exécutée sur `ad7ba55173d7` · portée relue
+> **Garantie** · `engine-upgrade-judged-first` · référencée · exécutée sur `93f257739f79` · portée relue
 > Un jeu que la migration casserait est refusé avant que rien ne soit écrit, et la tête reste intacte.
 
 > **Limite** · `engine-upgrade-scope`
@@ -175,8 +175,8 @@ pour l'ancien nom, chaque source TypeScript qui importait `web-scumm/…` (à pa
 ## Références
 
 - [Mettre à jour](FR-Installer-Mise-A-Jour), [Notes de mise à jour : 4.3](FR-Installer-Notes-Mise-A-Jour-4-3).
-- [`tests/studio-engine-upgrade.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tests/studio-engine-upgrade.test.ts).
+- [`tests/studio-engine-upgrade.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/tests/studio-engine-upgrade.test.ts).
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/team.upgrade-engine.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20team.upgrade-engine%20(fr%2C%204.7.3))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/team.upgrade-engine.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20team.upgrade-engine%20(fr%2C%204.7.4))

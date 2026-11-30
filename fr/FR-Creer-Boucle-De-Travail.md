@@ -111,7 +111,7 @@ dossier du projet créé, ou le clone du dépôt du moteur). `npm run dev` et `n
 Dans un projet créé il n'y a qu'un jeu, `game/`, rien à choisir.
 
 Le dépôt du moteur peut contenir plusieurs jeux, chacun dans `games/<id>/`. Le jeu courant est, dans cet ordre
-([`tools/game.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tools/game.ts)) :
+([`tools/game.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/tools/game.ts)) :
 
 1. la variable d'environnement `GAME` (`GAME=demo npm run dev`) ;
 2. sinon le jeu vers lequel pointe `.cache/game` (posé par `npm run game` ou `npm run new-game`) ;
@@ -204,9 +204,9 @@ fichiers pour revenir en arrière. `public/assets/` se reconstruit avec `npm run
 
 - [Organisation d'un projet créé et du dépôt du moteur](FR-Creer-Organisation-Projet)
 - [Vérifier son jeu](FR-Creer-Verifier-Son-Jeu), [le Studio local](FR-Studio-Presentation)
-- [`tools/game.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tools/game.ts), [`cli/quest-n-click.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/cli/quest-n-click.mjs),
-  [`src/engine/dev/index.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/src/engine/dev/index.ts)
+- [`tools/game.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/tools/game.ts), [`cli/quest-n-click.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/cli/quest-n-click.mjs),
+  [`src/engine/dev/index.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/src/engine/dev/index.ts)
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.working-loop.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.working-loop%20(fr%2C%204.7.3))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.working-loop.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.working-loop%20(fr%2C%204.7.4))

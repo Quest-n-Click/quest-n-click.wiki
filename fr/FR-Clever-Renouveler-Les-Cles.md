@@ -88,7 +88,7 @@ chaque session par le fournisseur (sous 5 min) ne peut plus ouvrir son jeton de 
 fin : le membre voit « the session can no longer be checked: log in again » (401) et se reconnecte. Les jetons Bearer
 de la CLI et du MCP ne sont pas scellés par cette clé et ne sont pas touchés.
 
-> **Garantie** · `unreadable-session-ends` · référencée · exécutée sur `ad7ba55173d7` · portée relue
+> **Garantie** · `unreadable-session-ends` · référencée · exécutée sur `93f257739f79` · portée relue
 > Une session dont le jeton de rafraîchissement scellé ne s’ouvre plus (sa clé a quitté le trousseau) prend fin à sa
 > vérification suivante, avec un 401, plutôt que de vivre sans vérification jusqu’à sa durée absolue.
 
@@ -213,17 +213,17 @@ clé de session retirée du trousseau ne peut pas être rendue aux sessions qu�
 
 ## Références
 
-- Le trousseau : [`studio-server/src/server/auth/store.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/server/auth/store.ts) (`Sealer`) ;
-  les vérifications : [`studio-server/src/server/auth/gate.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/server/auth/gate.ts) ; les
-  erreurs de rafraîchissement : [`studio-server/src/server/auth/oidc.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/server/auth/oidc.ts) ;
-  les clés des jobs : [`studio-server/src/worker/job.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/worker/job.ts) ; la signature des
-  builds : [`studio-server/src/server/builds.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/studio-server/src/server/builds.ts).
+- Le trousseau : [`studio-server/src/server/auth/store.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/studio-server/src/server/auth/store.ts) (`Sealer`) ;
+  les vérifications : [`studio-server/src/server/auth/gate.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/studio-server/src/server/auth/gate.ts) ; les
+  erreurs de rafraîchissement : [`studio-server/src/server/auth/oidc.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/studio-server/src/server/auth/oidc.ts) ;
+  les clés des jobs : [`studio-server/src/worker/job.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/studio-server/src/worker/job.ts) ; la signature des
+  builds : [`studio-server/src/server/builds.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/studio-server/src/server/builds.ts).
 - [`STUDIO_SESSION_KEY`](FR-Reference-Variables-D-Environnement#studio-session-key),
   [`STUDIO_WORKER_KEY`](FR-Reference-Variables-D-Environnement#studio-worker-key),
   [`STUDIO_GIT_KEY`](FR-Reference-Variables-D-Environnement#studio-git-key),
   [`STUDIO_METRICS_TOKEN`](FR-Reference-Variables-D-Environnement#studio-metrics-token).
-- Le test derrière la garantie : [`tests/studio-auth.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/ad7ba55173d78b64eca2c416bf4ec3a0b48e71be/tests/studio-auth.test.ts).
+- Le test derrière la garantie : [`tests/studio-auth.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/tests/studio-auth.test.ts).
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/clever.key-rotation.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20clever.key-rotation%20(fr%2C%204.7.3))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/clever.key-rotation.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20clever.key-rotation%20(fr%2C%204.7.4))
