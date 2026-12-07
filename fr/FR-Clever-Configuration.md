@@ -128,7 +128,7 @@ Sur votre machine, dans le dépôt du moteur où les deux applications sont lié
    clever env set --alias my-game-studio STUDIO_CONFIG_JSON "$(node -p 'JSON.stringify(JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")))' ~/secrets/my-game/studio.config.json)"
    ```
 
-   Le [`ops/studio/studio.config.example.json`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/ops/studio/studio.config.example.json) du dépôt est le même
+   Le [`ops/studio/studio.config.example.json`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/ops/studio/studio.config.example.json) du dépôt est le même
    exemple. La configuration ne contient aucun secret.
 
 <!-- step: worker-vars -->
@@ -270,13 +270,13 @@ qui compte pour les limites de débit par adresse.
 
 ## Références
 
-- Le chargeur : [`studio-server/src/server/config.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/studio-server/src/server/config.ts) ; l’exemple :
-  [`ops/studio/studio.config.example.json`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/ops/studio/studio.config.example.json) ; les commandes :
-  [`studio-server/src/server/main.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/studio-server/src/server/main.ts).
+- Le chargeur : [`studio-server/src/server/config.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/studio-server/src/server/config.ts) ; l’exemple :
+  [`ops/studio/studio.config.example.json`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/ops/studio/studio.config.example.json) ; les commandes :
+  [`studio-server/src/server/main.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/studio-server/src/server/main.ts).
 - [Variables d’environnement](FR-Reference-Variables-D-Environnement#studio-config-json) ;
-  [ADR 0027](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/docs/dev/adr/0027-studio-oidc-sessions-tokens.md) (les secrets en variables sur Clever).
+  [ADR 0027](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/docs/dev/adr/0027-studio-oidc-sessions-tokens.md) (les secrets en variables sur Clever).
 - Ensuite : [Premier déploiement](FR-Clever-Premier-Deploiement).
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/clever.configuration.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20clever.configuration%20(fr%2C%204.7.4))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/clever.configuration.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20clever.configuration%20(fr%2C%204.8.0))

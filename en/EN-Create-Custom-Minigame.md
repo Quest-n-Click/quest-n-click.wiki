@@ -31,7 +31,7 @@ The public module `@quest-n-click/engine/minigames` gives what a plugin needs:
 | `MINIGAME_CSS` | their shared style |
 
 The full signatures are in the [Public API](EN-Engine-Public-API#minigames) and in
-[`src/engine/minigames/types.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/src/engine/minigames/types.ts).
+[`src/engine/minigames/types.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/src/engine/minigames/types.ts).
 
 <a name="what-you-get"></a>
 
@@ -178,6 +178,41 @@ On your machine, in the created project's folder (`npx quest-n-click …`) or in
 > player and may be absent under another host. Use it rather than `Math.random` when a layout or a timing should
 > replay the same.
 
+<a name="flags"></a>
+
+
+## Flags in and out: a minigame that reads and writes the story
+
+> *Applies from 4.8.0 · feature since 4.8.0*
+
+A minigame can start from the story's state and leave choices in it: an avatar builder that starts from the face
+already chosen and stores the new one, a deck that shows only the cards the player earned. The command names the
+flags, in two lists:
+
+```ts
+{ minigame: 'avatar',
+  reads: ['heros'],
+  writes: ['avatar_face', 'avatar_hair', 'avatar_glasses'],
+  then: ['There. That is me.'] }
+```
+
+- **In.** `ctx.flags` holds the current values of the flags of `reads` and of `writes` (a copy: changing it changes
+  nothing). An unset flag is absent from it, so give a default in the minigame (`ctx.flags?.avatar_face ?? '01'`).
+- **Out.** `run(ctx)` resolves with `{ flags: { avatar_face: '03', avatar_glasses: 'none' } }`, after a win or after a
+  skip: the minigame decides what a skip leaves (the values shown, the ones it started from, or nothing). The engine
+  sets only the flags listed in `writes`, each a string, a finite number or a boolean; anything else (an object, `NaN`,
+  a flag not listed, `minigame.<id>`) is left out. Then its result goes to `minigame.<id>` and `then` runs.
+- **Recorded.** The values set are recorded in the session next to the result and fed back on a replay, which never
+  plays the minigame again (and keeps them to `writes` the same way).
+- **Checked.** `validate` refuses a list that is not flag ids, a flag named twice in one list, and `writes` naming the
+  minigame's own `minigame.<id>`. A flag of `writes` counts as set (no "read but never set" for the rule that reads
+  it), a flag of either list as read; the puzzle graph shows the minigame producing its written flags.
+
+> **Limit** · `custom-minigame-flags-headless`
+> The solver, `npx quest-n-click solve` and a headless run do not play the minigame, so its written flags keep the
+> values they had. Give every written flag its default before the command (`start.flags`, or a `set` before it) so
+> the story the solver explores is one a player who skipped could get.
+
 <a name="expected-result"></a>
 
 ## Expected result, and how to check it
@@ -218,13 +253,13 @@ story reads it.
 
 ## References
 
-- [`src/engine/minigames/types.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/src/engine/minigames/types.ts): the contract; the built-in minigames beside
+- [`src/engine/minigames/types.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/src/engine/minigames/types.ts): the contract; the built-in minigames beside
   it are working examples (`src/engine/minigames/util.ts` holds their helpers, not part of the public API).
-- [`src/engine/dom/presenter.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/src/engine/dom/presenter.ts): how the player runs a minigame and reads its
+- [`src/engine/dom/presenter.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/src/engine/dom/presenter.ts): how the player runs a minigame and reads its
   result.
 - [Built-in minigames](EN-Create-Minigames), [Public API](EN-Engine-Public-API#minigames),
   [Custom code](EN-Create-Custom-Code) for custom commands.
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.custom-minigame.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.custom-minigame%20(en%2C%204.7.4))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.custom-minigame.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.custom-minigame%20(en%2C%204.8.0))

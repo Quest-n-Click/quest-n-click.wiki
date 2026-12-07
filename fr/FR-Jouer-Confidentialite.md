@@ -149,10 +149,10 @@ rotation choisie par l’opérateur ; ils ne contiennent aucun contenu à efface
 - [Le Bridge Reality : ce que c’est](FR-Bridge-Presentation), [Garanties](FR-Bridge-Garanties),
   [Installer et faire tourner le Bridge](FR-Bridge-Installer-Et-Lancer#retention).
 - [Sauvegardes](FR-Jouer-Sauvegardes), [Speedrun pour les joueurs](FR-Jouer-Speedrun).
-- Le code : [`bridge/src/server.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/bridge/src/server.ts) (les routes d’administration),
-  [`bridge/src/cli-store.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/bridge/src/cli-store.ts) (`compact`, `tenant`),
-  [`src/engine/dom/reality-ui.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/src/engine/dom/reality-ui.ts) (le lien sur l’appareil).
+- Le code : [`bridge/src/server.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/bridge/src/server.ts) (les routes d’administration),
+  [`bridge/src/cli-store.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/bridge/src/cli-store.ts) (`compact`, `tenant`),
+  [`src/engine/dom/reality-ui.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/src/engine/dom/reality-ui.ts) (le lien sur l’appareil).
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/play.privacy.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20play.privacy%20(fr%2C%204.7.4))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/play.privacy.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20play.privacy%20(fr%2C%204.8.0))

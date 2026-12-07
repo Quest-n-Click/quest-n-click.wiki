@@ -67,9 +67,9 @@ rows, the update banner) that a game does not translate are shown in English. Au
 
 - [Settings](EN-Play-Settings#language), [Player troubleshooting](EN-Play-Troubleshooting#no-sound).
 - For authors: [Translations](EN-Create-Translations), [Voices](EN-Create-Voices).
-- The code: [`src/engine/boot.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/src/engine/boot.ts) (`pickLanguage`, the voices of the chosen language),
-  [`src/engine/core/voice-key.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/src/engine/core/voice-key.ts).
+- The code: [`src/engine/boot.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/src/engine/boot.ts) (`pickLanguage`, the voices of the chosen language),
+  [`src/engine/core/voice-key.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/src/engine/core/voice-key.ts).
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/play.languages.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20play.languages%20(en%2C%204.7.4))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/play.languages.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20play.languages%20(en%2C%204.8.0))

@@ -30,10 +30,12 @@ map: {
 |---|---|
 | `start` | La région montrée à l'ouverture de la carte. |
 | `regions.<id>` | `name`, `image` (l'image de la carte), `parent` (la région d'où elle s'ouvre : la France depuis le Monde), `frame: [x, y, w, h]` (sa zone sur l'image du parent, en % : tracée en contour une fois la région ouverte). |
-| `places.<id>` | `name`, `room` (la salle qu'il ouvre), `region`, `pos: [x, y]` (en % de l'image de la région), `portrait`, `vehicle`, `news`, `joins`. |
+| `places.<id>` | `name`, `room` (la salle qu'il ouvre), `region`, `pos: [x, y]` (en % de l'image de la région), `portrait`, `vehicle`, `news`, `newsAt`, `joins`. |
 | `music` | La musique de la carte. |
 | `vehicles` | `{ car, plane, pin, news, dot }` : des images qui remplacent, sur la carte, les icônes de l'habillage (`dot` : le jeton de `pins: 'dots'`). |
 | `pins` | `'faces'` (par défaut), `'hidden'` ou `'dots'` : comment les lieux sont marqués sur la carte ([plus bas](#bare-pins)). |
+| `joined` | `'row'` (par défaut) ou `'bubble'` : comment les lieux qui rejoignent une épingle sont montrés ([plus bas](#bubble)). |
+| `newsAt` | `[dx, dy]` : où se place le « ! » de chaque lieu, par rapport à sa `pos`, en % de la carte ; le `newsAt` d'un lieu l'emporte ([plus bas](#news-at)). |
 
 Le validateur veut que la région de départ, la salle et la région de chaque lieu, et le parent de chaque région
 existent.
@@ -87,6 +89,35 @@ places: {
 
 Le validateur veut que le lieu de l'épingle existe, dans la même région, et qu'il n'en rejoigne pas lui-même un autre
 (et refuse un lieu qui se rejoint lui-même). Une épingle qui n'a qu'un lieu s'affiche comme avant.
+
+<a name="bubble"></a>
+
+
+## Une bulle de choix pour une épingle chargée
+
+> *S'applique depuis la 4.8.0 · fonction apparue en 4.8.0*
+
+Chaque lieu qui rejoint une épingle y ajoute un visage : une ville de trois ou quatre lieux fait une épingle large qui
+couvre ses voisines, pire encore sur un téléphone. `joined: 'bubble'` garde chaque épingle à la taille d'un visage.
+Une épingle qui a deux lieux ouverts ou plus montre un seul visage (le `portrait` du lieu de l'épingle quand il est
+ouvert et en a un, sinon celui du premier lieu ouvert) et un petit badge avec le nombre de lieux ; son « ! » s'affiche
+quand l'un d'eux a une nouveauté, et elle est « ici » quand le héros est dans l'un d'eux. Un tap ouvre une bulle à
+côté de l'épingle, au-dessus ou en dessous quand la place manque, toujours dans la carte : une ligne par lieu ouvert,
+avec son portrait (ou l'icône d'épingle), son nom et son « ! », le lieu actuel marqué. Chaque ligne est un bouton d'au
+moins 44 px de haut et y emmène comme un visage (le même trajet, aucun voyage à l'intérieur de la ville). Un tap hors
+de la bulle, un second tap sur l'épingle, Échap ou le bouton retour de la carte la ferme ; le focus clavier va sur sa
+première ligne, les flèches passent d'une ligne à l'autre, et Échap rend le focus à l'épingle. Les lecteurs d'écran
+entendent l'épingle comme la ville et son nombre (`Nantes (4)`), chaque ligne comme son lieu.
+
+Une épingle qui n'a qu'un lieu ouvert est une épingle ordinaire : une ville ne montre son badge qu'une fois un deuxième
+lieu débloqué. La liste « Où aller ? » est la même. Avec `pins: 'dots'`, l'épingle est un seul jeton avec le badge (ou
+le héros qui s'y tient) ; avec `pins: 'hidden'`, c'est une seule zone transparente sans badge, puisque le dessin montre
+le lieu, et la même bulle. Par défaut, `joined: 'row'` garde les visages côte à côte. Le validateur refuse une autre
+valeur. Pure présentation : les règles, les sauvegardes et le solveur ne la voient pas.
+
+```ts
+map: { start: 'france', joined: 'bubble', regions: { … }, places: { … } },
+```
 
 <a name="regions"></a>
 
@@ -149,6 +180,32 @@ map: { start: 'leon', pins: 'dots', regions: { leon: { name: 'Le Léon', image: 
 
 Le validateur refuse toute autre valeur que `faces`, `hidden` et `dots`.
 
+<a name="news-at"></a>
+
+
+## Où se place le « ! »
+
+> *S'applique depuis la 4.8.0 · fonction apparue en 4.8.0*
+
+Par défaut, le marqueur de nouveauté a une place fixe sur son épingle : en haut à droite d'un visage, bien au-dessus
+d'un jeton. Sur une carte chargée, il peut flotter loin de son lieu, ou entre deux lieux proches. `newsAt: [dx, dy]` le
+place : son centre à la `pos` du lieu plus `dx` et `dy`, en % de la largeur et de la hauteur de la carte, les unités
+de `pos`. Le point de départ est la `pos` du lieu quel que soit le style d'épingle (la pointe de l'aiguille avec
+`faces`, le milieu du repère avec `dots` et `hidden`) : `[0, -4]` est à 4 % de la hauteur de la carte juste au-dessus
+du lieu, et `[0, 0]` est dessus. Le marqueur garde la taille qu'il a sur une épingle à un visage, passe au-dessus des
+épingles et laisse les taps les atteindre.
+
+On le règle sur la carte pour tous les lieux (`map.newsAt`), ou sur un lieu pour le sien (`places.<id>.newsAt`, qui
+l'emporte). Une épingle que plusieurs lieux rejoignent prend la valeur de son propre lieu, comme pour `pos`, y compris
+l'épingle groupée de `joined: 'bubble'`. Avec `pins: 'dots'`, le « ! » du lieu où se tient le héros va lui aussi à cet
+endroit, au lieu d'être à côté de sa tête. Les lignes de la bulle et la liste « Où aller ? » gardent leur propre « ! ».
+Quand rien n'est réglé, le marqueur reste là où il a toujours été. Le validateur veut deux nombres finis. Pure
+présentation : les règles, les sauvegardes et le solveur ne le voient pas.
+
+```ts
+map: { start: 'france', pins: 'dots', newsAt: [1.5, -2.5], places: { angers: { …, newsAt: [-1.5, 2] } }, … },
+```
+
 <a name="design"></a>
 
 ## Concevoir la carte
@@ -165,12 +222,12 @@ Comment la carte sert l'histoire : [concevoir les énigmes](FR-Creer-Concevoir-D
 
 ## Identifiants liés
 
-- `MapDef`, `MapRegion`, `PlaceDef` dans [`src/engine/core/types/game.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/src/engine/core/types/game.ts) ; les
-  règles du validateur dans [`src/engine/tools/validate/map.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/src/engine/tools/validate/map.ts).
+- `MapDef`, `MapRegion`, `PlaceDef` dans [`src/engine/core/types/game.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/src/engine/core/types/game.ts) ; les
+  règles du validateur dans [`src/engine/tools/validate/map.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/src/engine/tools/validate/map.ts).
 - `unlock`, `map` ([commandes](FR-Creer-Commandes-Du-Jeu#world)), `{ unlocked }` ([conditions](FR-Creer-Conditions)), les
   textes de la carte `ui.mapTitle`, `ui.mapBack`, `ui.world`, `ui.zoomIn`, `ui.arrival`. La vue carte du Studio :
   [carte du Studio](FR-Studio-Carte).
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.world-map.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.world-map%20(fr%2C%204.7.4))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.world-map.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.world-map%20(fr%2C%204.8.0))

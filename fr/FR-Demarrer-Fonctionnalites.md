@@ -115,7 +115,7 @@ Chaque release est construite depuis le commit que son candidat a testé. Le can
 packages, l’image du Bridge, les SBOM, les parties enregistrées et la baseline, et la release publie ces fichiers
 mêmes ; la release ne produit elle-même que le jeu construit, son manifeste d’assets, les catalogues Remix prouvés, le
 speedrun de référence et les sommes, depuis le même commit. Chaque fichier est publié avec sa somme SHA-256 et une
-attestation de provenance ([la liste](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/tools/release/artifacts.mjs), [Publier une release](FR-Contribuer-Publier-Une-Release)).
+attestation de provenance ([la liste](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/tools/release/artifacts.mjs), [Publier une release](FR-Contribuer-Publier-Une-Release)).
 
 <a name="references"></a>
 
@@ -126,4 +126,4 @@ attestation de provenance ([la liste](https://github.com/Quest-n-Click/quest-n-c
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/start.features.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20start.features%20(fr%2C%204.7.4))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/start.features.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20start.features%20(fr%2C%204.8.0))

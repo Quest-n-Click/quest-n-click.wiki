@@ -135,11 +135,11 @@ the top of the configuration is refused at start; inside `oidc`, an unknown fiel
 
 ## References
 
-- [`studio-server/src/server/auth/oidc.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/studio-server/src/server/auth/oidc.ts),
-  [`studio-server/src/server/config.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/studio-server/src/server/config.ts).
-- [ADR 0027](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/docs/dev/adr/0027-studio-oidc-sessions-tokens.md); the Keycloak setup:
+- [`studio-server/src/server/auth/oidc.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/studio-server/src/server/auth/oidc.ts),
+  [`studio-server/src/server/config.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/studio-server/src/server/config.ts).
+- [ADR 0027](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/docs/dev/adr/0027-studio-oidc-sessions-tokens.md); the Keycloak setup:
   [Keycloak](EN-Clever-Keycloak); revocation: [Security](EN-Clever-Security#revocation).
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/clever.generic-oidc.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20clever.generic-oidc%20(en%2C%204.7.4))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/clever.generic-oidc.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20clever.generic-oidc%20(en%2C%204.8.0))

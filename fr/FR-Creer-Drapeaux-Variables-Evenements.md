@@ -110,13 +110,13 @@ onEnter: [{ if: 'bell_rang_once', then: [{ say: ['butler', 'Vous avez sonné ?']
 
 ## Décisions et ADR
 
-- [ADR 0002, le contenu est une donnée](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/docs/dev/adr/0002-declarative-content.md) : écouteurs et drapeaux sont des
+- [ADR 0002, le contenu est une donnée](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/docs/dev/adr/0002-declarative-content.md) : écouteurs et drapeaux sont des
   données que lisent les outils.
-- [ADR 0003, le solveur fait tourner le vrai moteur](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/docs/dev/adr/0003-solver-runs-the-engine.md) : chaque
+- [ADR 0003, le solveur fait tourner le vrai moteur](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/docs/dev/adr/0003-solver-runs-the-engine.md) : chaque
   drapeau fait partie de l'état qu'il explore.
 - Références : [commandes, logique](FR-Creer-Commandes-Du-Jeu#logic), [conditions](FR-Creer-Conditions),
   [scripts et événements](FR-Creer-Scripts-Evenements), la [référence du DSL](FR-Creer-Reference-DSL), générée.
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.flags-variables-events.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.flags-variables-events%20(fr%2C%204.7.4))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.flags-variables-events.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.flags-variables-events%20(fr%2C%204.8.0))

@@ -43,8 +43,8 @@ Le jeton d’un connecteur est fabriqué par `grant` à partir de la clé racine
 sources, les signaux, les joueurs (ou n’importe quel joueur du jeu), l’audience du Bridge, le tenant (depuis la
 4.1.10), s’il peut confirmer des codes d’appairage (`--pair`), et une expiration à la seconde (refusé à partir de
 cette seconde). Le Bridge vérifie chaque proposition contre
-[`bridge/policy/propose.datalog`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/bridge/policy/propose.datalog), et chaque confirmation d’appairage contre
-[`pair.datalog`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/bridge/policy/pair.datalog), en 200 ms au plus de temps d’exécution Biscuit.
+[`bridge/policy/propose.datalog`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/bridge/policy/propose.datalog), et chaque confirmation d’appairage contre
+[`pair.datalog`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/bridge/policy/pair.datalog), en 200 ms au plus de temps d’exécution Biscuit.
 
 - Un connecteur peut atténuer son propre jeton (moins de joueurs, une expiration plus proche) avant de le transmettre ;
   il ne peut jamais l’élargir.
@@ -56,7 +56,7 @@ cette seconde). Le Bridge vérifie chaque proposition contre
 - Biscuit dit seulement qui peut proposer. Un connecteur vérifie lui-même ce qu’il affirme : la preuve d’un badge,
   l’expéditeur d’un e-mail.
 
-> **Garantie** · `bridge-bad-token-before-player` · référencée · exécutée sur `93f257739f79` · portée relue
+> **Garantie** · `bridge-bad-token-before-player` · référencée · exécutée sur `46dc48a2dcb2` · portée relue
 > Un mauvais jeton est refusé avant qu’un joueur inconnu ne soit nommé, et une adresse à court d’authentifications
 > ratées attend.
 
@@ -173,14 +173,14 @@ se cacher à elle-même.
 
 ## Décisions et ADR
 
-- [ADR 0007](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/docs/dev/adr/0007-biscuit-and-signed-events.md) : Biscuit autorise un connecteur ; une signature
-  atteste un événement (D15, D16 ; les mesures dans [`docs/dev/reality-spike.md`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/docs/dev/reality-spike.md)).
-- [ADR 0010](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/docs/dev/adr/0010-signal-v2.md) : un signal signé nomme le contexte pour lequel il a été signé.
-- Les modèles de menace : [`docs/dev/THREAT-MODEL.md`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/docs/dev/THREAT-MODEL.md),
-  [`docs/dev/threat-models/constellation.md`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/docs/dev/threat-models/constellation.md).
-- Le code : [`bridge/src/biscuit.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/bridge/src/biscuit.ts), [`bridge/src/policy.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/bridge/src/policy.ts),
-  [`bridge/src/sign.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/bridge/src/sign.ts), [`src/engine/reality/protocol.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/src/engine/reality/protocol.ts).
+- [ADR 0007](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/docs/dev/adr/0007-biscuit-and-signed-events.md) : Biscuit autorise un connecteur ; une signature
+  atteste un événement (D15, D16 ; les mesures dans [`docs/dev/reality-spike.md`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/docs/dev/reality-spike.md)).
+- [ADR 0010](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/docs/dev/adr/0010-signal-v2.md) : un signal signé nomme le contexte pour lequel il a été signé.
+- Les modèles de menace : [`docs/dev/THREAT-MODEL.md`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/docs/dev/THREAT-MODEL.md),
+  [`docs/dev/threat-models/constellation.md`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/docs/dev/threat-models/constellation.md).
+- Le code : [`bridge/src/biscuit.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/bridge/src/biscuit.ts), [`bridge/src/policy.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/bridge/src/policy.ts),
+  [`bridge/src/sign.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/bridge/src/sign.ts), [`src/engine/reality/protocol.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/src/engine/reality/protocol.ts).
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/bridge.security.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20bridge.security%20(fr%2C%204.7.4))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/bridge.security.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20bridge.security%20(fr%2C%204.8.0))

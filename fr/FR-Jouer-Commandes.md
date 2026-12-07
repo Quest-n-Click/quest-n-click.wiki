@@ -68,7 +68,7 @@ Deux taps sur la même chose en moins de 400 ms agissent sans choisir de verbe (
 
 Un verbe que le jeu n’a pas n’est jamais choisi.
 
-> **Garantie** · `double-tap-verb` · référencée · exécutée sur `93f257739f79` · portée relue
+> **Garantie** · `double-tap-verb` · référencée · exécutée sur `46dc48a2dcb2` · portée relue
 > Sans objet pris dans le sac, un double tap franchit une sortie, parle à un personnage et regarde tout le reste.
 
 <a name="single-tap-exit"></a>
@@ -130,9 +130,9 @@ droite la tournent, haut et bas choisissent une réponse, A valide. Voir
 - [Accessibilité](FR-Jouer-Accessibilite) : focus, lecteurs d’écran, ce qui est vérifié.
 - [Réglages](FR-Jouer-Reglages) : vitesse et taille du texte, animations réduites, touches des verbes.
 - Pour les auteurs : [Réactions](FR-Creer-Reactions), qui dit comment un jeu nomme le verbe par défaut d’une chose.
-- Le code : [`src/engine/dom/input.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/src/engine/dom/input.ts),
-  [`src/engine/core/default-verb.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/src/engine/core/default-verb.ts).
+- Le code : [`src/engine/dom/input.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/src/engine/dom/input.ts),
+  [`src/engine/core/default-verb.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/src/engine/core/default-verb.ts).
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/play.controls.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20play.controls%20(fr%2C%204.7.4))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/play.controls.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20play.controls%20(fr%2C%204.8.0))

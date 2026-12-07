@@ -286,6 +286,48 @@ After the first visit the game caches every image and sound for offline play (`o
 
 `npm run weight` checks them, and a release requires them: see [Build and release](EN-Create-Build-And-Release).
 
+<a name="stacks"></a>
+
+
+## Stacked images: a picture made from the player's choices
+
+> *Applies from 4.8.0 · feature since 4.8.0*
+
+An image can be made of layers whose names come from flags: a player-made avatar, a costume the player picked. Declare
+it once in `game.ts`, under an id that reads like an image's, and use that id wherever an image id goes: an item's
+`icon`, a character's `portrait`, a prop's `img` or state, a choice card's `img`, a minigame's image.
+
+```ts
+stacks: {
+  'avatar/me': { layers: [
+    'doodle/face-{avatar_face}',
+    'doodle/tshirt-{avatar_tshirt}',
+    'doodle/hair-{avatar_hair}-{avatar_colour}',
+    'doodle/glasses-{avatar_glasses}',
+  ] },
+},
+items: { avatar: { name: 'Avatar', icon: 'avatar/me', look: [ … ] } },
+```
+
+- **Layers**: each is an image id in which `{flag}` stands for the flag's value; `{ set: ['avatar_hair', '05'] }` makes
+  `doodle/hair-05-…`. A number or `true` is written as it reads. A layer is left out while one of its flags is unset,
+  `false`, empty or `'none'` (`avatar_glasses: 'none'`: no glasses), or holds anything but letters, digits, `_` and
+  `-`. The layers are drawn bottom first, in the order written.
+- **One canvas**: draw every layer on the same canvas, already aligned (the same size, transparent around). Each layer
+  is drawn over the whole image, which takes the size of the first layer drawn. `npm run assets` prepares every file of
+  `art/` that a layer matches (`doodle/face-{avatar_face}` takes `doodle/face-00`, `doodle/face-03`…) and keeps its
+  full canvas: unlike a sprite, a layer is not trimmed to its pixels, so the layers stay aligned. A layer prepared
+  before it was part of a stack was trimmed: delete its file under `public/assets/img/` and run `npm run assets` again.
+- **In the game**: the player composes the image from the layers the flags name at that moment, keeps the last 24
+  combinations, and redraws the bag, the room and the speech when a flag changes it; until the new one is ready the
+  last one stays. The layers are cached for offline play wherever the stack is shown.
+- **Checks**: `npm run validate` accepts the stack's id where an image is expected, and wants each stack to have layers,
+  each layer to be an image id with `{flag}` placeholders matching at least one prepared image, and the stack's id not
+  to be a file too. A flag a layer names counts as read (no "set but never read").
+
+Presentation only: rules, saves and the solver do not see a stack; the fingerprint's presentation takes `stacks` when
+there are some, so a game without any keeps its hash.
+
 <a name="scale"></a>
 
 ### Scale and transparency
@@ -680,14 +722,14 @@ The design reasons behind these rules are in [Puzzle design](EN-Create-Puzzle-De
 
 ## References
 
-- [`tools/prompts.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/tools/prompts.ts), [`tools/cut-sheet.py`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/tools/cut-sheet.py),
-  [`tools/check-alpha.py`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/tools/check-alpha.py), [`tools/pick-bg.py`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/tools/pick-bg.py),
-  [`tools/refs.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/tools/refs.ts), [`tools/assets.py`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/tools/assets.py),
-  [`src/engine/dom/assets.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/src/engine/dom/assets.ts) (the `?v=` version on asset URLs).
+- [`tools/prompts.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/tools/prompts.ts), [`tools/cut-sheet.py`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/tools/cut-sheet.py),
+  [`tools/check-alpha.py`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/tools/check-alpha.py), [`tools/pick-bg.py`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/tools/pick-bg.py),
+  [`tools/refs.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/tools/refs.ts), [`tools/assets.py`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/tools/assets.py),
+  [`src/engine/dom/assets.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/src/engine/dom/assets.ts) (the `?v=` version on asset URLs).
 - [Image toolchain](EN-Install-Image-Toolchain) · [Assets and cutting in the Studio](EN-Studio-Assets) ·
   [Asset provenance](EN-Create-Asset-Provenance) · [Review pages](EN-Create-Review-Pages) ·
   [Sound effects](EN-Create-Sound-Effects).
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.images.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.images%20(en%2C%204.7.4))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.images.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.images%20(en%2C%204.8.0))

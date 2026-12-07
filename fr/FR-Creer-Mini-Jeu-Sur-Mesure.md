@@ -31,7 +31,7 @@ Le module public `@quest-n-click/engine/minigames` donne ce qu’il faut à un g
 | `MINIGAME_CSS` | leur style commun |
 
 Les signatures complètes sont dans l’[API publique](FR-Moteur-API-Publique#minigames) et dans
-[`src/engine/minigames/types.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/src/engine/minigames/types.ts).
+[`src/engine/minigames/types.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/src/engine/minigames/types.ts).
 
 <a name="what-you-get"></a>
 
@@ -179,6 +179,44 @@ dans le dépôt du moteur.
 > lecteur du moteur et peut manquer sous un autre hôte. Préférez-le à `Math.random` quand une disposition ou un
 > rythme doivent se rejouer à l’identique.
 
+<a name="flags"></a>
+
+
+## Drapeaux en entrée et en sortie : un mini-jeu qui lit et écrit l’histoire
+
+> *S'applique depuis la 4.8.0 · fonction apparue en 4.8.0*
+
+Un mini-jeu peut partir de l’état de l’histoire et y laisser des choix : un atelier d’avatar qui part du visage déjà
+choisi et garde le nouveau, un jeu de cartes qui ne montre que les cartes gagnées. La commande nomme les drapeaux, en
+deux listes :
+
+```ts
+{ minigame: 'avatar',
+  reads: ['heros'],
+  writes: ['avatar_face', 'avatar_hair', 'avatar_glasses'],
+  then: ['Voilà. C’est moi.'] }
+```
+
+- **En entrée.** `ctx.flags` contient les valeurs actuelles des drapeaux de `reads` et de `writes` (une copie : la
+  modifier ne change rien). Un drapeau non posé en est absent ; donnez une valeur par défaut dans le mini-jeu
+  (`ctx.flags?.avatar_face ?? '01'`).
+- **En sortie.** `run(ctx)` se résout avec `{ flags: { avatar_face: '03', avatar_glasses: 'none' } }`, après une
+  victoire comme après un passage : le mini-jeu décide de ce que laisse un passage (les valeurs affichées, celles de
+  départ, ou rien). Le moteur ne pose que les drapeaux listés dans `writes`, chacun une chaîne, un nombre fini ou un
+  booléen ; le reste (un objet, `NaN`, un drapeau non listé, `minigame.<id>`) est ignoré. Ensuite son résultat va dans
+  `minigame.<id>` et `then` s’exécute.
+- **Enregistré.** Les valeurs posées sont enregistrées dans la session à côté du résultat et rejouées par une
+  rediffusion, qui ne relance jamais le mini-jeu (et les limite à `writes` de la même façon).
+- **Vérifié.** `validate` refuse une liste qui n’est pas faite d’identifiants de drapeaux, un drapeau nommé deux fois
+  dans une liste, et un `writes` qui nomme le `minigame.<id>` du mini-jeu. Un drapeau de `writes` compte comme posé
+  (pas de « lu mais jamais posé » pour la règle qui le lit), un drapeau de l’une ou l’autre liste comme lu ; le graphe
+  des énigmes montre le mini-jeu produisant ses drapeaux écrits.
+
+> **Limite** · `custom-minigame-flags-headless`
+> Le solveur, `npx quest-n-click solve` et une partie sans affichage ne jouent pas le mini-jeu : ses drapeaux écrits
+> gardent la valeur qu’ils avaient. Donnez à chaque drapeau écrit sa valeur par défaut avant la commande
+> (`start.flags`, ou un `set` avant elle), pour que l’histoire que le solveur explore soit celle d’un joueur qui a passé.
+
 <a name="expected-result"></a>
 
 ## Résultat attendu, et comment le vérifier
@@ -220,13 +258,13 @@ effet tant que l’histoire ne le lit pas.
 
 ## Références
 
-- [`src/engine/minigames/types.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/src/engine/minigames/types.ts) : le contrat ; les mini-jeux intégrés à côté
+- [`src/engine/minigames/types.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/src/engine/minigames/types.ts) : le contrat ; les mini-jeux intégrés à côté
   sont des exemples qui marchent (`src/engine/minigames/util.ts` contient leurs aides, hors de l’API publique).
-- [`src/engine/dom/presenter.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/src/engine/dom/presenter.ts) : comment le lecteur lance un mini-jeu et lit son
+- [`src/engine/dom/presenter.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/src/engine/dom/presenter.ts) : comment le lecteur lance un mini-jeu et lit son
   résultat.
 - [Mini-jeux intégrés](FR-Creer-Mini-Jeux), [API publique](FR-Moteur-API-Publique#minigames),
   [Code sur mesure](FR-Creer-Code-Sur-Mesure) pour les commandes sur mesure.
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.custom-minigame.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.custom-minigame%20(fr%2C%204.7.4))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.custom-minigame.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.custom-minigame%20(fr%2C%204.8.0))

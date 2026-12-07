@@ -66,7 +66,7 @@ Two taps on the same thing within 400 ms act on it without choosing a verb (sinc
 
 A verb the game does not have is never chosen.
 
-> **Guarantee** · `double-tap-verb` · referenced · executed on `93f257739f79` · scope reviewed
+> **Guarantee** · `double-tap-verb` · referenced · executed on `46dc48a2dcb2` · scope reviewed
 > With nothing picked from the bag, a double tap goes through an exit, talks to a character and looks at anything else.
 
 <a name="single-tap-exit"></a>
@@ -126,9 +126,9 @@ turn it, up and down choose an answer, A confirms. See [What quest'n'click does 
 - [Accessibility](EN-Play-Accessibility): focus, screen readers, what is checked.
 - [Settings](EN-Play-Settings): text speed and size, reduced motion, verb keys.
 - For authors: [Reactions](EN-Create-Reactions), which says how a game names a thing's default verb.
-- The code: [`src/engine/dom/input.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/src/engine/dom/input.ts),
-  [`src/engine/core/default-verb.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/src/engine/core/default-verb.ts).
+- The code: [`src/engine/dom/input.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/src/engine/dom/input.ts),
+  [`src/engine/core/default-verb.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/src/engine/core/default-verb.ts).
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/play.controls.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20play.controls%20(en%2C%204.7.4))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/play.controls.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20play.controls%20(en%2C%204.8.0))

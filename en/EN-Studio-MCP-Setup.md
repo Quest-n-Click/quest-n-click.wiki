@@ -25,9 +25,9 @@ Your AI client lists a `quest-n-click` server with tools such as `list_rooms`, `
 
 ## The server
 
-- **Started by** `npm run mcp` in the engine repository ([`tools/mcp/server.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/tools/mcp/server.ts), SDK
+- **Started by** `npm run mcp` in the engine repository ([`tools/mcp/server.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/tools/mcp/server.ts), SDK
   `@modelcontextprotocol/sdk` 1.x). It is named `quest-n-click` and gives the engine's version.
-- **Tools** are defined once in [`tools/studio/tools.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/tools/studio/tools.ts), shared with the Studio's
+- **Tools** are defined once in [`tools/studio/tools.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/tools/studio/tools.ts), shared with the Studio's
   Assistant; the list: [MCP tools](EN-Studio-MCP-Tools). Two resources: `webscumm://game` (= `list_rooms`) and
   `webscumm://room/<id>` (= `get_room`), JSON.
 - **The game** is chosen as for every tool: `GAME=<id>` (or `GAME_DIR=<folder>`), otherwise the game last chosen with
@@ -174,7 +174,7 @@ yourself.
 
 > *Applies from 4.5.0*
 
-From 4.5.0, three tools read this wiki ([`tools/studio/tools.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/tools/studio/tools.ts)):
+From 4.5.0, three tools read this wiki ([`tools/studio/tools.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/tools/studio/tools.ts)):
 
 - `search_docs { query, lang?, audience?, context?, version?, type?, includeArchived?, limit?, cursor? }`: words or a
   question in French or English; each result is `id#section` with its title, type, context, versions, status, score,
@@ -238,10 +238,10 @@ files when a tool writes, as the Studio would.
 
 ## References
 
-- [`tools/mcp/server.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/tools/mcp/server.ts), [`tools/mcp/tools-server.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/tools/mcp/tools-server.ts),
-  [`.mcp.json`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/.mcp.json), [`.cursor/mcp.json`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/.cursor/mcp.json).
+- [`tools/mcp/server.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/tools/mcp/server.ts), [`tools/mcp/tools-server.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/tools/mcp/tools-server.ts),
+  [`.mcp.json`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/.mcp.json), [`.cursor/mcp.json`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/.cursor/mcp.json).
 - [MCP tools](EN-Studio-MCP-Tools), [Remote MCP](EN-Team-Remote-MCP), [Working with an AI](EN-Create-Working-With-An-AI).
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/studio.mcp-setup.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.mcp-setup%20(en%2C%204.7.4))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/studio.mcp-setup.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.mcp-setup%20(en%2C%204.8.0))

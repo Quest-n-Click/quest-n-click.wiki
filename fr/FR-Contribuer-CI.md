@@ -3,8 +3,8 @@
 > [English](EN-Contribute-CI) · Référence + dépannage · Publiée, écrite et vérifiée par une IA, pas relue par une personne · S'applique depuis : 4.5.0
 
 Ce que GitHub Actions lance sur le dépôt du moteur, pourquoi un job a tourné ou a été sauté par le plan, et que faire
-quand l'un d'eux est rouge. Les workflows sont dans [`.github/workflows/`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/.github/workflows/ci.yml) ; le
-plan qui décide de ce que lance une pull request est [`tools/ci-plan.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/tools/ci-plan.ts). Quelle suite de tests
+quand l'un d'eux est rouge. Les workflows sont dans [`.github/workflows/`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/.github/workflows/ci.yml) ; le
+plan qui décide de ce que lance une pull request est [`tools/ci-plan.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/tools/ci-plan.ts). Quelle suite de tests
 tourne dans quel job, c'est [Quels tests tournent quand](FR-Contribuer-Quels-Tests-Tournent-Quand).
 
 <details><summary>Public, contexte, et statuts de ce sur quoi repose la page</summary>
@@ -49,7 +49,7 @@ release et de ses pull requests. Le cron de la nightly démarre désormais la ve
 Avec les retards mesurés, elle démarre alors entre 00:53 et 04:01 UTC, au plus tard à 06:01 à Paris en été (UTC+2),
 05:01 en hiver (UTC+1). Si GitHub la lance à l'heure, elle tourne le soir, à 21:00 à Paris ou plus tard. Le workflow
 commence aussi par un job `guard`,
-quelques secondes de Node sans `npm ci` ([`tools/schedule-guard.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/tools/schedule-guard.ts)) : un run planifié
+quelques secondes de Node sans `npm ci` ([`tools/schedule-guard.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/tools/schedule-guard.ts)) : un run planifié
 qui démarre malgré tout pendant la journée de travail à Paris, de 07:00 à 20:00 heure de Paris tous les jours (de 06:00
 à 19:00 UTC en hiver, de 05:00 à 18:00 UTC en été), le dit dans une notice et dans le résumé du run, et tous les autres
 jobs sont sautés ; le run reste vert et ne prend aucun autre runner. Un run lancé à la main (`workflow_dispatch`) n'est
@@ -65,7 +65,7 @@ une nuit rouge, le disent et donnent la commande qui relance la nightly à la ma
 Actions : le 26 octobre 2026, l'une d'elles a été découverte au candidat de la release suivante, avec un jour de retard.
 Le dernier job de la nightly, `report`, attend tous les autres et tourne quels que soient leurs résultats, dès que le
 run a tourné (pas quand le `guard` l'a sauté ; un `guard` en échec compte aussi comme rouge).
-[`tools/nightly-report.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/tools/nightly-report.ts) lit leurs résultats : un job en échec, hors délai ou annulé
+[`tools/nightly-report.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/tools/nightly-report.ts) lit leurs résultats : un job en échec, hors délai ou annulé
 ouvre une issue avec le label `nightly-red` (le job crée le label s'il manque), ou commente celle déjà ouverte ; une
 série de nuits rouges fait donc une seule issue, pas une par nuit. Son texte donne la date, le commit, le lien du run,
 les jobs rouges et, pour un gate de mutation en échec, les mutants survivants que `docs/dev/mutants.json` ne nomme pas,
@@ -149,8 +149,8 @@ Plus aucun job ne déploie GitHub Pages (4.5.2, voir [le site](#pages-only)).
 
 Le `--shard` de Vitest donne à chaque fragment le même nombre de fichiers, dans l'ordre d'un hachage de leurs chemins,
 quel que soit leur coût : en 4.5.4 le quatrième fragment passait ses tests en une minute et demie et les trois autres
-en trois à quatre. Depuis 4.5.5 le séquenceur de `vite.config.ts` ([`tools/unit-shards.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/tools/unit-shards.ts))
-partage selon la durée de chaque fichier, enregistrée dans [`tools/unit-durations.json`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/tools/unit-durations.json).
+en trois à quatre. Depuis 4.5.5 le séquenceur de `vite.config.ts` ([`tools/unit-shards.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/tools/unit-shards.ts))
+partage selon la durée de chaque fichier, enregistrée dans [`tools/unit-durations.json`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/tools/unit-durations.json).
 Le temps d'un fragment est compté comme le plus grand de son fichier le plus long et du total de ses fichiers divisé
 par deux (un runner en traite à peu près deux et demi à la fois) : le fichier le plus long d'abord, chacun au fragment
 qu'il laisse le plus court. Un fragment qui contient un fichier de trois minutes reçoit moins à côté, puisqu'il ne peut
@@ -311,4 +311,4 @@ d'une version est le `quest-n-click-docs-<version>.tar.gz` de sa release. Le sit
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/contribute.ci.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.ci%20(fr%2C%204.7.4))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/contribute.ci.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.ci%20(fr%2C%204.8.0))

@@ -121,35 +121,35 @@ keep where it is, and the solver proves the occasions it opens stay open.
    come back to `from` or never makes progress, and two automatic routes for one character. `solve` lets time pass
    until a route's next stop (the choice "Route <id>" in a path). `lint` adds the four codes below.
 
-> **Guarantee** · `routes-clock-steps` · referenced · executed on `93f257739f79` · scope reviewed
+> **Guarantee** · `routes-clock-steps` · referenced · executed on `46dc48a2dcb2` · scope reviewed
 > The world moves by whole ticks: `n` ticks at once leave exactly the same state as `n` ticks one at a time, so a run
 > does not depend on the frame rate.
 
-> **Guarantee** · `routes-offscreen` · referenced · executed on `93f257739f79` · scope reviewed
+> **Guarantee** · `routes-offscreen` · referenced · executed on `46dc48a2dcb2` · scope reviewed
 > A route goes on whether its room is shown or not: after the same ticks, the character is at the same place and the
 > same step.
 
-> **Guarantee** · `routes-hold` · referenced · executed on `93f257739f79` · scope reviewed
+> **Guarantee** · `routes-hold` · referenced · executed on `46dc48a2dcb2` · scope reviewed
 > A click on a character on a route holds it from the click to the end of that action; the other routes go on.
 
-> **Guarantee** · `routes-shut-door` · referenced · executed on `93f257739f79` · scope reviewed
+> **Guarantee** · `routes-shut-door` · referenced · executed on `46dc48a2dcb2` · scope reviewed
 > A shut exit holds the character in front of it; it goes through on the tick after the exit opens.
 
-> **Guarantee** · `routes-suspend` · referenced · executed on `93f257739f79` · scope reviewed
+> **Guarantee** · `routes-suspend` · referenced · executed on `46dc48a2dcb2` · scope reviewed
 > Suspended, a route keeps its step, its place and the wait left; a resume away from the step's room is refused and
 > reported (`route-resume-misplaced`).
 
-> **Guarantee** · `routes-arrival` · referenced · executed on `93f257739f79` · scope reviewed
+> **Guarantee** · `routes-arrival` · referenced · executed on `46dc48a2dcb2` · scope reviewed
 > Two arrival commands never run at the same time, and never during the player's action.
 
-> **Guarantee** · `routes-saves` · referenced · executed on `93f257739f79` · scope reviewed
+> **Guarantee** · `routes-saves` · referenced · executed on `46dc48a2dcb2` · scope reviewed
 > A save made in the middle of a walk, a wait or at a shut door loads into the same world; a save from before 4.6.0
 > loads, and its routes begin from it.
 
-> **Guarantee** · `routes-replay` · referenced · executed on `93f257739f79` · scope reviewed
+> **Guarantee** · `routes-replay` · referenced · executed on `46dc48a2dcb2` · scope reviewed
 > A session whose actions overlap the world's clock replays to the same state.
 
-> **Guarantee** · `routes-solver` · referenced · executed on `93f257739f79` · scope reviewed
+> **Guarantee** · `routes-solver` · referenced · executed on `46dc48a2dcb2` · scope reviewed
 > The solver lets time pass until a route's next stop and proves the occasions it opens stay reachable.
 
 > **Limit** · `routes-no-timing`
@@ -219,4 +219,4 @@ keep where it is, and the solver proves the occasions it opens stay open.
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.routes.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.routes%20(en%2C%204.7.4))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.routes.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.routes%20(en%2C%204.8.0))

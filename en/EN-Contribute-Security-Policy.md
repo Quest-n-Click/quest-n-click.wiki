@@ -3,7 +3,7 @@
 > [Français](FR-Contribuer-Politique-De-Securite) · Reference · Published, partly reviewed by a person · Applies from: 4.2.5
 
 How to report a vulnerability in quest'n'click, which versions get a fix, and what the development tools trust and do
-not trust. The repository's [`SECURITY.md`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/SECURITY.md) says the same in English; this page is its reference,
+not trust. The repository's [`SECURITY.md`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/SECURITY.md) says the same in English; this page is its reference,
 in both languages. The security of a hosted Studio is its own page ([Clever Cloud security](EN-Clever-Security)), and
 the Reality Bridge's too ([Bridge security](EN-Bridge-Security)).
 
@@ -36,13 +36,13 @@ Do not include provider keys or private game assets.
 
 Only the latest minor is supported: it gets every fix, security fixes included. An earlier minor gets none: upgrade
 to the latest ([Upgrade](EN-Install-Upgrade)); a minor only adds. This holds from 4.7.0 (D59); the lines promised
-security fixes before it keep their dates. At 4.7.0, the same table as
+security fixes before it keep their dates. At 4.8.0, the same table as
 [Stability and support](EN-Start-Stability#versions):
 
 | Line | Security fixes until |
 | --- | --- |
-| 4.7 | the next minor |
-| 4.6 | 4.7.0: upgrade to 4.7 |
+| 4.8 | the next minor |
+| 4.7 | 4.8.0: upgrade to 4.8 |
 | 4.5 | 4 February 2027 (promised at 4.6.0) |
 | 4.4 | 23 January 2027 |
 | 4.3 | 22 January 2027 |
@@ -61,7 +61,7 @@ that line.
 - `npm run studio:lan` and `npm run dev:lan` are explicit LAN modes: they generate a **one-session capability token**,
   require **same-origin writes** and print the authorised URL.
 
-> **Guarantee** · `lan-token-required` · referenced · executed on `93f257739f79` · scope reviewed
+> **Guarantee** · `lan-token-required` · referenced · executed on `46dc48a2dcb2` · scope reviewed
 > On the LAN, the Studio refuses a request without the session's token, and a write from another origin. The test covers
 > the Studio's request check. What a browser on the same network can read: a game's `private/` folder is refused to
 > everyone (4.7.3, #477, `tests/vite-private.test.ts`); the other files the dev server serves stay readable.
@@ -97,7 +97,7 @@ would run their program.
   refused, in both IP families, including bracketed and IPv4-mapped IPv6 forms. A URL holding credentials is refused.
 - A provider call **never follows a redirect**, **times out after 60 s** and reads **at most 8 MB** of answer.
 
-> **Guarantee** · `policy-provider-no-redirect` · referenced · executed on `93f257739f79` · scope reviewed
+> **Guarantee** · `policy-provider-no-redirect` · referenced · executed on `46dc48a2dcb2` · scope reviewed
 > A provider that answers with a redirect is refused with an error.
 
 ### Constraints
@@ -129,4 +129,4 @@ answered in [Licences and credits](EN-Contribute-Licences-And-Credits) (`CREDITS
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/contribute.security-policy.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.security-policy%20(en%2C%204.7.4))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/contribute.security-policy.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20contribute.security-policy%20(en%2C%204.8.0))

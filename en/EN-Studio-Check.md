@@ -143,9 +143,9 @@ None in the game. Screenshots go to `.cache/studio/`.
 
 ## References
 
-- [`src/studio/check.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/src/studio/check.ts); the engine's tools in [`src/engine/tools/`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/src/engine/tools).
+- [`src/studio/check.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/src/studio/check.ts); the engine's tools in [`src/engine/tools/`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/src/engine/tools).
 - [Checking your game](EN-Create-Checking-Your-Game), [Solver options](EN-Create-Solver-Options), [MCP tools](EN-Studio-MCP-Tools).
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/studio.check.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.check%20(en%2C%204.7.4))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/studio.check.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.check%20(en%2C%204.8.0))

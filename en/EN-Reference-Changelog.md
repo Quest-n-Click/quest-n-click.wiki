@@ -2,7 +2,7 @@
 
 > [Français](FR-Reference-Journal-Des-Modifications) · Reference · Published, reviewed by a person · Applies from: 4.5.0
 
-What changed in each release of quest-n-click is in one file, [`CHANGELOG.md`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/CHANGELOG.md), at the root of
+What changed in each release of quest-n-click is in one file, [`CHANGELOG.md`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/CHANGELOG.md), at the root of
 the repository. This page does not copy it: it says where to read it and how to read it.
 
 <details><summary>Audience, context, and the statuses of what this page rests on</summary>
@@ -15,7 +15,7 @@ the repository. This page does not copy it: it says where to read it and how to 
 
 ## Where to read it
 
-- In the repository: [`CHANGELOG.md`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/CHANGELOG.md), newest release first, one `## <version> — <date>` section
+- In the repository: [`CHANGELOG.md`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/CHANGELOG.md), newest release first, one `## <version> — <date>` section
   per release.
 - On GitHub: each release's notes, at <https://github.com/Quest-n-Click/quest-n-click/releases>.
 - Not in the npm package: an installed engine (`node_modules/quest-n-click/`) does not carry `CHANGELOG.md`.
@@ -38,9 +38,9 @@ the repository. This page does not copy it: it says where to read it and how to 
 
 In the engine repository, a branch that changes the code writes its changelog lines as a fragment,
 `changes/<slug>.md`; they are gathered under `Unreleased` in `CHANGELOG.md` when the branch reaches `main`
-(`npm run changes -- --assemble`, [`tools/changes.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/tools/changes.ts)). Until a release, what `main` holds
+(`npm run changes -- --assemble`, [`tools/changes.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/tools/changes.ts)). Until a release, what `main` holds
 beyond the last version is in `changes/` and that `Unreleased` block. How a release is cut: [contribute.releasing](EN-Contribute-Releasing).
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/reference.changelog.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20reference.changelog%20(en%2C%204.7.4))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/reference.changelog.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20reference.changelog%20(en%2C%204.8.0))

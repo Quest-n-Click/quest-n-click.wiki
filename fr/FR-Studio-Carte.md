@@ -68,7 +68,7 @@ Dans le navigateur, sur l'onglet Map.
 4. Lisez **Not in any grouping** : les lieux, personnages, objets, objectifs et checkpoints qu'aucun regroupement ne
    nomme encore (« Everything is in a grouping. » quand il n'en reste aucun).
 
-> **Garantie** · `groupings-only` · référencée · exécutée sur `93f257739f79` · portée relue
+> **Garantie** · `groupings-only` · référencée · exécutée sur `46dc48a2dcb2` · portée relue
 > Un regroupement ne fait que référencer : l'enregistrer écrit `groupings.json` seul, jamais le contenu. Ajouter puis
 > supprimer un regroupement laisse chaque fichier de contenu tel qu'il était.
 
@@ -126,10 +126,10 @@ supprimez le regroupement.
 
 ## Références
 
-- [`tools/studio/scenario-map.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/tools/studio/scenario-map.ts), [`src/studio/map-tab.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/src/studio/map-tab.ts).
+- [`tools/studio/scenario-map.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/tools/studio/scenario-map.ts), [`src/studio/map-tab.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/src/studio/map-tab.ts).
 - Les routes `GET/PUT groupings` et `GET map` : [API du Studio](FR-Studio-API). La carte du monde et de ses sorties
   est autre chose : [Carte du monde](FR-Creer-Carte-Du-Monde).
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/studio.map.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.map%20(fr%2C%204.7.4))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/studio.map.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.map%20(fr%2C%204.8.0))

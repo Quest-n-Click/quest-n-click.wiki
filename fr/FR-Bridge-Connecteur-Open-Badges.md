@@ -165,7 +165,7 @@ des émetteurs) ; le nom résolu une seule fois, et aucune adresse privée, de b
 non spécifiée (IPv4, IPv6 et IPv6 mappé IPv4) ; deux redirections au plus, chacune revérifiée ; 64 Ko ; 10 secondes ;
 du JSON imbriqué sur 8 niveaux au plus ; `@context` jamais cherché.
 
-> **Garantie** · `bridge-badge-network-policy` · référencée · exécutée sur `93f257739f79` · portée relue
+> **Garantie** · `bridge-badge-network-policy` · référencée · exécutée sur `46dc48a2dcb2` · portée relue
 > Une requête sans `https:`, vers un hôte hors liste, avec des identifiants dans son URL, ou dont le nom se résout vers
 > une adresse privée est refusée, et un nom n’est résolu qu’une fois (pas de rebinding).
 
@@ -193,11 +193,11 @@ une minute (la limite de débit), puis oubliées.
 
 ## Références
 
-- Le code : [`connectors/src/badges/connector.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/connectors/src/badges/connector.ts),
-  [`verify.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/connectors/src/badges/verify.ts), [`fetch.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/connectors/src/badges/fetch.ts).
-- Le modèle de menace : [`docs/dev/threat-models/open-badge.md`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/docs/dev/threat-models/open-badge.md).
-- Testé par [`tests/connectors-badges.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/tests/connectors-badges.test.ts).
+- Le code : [`connectors/src/badges/connector.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/connectors/src/badges/connector.ts),
+  [`verify.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/connectors/src/badges/verify.ts), [`fetch.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/connectors/src/badges/fetch.ts).
+- Le modèle de menace : [`docs/dev/threat-models/open-badge.md`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/docs/dev/threat-models/open-badge.md).
+- Testé par [`tests/connectors-badges.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/tests/connectors-badges.test.ts).
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/bridge.connector-open-badges.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20bridge.connector-open-badges%20(fr%2C%204.7.4))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/bridge.connector-open-badges.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20bridge.connector-open-badges%20(fr%2C%204.8.0))

@@ -113,7 +113,7 @@ Nothing runs on the phone: it only opens a URL.
   plays the game, and any write through the Studio or the placement editor from the phone is refused with a 403.
   Edit on the machine itself.
 
-> **Guarantee** · `lan-writes-need-token` · referenced · executed on `93f257739f79` · scope reviewed
+> **Guarantee** · `lan-writes-need-token` · referenced · executed on `46dc48a2dcb2` · scope reviewed
 > In LAN mode, the Studio answers 401 to a request without the token, and 403 to a write whose `Origin` is another
 > site even with the token. The test runs the guard on a local HTTP server; it does not start Vite.
 
@@ -159,11 +159,11 @@ Stop the server with `Ctrl+C`: the token dies with it, and `npm run dev` goes ba
 
 ## References
 
-- [`tools/serve.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/tools/serve.ts) and [`tools/serve-args.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/tools/serve-args.ts): what `dev:lan`
+- [`tools/serve.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/tools/serve.ts) and [`tools/serve-args.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/tools/serve-args.ts): what `dev:lan`
   and `studio:lan` start, the token and the banner.
-- [`tools/studio/security.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/tools/studio/security.ts): the token, the names and the origin checked on each
+- [`tools/studio/security.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/tools/studio/security.ts): the token, the names and the origin checked on each
   write.
-- [`vite.config.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/vite.config.ts): `server.host`, `127.0.0.1` unless `WEB_SCUMM_LAN=1`.
+- [`vite.config.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/vite.config.ts): `server.host`, `127.0.0.1` unless `WEB_SCUMM_LAN=1`.
 - [Your first game](EN-Create-First-Game), [The working loop](EN-Create-Working-Loop),
   [Local and LAN security](EN-Studio-Security).
 - Next: [DSL reference](EN-Create-DSL-Reference) for every field, [Classic mechanics](EN-Create-Classic-Mechanics) for famous mechanics
@@ -172,4 +172,4 @@ Stop the server with `Ctrl+C`: the token dies with it, and `npm run dev` goes ba
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.lan-testing.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.lan-testing%20(en%2C%204.7.4))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.lan-testing.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.lan-testing%20(en%2C%204.8.0))

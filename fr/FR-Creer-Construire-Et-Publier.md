@@ -270,14 +270,14 @@ sauvegardes des joueurs est dans [Retour arrière](FR-Creer-Sous-Chemin-Et-Cache
 
 ## Références
 
-- [`cli/quest-n-click.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/cli/quest-n-click.mjs) : ce que lancent `build` et `release` dans un projet créé.
-- [`package.json`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/package.json) : `build`, `build:game`, `verify:release`, `verify:commercial`, `prove:game`,
-  `start` dans le dépôt du moteur ; [`scripts/start.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/scripts/start.mjs).
-- [`tools/dist.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/tools/dist.ts) : ce que `dist/` peut contenir ; [`tools/validate.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/tools/validate.ts) :
+- [`cli/quest-n-click.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/cli/quest-n-click.mjs) : ce que lancent `build` et `release` dans un projet créé.
+- [`package.json`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/package.json) : `build`, `build:game`, `verify:release`, `verify:commercial`, `prove:game`,
+  `start` dans le dépôt du moteur ; [`scripts/start.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/scripts/start.mjs).
+- [`tools/dist.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/tools/dist.ts) : ce que `dist/` peut contenir ; [`tools/validate.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/tools/validate.ts) :
   les contrôles de release et commerciaux.
-- [`vite.config.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/vite.config.ts) : la construction et le service worker.
+- [`vite.config.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/vite.config.ts) : la construction et le service worker.
 - [Scripts npm](FR-Reference-Scripts-NPM), [Le paquet](FR-Installer-Paquet).
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.build-release.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.build-release%20(fr%2C%204.7.4))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.build-release.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.build-release%20(fr%2C%204.8.0))

@@ -30,7 +30,7 @@ if needed; or, for Keycloak, its administration back.
 - **Verified on: not verified on a live installation.** The invitation command itself ran on the reference deployment
   (19 October 2026) to make the first owner; this recovery was not exercised.
 
-> **Guarantee** · `last-owner-stays` · referenced · executed on `93f257739f79` · scope reviewed
+> **Guarantee** · `last-owner-stays` · referenced · executed on `46dc48a2dcb2` · scope reviewed
 > The last owner cannot be demoted (409), not even by accepting an invitation of a lower role for their own email.
 
 Removing the last owner goes through the same check in the code (409 "the last owner stays an owner"), so a project
@@ -131,11 +131,11 @@ An unused invitation expires in 7 days. A wrong owner is demoted or removed by a
 
 ## References
 
-- [`studio-server/src/server/auth/store.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/studio-server/src/server/auth/store.ts) (invitations, the last
-  owner), [`studio-server/src/server/main.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/studio-server/src/server/main.ts) (`invite`).
-- The test behind the guarantee: [`tests/studio-auth.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/tests/studio-auth.test.ts).
+- [`studio-server/src/server/auth/store.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/studio-server/src/server/auth/store.ts) (invitations, the last
+  owner), [`studio-server/src/server/main.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/studio-server/src/server/main.ts) (`invite`).
+- The test behind the guarantee: [`tests/studio-auth.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/tests/studio-auth.test.ts).
 - [Invitations](EN-Team-Invitations), [Managing members](EN-Team-Members), [Roles](EN-Team-Roles).
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/clever.admin-recovery.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20clever.admin-recovery%20(en%2C%204.7.4))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/clever.admin-recovery.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20clever.admin-recovery%20(en%2C%204.8.0))

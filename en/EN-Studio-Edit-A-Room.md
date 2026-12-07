@@ -89,10 +89,10 @@ starts the Studio, in the engine repository or the created project.
 - **Forms instead of code.** Each reaction has **Edit…** (verb, targets, condition, commands as a form), and the list
   ends with **+ Reaction**. The room sheet has **Stage…** (layers with their image, role and condition; lights;
   particle emitters; the transition; the logic of walk links) and the **painter** (the game's, DOM or canvas). The
-  forms come from one table of every condition and command, [`src/studio/schema.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/src/studio/schema.ts),
+  forms come from one table of every condition and command, [`src/studio/schema.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/src/studio/schema.ts),
   checked against the engine's types at compile time: a new command without a form does not compile. What has no
   simple field (a minigame's parameters, an animation's frame events) is a JSON box.
-- **Layers, masks, zones.** Under the room sheet, the stage editor ([`src/studio/rooms-stage.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/src/studio/rooms-stage.ts))
+- **Layers, masks, zones.** Under the room sheet, the stage editor ([`src/studio/rooms-stage.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/src/studio/rooms-stage.ts))
   draws the backdrop with the occlusion masks (red), the walk zones (green) and the links between zones; the
   geometry itself is described in [Placement and stage](EN-Studio-Placement#stage-editor).
 - **Preview, then apply.** "Preview the change" shows the diff the server would write, without writing; "Apply"
@@ -167,12 +167,12 @@ changed since by someone else (an AI, an editor, git): then use `git diff` and `
 
 ## References
 
-- [`src/studio/rooms.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/src/studio/rooms.ts), [`src/studio/rooms-sheet.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/src/studio/rooms-sheet.ts),
-  [`src/studio/structured.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/src/studio/structured.ts), [`studio-server/src/ops/core.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/studio-server/src/ops/core.ts).
+- [`src/studio/rooms.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/src/studio/rooms.ts), [`src/studio/rooms-sheet.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/src/studio/rooms-sheet.ts),
+  [`src/studio/structured.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/src/studio/structured.ts), [`studio-server/src/ops/core.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/studio-server/src/ops/core.ts).
 - `npm run e2e:studio -- <studio url>` (a CI gate) creates a stage with the form, checks the diff, applies it, sees
-  it in the game and undoes it ([`scripts/e2e-studio.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/scripts/e2e-studio.mjs)).
+  it in the game and undoes it ([`scripts/e2e-studio.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/scripts/e2e-studio.mjs)).
 - [Rooms](EN-Create-Rooms), [Reactions](EN-Create-Reactions), [Dialogues](EN-Create-Dialogues).
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/studio.edit-room.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.edit-room%20(en%2C%204.7.4))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/studio.edit-room.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20studio.edit-room%20(en%2C%204.8.0))

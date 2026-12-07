@@ -36,7 +36,7 @@
 
 </details>
 
-<details><summary>Installer (20)</summary>
+<details><summary>Installer (21)</summary>
 
 - [Prérequis](FR-Installer-Prerequis)
 - [Installer depuis l'archive de la release](FR-Installer-Depuis-Archive)
@@ -47,6 +47,7 @@
 - [Outils audio : ffmpeg, fluidsynth, Furnace, uv](FR-Installer-Outils-Audio)
 - [Mettre à jour](FR-Installer-Mise-A-Jour)
 - [Notes de mise à jour : 4.5](FR-Installer-Notes-Mise-A-Jour-4-5)
+- [Notes de mise à jour : 4.8](FR-Installer-Notes-Mise-A-Jour-4-8)
 - [Notes de mise à jour : 4.7](FR-Installer-Notes-Mise-A-Jour-4-7)
 - [Notes de mise à jour : 4.6](FR-Installer-Notes-Mise-A-Jour-4-6)
 - [Notes de mise à jour : 4.4](FR-Installer-Notes-Mise-A-Jour-4-4)

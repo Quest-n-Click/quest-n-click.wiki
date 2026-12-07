@@ -84,7 +84,7 @@ minute, write it down: it is a missing Look line, a vague hint, or an exit nobod
    text, no name), the time of each input, the device family (`ios`, `android` or `desktop`, nothing finer), and the
    near misses: a tap on nothing within 24 px of a target, by room and target. The tester sends it the way they like.
 
-> **Guarantee** · `session-ids-only` · referenced · executed on `93f257739f79` · scope reviewed
+> **Guarantee** · `session-ids-only` · referenced · executed on `46dc48a2dcb2` · scope reviewed
 > A shared playtest session has a timestamp on every step and an empty journal, and a line the game said during the
 > play is not in the file.
 
@@ -201,11 +201,11 @@ A session is a plain file: delete it, or replace it with a fresh recording. Noth
 
 ## References
 
-- [`tools/playtests.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/tools/playtests.ts), [`src/engine/tools/playtests.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/src/engine/tools/playtests.ts)
-- [`tests/playtests.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/tests/playtests.test.ts)
+- [`tools/playtests.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/tools/playtests.ts), [`src/engine/tools/playtests.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/src/engine/tools/playtests.ts)
+- [`tests/playtests.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/tests/playtests.test.ts)
 - [Checking your game](EN-Create-Checking-Your-Game), [What the solver proves](EN-Create-What-The-Solver-Proves)
 - [Field passes](EN-Contribute-Field-Passes#playtesters), [Privacy](EN-Play-Privacy)
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.playtests.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.playtests%20(en%2C%204.7.4))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.playtests.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.playtests%20(en%2C%204.8.0))

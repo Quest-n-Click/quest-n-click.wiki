@@ -80,7 +80,7 @@ Development, asset and browser-test prerequisites are ready.
 That run shows a limit of the probe: Pillow 12.3.0 passes, while `requirements.txt` pins 13.0.0. `doctor` checks
 that the modules import, not their versions.
 
-> **Guarantee** · `doctor-optional-not-fatal` · referenced · executed on `93f257739f79` · scope reviewed
+> **Guarantee** · `doctor-optional-not-fatal` · referenced · executed on `46dc48a2dcb2` · scope reviewed
 > A missing Python, Python module, ffmpeg or WebKit is reported with its fix and does not make `doctor` fail; a
 > missing Node 22 or Chromium does. With `--release`, Python, its modules and ffmpeg become required, and WebKit stays
 > optional. The test runs the checks with probes it injects, not on a real machine.
@@ -157,4 +157,4 @@ what a created project needs: `node --version` (22.12 or newer), `python3 -c "im
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/install.doctor.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.doctor%20(en%2C%204.7.4))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/install.doctor.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.doctor%20(en%2C%204.8.0))

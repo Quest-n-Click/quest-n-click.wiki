@@ -114,11 +114,11 @@ Only step 3 is measured:
 
 ## Decisions and ADRs
 
-- D42 (the one-minute RPO target, a full backup daily): [`docs/dev/DECISIONS.md`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/docs/dev/DECISIONS.md).
-- [ADR 0025, the Studio Server](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/docs/dev/adr/0025-studio-server.md); the measures:
-  [`docs/dev/QUALIF-4.2.3-REFERENCE.md`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/docs/dev/QUALIF-4.2.3-REFERENCE.md).
+- D42 (the one-minute RPO target, a full backup daily): [`docs/dev/DECISIONS.md`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/docs/dev/DECISIONS.md).
+- [ADR 0025, the Studio Server](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/docs/dev/adr/0025-studio-server.md); the measures:
+  [`docs/dev/QUALIF-4.2.3-REFERENCE.md`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/docs/dev/QUALIF-4.2.3-REFERENCE.md).
 - The procedures: [Backups](EN-Clever-Backups), [Restore drill](EN-Clever-Restore-Drill).
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/clever.rpo-rto.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20clever.rpo-rto%20(en%2C%204.7.4))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/clever.rpo-rto.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20clever.rpo-rto%20(en%2C%204.8.0))

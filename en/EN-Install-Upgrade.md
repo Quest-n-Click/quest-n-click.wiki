@@ -42,7 +42,7 @@ saves still loading.
 - This procedure is the one for a target of 4.3.0 or later, where `quest-n-click migrate` also renames a project still
   under the former name `web-scumm`. Coming from before 4.2.5, read [Coming from web-scumm](EN-Install-From-Web-Scumm)
   too.
-- What each version changes is in the upgrade notes: [4.7](EN-Install-Upgrade-Notes-4-7), [4.6](EN-Install-Upgrade-Notes-4-6), [4.5](EN-Install-Upgrade-Notes-4-5),
+- What each version changes is in the upgrade notes: [4.8](EN-Install-Upgrade-Notes-4-8), [4.7](EN-Install-Upgrade-Notes-4-7), [4.6](EN-Install-Upgrade-Notes-4-6), [4.5](EN-Install-Upgrade-Notes-4-5),
   [4.4](EN-Install-Upgrade-Notes-4-4), [4.3](EN-Install-Upgrade-Notes-4-3), [4.2](EN-Install-Upgrade-Notes-4-2), [4.1](EN-Install-Upgrade-Notes-4-1),
   [v3](EN-Install-Upgrade-Notes-V3), [v2 to v3](EN-Install-Upgrade-Notes-V2-To-V3). Which versions are supported, and
   how long a deprecation lasts, is on [Stability](EN-Start-Stability).
@@ -121,7 +121,7 @@ In the created project's folder, on your machine.
 <!-- step: build -->
 7. Build: `npm run build`, then commit the upgrade.
 
-> **Guarantee** · `migrate-check-says-due` · referenced · executed on `93f257739f79` · scope reviewed
+> **Guarantee** · `migrate-check-says-due` · referenced · executed on `46dc48a2dcb2` · scope reviewed
 > `migrate --check` on a game still at authoring schema 2 exits with code 1 and says `authoring schema 2: a migration
 > to 3 is due`.
 
@@ -208,13 +208,13 @@ worker, is judged like a revision, and is written as one undoable operation, or 
 
 ## References
 
-- The upgrade notes: [4.7](EN-Install-Upgrade-Notes-4-7), [4.6](EN-Install-Upgrade-Notes-4-6), [4.5](EN-Install-Upgrade-Notes-4-5), [4.4](EN-Install-Upgrade-Notes-4-4), [4.3](EN-Install-Upgrade-Notes-4-3),
+- The upgrade notes: [4.8](EN-Install-Upgrade-Notes-4-8), [4.7](EN-Install-Upgrade-Notes-4-7), [4.6](EN-Install-Upgrade-Notes-4-6), [4.5](EN-Install-Upgrade-Notes-4-5), [4.4](EN-Install-Upgrade-Notes-4-4), [4.3](EN-Install-Upgrade-Notes-4-3),
   [4.2](EN-Install-Upgrade-Notes-4-2), [4.1](EN-Install-Upgrade-Notes-4-1), [v3](EN-Install-Upgrade-Notes-V3),
   [v2 to v3](EN-Install-Upgrade-Notes-V2-To-V3)
 - [Stability](EN-Start-Stability), [State and saves](EN-Create-State-And-Saves), [Changelog](EN-Reference-Changelog)
-- [`tools/migrate.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/tools/migrate.ts), [`scripts/upgrade-check.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/scripts/upgrade-check.mjs),
-  [`tests/save-v3.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/tests/save-v3.test.ts)
+- [`tools/migrate.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/tools/migrate.ts), [`scripts/upgrade-check.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/scripts/upgrade-check.mjs),
+  [`tests/save-v3.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/tests/save-v3.test.ts)
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/install.upgrade.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.upgrade%20(en%2C%204.7.4))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/install.upgrade.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.upgrade%20(en%2C%204.8.0))

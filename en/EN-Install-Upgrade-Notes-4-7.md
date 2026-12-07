@@ -168,7 +168,7 @@ verdict, and `prepare` resets the measured game's first-visit budget to its meas
 setup action whose `npm ci` waits out a registry hiccup, skips the jobs the plan spares, writes the mutation jobs once
 (their checks now read `mutation / …`), and runs `e2e:portrait`, the website demo's spoiler check and, when a connector
 or the Bridge changes, the connectors from their archive. The nightly skips a commit it already tested and says how to
-re-run it by hand; the weekly `prove` workflow is gone. [`CHANGELOG.md`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/CHANGELOG.md) has each change.
+re-run it by hand; the weekly `prove` workflow is gone. [`CHANGELOG.md`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/CHANGELOG.md) has each change.
 
 <a name="from-4-7-3-to-4-7-4"></a>
 
@@ -199,8 +199,8 @@ in its versioned lock.
 the candidate still packs with npm 10, so what is published is unchanged. `prepare`'s next mark now writes the version
 in `wiki/data/*.json` too, then checks every generated page against its source. Contributors move to Playwright 1.65.1
 (CI's Linux browser image with it), Vite 8.3.8, Vitest 5.1.1, Biome 2.6.8 and knip 6.46.1: run `npm ci`.
-[`CHANGELOG.md`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/CHANGELOG.md) has each change.
+[`CHANGELOG.md`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/CHANGELOG.md) has each change.
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/install.upgrade-notes-4-7.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.upgrade-notes-4-7%20(en%2C%204.7.4))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/install.upgrade-notes-4-7.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.upgrade-notes-4-7%20(en%2C%204.8.0))

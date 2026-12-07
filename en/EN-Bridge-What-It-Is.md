@@ -93,15 +93,15 @@ the connectors are **experimental** ([Stability and support](EN-Start-Stability)
 
 ## Decisions and ADRs
 
-- [ADR 0007](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/docs/dev/adr/0007-biscuit-and-signed-events.md): Biscuit authorises a connector; a signature attests
+- [ADR 0007](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/docs/dev/adr/0007-biscuit-and-signed-events.md): Biscuit authorises a connector; a signature attests
   an event.
-- [ADR 0008](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/docs/dev/adr/0008-connector-sdk.md): a connector is a process of its own, behind one small SDK.
-- [ADR 0009](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/docs/dev/adr/0009-reality-store.md): the Bridge keeps its state behind an asynchronous store.
-- [ADR 0010](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/docs/dev/adr/0010-signal-v2.md): a signed signal names the context it was signed for.
-- The spike's measures behind D15 and D16: [`docs/dev/reality-spike.md`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/docs/dev/reality-spike.md); the threat
-  models: [`docs/dev/THREAT-MODEL.md`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/docs/dev/THREAT-MODEL.md) and
-  [`docs/dev/threat-models/`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/docs/dev/threat-models/README.md).
+- [ADR 0008](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/docs/dev/adr/0008-connector-sdk.md): a connector is a process of its own, behind one small SDK.
+- [ADR 0009](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/docs/dev/adr/0009-reality-store.md): the Bridge keeps its state behind an asynchronous store.
+- [ADR 0010](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/docs/dev/adr/0010-signal-v2.md): a signed signal names the context it was signed for.
+- The spike's measures behind D15 and D16: [`docs/dev/reality-spike.md`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/docs/dev/reality-spike.md); the threat
+  models: [`docs/dev/THREAT-MODEL.md`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/docs/dev/THREAT-MODEL.md) and
+  [`docs/dev/threat-models/`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/docs/dev/threat-models/README.md).
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/bridge.what-it-is.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20bridge.what-it-is%20(en%2C%204.7.4))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/bridge.what-it-is.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20bridge.what-it-is%20(en%2C%204.8.0))

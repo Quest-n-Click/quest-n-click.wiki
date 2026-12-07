@@ -191,9 +191,9 @@ The general install from the archives is [Install from the release archive](EN-I
 - Invite the team: [Invitations](EN-Team-Invitations).
 - Set alerts: [Monitoring](EN-Clever-Monitoring). Schedule a [restore drill](EN-Clever-Restore-Drill).
 - The next deploy: [Redeploys](EN-Clever-Redeploys).
-- The server's commands: [`studio-server/src/server/main.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/studio-server/src/server/main.ts); the CLI
+- The server's commands: [`studio-server/src/server/main.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/studio-server/src/server/main.ts); the CLI
   reference: [The server's CLI](EN-Team-Server-CLI).
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/clever.first-deployment.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20clever.first-deployment%20(en%2C%204.7.4))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/clever.first-deployment.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20clever.first-deployment%20(en%2C%204.8.0))

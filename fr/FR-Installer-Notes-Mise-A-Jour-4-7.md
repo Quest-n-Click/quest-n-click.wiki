@@ -187,7 +187,7 @@ seule action de mise en place dont le `npm ci` attend la fin d'un hoquet du regi
 écrit une seule fois les jobs de mutation (leurs vérifications s'appellent désormais `mutation / …`), et lance
 `e2e:portrait`, le contrôle des spoilers de la démo du site et, quand un connecteur ou le Bridge change, les connecteurs
 depuis leur archive. La nightly saute un commit déjà testé et dit comment la relancer à la main ; le workflow
-hebdomadaire `prove` a disparu. [`CHANGELOG.md`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/CHANGELOG.md) détaille chaque changement.
+hebdomadaire `prove` a disparu. [`CHANGELOG.md`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/CHANGELOG.md) détaille chaque changement.
 
 <a name="from-4-7-3-to-4-7-4"></a>
 
@@ -221,9 +221,9 @@ a perdu son `npm-shrinkwrap.json`, et `scripts/sbom.mjs` refuse une telle archiv
 le verrou racine ; le candidat empaquette toujours avec npm 10, donc ce qui est publié ne change pas. Le marquage `next`
 de `prepare` écrit maintenant la version dans `wiki/data/*.json` aussi, puis vérifie chaque page générée contre sa
 source. Les contributeurs passent à Playwright 1.65.1 (l'image Linux des navigateurs de la CI avec lui), Vite 8.3.8,
-Vitest 5.1.1, Biome 2.6.8 et knip 6.46.1 : lancez `npm ci`. [`CHANGELOG.md`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/CHANGELOG.md) détaille chaque
+Vitest 5.1.1, Biome 2.6.8 et knip 6.46.1 : lancez `npm ci`. [`CHANGELOG.md`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/CHANGELOG.md) détaille chaque
 changement.
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/install.upgrade-notes-4-7.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.upgrade-notes-4-7%20(fr%2C%204.7.4))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/install.upgrade-notes-4-7.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20install.upgrade-notes-4-7%20(fr%2C%204.8.0))

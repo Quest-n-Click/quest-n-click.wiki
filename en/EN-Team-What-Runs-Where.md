@@ -19,7 +19,7 @@ each runs, what each holds, and why it is cut that way.
 
 The Studio Server puts a game's Studio online for a small team. Everyone logs in through an OpenID Connect provider
 (Keycloak or another), works on the same game at the same time, and sees every change as it lands. It is the work of
-the 4.2.x line (plan [`docs/dev/PLAN-4.2.1-4.2.3-STUDIO-SERVER.md`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/docs/dev/PLAN-4.2.1-4.2.3-STUDIO-SERVER.md)).
+the 4.2.x line (plan [`docs/dev/PLAN-4.2.1-4.2.3-STUDIO-SERVER.md`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/docs/dev/PLAN-4.2.1-4.2.3-STUDIO-SERVER.md)).
 
 Alone on your machine you do not need any of this: `npm run studio` stays as it was (see
 [The local Studio](EN-Studio-Overview)).
@@ -74,14 +74,14 @@ In words:
   it without a restart.
 - **The game's code never runs in the Studio.** A game is TypeScript: reading or validating it means running it. So
   validation, reads of the game module, previews, builds, lint, the solver and playtests go to `studio-worker`, which
-  holds no password, key or database access ([ADR 0028](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/docs/dev/adr/0028-studio-content-execution.md)).
+  holds no password, key or database access ([ADR 0028](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/docs/dev/adr/0028-studio-content-execution.md)).
 - **The game is played on another origin** (`playUrl`). Its code cannot act with a member's Studio session: the
   Studio's cookie never goes there, and no Studio API answers there.
 - **The provider gives identity only.** Roles, invitations and the audit live in the Studio's database
-  ([ADR 0027](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/docs/dev/adr/0027-studio-oidc-sessions-tokens.md)).
+  ([ADR 0027](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/docs/dev/adr/0027-studio-oidc-sessions-tokens.md)).
 - **One writer per project.** Every change is a transaction in a journal, every file belongs to one span, and one
   instance at a time serves writes, under a service lease in PostgreSQL
-  ([ADR 0025](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/docs/dev/adr/0025-studio-server.md)). The words are explained in
+  ([ADR 0025](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/docs/dev/adr/0025-studio-server.md)). The words are explained in
   [Concepts](EN-Team-Concepts).
 
 <a name="alternatives"></a>
@@ -113,13 +113,13 @@ In words:
 
 ## Decisions and ADRs
 
-- [ADR 0025: one shared game, edited live](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/docs/dev/adr/0025-studio-server.md)
-- [ADR 0026: saves across revisions](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/docs/dev/adr/0026-saves-across-revisions.md)
-- [ADR 0027: OIDC for who, the Studio for what](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/docs/dev/adr/0027-studio-oidc-sessions-tokens.md)
-- [ADR 0028: a worker without secrets](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/docs/dev/adr/0028-studio-content-execution.md)
-- [ADR 0029: the remote MCP](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/docs/dev/adr/0029-remote-mcp.md)
-- Decisions D39 to D47 in [`docs/dev/DECISIONS.md`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/docs/dev/DECISIONS.md).
+- [ADR 0025: one shared game, edited live](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/docs/dev/adr/0025-studio-server.md)
+- [ADR 0026: saves across revisions](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/docs/dev/adr/0026-saves-across-revisions.md)
+- [ADR 0027: OIDC for who, the Studio for what](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/docs/dev/adr/0027-studio-oidc-sessions-tokens.md)
+- [ADR 0028: a worker without secrets](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/docs/dev/adr/0028-studio-content-execution.md)
+- [ADR 0029: the remote MCP](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/docs/dev/adr/0029-remote-mcp.md)
+- Decisions D39 to D47 in [`docs/dev/DECISIONS.md`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/docs/dev/DECISIONS.md).
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/team.what-runs-where.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20team.what-runs-where%20(en%2C%204.7.4))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/team.what-runs-where.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20team.what-runs-where%20(en%2C%204.8.0))

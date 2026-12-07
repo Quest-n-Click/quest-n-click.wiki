@@ -29,10 +29,12 @@ map: {
 |---|---|
 | `start` | The region shown when the map opens. |
 | `regions.<id>` | `name`, `image` (the map picture), `parent` (the region it opens from: France from World), `frame: [x, y, w, h]` (its area on the parent's image, in %: drawn as an outline once the region is open). |
-| `places.<id>` | `name`, `room` (the room it opens), `region`, `pos: [x, y]` (in % of the region's image), `portrait`, `vehicle`, `news`, `joins`. |
+| `places.<id>` | `name`, `room` (the room it opens), `region`, `pos: [x, y]` (in % of the region's image), `portrait`, `vehicle`, `news`, `newsAt`, `joins`. |
 | `music` | The map's music. |
 | `vehicles` | `{ car, plane, pin, news, dot }`: images that replace the skin's icons on the map (`dot`: the token of `pins: 'dots'`). |
 | `pins` | `'faces'` (the default), `'hidden'` or `'dots'`: how the places are marked on the map ([below](#bare-pins)). |
+| `joined` | `'row'` (the default) or `'bubble'`: how the places that join one pin are shown ([below](#bubble)). |
+| `newsAt` | `[dx, dy]`: where every place's "!" sits, relative to its `pos`, in % of the map; a place's own `newsAt` overrides it ([below](#news-at)). |
 
 The validator wants the start region, each place's room and region, and each region's parent to exist.
 
@@ -81,6 +83,34 @@ places: {
 
 The validator wants the pin's place to exist, in the same region, and not to join another itself (and refuses a place
 that joins itself). A pin with one place renders as before.
+
+<a name="bubble"></a>
+
+
+## A choice bubble for a crowded pin
+
+> *Applies from 4.8.0 · feature since 4.8.0*
+
+Each joined place adds a face to its pin, so a city of three or four places makes a wide pin that covers its
+neighbours, worse on a phone. `joined: 'bubble'` keeps every pin the size of one face. A pin with two or more open
+places shows one face (the pin's own place's `portrait` when it is open and has one, else the first open place's) and a
+small badge with the number of places; its "!" shows when any of them has news, and it is "here" when the hero is at
+any of them. A tap opens a bubble beside the pin, above it or below when there is no room, always inside the map: one
+row per open place, with its portrait (or the pin icon), its name and its "!", the current place marked. Each row is a
+button at least 44 px tall and travels there as a face does (the same route, no journey within the city). A tap
+outside the bubble, a second tap on the pin, Escape or the map's back button closes it; the keyboard focus goes to its
+first row, the arrow keys move between rows, and Escape gives the focus back to the pin. Screen readers hear the pin as
+the city and its count (`Nantes (4)`), each row as its place.
+
+A pin with one open place is an ordinary pin, so a city shows its badge only once a second place is unlocked. The
+"Where to?" list is the same. With `pins: 'dots'`, the pin is one dot with the badge (or the hero standing there); with
+`pins: 'hidden'`, it is one transparent spot without a badge, since the drawing shows the place, and the same bubble.
+The default, `joined: 'row'`, keeps the faces side by side. The validator refuses another value. Presentation only:
+rules, saves and the solver do not see it.
+
+```ts
+map: { start: 'france', joined: 'bubble', regions: { … }, places: { … } },
+```
 
 <a name="regions"></a>
 
@@ -140,6 +170,30 @@ map: { start: 'leon', pins: 'dots', regions: { leon: { name: 'The Léon', image:
 
 The validator refuses another value than `faces`, `hidden` and `dots`.
 
+<a name="news-at"></a>
+
+
+## Where the "!" sits
+
+> *Applies from 4.8.0 · feature since 4.8.0*
+
+By default the news marker sits at a fixed place on its pin: above and to the right of a face, high above a dot. On a
+crowded map it can float far from its place, or between two close places. `newsAt: [dx, dy]` places it: its centre at
+the place's `pos` plus `dx` and `dy`, in % of the map's width and height, the units of `pos`. The anchor is the place's
+`pos` whatever the pin style (the needle's tip on `faces`, the middle of the spot on `dots` and `hidden`), so `[0, -4]`
+is 4% of the map's height straight above the place and `[0, 0]` is on it. The marker keeps the size it has on a
+one-face pin, sits above the pins and lets taps through to them.
+
+Set it on the map for every place (`map.newsAt`), or on a place for its own (`places.<id>.newsAt`, which wins). A pin
+that several places join uses its own place's value, as for `pos`, the grouped pin of `joined: 'bubble'` included.
+With `pins: 'dots'`, the "!" of the place where the hero stands goes to that spot too, instead of beside their head.
+The bubble's rows and the "Where to?" list keep their own "!". When neither is set, the marker stays where it always
+was. The validator wants two finite numbers. Presentation only: rules, saves and the solver do not see it.
+
+```ts
+map: { start: 'france', pins: 'dots', newsAt: [1.5, -2.5], places: { angers: { …, newsAt: [-1.5, 2] } }, … },
+```
+
 <a name="design"></a>
 
 ## Designing the map
@@ -156,12 +210,12 @@ More on how the map serves the story: [puzzle design](EN-Create-Puzzle-Design#ma
 
 ## Related identifiers
 
-- `MapDef`, `MapRegion`, `PlaceDef` in [`src/engine/core/types/game.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/src/engine/core/types/game.ts); the
-  validator's rules in [`src/engine/tools/validate/map.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/src/engine/tools/validate/map.ts).
+- `MapDef`, `MapRegion`, `PlaceDef` in [`src/engine/core/types/game.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/src/engine/core/types/game.ts); the
+  validator's rules in [`src/engine/tools/validate/map.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/src/engine/tools/validate/map.ts).
 - `unlock`, `map` ([commands](EN-Create-Game-Commands#world)), `{ unlocked }` ([conditions](EN-Create-Conditions)), the map
   texts `ui.mapTitle`, `ui.mapBack`, `ui.world`, `ui.zoomIn`, `ui.arrival`. The Studio's map view:
   [Studio map](EN-Studio-Map).
 
 ---
 
-[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.world-map.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.world-map%20(en%2C%204.7.4))
+[Edit the source of this page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/en/create.world-map.md) · [Report an error](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.world-map%20(en%2C%204.8.0))

@@ -24,7 +24,7 @@ Un site à la racine de son domaine (`https://play.example.org/`) n'a besoin de 
 BASE_PATH=/my-repo/ npm run build
 ```
 
-`BASE_PATH` (par défaut `/`) devient le `base` de Vite ([`tools/vite/plugins.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/tools/vite/plugins.ts)). Il est
+`BASE_PATH` (par défaut `/`) devient le `base` de Vite ([`tools/vite/plugins.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/tools/vite/plugins.ts)). Il est
 écrit dans :
 
 - les scripts et les styles de la page (`/<dépôt>/assets/index-<empreinte>.js`) ;
@@ -42,7 +42,7 @@ bout : `BASE_PATH=/my-repo` donne des icônes à `/my-repoicons/…`.
 
 ## Cache et service worker
 
-Le service worker est produit par vite-plugin-pwa (Workbox) à partir de [`vite.config.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/vite.config.ts).
+Le service worker est produit par vite-plugin-pwa (Workbox) à partir de [`vite.config.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/vite.config.ts).
 
 **Ce qu'il garde, et comment.**
 
@@ -108,7 +108,7 @@ partir de la 4.5.0, il ne le fait pas pour une adresse qui contient `/docs/` (`n
 le Pages du projet sert la documentation sous `/<dépôt>/docs/`, à côté du jeu, et un lecteur qui a déjà joué doit
 recevoir cette page, pas le jeu.
 
-> **Garantie** · `sw-skips-docs` · référencée · exécutée sur `93f257739f79` · portée relue
+> **Garantie** · `sw-skips-docs` · référencée · exécutée sur `46dc48a2dcb2` · portée relue
 > Le service worker du jeu est configuré pour ne jamais répondre par le jeu à une adresse qui contient `/docs/` : le
 > motif reconnaît les pages de la documentation sous le chemin de base de Pages et aucune page du jeu. Le test lit la
 > configuration et le motif ; il ne lance pas de navigateur.
@@ -222,12 +222,12 @@ corriger vers l'avant.
 ## Décisions et ADR
 
 - D5 (`docs/dev/DECISIONS.md`) : le jeu entier hors ligne après la première visite, `GameDef.offline`.
-- D50 et l'[ADR 0030](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/docs/dev/adr/0030-documentation-from-wiki-sources.md) : la documentation publiée sous
+- D50 et l'[ADR 0030](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/docs/dev/adr/0030-documentation-from-wiki-sources.md) : la documentation publiée sous
   `/docs/` à côté du jeu sur Pages.
-- Sources : [`vite.config.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/vite.config.ts), [`src/engine/dom/update.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/src/engine/dom/update.ts),
-  [`src/engine/dom/offline.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/src/engine/dom/offline.ts), [`src/engine/boot.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/src/engine/boot.ts),
-  [`src/engine/core/save.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/src/engine/core/save.ts), [`scripts/e2e-pwa.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/scripts/e2e-pwa.mjs).
+- Sources : [`vite.config.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/vite.config.ts), [`src/engine/dom/update.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/src/engine/dom/update.ts),
+  [`src/engine/dom/offline.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/src/engine/dom/offline.ts), [`src/engine/boot.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/src/engine/boot.ts),
+  [`src/engine/core/save.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/src/engine/core/save.ts), [`scripts/e2e-pwa.mjs`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/scripts/e2e-pwa.mjs).
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.deploy-issues.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.deploy-issues%20(fr%2C%204.7.4))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/create.deploy-issues.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20create.deploy-issues%20(fr%2C%204.8.0))

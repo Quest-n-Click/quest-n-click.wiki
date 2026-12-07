@@ -19,8 +19,8 @@ Ce qu'un jeu, une page hôte et les tests d'un jeu peuvent importer du moteur : 
 ## Le contrat
 
 Depuis la 4.0, un jeu, une page hôte et les tests d'un jeu utilisent les modules d'entrée et la commande
-`quest-n-click`. Leurs noms sont le contrat : [`tests/api-surface.json`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/tests/api-surface.json) les liste,
-[`tests/api-surface.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/tests/api-surface.test.ts) échoue quand l'un change sans la documentation, et
+`quest-n-click`. Leurs noms sont le contrat : [`tests/api-surface.json`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/tests/api-surface.json) les liste,
+[`tests/api-surface.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/tests/api-surface.test.ts) échoue quand l'un change sans la documentation, et
 [start.stability.md](FR-Demarrer-Stabilite) dit comment un changement se fait (annoncé dans le CHANGELOG, puis retiré à la
 version majeure suivante). Tout le reste de `src/engine` est interne et peut changer à chaque release ; l'alias
 `@engine/*` y mène toujours, sans cette promesse.
@@ -28,7 +28,7 @@ version majeure suivante). Tout le reste de `src/engine` est interne et peut cha
 - **Dans un projet créé**, les entrées sont `@quest-n-click/engine/content`, `@quest-n-click/engine/player`,
   `@quest-n-click/engine/minigames`, `@quest-n-click/engine/testing` et, depuis la 4.1.1, `@quest-n-click/engine/reality` (les `exports` du
   paquet).
-- **Dans le dépôt du moteur**, les mêmes noms mènent à [`src/engine/api/`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/src/engine/api).
+- **Dans le dépôt du moteur**, les mêmes noms mènent à [`src/engine/api/`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/src/engine/api).
 - Les anciens noms `web-scumm/content` et les autres (avant la 4.2.5, décision D47) se résolvaient pendant toute la
   4.2.x et disparaissent en 4.3.0 : `quest-n-click migrate` les renomme.
 - Le `web-scumm-save` de l'enveloppe de sauvegarde et les autres chaînes `format` des fichiers sont des identifiants de
@@ -166,7 +166,7 @@ propre transport implémente `WorldSignalPort`. Ce qu'un jeu déclare et comment
 - **Schéma d'écriture** : `schemaVersion: 3` dans `defineGame` ; `quest-n-click migrate` (dans un projet créé) y amène
   un jeu plus ancien.
 - **Sauvegardes** : l'enveloppe `web-scumm-save` schéma 3 ; chaque sauvegarde de la lignée 3.x se charge en 4.x
-  ([`tests/save-v3.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/tests/save-v3.test.ts) en garde une par release).
+  ([`tests/save-v3.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/tests/save-v3.test.ts) en garde une par release).
 - **Studio et MCP** : les outils de `npm run mcp` sont décrits par leurs schémas
   ([studio.mcp-tools.md](FR-Studio-Outils-MCP)) ; leurs noms et leurs arguments obligatoires et facultatifs sont dans
   `tests/api-surface.json` (`mcp`) : un outil retiré ou un argument obligatoire ajouté est un changement d'API comme un
@@ -178,7 +178,7 @@ propre transport implémente `WorldSignalPort`. Ce qu'un jeu déclare et comment
 ## Signatures
 
 Une table par entrée, une ligne par export, lues dans les sources avec le compilateur TypeScript
-([`tools/api-doc.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/tools/api-doc.ts)) : la signature (une plus large est coupée à 160 caractères : la page est
+([`tools/api-doc.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/tools/api-doc.ts)) : la signature (une plus large est coupée à 160 caractères : la page est
 une carte, la source est le territoire), la stabilité déclarée, et la première phrase du commentaire de la
 déclaration, en anglais comme l'écrit la source. Pour la régénérer, dans le dépôt du moteur, depuis son dossier racine :
 
@@ -189,7 +189,7 @@ npm run wiki -- generate engine.api
 
 `npm run wiki -- check` échoue quand elle est en retard sur le code, ou quand un export n'a ni description ni
 stabilité. `npx tsx tools/api-doc.ts` (`--check` pour seulement vérifier) la réécrit, comme
-`npm run wiki -- generate engine.api`, et [`tests/api-doc.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/tests/api-doc.test.ts) la vérifie.
+`npm run wiki -- generate engine.api`, et [`tests/api-doc.test.ts`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/tests/api-doc.test.ts) la vérifie.
 
 <!-- generated:begin -->
 
@@ -246,7 +246,7 @@ stabilité. `npx tsx tools/api-doc.ts` (`--check` pour seulement vérifier) la r
 | `ExtensionHashes` | `interface { trusted, commands, minigames, plugins }` | public | What `compileIR` is told of the trusted code: its hash (`hashSources` over the extension files, given by the build or a tool; '' when unknow |
 | `ExternalEntry` | `interface { id, sequence, signal, source, receivedAt, playerId, … 2 more }` | public | What a session keeps of a signal from outside (4.1.1): its id and sequence on the Bridge, the signal, the source and when it arrived. Never  |
 | `FLOOR` | `number` | public | Default floor bottom (logical y), when the layout doesn't give `floor`. |
-| `GameDef` | `interface { schemaVersion, id, title, lang, saveVersion, renderer, … 37 more }` | public | The whole game as written: verbs, characters, items, rooms, rules, audio, skin, budgets, migrations and texts. |
+| `GameDef` | `interface { schemaVersion, id, title, lang, saveVersion, renderer, … 38 more }` | public | The whole game as written: verbs, characters, items, rooms, rules, audio, skin, budgets, migrations and texts. |
 | `GameIR` | `interface { schema, engine, gameId, world, rooms, entities, … 7 more }` | public | The intermediate representation of a game (schema 1): its logic as plain data, the provenance of its ids, the trusted extensions by name, an |
 | `GameRules` | `interface { fallbacks, kinds, on }` | public | The rules shared by every room: fallback responses per verb, reactions by kind, rules valid everywhere. |
 | `GameSource` | `type GameSource = GameDef` | public | A game as its sources write it: a `GameDef` before compilation. |
@@ -273,10 +273,10 @@ stabilité. `npx tsx tools/api-doc.ts` (`--check` pour seulement vérifier) la r
 | `ListLine` | `type ListLine = string \| { id: Id; text: string; }` | public | One line of a list the engine draws from (a look list, a hint, the fallback answers): a plain string, keyed by its position in translations, |
 | `loadVariant` | `(c: CompiledManifest, input: unknown): { variant: WorldVariant; stale: boolean; }` | public | A stored variant (a save's, a session's, a speedrun's) checked and kept as it is: its hash must match its content; it is never regenerated,  |
 | `logicView` | `(ir: GameIR): Omit<GameIR, "engine" \| "provenance">` | public | The part of the IR the fingerprint's `logic` hashes: everything but the engine's version, the provenance (a line added above a rule moves no |
-| `MapDef` | `interface { regions, start, places, music, vehicles, pins }` | public | The travel map: its regions, its places and the region shown first. |
+| `MapDef` | `interface { regions, start, places, music, vehicles, pins, … 2 more }` | public | The travel map: its regions, its places and the region shown first. |
 | `MapRegion` | `interface { name, image, parent, frame }` | public | A region of the travel map: its image, its parent region and its frame on it. |
 | `Migration` | `interface { from, renameFlag, renameItem, renameRoom, renameProp, renameActor, … 12 more }` | public | One step of save migration: from version `from` to `from + 1`. Keys are old ids, values new ones. |
-| `MinigameOutcome` | `interface { result, transcript }` | public | A minigame's result and, when it can prove it, its transcript (4.1.17). |
+| `MinigameOutcome` | `interface { result, transcript, flags }` | public | A minigame's result and, when it can prove it, its transcript (4.1.17). |
 | `MinigameResult` | `type MinigameResult = 'won' \| 'passed' \| 'skipped' \| 'failed' \| 'disabled'` | public | How a minigame that says so ended (4.1.16): won, let through (`passed`, a parody's mercy), skipped, lost (`failed`, the story goes on with i |
 | `MinigameTranscript` | `type MinigameTranscript = CodeWheelTranscript` | public | A minigame's transcript (4.1.17: the code wheel's only). |
 | `MouthSet` | `interface { closed, open, blink, smile }` | public | Mouth images for a pose: the body doesn't move while speaking, only the mouth changes. `closed` replaces the idle pose's image (t1), `open`  |
@@ -285,7 +285,7 @@ stabilité. `npx tsx tools/api-doc.ts` (`--check` pour seulement vérifier) la r
 | `normalizeSeed` | `(input: string): string` | public | The canonical form of a typed code (`ws-abcd-efgh`, `WSABCDEFGH`, with `I`/`L`/`O` read as digits), or a `RemixSeedError` that says what is  |
 | `ObjectiveDef` | `interface { title, done, optional, parent }` | public | An objective of the game (4.1.12, ADR 0014): its title in the quest journal, the condition that completes it, whether 100% needs it, and the |
 | `parseManifest` | `(input: unknown): VariationManifest` | public | A manifest checked against its schema (a malformed one is an error naming the path). |
-| `PlaceDef` | `interface { name, room, region, pos, portrait, joins, … 2 more }` | public | A place on the travel map: the room it opens, its region and position, its vehicle and its news marker. |
+| `PlaceDef` | `interface { name, room, region, pos, portrait, joins, … 3 more }` | public | A place on the travel map: the room it opens, its region and position, its vehicle and its news marker. |
 | `Point` | `type Point = [number, number]` | public | Logical coordinates of a backdrop: 640 × 400, origin top-left. |
 | `PropAnim` | `interface { frames, fps, loop, at }` | public | A prop animation: images in order at `fps` (default 8); `at` = commands run when a frame is reached (index). |
 | `PropDef` | `interface { defaultVerb, img, states, anims, initial, name, … 2 more }` | public | A prop in the scenery, with states (e.g. amp off/on). Its position comes from the layout. |
@@ -319,6 +319,7 @@ stabilité. `npx tsx tools/api-doc.ts` (`--check` pour seulement vérifier) la r
 | `SpeedrunTrigger` | `type SpeedrunTrigger = SemanticTrigger` | public | A category's start or finish: a semantic trigger. |
 | `SpeedrunWorldPolicy` | `interface { policy, mode, fixedSeed, codeWheel }` | public | Which world a category's runs are played in (4.1.16, D29, ADR 0019): `story` (no logical variation), `fixed` (the published `fixedSeed`), `r |
 | `SpriteSet` | `type SpriteSet = Record<string, Id[]>` | public | A set of images for a character: pose → list of images (looped). |
+| `StackDef` | `interface { layers }` | public | An image stacked from layers whose names come from flags: a player-made avatar, a costume shown on a portrait. Each layer is an image id in  |
 | `StageDef` | `interface { layers, lights, emitters, transition, links }` | public | What a room shows beyond its backdrop: layers, lights, particles, its transition and the logic of its walk links. |
 | `StageLayer` | `interface { id, image, role, visible }` | public | A picture of the room: `backdrop` behind everything, `scenery` among the characters (depth from its layout `z`), `foreground` in front of th |
 | `STORY_SEED` | `string` | public | The seed of the author's world: no variation, every dimension at its story value. |
@@ -381,7 +382,8 @@ stabilité. `npx tsx tools/api-doc.ts` (`--check` pour seulement vérifier) la r
 |---|---|---|---|
 | `Minigame` | `interface { run, required, textParams, bindings }` | extension | A minigame: `run(ctx)` until it is won or skipped, and what the validator reads of its params. |
 | `MINIGAME_CSS` | `string` | public | The shared styles of the minigames, injected once by the host. |
-| `MinigameCtx` | `interface { root, u, img, size, sfx, instruct, … 5 more }` | extension | What the host hands a minigame: its zone, the unit scale, images and sounds, parameters, labels and an abort signal. |
+| `MinigameCtx` | `interface { root, u, img, size, sfx, instruct, … 6 more }` | extension | What the host hands a minigame: its zone, the unit scale, images and sounds, parameters, labels and an abort signal. |
+| `MinigameEnd` | `interface { flags }` | extension | What `run(ctx)` may resolve with: the values of the flags its command `writes`, whether the player won or skipped. The engine sets the decla |
 | `minigames` | `Record<string, Minigame>` | public | Minigames provided by the engine. A game can add others with the same interface. What tools read (`required`, `textParams`, `bindings`) is h |
 
 <a name="testing-reference"></a>
@@ -479,4 +481,4 @@ stabilité. `npx tsx tools/api-doc.ts` (`--check` pour seulement vérifier) la r
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/engine.api.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20engine.api%20(fr%2C%204.7.4))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/engine.api.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20engine.api%20(fr%2C%204.8.0))

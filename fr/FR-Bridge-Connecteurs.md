@@ -22,7 +22,7 @@ Badges**. Cette page dit comment ils sont construits et lancés ; chacun a sa pr
 - **Un processus à part**, jamais dans le jeu : le build du jeu ne contient rien de `connectors/` (vérifié par
   `tools/dist.ts`), le jeu ne déclare que des données, et un jeu tourne sans aucun connecteur.
 - **Une entrée hostile d’un côté, un signal déclaré de l’autre.** Ce que lit un connecteur est traité comme hostile ;
-  chacun a son modèle de menace dans [`docs/dev/threat-models/`](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/docs/dev/threat-models/README.md).
+  chacun a son modèle de menace dans [`docs/dev/threat-models/`](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/docs/dev/threat-models/README.md).
 - **Expérimental** (D19) : chaque test de contrat et d’abus tourne en CI, mais personne n’en a encore fait tourner un
   contre un vrai fournisseur d’e-mail, un vrai badge ou un terminal exposé sur un réseau ([Stabilité et support](FR-Demarrer-Stabilite)).
 
@@ -174,12 +174,12 @@ même clé, le même journal qui masque, la même santé et le même arrêt.
 
 ## Décisions et ADR
 
-- [ADR 0008](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/docs/dev/adr/0008-connector-sdk.md) : un connecteur est un processus à part, derrière un petit SDK
+- [ADR 0008](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/docs/dev/adr/0008-connector-sdk.md) : un connecteur est un processus à part, derrière un petit SDK
   (D19).
-- [ADR 0007](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/docs/dev/adr/0007-biscuit-and-signed-events.md) : Biscuit autorise un connecteur.
-- Les modèles de menace : [e-mail](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/docs/dev/threat-models/email.md), [Telnet](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/docs/dev/threat-models/telnet.md),
-  [SSH](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/docs/dev/threat-models/ssh.md), [Open Badges](https://github.com/Quest-n-Click/quest-n-click/blob/93f257739f79fbadf73efd3ce7532fbb655d5d77/docs/dev/threat-models/open-badge.md).
+- [ADR 0007](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/docs/dev/adr/0007-biscuit-and-signed-events.md) : Biscuit autorise un connecteur.
+- Les modèles de menace : [e-mail](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/docs/dev/threat-models/email.md), [Telnet](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/docs/dev/threat-models/telnet.md),
+  [SSH](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/docs/dev/threat-models/ssh.md), [Open Badges](https://github.com/Quest-n-Click/quest-n-click/blob/46dc48a2dcb270616358f001b95ba57975264d77/docs/dev/threat-models/open-badge.md).
 
 ---
 
-[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/bridge.connectors.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20bridge.connectors%20(fr%2C%204.7.4))
+[Modifier la source de cette page](https://github.com/Quest-n-Click/quest-n-click/edit/main/wiki/fr/bridge.connectors.md) · [Signaler une erreur](https://github.com/Quest-n-Click/quest-n-click/issues/new?title=%5Bbug%5D%20docs%3A%20bridge.connectors%20(fr%2C%204.8.0))
